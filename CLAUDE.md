@@ -1,0 +1,5 @@
+RÈGLE 1 - Design
+Pour toute demande de design, de mise en page, de version mobile ou d'animation, utilise d'abord les skills fix-layout-shift, break-ui, emil-design-eng et mobile-native. Dis-moi à chaque fois lesquels tu as utilisés. Les skills prototype et learn-taste ne se lancent que si je tape moi-même /prototype ou /learn-taste : ne les utilise jamais de toi-même.
+
+RÈGLE 2 - Chiffres et liens
+Ne change aucun chiffre et aucun lien sur une page sans me le dire avant et attendre mon accord.
