@@ -6,3 +6,6 @@ Ne change aucun chiffre et aucun lien sur une page sans me le dire avant et atte
 
 RÈGLE 3 - Design system verrouillé
 Le design system de COMPAREA est verrouillé : navy #0b1426, turquoise #00e5c4, rouge #FB1110, or #ffc947, blanc, polices Bebas Neue (titres et chiffres) et Outfit (texte). Impeccable ne doit jamais proposer d'autres couleurs ou polices sans mon accord explicite.
+
+RÈGLE 4 - Impeccable
+Le skill Impeccable ne se lance que si je tape moi-même une commande /impeccable. Ne l'utilise jamais de toi-même, même pour une demande de design.
