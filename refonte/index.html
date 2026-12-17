@@ -1504,7 +1504,6 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 :root { --spot-in: 220ms; --spot-out: 320ms; }
 
 /* Unités qui peuvent s'éteindre (et s'allumer) */
-#navbar .logo, #hamburger, #mainNav a,
 #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
 #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row {
   transition-property: opacity, filter, transform, box-shadow, background-color, border-color, color;
@@ -1533,10 +1532,6 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   #hero .kpi:hover { transform: scale(1.14); transition-duration: var(--spot-in); }
   #hero .kpi:hover .kpi-val { text-shadow: 0 0 28px rgba(0,229,196,0.75), 0 0 3px #0b1426; }
   #hero .kpi:hover .kpi-lbl { color: #ffffff; }
-  #navbar .logo:hover, #hamburger:hover, #mainNav a:hover {
-    box-shadow: 0 0 0 2px #00e5c4, 0 0 40px rgba(0,229,196,0.45); border-radius: 10px;
-    transition-duration: var(--spot-in);
-  }
 }
 #hero .btn-cta:focus-visible, #hero .btn-ghost:focus-visible {
   transform: scale(1.08); outline: 3px solid #00e5c4; outline-offset: 6px;
@@ -1570,7 +1565,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   #hero .btn-cta:hover, #hero .btn-ghost:hover, #hero .kpi:hover, #hero .hcard-row:hover,
   #hero .btn-cta:active, #hero .btn-ghost:active, #hero .kpi:active,
   #hero .btn-cta:focus-visible, #hero .btn-ghost:focus-visible { transform: none; }
-  #navbar .logo, #hamburger, #mainNav a, #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
+  #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
   #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row { transition-duration: 0ms; }
 }
 
@@ -1666,6 +1661,79 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 
 @media (prefers-reduced-motion: reduce) {
   #hero .hcard-row .hrow-bar::after { animation: none; }
+}
+
+/* ═══ REFONTE · EN-TÊTE — rubriques visibles, zoom au survol (emil-design-eng · mobile-native · ui-ux-pro-max) ═══
+   Plus de bouton « trois traits » : les dix rubriques restent affichées, alignées, en blanc.
+   Grand écran : une rangée à droite du logo. Tablette et mobile : une seconde rangée sous le logo,
+   qui défile au doigt, avec un fondu au bord tant qu'il reste des rubriques à voir.
+   Survol (souris), appui (doigt) ou clavier : un simple zoom, sans cadre turquoise. */
+#navbar #hamburger { display: none; }
+#navbar { gap: 24px; }
+#navbar .logo { flex: 0 0 auto; transform-origin: left center; transition: transform 150ms var(--ease-out); }
+#mainNav { position: relative; min-width: 0; margin-left: auto; }
+#mainNav ul { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+#mainNav li { flex: 0 0 auto; }
+#mainNav a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 15px !important; line-height: 1;
+  letter-spacing: 0.01em; white-space: nowrap; text-decoration: none; transform-origin: center;
+  transition: transform 150ms var(--ease-out) !important;
+}
+#mainNav a:not(.nav-btn) {
+  padding: 0 11px !important; color: #ffffff !important; font-weight: 500 !important;
+  background: none !important; border: 0 !important; border-radius: 0 !important;
+}
+#mainNav a.nav-btn {
+  min-height: 40px; margin-left: 10px; padding: 0 18px; border-radius: 10px;
+  background: #00e5c4 !important; color: #0b1426 !important; font-weight: 700 !important;
+}
+
+/* Zoom : 200 ms à l'aller, 150 ms au retour (plus vif) ; ni couleur qui change, ni cadre */
+@media (hover: hover) and (pointer: fine) {
+  #navbar .logo:hover, #mainNav a:hover { transform: scale(1.08); transition-duration: 200ms !important; }
+}
+#navbar .logo:active, #mainNav a:active { transform: scale(1.08); transition-duration: 100ms !important; }
+/* Clavier : même zoom et un soulignement (repère indispensable au clavier, jamais visible à la souris) */
+#navbar .logo:focus-visible, #mainNav a:focus-visible { transform: scale(1.08); outline: none; }
+#navbar .logo:focus-visible .logo-text, #mainNav a:not(.nav-btn):focus-visible {
+  text-decoration: underline 2px #00e5c4; text-underline-offset: 6px;
+}
+#mainNav a.nav-btn:focus-visible { text-decoration: underline 2px #0b1426; text-underline-offset: 4px; }
+
+/* Tablette et mobile : le logo en haut, les rubriques sur une rangée dessous qui défile au doigt */
+@media (max-width: 1180px) {
+  #navbar { height: auto; flex-wrap: wrap; gap: 0; padding: 0 16px; }
+  #navbar .logo { height: 56px; }
+  #mainNav { flex: 0 0 calc(100% + 32px); margin: 0 -16px; border-top: 1px solid rgba(255,255,255,0.08); }
+  #mainNav ul {
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+    padding: 0 6px; scroll-padding-inline: 40px;
+  }
+  #mainNav ul::-webkit-scrollbar { display: none; }
+  #mainNav a.nav-btn { margin: 0 10px 0 8px; }
+  #mainNav::before, #mainNav::after {
+    content: ''; position: absolute; top: 0; bottom: 0; z-index: 1; width: 40px;
+    pointer-events: none; opacity: 0; transition: opacity 150ms ease;
+  }
+  #mainNav::before { left: 0; border-bottom-left-radius: 15px; background: linear-gradient(to left, rgba(11,20,38,0), #0b1426); }
+  #mainNav::after { right: 0; border-bottom-right-radius: 15px; background: linear-gradient(to right, rgba(11,20,38,0), #0b1426); }
+  #mainNav.fade-l::before, #mainNav.fade-r::after { opacity: 1; }
+  #hero { padding-top: 128px; }
+}
+@media (pointer: coarse) {
+  #mainNav a.nav-btn { min-height: 44px; }
+}
+
+/* Animations réduites : pas de zoom ; le survol passe par la couleur */
+@media (prefers-reduced-motion: reduce) {
+  #navbar .logo, #mainNav a { transition: none !important; }
+  #navbar .logo:hover, #navbar .logo:active, #navbar .logo:focus-visible,
+  #mainNav a:hover, #mainNav a:active, #mainNav a:focus-visible { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  #navbar .logo:hover .logo-text, #mainNav a:not(.nav-btn):hover { color: #00e5c4 !important; }
+  #mainNav a.nav-btn:hover { background: var(--teal2) !important; }
 }
 
 /* ═══ REFONTE MOTION · HERO « UNIVERS » ═══
@@ -1915,12 +1983,13 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .pf-hot.on .pf-name { opacity: 1; transform: translate(-50%, 0); transition: opacity 220ms ease 70ms, transform 300ms var(--ease-out) 70ms; }
 
 @media (max-width: 1023px) {
-  /* Tablette : le texte prend toute la largeur ; la scène passe derrière, en haut à droite, atténuée */
-  .space-carousel { --Rs: 170px; --S: 50px; --cx: 70cqw; --cy: 300px; left: 70%; top: 300px; opacity: 0.5; }
+  /* Tablette : le texte prend toute la largeur ; la scène passe derrière, en haut à droite, atténuée
+     (24 px plus bas qu'avant : l'en-tête a gagné la rangée des rubriques, le texte du hero aussi) */
+  .space-carousel { --Rs: 170px; --S: 50px; --cx: 70cqw; --cy: 324px; left: 70%; top: 324px; opacity: 0.5; }
 }
 @media (max-width: 767px) {
   /* Mobile : derrière le titre, plus petite et plus discrète */
-  .space-carousel { --Rs: 140px; --S: 44px; --cx: 58cqw; --cy: 230px; left: 58%; top: 230px; opacity: 0.45; }
+  .space-carousel { --Rs: 140px; --S: 44px; --cx: 58cqw; --cy: 254px; left: 58%; top: 254px; opacity: 0.45; }
   .pf-name { font-size: 14px; }
 }
 /* Placement par transformation, mesuré sur le hero lui-même (unités de conteneur) : si la hauteur du hero
@@ -3122,6 +3191,36 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+
+// ═══ EN-TÊTE : rangée des rubriques qui défile (tablette, mobile) ═══
+// Fondu au bord gauche ou droit tant qu'il reste des rubriques cachées de ce côté.
+(function () {
+  var nav = document.getElementById('mainNav');
+  var ul = nav && nav.querySelector('ul');
+  if (!ul) return;
+  var raf = 0;
+  function upd() {
+    raf = 0;
+    var max = ul.scrollWidth - ul.clientWidth;
+    nav.classList.toggle('fade-l', max > 1 && ul.scrollLeft > 1);
+    nav.classList.toggle('fade-r', max > 1 && ul.scrollLeft < max - 1);
+  }
+  function req() { if (!raf) raf = requestAnimationFrame(upd); }
+  ul.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(req);
+  upd();
+  // Clavier : la rubrique qui reçoit le focus est ramenée en entier dans la rangée, hors du fondu (sans animation)
+  ul.addEventListener('focusin', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (!a || ul.scrollWidth <= ul.clientWidth + 1) return;
+    var ur = ul.getBoundingClientRect(), ar = a.getBoundingClientRect(), pad = 40;
+    if (ar.left < ur.left + pad) ul.scrollLeft -= ur.left + pad - ar.left;
+    else if (ar.right > ur.right - pad) ul.scrollLeft += ar.right - (ur.right - pad);
+  });
+  // Safari iOS n'applique l'état « appuyé » (:active, le zoom au doigt) qu'avec un écouteur tactile
+  nav.addEventListener('touchstart', function () {}, { passive: true });
+})();
 
 
 
