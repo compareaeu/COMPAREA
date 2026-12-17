@@ -22,10 +22,16 @@
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+/* Polices de secours calibrées (fix-layout-shift) : pendant le chargement de Bebas Neue et d'Outfit,
+   Arial est mis à leurs dimensions, pour que rien ne saute quand les vraies polices arrivent. */
+@font-face { font-family: 'Bebas Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 59.8%; ascent-override: 90%; descent-override: 30%; line-gap-override: 0%; }
+@font-face { font-family: 'Outfit Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 98.3%; ascent-override: 100%; descent-override: 26%; line-gap-override: 0%; }
+
 /* ═══════════════════════════════════════════
    COMPAREA — Design System
    Aesthetic: Editorial Finance × Brutalist Clean
@@ -53,7 +59,7 @@
 html { scroll-behavior: smooth; font-size: 16px; }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   background: var(--navy);
   color: var(--white);
   overflow-x: hidden;
@@ -85,7 +91,7 @@ input, input[type="number"], input[type="text"], input[type="email"] {
   border: 1px solid var(--border) !important;
   border-radius: var(--r) !important;
   color: var(--white) !important;
-  font-family: 'Inter', sans-serif !important;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif !important;
   -webkit-appearance: none !important;
   -moz-appearance: none !important;
   appearance: none !important;
@@ -127,7 +133,7 @@ input:-webkit-autofill:focus {
   background: var(--teal);
   border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: 1.1rem;
   color: var(--navy);
   font-weight: 400;
@@ -135,7 +141,7 @@ input:-webkit-autofill:focus {
 }
 
 .logo-text {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: 1.5rem;
   letter-spacing: 0.12em;
   color: var(--white);
@@ -144,7 +150,7 @@ input:-webkit-autofill:focus {
 .logo-domain {
   font-size: 0.7rem;
   color: #a8bdd4;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-weight: 400;
   letter-spacing: 0.03em;
 }
@@ -231,7 +237,7 @@ nav a:hover { color: var(--teal); }
 }
 
 .hero-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: clamp(3.5rem, 7vw, 6rem);
   line-height: 0.95;
   letter-spacing: 0.02em;
@@ -262,7 +268,7 @@ nav a:hover { color: var(--teal); }
   padding: 14px 28px; border-radius: var(--r);
   text-decoration: none; transition: all 0.25s;
   border: 2px solid var(--teal);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   cursor: pointer; white-space: nowrap;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -293,7 +299,7 @@ nav a:hover { color: var(--teal); }
 
 .kpi { }
 .kpi-val {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: 2.2rem; color: var(--teal);
   letter-spacing: 0.05em; line-height: 1;
 }
@@ -344,7 +350,7 @@ nav a:hover { color: var(--teal); }
 .hrow-badge {
   width: 32px; height: 32px; border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 0.85rem;
   flex-shrink: 0;
 }
 .hrow-name { font-size: 0.9rem; font-weight: 600; color: #ffffff; }
@@ -379,7 +385,7 @@ nav a:hover { color: var(--teal); }
 }
 
 .sec-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: clamp(2rem, 4vw, 3rem);
   letter-spacing: 0.04em; line-height: 1.05;
   margin-bottom: 0.8rem; color: #ffffff;
@@ -423,7 +429,7 @@ nav a:hover { color: var(--teal); }
   padding: 12px 14px;
   color: var(--white);
   font-size: 0.95rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-weight: 500;
   outline: none;
   transition: border-color 0.2s;
@@ -461,7 +467,7 @@ nav a:hover { color: var(--teal); }
 }
 
 .cr-name { font-size: 0.75rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-.cr-fee { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; letter-spacing: 0.04em; color: var(--white); }
+.cr-fee { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.6rem; letter-spacing: 0.04em; color: var(--white); }
 .cr-item.winner .cr-fee { color: var(--teal); }
 .cr-euros { font-size: 0.72rem; color: var(--muted); }
 .cr-best { font-size: 0.65rem; color: var(--teal); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
@@ -478,7 +484,7 @@ nav a:hover { color: var(--teal); }
   background: transparent; color: var(--muted);
   font-size: 0.82rem; font-weight: 600;
   cursor: pointer; transition: all 0.15s;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   letter-spacing: 0.02em;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -509,7 +515,7 @@ nav a:hover { color: var(--teal); }
 .rank-row.r3 { border-left: 3px solid #cd9060; }
 
 .rnum {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: 2rem; letter-spacing: 0.04em;
   color: var(--dim); text-align: center;
 }
@@ -520,7 +526,7 @@ nav a:hover { color: var(--teal); }
 .rlogo {
   width: 44px; height: 44px; border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.1rem;
   flex-shrink: 0;
 }
 
@@ -547,7 +553,7 @@ nav a:hover { color: var(--teal); }
   text-align: right; white-space: nowrap;
 }
 .rscore-val {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: 2rem; color: #00e5c4; letter-spacing: 0.04em; line-height: 1;
 }
 .rscore-lbl { font-size: 0.7rem; color: #8aa8c8; }
@@ -587,7 +593,7 @@ tbody td {
 .exc-dot {
   width: 34px; height: 34px; border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; flex-shrink: 0;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 0.85rem; flex-shrink: 0;
 }
 
 .fc { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
@@ -625,7 +631,7 @@ tbody td {
 .pc-logo {
   width: 46px; height: 46px; border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; flex-shrink: 0;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.1rem; flex-shrink: 0;
 }
 
 .pc-head h3 { font-size: 1.05rem; font-weight: 700; color: #ffffff; }
@@ -636,7 +642,7 @@ tbody td {
   background: rgba(0,229,196,0.12);
   border: 1px solid rgba(0,229,196,0.25);
   color: var(--teal);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: 1.2rem; letter-spacing: 0.06em;
   padding: 6px 12px; border-radius: 8px;
 }
@@ -692,7 +698,7 @@ tbody td {
   background: var(--navy3); border: 1px solid var(--border);
   border-radius: var(--r); padding: 12px 14px;
   color: var(--white); font-size: 1rem; font-weight: 600;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   outline: none; cursor: pointer; -webkit-appearance: none;
   width: 100%;
 }
@@ -700,7 +706,7 @@ tbody td {
 .h2h-sel option { background: var(--navy3); }
 
 .vs-badge {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: 1.4rem; color: var(--muted);
   letter-spacing: 0.1em; text-align: center;
 }
@@ -746,7 +752,7 @@ tbody td {
 }
 
 .tut-num {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: 5rem; color: rgba(0,229,196,0.06);
   position: absolute; top: -8px; right: 12px;
   line-height: 1; pointer-events: none;
@@ -877,7 +883,7 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: 1.2rem;
   color: #00D4AA;
   flex-shrink: 0;
@@ -912,7 +918,7 @@ footer {
   text-decoration: none;
   transition: all 0.2s;
   white-space: nowrap;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   flex-shrink: 0;
 }
 
@@ -1051,7 +1057,7 @@ footer {
 }
 .newsletter-icon { font-size: 2.5rem; margin-bottom: 1rem; }
 .newsletter-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: clamp(1.6rem, 4vw, 2.2rem);
   letter-spacing: 0.04em;
   color: var(--white);
@@ -1078,7 +1084,7 @@ footer {
   border-radius: 50px;
   padding: 12px 20px;
   color: var(--white);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 0.9rem;
   outline: none;
   transition: border-color 0.2s;
@@ -1088,7 +1094,7 @@ footer {
 .newsletter-btn {
   background: linear-gradient(135deg, var(--teal), var(--teal2));
   color: var(--navy);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-weight: 700;
   font-size: 0.9rem;
   padding: 12px 24px;
@@ -1167,7 +1173,7 @@ footer {
   margin-bottom: 1rem;
 }
 .newsletter-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
   font-size: clamp(1.7rem, 4vw, 2.4rem);
   letter-spacing: 0.04em;
   color: var(--white);
@@ -1204,7 +1210,7 @@ footer {
   border-radius: 50px;
   padding: 13px 20px 13px 40px;
   color: var(--white);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 0.9rem;
   outline: none;
   transition: border-color 0.2s, background 0.2s;
@@ -1217,7 +1223,7 @@ footer {
 .nl-btn {
   background: linear-gradient(135deg, #00e5c4, #00bfa3);
   color: var(--navy);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-weight: 700; font-size: 0.88rem;
   padding: 13px 22px;
   border: none; border-radius: 50px;
@@ -1344,7 +1350,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .hrow-badge { width: 38px; height: 38px; font-size: 1rem; background: rgba(255,255,255,0.1) !important; color: #ffffff !important; }
 .hrow-name { font-size: 1.05rem; }
 .hrow-sub { font-size: 0.875rem; color: var(--ink-soft); }
-.hrow-fee { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 400; letter-spacing: 0.03em; line-height: 1; display: inline-flex; align-items: center; gap: 0.35rem; font-variant-numeric: tabular-nums; }
+.hrow-fee { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.6rem; font-weight: 400; letter-spacing: 0.03em; line-height: 1; display: inline-flex; align-items: center; gap: 0.35rem; font-variant-numeric: tabular-nums; }
 .hrow-rank { font-size: 0.875rem; color: var(--ink-soft); margin-top: 4px; }
 
 /* Code couleur, règle 1 : meilleure(s) valeur(s) / moins bonne(s) valeur(s) de la carte */
@@ -1394,22 +1400,17 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .hero-inner { align-items: start; }
 @media (min-width: 901px) { .hero-card { margin-top: 2.75rem; } }
 
-/* Décor : halo qui dérive, tracé de frais (fond uni, sans motif) */
+/* Décor (fond uni, sans motif) : une lueur turquoise qui respire derrière le tableau de bord,
+   puis un fondu vers le navy pour enchaîner sur la section suivante */
 .hero-glow {
-  position: absolute; z-index: -1; pointer-events: none;
-  width: min(70vw, 900px); aspect-ratio: 1; top: -140px; right: -14%;
-  background: radial-gradient(closest-side, rgba(0,229,196,0.13), rgba(0,229,196,0.04) 55%, transparent);
-  animation: glowDrift 18s var(--ease-in-out) infinite alternate;
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 45% at 50% 78%, rgba(0,229,196,0.30), rgba(0,229,196,0.14) 35%, rgba(0,229,196,0.05) 60%, transparent 82%);
+  animation: glowBreathe 3.2s ease-in-out infinite;
+  /* fondu vers le navy en bas du hero, sur la même couche (elle ne se déplace pas au chargement) */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 220px), transparent);
+          mask-image: linear-gradient(#000 calc(100% - 220px), transparent);
 }
-@keyframes glowDrift { to { transform: translate(-9vw, 10vh) scale(1.12); } }
-.hero-trace {
-  position: absolute; left: 0; right: 0; width: 100%; height: clamp(120px, 22vh, 200px);
-  top: calc(100vh - clamp(120px, 22vh, 200px)); top: calc(100svh - clamp(120px, 22vh, 200px)); /* calé sur le bas du premier écran, pas sur la hauteur du hero */
-  z-index: -1; pointer-events: none;
-}
-.ht-line { stroke-dasharray: 1; animation: traceDraw 1600ms var(--ease-out) 350ms both; }
-.ht-area { animation: heroFade 900ms var(--ease-out) 1100ms both; }
-@keyframes traceDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes glowBreathe { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.04); } }
 
 /* Titre : chaque ligne sort de son masque (lead) */
 .hero-title .tl { display: inline-block; vertical-align: top; clip-path: inset(-0.4em -0.6em 0 -0.6em); }
@@ -1486,59 +1487,14 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 #hero .btn-cta:active, #hero .btn-ghost:active { transform: scale(0.97); transition-duration: 100ms; }
 .btn-cta { box-shadow: 0 10px 30px rgba(0,229,196,0.22); }
 
-/* Défilement : le texte monte un peu plus vite que le décor (profondeur), navigateurs compatibles */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-left  { animation: heroLeave linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
-    .hero-trace { animation: traceLeave linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
-    @keyframes heroLeave  { to { transform: translateY(-48px); } }
-    @keyframes traceLeave { to { transform: translateY(40px); } }
-  }
-}
-
 /* Mouvement réduit : tout est visible d'emblée, rien ne glisse ni ne dérive */
 @media (prefers-reduced-motion: reduce) {
   #hero .hero-eyebrow, #hero .hero-sub, #hero .hero-actions, #hero .hero-kpis, #hero .hero-card {
     animation: heroFade 250ms ease backwards; animation-delay: 0ms;
   }
-  #hero .tl-in, .hero-glow, .ht-line, .ht-area, .hrow-bar { animation: none; }
+  #hero .tl-in, .hero-glow, .hrow-bar, .hrow-bar::after { animation: none; }
   .hero-title .hl::after { animation: none; transform: scaleX(1); }
   .hcard-row::before { transition: none; }
-}
-
-/* ═══ REFONTE MOTION · POLICES ═══
-   Lettres : Space Grotesk (titres) + Inter (texte). Chiffres : Unbounded.
-   Bebas Neue était étroite et tout en capitales : les tailles sont recalibrées. */
-:root {
-  --font-title: 'Space Grotesk', system-ui, sans-serif;
-  --font-text:  'Inter', system-ui, sans-serif;
-  --font-num:   'Unbounded', 'Space Grotesk', system-ui, sans-serif;
-}
-.hero-title { font-size: clamp(2.6rem, 4.8vw, 4.1rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; }
-.hero-title .outline { -webkit-text-stroke-width: 1.5px; }
-.sec-title { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
-.newsletter-title { font-size: clamp(1.45rem, 3vw, 1.95rem); font-weight: 700; letter-spacing: -0.02em; }
-.logo-text { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.06em; }
-.logo-mark, .hrow-badge, .rlogo, .exc-dot, .pc-logo, .bitpanda-banner-icon { font-weight: 700; letter-spacing: 0; }
-.vs-badge { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.04em; }
-
-/* Chiffres */
-.kpi-val, .hrow-fee, .cr-fee, .rnum, .rscore-val, .pc-score-badge, .tut-num {
-  font-family: var(--font-num); font-weight: 600; letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-.kpi-val { font-size: 2.1rem; }
-.hrow-fee { font-size: 1.2rem; }
-.cr-fee { font-size: 1.2rem; }
-.rnum, .rscore-val { font-size: 1.45rem; }
-.pc-score-badge { font-size: 0.95rem; }
-.tut-num { font-size: 3.4rem; font-weight: 700; }
-/* Une case « chiffre » qui contient une phrase reste en police de texte */
-.cr-fee[style*="muted"] { font-family: var(--font-text); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
-@media (max-width: 600px) {
-  .kpi-val { font-size: 1.8rem; }
-  .tut-num { font-size: 2.8rem; }
-  .rnum { font-size: 1.05rem; letter-spacing: -0.04em; }
 }
 
 /* ═══ REFONTE MOTION · HERO — PROJECTEUR (ui-ux-pro-max · emil-design-eng) ═══
@@ -1646,6 +1602,159 @@ body:has(:is(#hero .btn-cta, #hero .btn-ghost):focus-visible) #hero::after { opa
   #navbar .logo, #hamburger, #mainNav a, #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
   #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row, #hero::after { transition-duration: 0ms; }
 }
+
+/* ═══ REFONTE MOTION · HERO « TABLEAU DE BORD » ═══
+   Structure inspirée de la référence fournie : barre de navigation flottante en verre,
+   pastille d'en-tête, titre centré, atouts cochés, bouton pilule, grand tableau de bord
+   sur une lueur qui respire. Charte d'origine : navy, turquoise, rouge, or, blanc,
+   Bebas Neue (titres et chiffres), Outfit (texte). Skills : ui-ux-pro-max,
+   emil-design-eng, choreograph, fix-layout-shift, break-ui, mobile-native. */
+
+/* 1. Navigation flottante */
+#navbar {
+  top: 12px; left: 0; right: 0; margin: 0 auto;
+  width: min(1180px, calc(100% - 48px)); height: 72px; padding: 0 20px 0 22px;
+  background: linear-gradient(rgba(11,20,38,0.82), rgba(11,20,38,0.82));
+  border: 2px solid rgba(255,255,255,0.07); border-radius: 12px;
+  box-shadow: inset 0 1px 1px 1px rgba(255,255,255,0.12), 0 12px 40px rgba(11,20,38,0.5);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+#hamburger {
+  width: 44px; height: 44px; padding: 14px 11px; margin-right: 0;
+  border: 1px solid rgba(255,255,255,0.22); border-radius: 50%; box-sizing: border-box;
+}
+#hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+#hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+#mainNav.mobile-open ul {
+  top: 92px; left: 0; right: 0; margin: 0 auto; width: min(1180px, calc(100% - 48px));
+  border: 2px solid rgba(255,255,255,0.07); border-radius: 12px; background: rgba(11,20,38,0.97);
+}
+/* Lisibilité du menu ouvert (défauts du site d'origine) : panneau opaque, texte du bouton « Calculer » en navy sur turquoise */
+#mainNav.mobile-open ul { background: #0b1426; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#mainNav.mobile-open .nav-btn { color: #0b1426 !important; }
+@media (max-width: 1023px) {
+  #navbar { top: 0; width: 100%; height: 68px; border-radius: 0; border-width: 0 0 1px 0; border-color: rgba(255,255,255,0.08); box-shadow: none; padding: 0 16px 0 20px; }
+  #mainNav.mobile-open ul { top: 68px; width: 100%; border-radius: 0; border-width: 0 0 1px 0; }
+}
+
+/* 2. Hero centré, contenu en colonne, tableau de bord dessous */
+#hero { padding: 168px 2rem 112px; display: block; min-height: 0; }
+#hero .hero-inner { display: block; max-width: 1180px; margin: 0 auto; }
+#hero .hero-left {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  max-width: 860px; margin: 0 auto; padding: 0;
+}
+
+/* Pastille d'en-tête */
+#hero .hero-eyebrow {
+  margin: 0 0 28px; padding: 10px 16px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03);
+  font-size: 0.85rem;
+}
+
+/* Titre centré : deux lignes sur grand écran, quatre sur mobile */
+#hero .hero-title { font-size: clamp(3.4rem, 7.2vw, 6.4rem); line-height: 0.95; margin-bottom: 28px; }
+@media (min-width: 640px) {
+  #hero .hero-title br:nth-of-type(1), #hero .hero-title br:nth-of-type(3) { display: none; }
+}
+#hero .hero-title .hl::after { display: none; }
+
+#hero .hero-sub { max-width: 640px; margin: 0 auto 28px; text-align: center; }
+
+/* Atouts cochés (les chiffres clés), avant le bouton comme dans la référence */
+#hero .hero-kpis {
+  order: 3; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 30px;
+  margin: 0 0 40px; padding: 0; border: 0;
+}
+#hero .kpi { display: flex; align-items: center; gap: 8px; }
+#hero .kpi::before {
+  content: ''; width: 22px; height: 22px; flex-shrink: 0; background: #00e5c4;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='m5 13 5 5L21 7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='m5 13 5 5L21 7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#hero .kpi-val { font-size: 1.75rem; line-height: 1; margin: 0; }
+#hero .kpi-lbl { font-size: 1.0625rem; margin: 0; color: var(--ink-strong); }
+#hero .hero-actions { order: 4; justify-content: center; gap: 14px; margin-bottom: 64px; }
+
+/* Boutons pilules */
+#hero .btn-cta, #hero .btn-ghost { border-radius: 999px; padding: 14px 30px; }
+#hero .btn-cta {
+  box-shadow: inset 0 -4px 4px rgba(11,20,38,0.12), 0 0 18px rgba(0,229,196,0.35);
+}
+#hero .btn-ghost { border: 1px solid rgba(255,255,255,0.28); }
+
+/* Entrée : l'ordre visuel suit l'ordre de lecture */
+#hero .hero-kpis    { animation-delay: 440ms; }
+#hero .hero-actions { animation-delay: 520ms; }
+
+/* 3. Tableau de bord : la carte des frais devient une fenêtre d'application large */
+#hero .hero-card {
+  display: block; max-width: 1100px; margin: 0 auto; text-align: left;
+  border-radius: 16px; border: 1px solid rgba(0,229,196,0.30);
+  background: rgba(11,20,38,0.78);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 40px 120px rgba(11,20,38,0.9), 0 0 0 6px rgba(255,255,255,0.025);
+}
+#hero .hcard-header { padding: 16px 24px; gap: 16px; justify-content: flex-start; }
+#hero .hcard-header::before {        /* trois voyants de fenêtre, aux couleurs de la charte */
+  content: ''; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-right: 34px;
+  background: #FB1110; box-shadow: 16px 0 0 #ffc947, 32px 0 0 #00e5c4;
+}
+#hero .hcard-header .live-pill { margin-left: auto; }
+#hero .hcard-header span { font-size: 1rem; }
+
+#heroCardRows { min-height: calc(6 * 5.25rem); }
+#hero .hcard-row {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.6fr) 8.5rem;
+  grid-template-areas: "left bar right"; align-items: center; column-gap: 32px;
+  min-height: 5.25rem; padding: 14px 24px;
+}
+#hero .hrow-left  { grid-area: left; gap: 14px; }
+#hero .hrow-right { grid-area: right; }
+#hero .hrow-fee { font-size: 1.9rem; justify-content: flex-end; }
+#hero .hrow-badge { width: 42px; height: 42px; border-radius: 10px; font-size: 1.1rem; }
+#hero .hrow-name { font-size: 1.125rem; }
+
+/* La barre devient une jauge : piste discrète + remplissage proportionnel au frais */
+#hero .hcard-row .hrow-bar {
+  grid-area: bar; position: relative; left: auto; right: auto; bottom: auto;
+  height: 10px; border-radius: 999px; overflow: hidden;
+  background: rgba(255,255,255,0.07); transform: none; animation: none;
+}
+#hero .hcard-row .hrow-bar::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: rgba(255,255,255,0.55);
+  transform-origin: left center; transform: scaleX(var(--r));
+  animation: barGrow 900ms var(--ease-out) backwards;
+  animation-delay: calc(1000ms + var(--i) * 70ms);
+}
+#hero .hcard-row.is-fav .hrow-bar   { background: rgba(0,229,196,0.18); box-shadow: inset 0 0 0 1px rgba(0,229,196,0.55); }
+#hero .hcard-row.is-fav .hrow-bar::after   { background: #00e5c4; }
+#hero .hcard-row.is-unfav .hrow-bar::after { background: #FB1110; }
+
+/* 4. Écrans moyens et mobiles */
+@media (max-width: 1023px) { #hero { padding-top: 128px; } }
+@media (max-width: 900px) {
+  #hero .hero-card { display: block; }       /* la carte reste visible, comme le tableau de bord de la référence */
+  #hero .hcard-row { grid-template-columns: minmax(0, 1fr) 7rem; grid-template-areas: "left right" "bar bar"; row-gap: 12px; }
+  #heroCardRows { min-height: calc(6 * 7rem); }
+}
+@media (max-width: 639px) {
+  #hero { padding: 108px 1rem 72px; }
+  #hero .hero-left { align-items: flex-start; text-align: left; }
+  #hero .hero-sub { text-align: left; margin-left: 0; }
+  #hero .hero-kpis { justify-content: flex-start; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  #hero .hero-actions { justify-content: flex-start; margin-bottom: 48px; }
+  #hero .hero-eyebrow { margin-bottom: 24px; }
+  #hero .hero-card { margin: 0 -0.25rem; }
+  #hero .hcard-header { padding: 14px 16px; }
+  #hero .hcard-header::before { margin-right: 30px; }
+  #hero .hcard-row { padding: 14px 16px; column-gap: 12px; }
+}
+
+/* Mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  #hero .hcard-row .hrow-bar::after { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -1687,21 +1796,6 @@ body:has(:is(#hero .btn-cta, #hero .btn-ghost):focus-visible) #hero::after { opa
 <!-- ═══ HERO ═══ -->
 <section id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
-  <svg class="hero-trace" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="htStroke" x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stop-color="#00e5c4" stop-opacity="0"/>
-        <stop offset=".35" stop-color="#00e5c4" stop-opacity=".55"/>
-        <stop offset="1" stop-color="#00e5c4" stop-opacity="1"/>
-      </linearGradient>
-      <linearGradient id="htArea" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="#00e5c4" stop-opacity=".10"/>
-        <stop offset="1" stop-color="#00e5c4" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <path class="ht-area" d="M0 34C150 30 230 70 380 74S620 66 760 104S1030 122 1170 146S1360 162 1440 166V200H0Z" fill="url(#htArea)"/>
-    <path class="ht-line" d="M0 34C150 30 230 70 380 74S620 66 760 104S1030 122 1170 146S1360 162 1440 166" fill="none" stroke="url(#htStroke)" stroke-width="1.5" vector-effect="non-scaling-stroke" pathLength="1"/>
-  </svg>
   <div class="hero-inner">
     <div class="hero-left">
       <div class="hero-eyebrow fu"><div class="eyebrow-dot"></div>Comparateur plateformes crypto — 2026 🇫🇷</div>
@@ -1784,25 +1878,25 @@ body:has(:is(#hero .btn-cta, #hero .btn-ghost):focus-visible) #hero::after { opa
     <!-- Bandeau Bitvavo -->
     <a href="https://bitvavo.com/invite?a=2EB3642D10" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(26,83,240,0.06);border:1px solid rgba(26,83,240,0.25);border-radius:14px;padding:1rem 1.5rem;text-decoration:none;margin-bottom:1.5rem;transition:border-color 0.2s;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:12px;">
-        <div style="width:40px;height:40px;background:rgba(26,83,240,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;color:#1A53F0;font-size:1.1rem;flex-shrink:0;">BV</div>
+        <div style="width:40px;height:40px;background:rgba(26,83,240,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:#1A53F0;font-size:1.1rem;flex-shrink:0;">BV</div>
         <div>
           <div style="font-weight:700;color:var(--white);font-size:0.95rem;">🇪🇺 Bitvavo — Licence MiCA européenne (liste blanche AMF)</div>
           <div style="font-size:0.78rem;color:var(--muted);">Frais parmi les plus bas (0.25%) · Staking flexible · Support FR · Dépôt SEPA gratuit</div>
         </div>
       </div>
-      <div style="background:rgba(26,83,240,0.8);color:#fff;font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Inter',sans-serif;">Ouvrir un compte →</div>
+      <div style="background:rgba(26,83,240,0.8);color:#fff;font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Outfit', 'Outfit Fallback', sans-serif;">Ouvrir un compte →</div>
     </a>
 
     <!-- Bandeau SwissBorg -->
     <a href="https://swissborg.com/fr/r/ederliDL3PJGAZ" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(1,195,141,0.06);border:1px solid rgba(1,195,141,0.25);border-radius:14px;padding:1rem 1.5rem;text-decoration:none;margin-bottom:1.5rem;transition:border-color 0.2s;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:12px;">
-        <div style="width:40px;height:40px;background:rgba(1,195,141,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;color:#01C38D;font-size:1.1rem;flex-shrink:0;">SB</div>
+        <div style="width:40px;height:40px;background:rgba(1,195,141,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:#01C38D;font-size:1.1rem;flex-shrink:0;">SB</div>
         <div>
           <div style="font-weight:700;color:var(--white);font-size:0.95rem;">💎 SwissBorg — Gestion de patrimoine crypto intelligente</div>
           <div style="font-size:0.78rem;color:var(--muted);">Staking intelligent · Interface premium · Disponible en France · Agrément MiCA AMF</div>
         </div>
       </div>
-      <div style="background:rgba(1,195,141,0.8);color:#fff;font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Inter',sans-serif;">Ouvrir un compte →</div>
+      <div style="background:rgba(1,195,141,0.8);color:#fff;font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Outfit', 'Outfit Fallback', sans-serif;">Ouvrir un compte →</div>
     </a>
     <div class="filter-row">
       <button class="f-tab on" onclick="setFilter('all',this)">🔥 Toutes</button>
@@ -1980,35 +2074,35 @@ body:has(:is(#hero .btn-cta, #hero .btn-ghost):focus-visible) #hero::after { opa
     <!-- Bandeau Crypto.com -->
     <a href="https://crypto.com/app/nbz62e7ctg" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(17,153,250,0.06);border:1px solid rgba(17,153,250,0.25);border-radius:14px;padding:1rem 1.5rem;text-decoration:none;margin-bottom:1.2rem;transition:border-color 0.2s;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:12px;">
-        <div style="width:40px;height:40px;background:rgba(17,153,250,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;color:#4db8ff;font-size:1.1rem;flex-shrink:0;">C</div>
+        <div style="width:40px;height:40px;background:rgba(17,153,250,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:#4db8ff;font-size:1.1rem;flex-shrink:0;">C</div>
         <div>
           <div style="font-weight:700;color:var(--white);font-size:0.95rem;">💳 Crypto.com — Carte Visa avec cashback crypto</div>
           <div style="font-size:0.78rem;color:var(--muted);">Carte gratuite · Cashback en CRO · App soignée · Disponible en France</div>
         </div>
       </div>
-      <div style="background:rgba(17,153,250,0.8);color:#fff;font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Inter',sans-serif;">Ouvrir un compte →</div>
+      <div style="background:rgba(17,153,250,0.8);color:#fff;font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Outfit', 'Outfit Fallback', sans-serif;">Ouvrir un compte →</div>
     </a>
     <!-- Bandeau Coinbase -->
     <a href="https://coinbase.com/join/99WQY8T?src=referral-link" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(0,229,196,0.04);border:1px solid var(--border);border-radius:14px;padding:1rem 1.5rem;text-decoration:none;margin-bottom:1.2rem;transition:border-color 0.2s;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:12px;">
-        <div style="width:40px;height:40px;background:var(--panel);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;color:var(--teal);font-size:1.1rem;flex-shrink:0;">C</div>
+        <div style="width:40px;height:40px;background:var(--panel);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:var(--teal);font-size:1.1rem;flex-shrink:0;">C</div>
         <div>
           <div style="font-weight:700;color:var(--white);font-size:0.95rem;">🔵 Coinbase — La plus simple pour débuter</div>
           <div style="font-size:0.78rem;color:var(--muted);">Interface intuitive · Support français · Coté en Bourse · Licence MiCA (Luxembourg)</div>
         </div>
       </div>
-      <div style="background:var(--panel2);color:var(--teal);border:1px solid var(--border);font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Inter',sans-serif;">Ouvrir un compte →</div>
+      <div style="background:var(--panel2);color:var(--teal);border:1px solid var(--border);font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Outfit', 'Outfit Fallback', sans-serif;">Ouvrir un compte →</div>
     </a>
     <!-- Bandeau Bitpanda -->
     <a href="https://www.bitpanda.com/?ref=354824805571018004" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(0,229,196,0.06);border:1px solid rgba(0,229,196,0.25);border-radius:14px;padding:1rem 1.5rem;text-decoration:none;margin-bottom:1.5rem;transition:border-color 0.2s;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:12px;">
-        <div style="width:40px;height:40px;background:rgba(0,229,196,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;color:var(--teal);font-size:1.1rem;flex-shrink:0;">P</div>
+        <div style="width:40px;height:40px;background:rgba(0,229,196,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:var(--teal);font-size:1.1rem;flex-shrink:0;">P</div>
         <div>
           <div style="font-weight:700;color:var(--white);font-size:0.95rem;">🇪🇺 Bitpanda — La plateforme idéale pour débuter</div>
           <div style="font-size:0.78rem;color:var(--muted);">Réglementé MiCA (Autriche) · Interface simple · Support en français · Dès 1€</div>
         </div>
       </div>
-      <div style="background:var(--teal);color:var(--navy);font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Inter',sans-serif;">Ouvrir un compte →</div>
+      <div style="background:var(--teal);color:var(--navy);font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Outfit', 'Outfit Fallback', sans-serif;">Ouvrir un compte →</div>
     </a>
     <div class="tut-grid">
       <div class="tut-card"><div class="tut-num">1</div><div class="tut-icon">🎯</div><h3>Choisis ta plateforme</h3><p>Utilise mon comparateur pour trouver la plateforme adaptée à ton profil et budget. Débutant ? Pars sur Bitpanda ou Coinbase.</p></div>
@@ -2694,10 +2788,10 @@ function showUpdateBanner() {
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button onclick="openCheckPanel()" style="background:var(--gold);color:var(--navy);border:none;padding:8px 16px;border-radius:8px;font-weight:700;font-size:0.82rem;cursor:pointer;font-family:'Inter',sans-serif;">
+      <button onclick="openCheckPanel()" style="background:var(--gold);color:var(--navy);border:none;padding:8px 16px;border-radius:8px;font-weight:700;font-size:0.82rem;cursor:pointer;font-family:'Outfit', 'Outfit Fallback', sans-serif;">
         ✓ Vérifier les frais
       </button>
-      <button onclick="dismissBanner()" style="background:rgba(255,255,255,0.08);color:var(--muted);border:1px solid var(--border);padding:8px 14px;border-radius:8px;font-size:0.82rem;cursor:pointer;font-family:'Inter',sans-serif;">
+      <button onclick="dismissBanner()" style="background:rgba(255,255,255,0.08);color:var(--muted);border:1px solid var(--border);padding:8px 14px;border-radius:8px;font-size:0.82rem;cursor:pointer;font-family:'Outfit', 'Outfit Fallback', sans-serif;">
         Plus tard
       </button>
     </div>
@@ -2727,7 +2821,7 @@ function openCheckPanel() {
 
   const exchangeRows = EX.map(ex => `
     <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
-      <div style="width:36px;height:36px;border-radius:10px;background:${ex.bg};color:${ex.color};display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:0.9rem;flex-shrink:0;">${ex.letter}</div>
+      <div style="width:36px;height:36px;border-radius:10px;background:${ex.bg};color:${ex.color};display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;font-size:0.9rem;flex-shrink:0;">${ex.letter}</div>
       <div style="flex:1;">
         <div style="font-weight:700;font-size:0.9rem;">${ex.name}</div>
         <div style="font-size:0.75rem;color:var(--muted);">Spot: <strong style="color:var(--teal)">${ex.table.spot}</strong> ${ex.fees.maker != null ? ` · Maker: ${ex.fees.maker}% · Taker: ${ex.fees.taker}%` : ' · frais de vente : coût caché non publié'}</div>
@@ -2744,7 +2838,7 @@ function openCheckPanel() {
 
       <div style="display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);">
         <div>
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:1.4rem;letter-spacing:0.06em;color:var(--white);">
+          <div style="font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;font-size:1.4rem;letter-spacing:0.06em;color:var(--white);">
             🔔 Vérification des frais
           </div>
           <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
@@ -2763,7 +2857,7 @@ function openCheckPanel() {
           💡 Si un frais a changé, contacte-moi pour mettre à jour COMPAREA
         </div>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
-          <button onclick="markAsChecked()" style="background:var(--teal);color:var(--navy);border:none;padding:10px 20px;border-radius:8px;font-weight:700;font-size:0.85rem;cursor:pointer;font-family:'Inter',sans-serif;">
+          <button onclick="markAsChecked()" style="background:var(--teal);color:var(--navy);border:none;padding:10px 20px;border-radius:8px;font-weight:700;font-size:0.85rem;cursor:pointer;font-family:'Outfit', 'Outfit Fallback', sans-serif;">
             ✓ Tout vérifié — Marquer comme à jour
           </button>
         </div>
