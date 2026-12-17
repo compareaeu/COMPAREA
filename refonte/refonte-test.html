@@ -1759,22 +1759,24 @@ html.nav-clavier #navbar .logo:focus-visible .logo-text, #mainNav a:not(.nav-btn
    Logos : tracés SVG en ligne (aucune image externe). Sources : Simple Icons (CC0), Web3 Icons (MIT),
    theSVG (MIT), 2FA Directory (MIT), Ledger Live (MIT), dépôt officiel Bitvavo (ISC). Ils restent des
    marques de leurs propriétaires. Uniquement CSS et SVG ; le petit script de la page ne fait que la pause.
-   Au survol de la souris (toute largeur de fenêtre), ou sous le doigt quand l'anneau ne passe pas derrière le texte
-   (ordinateur, et téléphone où la scène est entre le paragraphe et les boutons), l'anneau s'arrête, la plateforme
-   grossit et son nom s'affiche dessous en blanc ; au doigt sur tablette, où l'anneau passe derrière le titre, rien
-   ne grossit : il tourne. Une plateforme entièrement cachée par la planète ne réagit pas.
+   Au survol de la souris ou sous le doigt, à toute largeur, l'anneau s'arrête, la plateforme grossit et son nom
+   s'affiche dessous en blanc, sans jamais recouvrir le texte ni les boutons (sur tablette et téléphone, la scène est
+   entre le paragraphe et les boutons). Une plateforme entièrement cachée par la planète ne réagit pas.
    Transform/opacity uniquement ; tout s'arrête hors écran ; image fixe si « réduire les animations ».
    Skills : emil-design-eng, choreograph, apple-design, fix-layout-shift, break-ui, mobile-native, ui-ux-pro-max. */
-/* Le décor est rangé dans la colonne de texte, juste avant les boutons. Sur téléphone, il y prend sa place dans le
-   flux ; ailleurs, il couvre tout le hero (la grille et la colonne ne lui servent pas de repère) et passe sous le texte. */
+/* Le décor est rangé dans la colonne de texte, juste avant les boutons. Sur tablette et téléphone, il y prend sa place
+   dans le flux ; sur ordinateur, il couvre tout le hero (la grille et la colonne ne lui servent pas de repère), à côté
+   du texte et dessous. */
 .hero-space { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-@media (min-width: 768px) { #hero .hero-inner, #hero .hero-left { position: static; } }
+@media (min-width: 1024px) { #hero .hero-inner, #hero .hero-left { position: static; } }
 .pf-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* La scène. --Rs : rayon de l'anneau à l'écran, sur les côtés. L'anneau est reculé de --R dans la profondeur :
-   le logo le plus proche est à l'échelle 1, jamais agrandi, donc ses tracés restent nets. */
+   le logo le plus proche est à l'échelle 1, jamais agrandi, donc ses tracés restent nets.
+   Fenêtre étroite d'ordinateur (1024 à ~1090 px) : le rayon se resserre (50vw − 320 px) pour qu'un logo agrandi
+   au survol garde de l'air avec le paragraphe ; au-delà, 21vw comme avant. */
 .space-carousel {
-  --Rs: clamp(230px, 21vw, 320px);
+  --Rs: clamp(190px, min(21vw, calc(50vw - 320px)), 320px);
   --R: calc(var(--Rs) * 1.25);
   --S: clamp(58px, 5vw, 76px);
   --cx: min(calc(100cqw - var(--Rs) - 6vw), calc(50cqw + 640px - var(--Rs) + 20px)); --cy: 47cqh;
@@ -2020,15 +2022,15 @@ html.nav-clavier #navbar .logo:focus-visible .logo-text, #mainNav a:not(.nav-btn
 .pf-hot.on .pf-name { opacity: 1; transform: translate(-50%, 0); transition: opacity 220ms ease 70ms, transform 300ms var(--ease-out) 70ms; }
 
 @media (max-width: 1023px) {
-  /* Tablette : le texte prend toute la largeur ; la scène passe derrière, en haut à droite, atténuée
-     (24 px plus bas qu'avant : l'en-tête a gagné la rangée des rubriques, le texte du hero aussi) */
-  .space-carousel { --Rs: 170px; --S: 50px; --cx: 70cqw; --cy: 324px; left: 70%; top: 324px; opacity: 0.5; }
+  /* Tablette et téléphone : la scène quitte l'arrière du titre et prend sa place entre le paragraphe et les boutons,
+     dans le flux, à hauteur fixe (aucun décalage de mise en page). Plus rien derrière le texte : pleine lisibilité.
+     L'espace sous la scène laisse toujours de l'air entre un logo agrandi, son nom et les boutons. */
+  .hero-space { position: relative; inset: auto; align-self: stretch; height: 228px; margin: -8px 0 56px; overflow: visible; }
+  .space-carousel { --Rs: 170px; --S: 50px; --cx: 50cqw; --cy: 47cqh; left: 50%; top: 47%; opacity: 0.92; }
 }
 @media (max-width: 767px) {
-  /* Téléphone : la scène quitte l'arrière du titre et prend sa place entre le paragraphe et les boutons, dans le
-     flux, à hauteur fixe (aucun décalage de mise en page). Plus rien derrière le texte : pleine lisibilité. */
-  .hero-space { position: relative; inset: auto; align-self: stretch; height: 190px; margin: -8px 0 56px; overflow: visible; }
-  .space-carousel { --Rs: min(140px, 40vw); --S: 44px; --cx: 50cqw; --cy: 47cqh; left: 50%; top: 47%; opacity: 0.92; }
+  .hero-space { height: 190px; margin-bottom: 56px; }
+  .space-carousel { --Rs: min(140px, 40vw); --S: 44px; }
   .pf-name { font-size: 14px; }
 }
 /* Placement par transformation, mesuré sur le hero lui-même (unités de conteneur) : si la hauteur du hero
@@ -3338,7 +3340,7 @@ async function submitBrevo(e) {
 
 </script>
 <script>
-/* Univers du hero : pause hors écran ou onglet caché (batterie) ; survol des plateformes à la souris, toucher sur grand écran */
+/* Univers du hero : pause hors écran ou onglet caché (batterie) ; survol des plateformes à la souris ou au doigt */
 (function(){
   var hero=document.getElementById('hero'); if(!hero) return;
   var vis=true;
@@ -3346,17 +3348,15 @@ async function submitBrevo(e) {
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; upd(); }).observe(hero);
   document.addEventListener('visibilitychange', upd);
 
-  /* Souris posée sur une plateforme (ordinateur, quelle que soit la largeur de la fenêtre), ou doigt quand l'anneau
-     ne passe pas derrière le texte (1024 px et plus, et téléphone où la scène est au-dessus des boutons) : l'anneau
-     s'arrête, la plateforme se met en avant au premier plan et son nom s'affiche dessous. Au doigt sur tablette
-     (768 à 1023 px), l'anneau passe derrière le titre : rien ne s'active, il tourne. On décide d'après le pointeur réellement utilisé, pas d'après la largeur de l'écran. Le décor reste
+  /* Souris posée sur une plateforme, ou doigt, à toute largeur (l'anneau ne passe plus jamais derrière le texte :
+     sur tablette et téléphone, la scène est au-dessus des boutons) : l'anneau s'arrête, la plateforme se met en
+     avant au premier plan et son nom s'affiche dessous. On décide d'après le pointeur réellement utilisé, pas d'après la largeur de l'écran. Le décor reste
      décoratif (aria-hidden) : les noms des plateformes figurent déjà dans le texte de la page. */
   var car=hero.querySelector('.space-carousel'); if(!car) return;
   var pfs=[].slice.call(car.querySelectorAll('.pf'));
   var planet=car.querySelector('.planet');
   var layer=null, cur=null, out=0, type='mouse', px=0, py=0, onUI=false, raf=0, timer=0, grace=0;
   var reduce=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
-  var wide=window.matchMedia?matchMedia('(min-width: 1024px), (max-width: 767px)'):{matches:true};
   var UI='a,button,input,select,textarea,label,summary,[role="button"]';
   function op(el){ return el?parseFloat(getComputedStyle(el).opacity):1; }
   function ui(t){ return !!(t&&t.closest&&t.closest(UI)); }
@@ -3456,7 +3456,7 @@ async function submitBrevo(e) {
   hero.addEventListener('pointerleave', function(e){ if(e.pointerType!=='touch') drop(); });
   hero.addEventListener('pointerdown', function(e){
     type=e.pointerType==='mouse'?'mouse':'touch';
-    if(type==='mouse'||ui(e.target)||!wide.matches) return;
+    if(type==='mouse'||ui(e.target)) return;
     var pf=cur&&inside(e.clientX, e.clientY)?cur.pf:pick(e.clientX, e.clientY, true);
     if(pf){ grab(pf); arm(); } else drop();
   });
