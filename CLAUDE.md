@@ -9,3 +9,6 @@ Le design system de COMPAREA est verrouillé : navy #0b1426, turquoise #00e5c4, 
 
 RÈGLE 4 - Impeccable
 Le skill Impeccable ne se lance que si je tape moi-même une commande /impeccable. Ne l'utilise jamais de toi-même, même pour une demande de design.
+
+RÈGLE 5 - UI/UX Pro Max
+Pour toute demande de design, de mise en page, de version mobile ou d'animation, utilise aussi automatiquement le skill ui-ux-pro-max, en plus des skills de la règle 1. Ses recommandations ne passent jamais avant mes consignes ni avant les règles 2 et 3. Dis-moi à chaque fois si tu l'as utilisé.
