@@ -1501,7 +1501,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
    Survol souris, appui du doigt ou focus clavier sur un élément cliquable, une plateforme
    ou un chiffre clé : il passe au premier plan, tout le reste de l'écran s'éteint.
    Rien ne change au repos : tout reste lisible tant que rien n'est visé. */
-:root { --spot-dim: 0.14; --spot-in: 220ms; --spot-out: 320ms; }
+:root { --spot-in: 220ms; --spot-out: 320ms; }
 
 /* Unités qui peuvent s'éteindre (et s'allumer) */
 #navbar .logo, #hamburger, #mainNav a,
@@ -1511,39 +1511,10 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   transition-duration: var(--spot-out); transition-timing-function: var(--ease-out);
 }
 
-/* 1. Le reste de l'écran s'éteint (souris) */
-@media (hover: hover) and (pointer: fine) {
-  body:has(:is(#navbar .logo, #hamburger, #mainNav a, #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-row):hover)
-    :is(#navbar .logo, #hamburger, #mainNav a, #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
-        #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row):not(:hover) {
-    opacity: var(--spot-dim); filter: saturate(0.4) blur(1.5px); transition-duration: var(--spot-in);
-  }
-  body:has(:is(#hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-row):hover) #hero::after { opacity: 1; }
-}
-/* … au doigt, le temps de l'appui */
-body:has(:is(#navbar .logo, #hamburger, #mainNav a, #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-row):active)
-  :is(#navbar .logo, #hamburger, #mainNav a, #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
-      #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row):not(:active) {
-  opacity: var(--spot-dim); filter: saturate(0.4) blur(1.5px); transition-duration: var(--spot-in);
-}
-body:has(:is(#hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-row):active) #hero::after { opacity: 1; }
-/* … au clavier, tant que l'élément a le focus */
-body:has(:is(#navbar .logo, #hamburger, #mainNav a, #hero .btn-cta, #hero .btn-ghost):focus-visible)
-  :is(#navbar .logo, #hamburger, #mainNav a, #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
-      #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row):not(:focus-visible) {
-  opacity: var(--spot-dim); filter: saturate(0.4) blur(1.5px); transition-duration: var(--spot-in);
-}
-body:has(:is(#hero .btn-cta, #hero .btn-ghost):focus-visible) #hero::after { opacity: 1; }
+/* 1. Le reste de l'écran ne s'éteint plus : seul l'élément visé change (zoom et lueur ci-dessous) */
 
 /* Bouton menu : zone cliquable de 44 px aussi à la souris (ui-ux-pro-max : cible ≥ 24 px) */
 #hamburger { width: 44px; height: 44px; padding: 12px 8px; margin-right: -8px; box-sizing: border-box; }
-
-/* Voile sur le décor du hero (grille, halo, tracé) */
-#hero::after {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 50%, rgba(11,20,38,0.55), rgba(11,20,38,0.85));
-  opacity: 0; transition: opacity var(--spot-out) var(--ease-out);
-}
 
 /* 2. L'élément visé s'allume */
 /* Bouton principal */
@@ -1600,7 +1571,7 @@ body:has(:is(#hero .btn-cta, #hero .btn-ghost):focus-visible) #hero::after { opa
   #hero .btn-cta:active, #hero .btn-ghost:active, #hero .kpi:active,
   #hero .btn-cta:focus-visible, #hero .btn-ghost:focus-visible { transform: none; }
   #navbar .logo, #hamburger, #mainNav a, #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
-  #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row, #hero::after { transition-duration: 0ms; }
+  #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row { transition-duration: 0ms; }
 }
 
 /* ═══ REFONTE MOTION · HERO « MODÈLE DOPPLER » ═══
@@ -1643,15 +1614,13 @@ body:has(:is(#hero .btn-cta, #hero .btn-ghost):focus-visible) #hero::after { opa
 /* Sur-titre discret, sans cadre */
 #hero .hero-eyebrow { margin: 0 0 20px; font-size: 0.85rem; }
 
-/* Titre : blanc, la ligne PLATEFORME en dégradé turquoise → or (couleurs de la charte) */
+/* Titre : blanc, la ligne PLATEFORME en turquoise uni */
 #hero .hero-title { font-size: clamp(3.4rem, 5.6vw, 5.6rem); line-height: 0.98; margin: 0 0 24px; }
 #hero .hero-title .hl { color: #ffffff; }
 #hero .hero-title .hl::after { display: none; }
 #hero .hero-title .outline {
-  color: transparent; -webkit-text-stroke: 0;
-  background: linear-gradient(91deg, #00e5c4 15%, #ffc947 90%);
-  -webkit-background-clip: text; background-clip: text;
-  text-shadow: none; filter: drop-shadow(0 0 22px rgba(0,229,196,0.25));
+  color: #00e5c4; -webkit-text-stroke: 0; background: none;
+  text-shadow: none; filter: none;
 }
 #hero .hero-sub { max-width: 30rem; margin: 0 0 32px; font-size: 1.125rem; color: var(--ink-soft); }
 
@@ -1675,59 +1644,21 @@ body:has(:is(#hero .btn-cta, #hero .btn-ghost):focus-visible) #hero::after { opa
 #hero .kpi-val { font-size: 2.2rem; }
 #hero .kpi-lbl { font-size: 0.95rem; }
 
-/* 3. Visuel : la carte des frais en tableau de bord, posée sur une grande lueur floue */
-.hero-glow {
-  inset: auto; top: 150px; right: -8%; width: 62%; height: 560px;
-  border-radius: 120px; background: #00e5c4; opacity: 0.16; filter: blur(90px);
-  animation: none; -webkit-mask-image: none; mask-image: none;
-}
-#hero .hero-card {
-  display: block; margin: 0; border-radius: 16px;
-  border: 1px solid rgba(255,255,255,0.16); background: rgba(11,20,38,0.86);
-  box-shadow: 0 40px 100px rgba(11,20,38,0.7), inset 0 1px 0 rgba(255,255,255,0.08);
-}
-#hero .hcard-header { padding: 16px 22px; gap: 14px; justify-content: flex-start; }
-#hero .hcard-header::before {
-  content: ''; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-right: 34px;
-  background: #FB1110; box-shadow: 16px 0 0 #ffc947, 32px 0 0 #00e5c4;
-}
-#hero .hcard-header .live-pill { margin-left: auto; }
-#heroCardRows { min-height: calc(6 * 4.9rem); }
-#hero .hcard-row {
-  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 6.2rem;
-  grid-template-areas: "left bar right"; align-items: center; column-gap: 20px;
-  min-height: 4.9rem; padding: 12px 22px;
-}
-#hero .hrow-left  { grid-area: left; gap: 12px; }
-#hero .hrow-right { grid-area: right; }
-#hero .hrow-fee { justify-content: flex-end; }
-#hero .hcard-row .hrow-bar {
-  grid-area: bar; position: relative; left: auto; right: auto; bottom: auto;
-  height: 8px; border-radius: 999px; overflow: hidden;
-  background: rgba(255,255,255,0.07); transform: none; animation: none;
-}
-#hero .hcard-row .hrow-bar::after {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgba(255,255,255,0.55);
-  transform-origin: left center; transform: scaleX(var(--r));
-  animation: barGrow 900ms var(--ease-out) backwards; animation-delay: calc(1000ms + var(--i) * 70ms);
-}
-#hero .hcard-row.is-fav .hrow-bar { background: rgba(0,229,196,0.18); box-shadow: inset 0 0 0 1px rgba(0,229,196,0.55); }
-#hero .hcard-row.is-fav .hrow-bar::after   { background: #00e5c4; }
-#hero .hcard-row.is-unfav .hrow-bar::after { background: #FB1110; }
+/* 3. Fond uni navy : plus de halo ni de dégradé. Le tableau « Frais trading spot » est retiré
+   de l'accueil (masqué : le script qui le remplit reste intact, aucune erreur). */
+.hero-glow { display: none; }
+#hero .hero-card { display: none; }
+#hero .hero-inner { display: block; }
+#hero .hero-left { max-width: 46rem; }
+/* Fond uni : aucune ombre portée derrière les textes (elle formait des taches sombres) */
+#hero .hero-left, #hero .hero-left * { text-shadow: none; }
 
-/* 4. Tablette et mobile : le visuel passe au-dessus du texte, le bouton prend toute la largeur */
+/* 4. Tablette et mobile : bouton pleine largeur */
 @media (max-width: 1023px) {
   #hero { padding: 104px 16px 72px; }
-  #hero .hero-inner { display: flex; flex-direction: column-reverse; gap: 32px; align-items: stretch; }
   #hero .hero-left { padding: 0; }
-  #hero .hero-card { display: block; }
-  .hero-glow { top: 90px; left: -10%; right: -10%; width: auto; height: 420px; }
 }
 @media (max-width: 767px) {
-  #hero .hcard-row { grid-template-columns: minmax(0, 1fr) 6rem; grid-template-areas: "left right" "bar bar"; row-gap: 10px; padding: 12px 16px; }
-  #heroCardRows { min-height: calc(6 * 6.4rem); }
-  #hero .hcard-header { padding: 14px 16px; }
-  #hero .hcard-header::before { margin-right: 30px; }
   #hero .hero-actions { flex-direction: column; align-items: stretch; width: 100%; }
   #hero .btn-cta, #hero .btn-ghost { justify-content: center; width: 100%; }
   #hero .hero-kpis { gap: 1.5rem; }
