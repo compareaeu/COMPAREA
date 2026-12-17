@@ -1741,8 +1741,9 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
    Logos : tracés SVG en ligne (aucune image externe). Sources : Simple Icons (CC0), Web3 Icons (MIT),
    theSVG (MIT), 2FA Directory (MIT), Ledger Live (MIT), dépôt officiel Bitvavo (ISC). Ils restent des
    marques de leurs propriétaires. Uniquement CSS et SVG ; le petit script de la page ne fait que la pause.
-   Sur grand écran, au survol (ou sous le doigt), l'anneau s'arrête, la plateforme grossit et son nom s'affiche
-   dessous en blanc ; sur tablette et mobile, où l'anneau passe derrière le titre, rien ne grossit : il tourne.
+   Au survol de la souris (toute largeur de fenêtre), ou sous le doigt quand l'anneau est à côté du texte, l'anneau
+   s'arrête, la plateforme grossit et son nom s'affiche dessous en blanc ; au doigt sur téléphone et tablette, où
+   l'anneau passe derrière le titre, rien ne grossit : il tourne.
    Transform/opacity uniquement ; tout s'arrête hors écran ; image fixe si « réduire les animations ».
    Skills : emil-design-eng, choreograph, apple-design, fix-layout-shift, break-ui, mobile-native, ui-ux-pro-max. */
 .hero-space { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -1951,8 +1952,8 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 /* Hors écran ou onglet caché : tout s'arrête (batterie) */
 #hero.space-paused :is(.pf, .pf-body, .pf-l) { animation-play-state: paused; }
 
-/* ── Survol et toucher (grand écran uniquement, 1024 px et plus) ──
-   En dessous, l'anneau passe derrière le titre : une plateforme agrandie le cacherait, donc rien ne s'active.
+/* ── Survol (souris, toujours) et toucher (doigt, à partir de 1024 px seulement) ──
+   Au doigt sous 1024 px, l'anneau passe derrière le titre : une plateforme agrandie le cacherait, rien ne s'active.
    La plateforme choisie quitte l'anneau (qui s'arrête) pour un calque 2D au premier plan, au-dessus du texte :
    elle part exactement de sa place et de sa taille dans l'anneau, puis grossit, nette à toutes les étapes.
    Son contour passe en pleine lumière, un peu plus appuyé, et son nom s'affiche dessous en blanc. */
@@ -1987,11 +1988,11 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   /* Tablette : le texte prend toute la largeur ; la scène passe derrière, en haut à droite, atténuée
      (24 px plus bas qu'avant : l'en-tête a gagné la rangée des rubriques, le texte du hero aussi) */
   .space-carousel { --Rs: 170px; --S: 50px; --cx: 70cqw; --cy: 324px; left: 70%; top: 324px; opacity: 0.5; }
-  .hero-hot { display: none; }
 }
 @media (max-width: 767px) {
   /* Mobile : derrière le titre, plus petite et plus discrète */
   .space-carousel { --Rs: 140px; --S: 44px; --cx: 58cqw; --cy: 254px; left: 58%; top: 254px; opacity: 0.45; }
+  .pf-name { font-size: 14px; }
 }
 /* Placement par transformation, mesuré sur le hero lui-même (unités de conteneur) : si la hauteur du hero
    change pendant le chargement (police qui arrive), la scène suit sans « décalage de mise en page » (CLS). */
@@ -3266,7 +3267,7 @@ async function submitBrevo(e) {
 
 </script>
 <script>
-/* Univers du hero : pause hors écran ou onglet caché (batterie) ; survol et toucher des plateformes sur grand écran */
+/* Univers du hero : pause hors écran ou onglet caché (batterie) ; survol des plateformes à la souris, toucher sur grand écran */
 (function(){
   var hero=document.getElementById('hero'); if(!hero) return;
   var vis=true;
@@ -3274,10 +3275,11 @@ async function submitBrevo(e) {
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; upd(); }).observe(hero);
   document.addEventListener('visibilitychange', upd);
 
-  /* Grand écran (1024 px et plus, l'anneau à côté du texte) : souris posée ou doigt sur une plateforme, l'anneau
-     s'arrête, la plateforme se met en avant au premier plan et son nom s'affiche dessous. Sur tablette et mobile,
-     l'anneau passe derrière le titre : rien ne s'active, il tourne. Le décor reste décoratif (aria-hidden) : les
-     noms des plateformes figurent déjà dans le texte de la page. */
+  /* Souris posée sur une plateforme (ordinateur, quelle que soit la largeur de la fenêtre), ou doigt quand l'anneau
+     est à côté du texte (1024 px et plus) : l'anneau s'arrête, la plateforme se met en avant au premier plan et son
+     nom s'affiche dessous. Au doigt sur téléphone et tablette, l'anneau passe derrière le titre : rien ne s'active,
+     il tourne. On décide d'après le pointeur réellement utilisé, pas d'après la largeur de l'écran. Le décor reste
+     décoratif (aria-hidden) : les noms des plateformes figurent déjà dans le texte de la page. */
   var car=hero.querySelector('.space-carousel'); if(!car) return;
   var pfs=[].slice.call(car.querySelectorAll('.pf'));
   var layer=null, cur=null, out=0, type='mouse', px=0, py=0, onUI=false, raf=0, timer=0, grace=0;
@@ -3326,7 +3328,7 @@ async function submitBrevo(e) {
       /* Point de départ posé sans transition : exactement la plateforme de l'anneau (s'il rentrait encore,
          l'anneau n'a pas bougé : il repart simplement d'où il en est) */
       var r=pf.getBoundingClientRect(), h=hero.getBoundingClientRect();
-      var K=1.32, w=pf.offsetWidth*K, ht=pf.offsetHeight*K;
+      var K=innerWidth<768?1.55:1.32, w=pf.offsetWidth*K, ht=pf.offsetHeight*K;
       var cx=r.left+r.width/2-h.left, cy=r.top+r.height/2-h.top;
       el.classList.add('prep'); el.classList.remove('gone');
       var half=Math.max(w, el.lastChild.offsetWidth)/2+12;
@@ -3359,7 +3361,6 @@ async function submitBrevo(e) {
   function move(){
     raf=0;
     if(type!=='mouse') return;
-    if(!wide.matches){ if(cur) drop(true); return; }
     if(cur&&inside(px, py)){ clearTimeout(grace); grace=0; return; }
     var pf=onUI?null:pick(px, py, false);
     if(pf) grab(pf);
