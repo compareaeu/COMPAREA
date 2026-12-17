@@ -1208,7 +1208,7 @@ footer {
   background: rgba(255,255,255,0.06);
   border: 1.5px solid rgba(0,229,196,0.20);
   border-radius: 50px;
-  padding: 13px 20px 13px 40px;
+  padding: 13px 20px;
   color: var(--white);
   font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 0.9rem;
@@ -1674,6 +1674,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
    Logos : tracés SVG en ligne (aucune image externe). Sources : Simple Icons (CC0), Web3 Icons (MIT),
    theSVG (MIT), 2FA Directory (MIT), Ledger Live (MIT), dépôt officiel Bitvavo (ISC). Ils restent des
    marques de leurs propriétaires. Uniquement CSS et SVG ; le petit script de la page ne fait que la pause.
+   Au survol (ou sous le doigt), l'anneau s'arrête, la plateforme grossit et son nom s'affiche dessous en blanc ;
    Transform/opacity uniquement ; tout s'arrête hors écran ; image fixe si « réduire les animations ».
    Skills : emil-design-eng, choreograph, apple-design, fix-layout-shift, break-ui, mobile-native, ui-ux-pro-max. */
 .hero-space { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -1882,6 +1883,37 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 /* Hors écran ou onglet caché : tout s'arrête (batterie) */
 #hero.space-paused :is(.pf, .pf-body, .pf-l) { animation-play-state: paused; }
 
+/* ── Survol et toucher ──
+   La plateforme choisie quitte l'anneau (qui s'arrête) pour un calque 2D au premier plan, au-dessus du texte :
+   elle part exactement de sa place et de sa taille dans l'anneau, puis grossit, nette à toutes les étapes.
+   Son contour passe en pleine lumière, un peu plus appuyé, et son nom s'affiche dessous en blanc. */
+#hero.ring-hold :is(.pf, .pf-l) { animation-play-state: paused; }
+.pf.is-hot .pf-body { visibility: hidden; }
+.hero-hot { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.pf-hot { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.pf-hot.gone { display: none; }
+.pf-hot.prep :is(.pf-hot-logo, .pf-name) { transition: none; }
+.pf-hot-logo {
+  position: absolute; width: var(--w); height: var(--h);
+  left: calc(var(--w) / -2); top: calc(var(--h) / -2);
+  transform: translate(var(--dx), var(--dy)) scale(var(--s0)); opacity: var(--o0);
+  transition: transform 240ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+.pf-hot.on .pf-hot-logo { transform: none; opacity: 1; transition-duration: 340ms, 240ms; }
+.pf-hot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pf-hot .hk use { fill: #0b1426; stroke: #0b1426; stroke-width: calc(7px * var(--k)); stroke-linejoin: round; }
+.pf-hot .hl use { fill: none; stroke: #00e5c4; stroke-width: calc(1.5px * var(--k)); stroke-linejoin: round; stroke-linecap: round; }
+/* Le nom : blanc, sous le logo, sur une pastille navy (invisible sur le fond, elle garde le nom lisible
+   quand il passe sur le titre, sur mobile) */
+.pf-name {
+  position: absolute; left: 0; top: calc(var(--h) / 2 + 10px);
+  transform: translate(-50%, 6px); opacity: 0; white-space: nowrap;
+  padding: 4px 10px; border-radius: 8px; background: #0b1426; color: #ffffff;
+  font: 600 15px/1.25 'Outfit', 'Outfit Fallback', sans-serif; letter-spacing: 0.01em;
+  transition: opacity 140ms ease, transform 200ms var(--ease-out);
+}
+.pf-hot.on .pf-name { opacity: 1; transform: translate(-50%, 0); transition: opacity 220ms ease 70ms, transform 300ms var(--ease-out) 70ms; }
+
 @media (max-width: 1023px) {
   /* Tablette : le texte prend toute la largeur ; la scène passe derrière, en haut à droite, atténuée */
   .space-carousel { --Rs: 170px; --S: 50px; --cx: 70cqw; --cy: 300px; left: 70%; top: 300px; opacity: 0.5; }
@@ -1889,6 +1921,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 @media (max-width: 767px) {
   /* Mobile : derrière le titre, plus petite et plus discrète */
   .space-carousel { --Rs: 140px; --S: 44px; --cx: 58cqw; --cy: 230px; left: 58%; top: 230px; opacity: 0.45; }
+  .pf-name { font-size: 14px; }
 }
 /* Placement par transformation, mesuré sur le hero lui-même (unités de conteneur) : si la hauteur du hero
    change pendant le chargement (police qui arrive), la scène suit sans « décalage de mise en page » (CLS). */
@@ -1900,6 +1933,8 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 @media (prefers-reduced-motion: reduce) {
   .pf, .pf-l { animation-play-state: paused; }
   .pf-body { animation: none; }
+  .pf-hot-logo, .pf-hot.on .pf-hot-logo { transform: none; transition: opacity 160ms ease; }
+  .pf-name, .pf-hot.on .pf-name { transform: translate(-50%, 0); transition: opacity 160ms ease; }
 }
 </style>
 </head>
@@ -1933,7 +1968,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
       <li><a href="methodologie.html">Méthodologie</a></li>
       <li><a href="blog.html">Blog</a></li>
       <li><a href="a-propos.html">À propos</a></li>
-      <li><a href="glossaire.html" class="nav-decryptage">🔍 Décryptage</a></li>
+      <li><a href="glossaire.html" class="nav-decryptage">Décryptage</a></li>
       <li><a href="#calculateur" class="nav-btn">Calculer →</a></li>
     </ul>
   </nav>
@@ -1944,7 +1979,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-left">
-      <div class="hero-eyebrow fu"><div class="eyebrow-dot"></div>Comparateur plateformes crypto — 2026 🇫🇷</div>
+      <div class="hero-eyebrow fu"><div class="eyebrow-dot"></div>Comparateur plateformes crypto — 2026</div>
       <h1 class="hero-title fu d1">
         <span class="tl" style="--d:0ms"><span class="tl-in">TROUVE</span></span><br>
         <span class="tl" style="--d:70ms"><span class="tl-in">LA <span class="hl">MEILLEURE</span></span></span><br>
@@ -1955,7 +1990,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
         COMPAREA compare les frais, la sécurité et les fonctionnalités de Bitvavo, Bitpanda, Trade Republic, Coinhouse, Kraken, Coinbase, SwissBorg et plus. Gratuit, indépendant, mis à jour en continu.
       </p>
       <div class="hero-actions fu d3">
-        <a href="#calculateur" class="btn-cta">⚡ Calculer mes frais</a>
+        <a href="#calculateur" class="btn-cta">Calculer mes frais</a>
         <a href="#classement" class="btn-ghost">Voir le classement →</a>
       </div>
       <div class="hero-kpis fu d4">
@@ -1976,7 +2011,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   </div>
   <div class="hero-space" aria-hidden="true">
     <svg class="pf-defs" width="0" height="0" focusable="false"><defs><symbol id="pf-binance" viewBox="-0.720 -0.709 25.440 25.417"><path vector-effect="non-scaling-stroke" d="M16.624 13.9202l2.7175 2.7154-7.353 7.353-7.353-7.352 2.7175-2.7164 4.6355 4.6595 4.6356-4.6595zm4.6366-4.6366L24 12l-2.7154 2.7164L18.5682 12l2.6924-2.7164zm-9.272.001l2.7163 2.6914-2.7164 2.7174v-.001L9.2721 12l2.7164-2.7154zm-9.2722-.001L5.4088 12l-2.6914 2.6924L0 12l2.7164-2.7164zM11.9885.0115l7.353 7.329-2.7174 2.7154-4.6356-4.6356-4.6355 4.6595-2.7174-2.7154 7.353-7.353z"/></symbol><symbol id="pf-coinbase" viewBox="-1.440 -1.440 50.880 50.880"><circle vector-effect="non-scaling-stroke" cx="24" cy="24" r="24"/><path vector-effect="non-scaling-stroke" d="M23.957 32.5a8.54 8.54 0 0 1-4.508-1.396a8.5 8.5 0 0 1-3.072-3.575a8.48 8.48 0 0 1 1.207-8.969a8.54 8.54 0 0 1 12.706-.432a8.5 8.5 0 0 1 2.189 4.172H41a17 17 0 0 0-5.845-11.19A17.07 17.07 0 0 0 23.19 7.022a17.06 17.06 0 0 0-11.495 5.263A16.98 16.98 0 0 0 7 24c0 4.361 1.68 8.556 4.694 11.716a17.07 17.07 0 0 0 23.462 1.173A17 17 0 0 0 41 25.7h-8.521c0 3.4-5.113 6.8-8.522 6.8"/></symbol><symbol id="pf-kraken" viewBox="2.460 4.387 19.080 15.227"><path vector-effect="non-scaling-stroke" d="M11.999 4.927C7.029 4.927 3 8.958 3 13.93v3.858a1.288 1.288 0 0 0 2.573 0V13.93a1.283 1.283 0 1 1 2.57 0v3.858a1.285 1.285 0 1 0 2.571 0V13.93a1.287 1.287 0 1 1 2.573 0v3.858a1.284 1.284 0 1 0 2.569 0V13.93a1.285 1.285 0 1 1 2.573 0v3.858a1.285 1.285 0 0 0 2.571 0V13.93a9 9 0 0 0-9.001-9.003"/></symbol><symbol id="pf-bitpanda" viewBox="12.300 -2.700 65.400 95.400"><path vector-effect="non-scaling-stroke" d="M53.17 7.92c11.91-3.75 19.35 6.71 19.35 13.15v4.14c0 9.78-5.03 14.33-5.03 14.33S75 43.35 75 51.52v5.2c0 13.5-8.23 19.85-15.67 22.21L24.11 90l-7.94-5.8 39.1-12.28c7.2-2.26 11.8-9.6 11.8-14.79v-5.08a6.67 6.67 0 0 0-8.72-6.37l-25.5 8v12.84l-7.93 2.5V16.8ZM15 10.78l7.93 5.8V71.7l28.67-9a7.88 7.88 0 0 0 5.55-7.54v-7.04l1.8-.57a4.7 4.7 0 0 1 6.13 4.5v5.07c0 4.65-4.18 10.94-10.4 12.9L15 82.5V10.78Zm49.59 10.88c0-3.9-4.3-7.68-9.03-6.2l-22.7 7.14v22.8l22.71-7.14c5.45-1.7 9.02-6.39 9.02-12.88Zm-8.43-4.31c3.54-1.12 6.45 1.78 6.45 4.32v3.7c0 5.4-2.85 9.52-7.63 11L34.84 42.7v-8.29l15.32-4.81a6.52 6.52 0 0 0 4.51-6.19v-5.6l1.49-.46ZM43.23.68c6.18-1.96 11.2.82 12.85 2l3.57 2.6a16.95 16.95 0 0 0-7.07.76l-28.47 8.94-7.94-5.8Z"/></symbol><symbol id="pf-okx" viewBox="-0.720 7.905 25.440 8.190"><path vector-effect="non-scaling-stroke" d="M 7.15 8.685 C 7.18 8.705 7.2 8.745 7.2 8.785 L 7.2 15.225 C 7.2 15.265 7.18 15.305 7.15 15.325 C 7.121 15.355 7.082 15.372 7.04 15.375 L 0.16 15.375 C 0.118 15.372 0.079 15.355 0.05 15.325 C 0.02 15.3 0.002 15.264 0 15.225 L 0 8.785 C 0 8.745 0.02 8.705 0.05 8.685 C 0.079 8.655 0.118 8.638 0.16 8.635 L 7.04 8.635 C 7.08 8.635 7.12 8.655 7.15 8.685 Z M 4.8 11.035 C 4.798 10.996 4.78 10.96 4.75 10.935 C 4.721 10.905 4.682 10.887 4.64 10.885 L 2.56 10.885 C 2.52 10.885 2.481 10.899 2.45 10.925 C 2.42 10.95 2.402 10.986 2.4 11.025 L 2.4 12.975 C 2.4 13.015 2.42 13.055 2.45 13.075 C 2.48 13.115 2.52 13.125 2.56 13.125 L 4.64 13.125 C 4.68 13.125 4.72 13.115 4.75 13.085 C 4.78 13.06 4.798 13.024 4.8 12.985 L 4.8 11.035 Z M 21.6 11.035 L 21.6 12.975 C 21.6 13.065 21.53 13.125 21.44 13.125 L 19.36 13.125 C 19.27 13.125 19.2 13.065 19.2 12.975 L 19.2 11.035 C 19.2 10.955 19.27 10.885 19.36 10.885 L 21.44 10.885 C 21.53 10.885 21.6 10.945 21.6 11.035 Z M 19.2 8.785 L 19.2 10.735 C 19.2 10.815 19.13 10.885 19.04 10.885 L 16.96 10.885 C 16.87 10.885 16.8 10.815 16.8 10.735 L 16.8 8.785 C 16.8 8.705 16.87 8.635 16.96 8.635 L 19.04 8.635 C 19.13 8.635 19.2 8.705 19.2 8.785 Z M 24 8.785 L 24 10.735 C 24 10.815 23.93 10.885 23.84 10.885 L 21.76 10.885 C 21.67 10.885 21.6 10.815 21.6 10.735 L 21.6 8.785 C 21.6 8.705 21.67 8.635 21.76 8.635 L 23.84 8.635 C 23.93 8.635 24 8.705 24 8.785 Z M 19.2 13.285 L 19.2 15.225 C 19.2 15.305 19.13 15.375 19.04 15.375 L 16.96 15.375 C 16.87 15.375 16.8 15.305 16.8 15.225 L 16.8 13.275 C 16.8 13.195 16.87 13.125 16.96 13.125 L 19.04 13.125 C 19.13 13.125 19.2 13.195 19.2 13.275 L 19.2 13.285 Z M 24 13.285 L 24 15.225 C 24 15.305 23.93 15.375 23.84 15.375 L 21.76 15.375 C 21.67 15.375 21.6 15.305 21.6 15.225 L 21.6 13.275 C 21.6 13.195 21.67 13.125 21.76 13.125 L 23.84 13.125 C 23.93 13.125 24 13.195 24 13.275 L 24 13.285 Z M 15.6 8.785 L 15.6 10.735 C 15.6 10.815 15.53 10.885 15.44 10.885 L 13.36 10.885 C 13.27 10.885 13.2 10.815 13.2 10.735 L 13.2 8.785 C 13.2 8.705 13.27 8.635 13.36 8.635 L 15.44 8.635 C 15.53 8.635 15.6 8.705 15.6 8.785 Z M 15.6 13.285 L 15.6 15.225 C 15.6 15.305 15.53 15.375 15.44 15.375 L 13.36 15.375 C 13.27 15.375 13.2 15.305 13.2 15.225 L 13.2 13.275 C 13.2 13.195 13.27 13.125 13.36 13.125 L 15.44 13.125 C 15.53 13.125 15.6 13.195 15.6 13.275 L 15.6 13.285 Z M 13.2 12.985 C 13.195 13.069 13.125 13.135 13.04 13.135 L 10.8 13.135 L 10.8 15.215 C 10.8 15.255 10.78 15.295 10.75 15.325 C 10.719 15.351 10.68 15.365 10.64 15.365 L 8.56 15.365 C 8.516 15.368 8.473 15.353 8.44 15.325 C 8.414 15.298 8.399 15.262 8.4 15.225 L 8.4 8.775 C 8.4 8.735 8.41 8.695 8.44 8.675 C 8.472 8.643 8.515 8.625 8.56 8.625 L 10.64 8.625 C 10.68 8.625 10.72 8.645 10.75 8.675 C 10.78 8.695 10.8 8.735 10.8 8.775 L 10.8 10.875 L 13.04 10.875 C 13.08 10.875 13.12 10.885 13.15 10.915 C 13.18 10.945 13.2 10.985 13.2 11.015 L 13.2 12.965 L 13.2 12.985 Z"/></symbol><symbol id="pf-crypto" viewBox="3.663 2.460 16.673 19.080"><path vector-effect="non-scaling-stroke" d="M15.078 17.488h-1.114l-1.321-1.221v-.625l1.372-1.308v-2.083l1.795-1.17 2.048 1.544zm-4.597-3.283.208-1.954-.675-1.752h3.972l-.66 1.752.186 1.954zm.905 2.062-1.322 1.235H8.937l-2.795-4.877 2.062-1.53 1.81 1.156v2.083l1.372 1.308zM8.922 6.893h6.141l.733 3.125H8.204zM11.996 3 4.203 7.504v9L11.996 21l7.8-4.496v-9z"/></symbol><symbol id="pf-bitvavo" viewBox="12.090 18.210 55.820 41.580"><path vector-effect="non-scaling-stroke" d="M36.57,19.79H52.08L29.19,58.21H13.67Z"/><path vector-effect="non-scaling-stroke" d="M50.81,38.87H66.33L54.88,58.21H39.36Z"/></symbol><symbol id="pf-coinhouse" viewBox="-0.777 -0.777 23.781 27.455"><path vector-effect="non-scaling-stroke" d="m0 6.498c1.691-0.99 3.379-1.987 5.074-2.97 1.916-1.11 3.841-2.205 5.76-3.31 1.051-0.604 2.388 0.116 2.396 1.315 0.013 2.517 0 5.033 7e-3 7.55 2e-3 0.585-0.21 1-0.768 1.24-0.648 0.278-1.27 0.619-1.923 0.88-0.74 0.297-1.369-0.115-1.405-0.912-0.031-0.682-8e-3 -1.366-8e-3 -2.05 0-0.186 0.01-0.373 0-0.559-0.048-0.883-0.66-1.287-1.466-0.944-0.365 0.156-0.708 0.367-1.056 0.562-0.51 0.285-1.006 0.598-1.527 0.862-0.436 0.22-0.638 0.528-0.636 1.026 0.013 2.516 0.012 5.033 0 7.55-1e-3 0.46 0.193 0.75 0.584 0.966 1.852 1.018 1.45 0.786 1.494 2.663 0.012 0.497 0.02 0.995-3e-3 1.491-0.041 0.879-0.785 1.317-1.564 0.882-1.477-0.824-2.932-1.689-4.39-2.546-0.206-0.122-0.38-0.298-0.568-0.449v-13.247z"/><path vector-effect="non-scaling-stroke" d="m10.261 25.901c-0.197-0.127-0.39-0.258-0.59-0.379-0.46-0.276-0.7-0.674-0.7-1.214 0-2.485 4e-3 -4.97-3e-3 -7.456-1e-3 -0.63 0.327-1.066 0.835-1.34 0.613-0.33 1.265-0.594 1.908-0.867 0.653-0.277 1.322 0.148 1.347 0.876 0.027 0.807 0.022 1.615 1e-3 2.422-0.012 0.456 0.033 0.931 0.435 1.144 0.436 0.23 0.924 0.187 1.394-0.116 0.665-0.429 1.365-0.81 2.076-1.157 0.662-0.324 0.939-0.81 0.933-1.538-0.017-2.237-0.02-4.474 2e-3 -6.71 7e-3 -0.736-0.28-1.315-0.931-1.551-1.097-0.397-1.427-1.13-1.298-2.218 0.062-0.52-1e-3 -1.055 0.013-1.583 0.03-1.141 0.835-1.576 1.808-0.993 1.282 0.77 2.554 1.56 3.86 2.287 0.608 0.339 0.88 0.74 0.873 1.463-0.032 3.79-0.036 7.58 3e-3 11.37 7e-3 0.751-0.267 1.214-0.879 1.563-2.171 1.24-4.343 2.48-6.507 3.732-1.285 0.743-2.556 1.51-3.834 2.265z"/></symbol><symbol id="pf-traderepublic" viewBox="-0.720 1.079 25.440 21.841"><path vector-effect="non-scaling-stroke" d="M24 12.064v6.45h-.002l-.007.011a.635.635 0 0 1-.466.624l-8.841 2.272c-.264.07-.542.059-.798-.034L10.03 20.02a1.33 1.33 0 0 0-.798-.034L.738 22.183c-.32.081-.643-.132-.722-.476a1 1 0 0 1-.016-.15v-6.45c0-.299.193-.557.466-.624L9.24 12.21c.262-.068.538-.059.798.034l3.863 1.36c.26.09.535.102.798.035l8.563-2.2c.32-.082.646.128.721.474q.016.075.016.15zm-.006-9.623v6.462a.635.635 0 0 1-.465.624l-8.835 2.27c-.263.07-.542.058-.798-.035l-3.864-1.358a1.33 1.33 0 0 0-.798-.034L.74 12.567c-.32.081-.643-.132-.722-.475a1 1 0 0 1-.016-.15v-6.46c0-.299.194-.558.466-.622l8.775-2.272c.262-.067.538-.057.798.034l3.863 1.362c.26.088.536.102.798.034l8.553-2.202c.32-.08.647.13.723.476q.015.075.015.15z"/></symbol><symbol id="pf-swissborg" viewBox="2.460 2.460 19.080 19.080"><path vector-effect="non-scaling-stroke" d="m14.146 3-1.477.838v7.118l.807.458v-5.42l2.768 1.57h.002l.538.304.449-.253v-.428l-3.757-2.13v-.74l.67-.381 3.89 2.209V8.11L16.17 9.165l-.063-.031a.8.8 0 0 0-.35-.085.81.81 0 0 0-.806.817c0 .45.361.816.806.816a.805.805 0 0 0 .797-.733l.008-.07 1.884-1.064 1.749.992v4.391l-1.75.993-7.113-4.04V3.839L9.854 3 5.157 5.666V8.1L3 9.323v5.348l2.157 1.225v2.438L9.854 21l1.477-.838v-7.134l-.807-.457v5.436l-3.308-1.875-.449.253v.428l3.757 2.13v.74l-.67.381-3.89-2.209V15.89l1.867-1.054.063.031a.8.8 0 0 0 .35.085.81.81 0 0 0 .806-.817.81.81 0 0 0-.806-.816.806.806 0 0 0-.798.733l-.006.07-1.886 1.064-1.748-.992V9.802l1.75-.993 7.113 4.039v7.314l1.477.838 4.697-2.666V15.9L21 14.677V9.33l-2.157-1.225V5.666zM5.963 6.145l3.891-2.209.67.38v.741l-4.56 2.585zm.419 2.197 4.142-2.35v4.702zm7.094 4.964 4.142 2.353-4.142 2.348zm0 6.377v-.74l4.56-2.586v1.498l-3.89 2.209z"/></symbol></defs></svg>
-    <div class="space-carousel"><div class="carousel-ring"><span class="pf" data-pf="binance" style="--i:0;--fw:1.000;--fh:1.000;--in:760ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-binance"/></svg><svg class="pf-l" focusable="false"><use href="#pf-binance"/></svg></span></span><span class="pf" data-pf="coinbase" style="--i:1;--fw:0.900;--fh:0.900;--in:940ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-coinbase"/></svg><svg class="pf-l" focusable="false"><use href="#pf-coinbase"/></svg></span></span><span class="pf" data-pf="kraken" style="--i:2;--fw:1.173;--fh:0.922;--in:1081ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-kraken"/></svg><svg class="pf-l" focusable="false"><use href="#pf-kraken"/></svg></span></span><span class="pf" data-pf="bitpanda" style="--i:3;--fw:0.816;--fh:1.225;--in:1190ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-bitpanda"/></svg><svg class="pf-l" focusable="false"><use href="#pf-bitpanda"/></svg></span></span><span class="pf" data-pf="okx" style="--i:4;--fw:1.546;--fh:0.435;--in:1275ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-okx"/></svg><svg class="pf-l" focusable="false"><use href="#pf-okx"/></svg></span></span><span class="pf" data-pf="crypto" style="--i:5;--fw:0.931;--fh:1.074;--in:1311ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-crypto"/></svg><svg class="pf-l" focusable="false"><use href="#pf-crypto"/></svg></span></span><span class="pf" data-pf="bitvavo" style="--i:6;--fw:1.288;--fh:0.940;--in:1235ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-bitvavo"/></svg><svg class="pf-l" focusable="false"><use href="#pf-bitvavo"/></svg></span></span><span class="pf" data-pf="coinhouse" style="--i:7;--fw:0.926;--fh:1.079;--in:1139ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-coinhouse"/></svg><svg class="pf-l" focusable="false"><use href="#pf-coinhouse"/></svg></span></span><span class="pf" data-pf="traderepublic" style="--i:8;--fw:1.020;--fh:0.867;--in:1015ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-traderepublic"/></svg><svg class="pf-l" focusable="false"><use href="#pf-traderepublic"/></svg></span></span><span class="pf" data-pf="swissborg" style="--i:9;--fw:0.940;--fh:0.940;--in:855ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-swissborg"/></svg><svg class="pf-l" focusable="false"><use href="#pf-swissborg"/></svg></span></span></div></div>
+    <div class="space-carousel"><div class="carousel-ring"><span class="pf" data-pf="binance" data-name="Binance" style="--i:0;--fw:1.000;--fh:1.000;--in:760ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-binance"/></svg><svg class="pf-l" focusable="false"><use href="#pf-binance"/></svg></span></span><span class="pf" data-pf="coinbase" data-name="Coinbase" style="--i:1;--fw:0.900;--fh:0.900;--in:940ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-coinbase"/></svg><svg class="pf-l" focusable="false"><use href="#pf-coinbase"/></svg></span></span><span class="pf" data-pf="kraken" data-name="Kraken" style="--i:2;--fw:1.173;--fh:0.922;--in:1081ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-kraken"/></svg><svg class="pf-l" focusable="false"><use href="#pf-kraken"/></svg></span></span><span class="pf" data-pf="bitpanda" data-name="Bitpanda" style="--i:3;--fw:0.816;--fh:1.225;--in:1190ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-bitpanda"/></svg><svg class="pf-l" focusable="false"><use href="#pf-bitpanda"/></svg></span></span><span class="pf" data-pf="okx" data-name="OKX" style="--i:4;--fw:1.546;--fh:0.435;--in:1275ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-okx"/></svg><svg class="pf-l" focusable="false"><use href="#pf-okx"/></svg></span></span><span class="pf" data-pf="crypto" data-name="Crypto.com" style="--i:5;--fw:0.931;--fh:1.074;--in:1311ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-crypto"/></svg><svg class="pf-l" focusable="false"><use href="#pf-crypto"/></svg></span></span><span class="pf" data-pf="bitvavo" data-name="Bitvavo" style="--i:6;--fw:1.288;--fh:0.940;--in:1235ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-bitvavo"/></svg><svg class="pf-l" focusable="false"><use href="#pf-bitvavo"/></svg></span></span><span class="pf" data-pf="coinhouse" data-name="Coinhouse" style="--i:7;--fw:0.926;--fh:1.079;--in:1139ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-coinhouse"/></svg><svg class="pf-l" focusable="false"><use href="#pf-coinhouse"/></svg></span></span><span class="pf" data-pf="traderepublic" data-name="Trade Republic" style="--i:8;--fw:1.020;--fh:0.867;--in:1015ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-traderepublic"/></svg><svg class="pf-l" focusable="false"><use href="#pf-traderepublic"/></svg></span></span><span class="pf" data-pf="swissborg" data-name="SwissBorg" style="--i:9;--fw:0.940;--fh:0.940;--in:855ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-swissborg"/></svg><svg class="pf-l" focusable="false"><use href="#pf-swissborg"/></svg></span></span></div></div>
   </div>
 </section>
 
@@ -2030,7 +2065,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
       <div style="display:flex;align-items:center;gap:12px;">
         <div style="width:40px;height:40px;background:rgba(26,83,240,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:#1A53F0;font-size:1.1rem;flex-shrink:0;">BV</div>
         <div>
-          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">🇪🇺 Bitvavo — Licence MiCA européenne (liste blanche AMF)</div>
+          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">Bitvavo — Licence MiCA européenne (liste blanche AMF)</div>
           <div style="font-size:0.78rem;color:var(--muted);">Frais parmi les plus bas (0.25%) · Staking flexible · Support FR · Dépôt SEPA gratuit</div>
         </div>
       </div>
@@ -2042,18 +2077,18 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
       <div style="display:flex;align-items:center;gap:12px;">
         <div style="width:40px;height:40px;background:rgba(1,195,141,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:#01C38D;font-size:1.1rem;flex-shrink:0;">SB</div>
         <div>
-          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">💎 SwissBorg — Gestion de patrimoine crypto intelligente</div>
+          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">SwissBorg — Gestion de patrimoine crypto intelligente</div>
           <div style="font-size:0.78rem;color:var(--muted);">Staking intelligent · Interface premium · Disponible en France · Agrément MiCA AMF</div>
         </div>
       </div>
       <div style="background:rgba(1,195,141,0.8);color:#fff;font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Outfit', 'Outfit Fallback', sans-serif;">Ouvrir un compte →</div>
     </a>
     <div class="filter-row">
-      <button class="f-tab on" onclick="setFilter('all',this)">🔥 Toutes</button>
-      <button class="f-tab" onclick="setFilter('debutant',this)">👶 Débutants</button>
-      <button class="f-tab" onclick="setFilter('pro',this)">📈 Pro / Avancé</button>
-      <button class="f-tab" onclick="setFilter('france',this)">🇫🇷 Régulé France</button>
-      <button class="f-tab" onclick="setFilter('lowfee',this)">💸 Frais bas</button>
+      <button class="f-tab on" onclick="setFilter('all',this)">Toutes</button>
+      <button class="f-tab" onclick="setFilter('debutant',this)">Débutants</button>
+      <button class="f-tab" onclick="setFilter('pro',this)">Pro / Avancé</button>
+      <button class="f-tab" onclick="setFilter('france',this)">Régulé France</button>
+      <button class="f-tab" onclick="setFilter('lowfee',this)">Frais bas</button>
     </div>
     <div class="rank-list" id="rankList"></div>
   </div>
@@ -2080,73 +2115,73 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
         <tbody>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(255,255,255,0.08);color:#ffffff">O</div>OKX</div></td>
-            <td><span class="fc fc-lo">✅ Agréée*</span></td>
+            <td><span class="fc fc-lo">Agréée*</span></td>
             <td><span class="fc fc-lo">1,99 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,20 % / 0,35 %*</span><br><span style="color:var(--dim);font-size:0.72rem;">0,08 % / 0,10 % avec compte dérivés</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(255,255,255,0.08);color:#ffffff">TR</div>Trade Republic</div></td>
-            <td><span class="fc fc-lo">✅ Agréée*</span></td>
+            <td><span class="fc fc-lo">Agréée*</span></td>
             <td><span class="fc fc-lo">2,77 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ argent réel</span></td>
             <td><span style="color:var(--dim);font-style:italic;">1 € / ordre*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(0,212,170,0.12);color:#00D4AA">P</div>Bitpanda</div></td>
-            <td><span class="fc fc-lo">✅ Agréée*</span></td>
+            <td><span class="fc fc-lo">Agréée*</span></td>
             <td><span class="fc fc-lo">1,86 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
             <td><span style="color:var(--dim);font-style:italic;">premium/spread*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(255,201,71,0.12);color:var(--gold)">CH</div>Coinhouse</div></td>
-            <td><span class="fc fc-lo">✅ Agréée*</span></td>
+            <td><span class="fc fc-lo">Agréée*</span></td>
             <td><span class="fc fc-lo">2,63 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,99 % achat / 1,29 % vente*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(0,82,255,0.12);color:#6699ff">C</div>Coinbase</div></td>
-            <td><span class="fc fc-lo">✅ Agréée*</span></td>
+            <td><span class="fc fc-lo">Agréée*</span></td>
             <td><span class="fc fc-md">4,86 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
             <td><span style="color:var(--dim);font-style:italic;">variable + spread*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(17,153,250,0.12);color:#4db8ff">C</div>Crypto.com</div></td>
-            <td><span class="fc fc-lo">✅ Agréée*</span></td>
+            <td><span class="fc fc-lo">Agréée*</span></td>
             <td><span class="fc fc-md">5,31 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,25 % / 0,50 %*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(1,195,141,0.12);color:#01C38D">SB</div>SwissBorg</div></td>
-            <td><span class="fc fc-lo">✅ Agréée*</span></td>
+            <td><span class="fc fc-lo">Agréée*</span></td>
             <td><span class="fc fc-md">≥ 2,25 €</span> <span style="color:var(--muted);font-size:0.72rem;">frais affichés, hors coût caché (Pricing Policy, 8 oct. 2026)</span></td>
             <td><span style="color:var(--dim);font-style:italic;">spread (coût caché)*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(87,65,217,0.15);color:#9b8ee8">K</div>Kraken</div></td>
-            <td><span class="fc fc-lo">✅ Agréée*</span></td>
+            <td><span class="fc fc-lo">Agréée*</span></td>
             <td><span style="color:var(--muted);">Simulation : 6,68 € (sans test en argent réel)</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,40 % / 0,80 %*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(26,83,240,0.12);color:#1A53F0">BV</div>Bitvavo</div></td>
-            <td><span class="fc fc-lo">✅ Agréée*</span></td>
+            <td><span class="fc fc-lo">Agréée*</span></td>
             <td><span class="fc fc-lo">1,25 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span><br><span style="color:var(--dim);font-size:0.72rem;">1 % dépôt carte + 0,25 % trading ; SEPA et Apple Pay : 0,25 €</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,15 % / 0,25 %*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(247,166,0,0.12);color:#f7a600">BY</div>Bybit</div></td>
-            <td><span class="fc fc-md">⚠️ À confirmer*</span></td>
+            <td><span class="fc fc-md">À confirmer*</span></td>
             <td><span class="fc fc-md">Au moins 2,10 €</span> <span style="color:var(--muted);font-size:0.72rem;">frais plateforme affiché, hors coût caché (relevé du 26/11/2026)</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,10 % / 0,10 %*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(35,175,145,0.12);color:#23af91">KC</div>KuCoin</div></td>
-            <td><span class="fc fc-md">⚠️ À confirmer*</span></td>
+            <td><span class="fc fc-md">À confirmer*</span></td>
             <td><span style="color:var(--muted);">Non chiffré — paiement via prestataires tiers, frais affiché à la confirmation (relevé du 26/11/2026)</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,10 % / 0,10 %* (grille Lv0 non lue directement)</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot" style="background:rgba(251,17,16,0.10);color:#FB1110">B</div>Binance</div></td>
-            <td><span class="fc fc-hi">🇫🇷 Non agréée</span></td>
+            <td><span class="fc fc-hi">Non agréée</span></td>
             <td><span style="color:var(--dim);">—</span></td>
             <td><span style="color:var(--dim);">—</span></td>
           </tr>
@@ -2201,7 +2236,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 <!-- ═══ BANDEAU ARTICLE BLOG ═══ -->
 <section style="background:rgba(0,229,196,0.04);border-top:1px solid rgba(0,229,196,0.15);border-bottom:1px solid rgba(0,229,196,0.15);padding:1.2rem 2rem;">
   <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-    <span style="font-size:0.8rem;color:var(--muted);">📝 Mes guides :</span>
+    <span style="font-size:0.8rem;color:var(--muted);">Mes guides :</span>
     <a href="meilleure-plateforme-crypto-france-2026.html" style="font-size:0.82rem;font-weight:600;color:var(--teal);text-decoration:none;white-space:nowrap;">Meilleure plateforme crypto France 2026 →</a>
     <span style="color:var(--border);">|</span>
     <a href="binance-vs-coinbase.html" style="font-size:0.82rem;color:var(--muted);text-decoration:none;white-space:nowrap;">Binance vs Coinbase</a>
@@ -2226,7 +2261,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
       <div style="display:flex;align-items:center;gap:12px;">
         <div style="width:40px;height:40px;background:rgba(17,153,250,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:#4db8ff;font-size:1.1rem;flex-shrink:0;">C</div>
         <div>
-          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">💳 Crypto.com — Carte Visa avec cashback crypto</div>
+          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">Crypto.com — Carte Visa avec cashback crypto</div>
           <div style="font-size:0.78rem;color:var(--muted);">Carte gratuite · Cashback en CRO · App soignée · Disponible en France</div>
         </div>
       </div>
@@ -2237,7 +2272,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
       <div style="display:flex;align-items:center;gap:12px;">
         <div style="width:40px;height:40px;background:var(--panel);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:var(--teal);font-size:1.1rem;flex-shrink:0;">C</div>
         <div>
-          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">🔵 Coinbase — La plus simple pour débuter</div>
+          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">Coinbase — La plus simple pour débuter</div>
           <div style="font-size:0.78rem;color:var(--muted);">Interface intuitive · Support français · Coté en Bourse · Licence MiCA (Luxembourg)</div>
         </div>
       </div>
@@ -2248,18 +2283,18 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
       <div style="display:flex;align-items:center;gap:12px;">
         <div style="width:40px;height:40px;background:rgba(0,229,196,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:var(--teal);font-size:1.1rem;flex-shrink:0;">P</div>
         <div>
-          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">🇪🇺 Bitpanda — La plateforme idéale pour débuter</div>
+          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">Bitpanda — La plateforme idéale pour débuter</div>
           <div style="font-size:0.78rem;color:var(--muted);">Réglementé MiCA (Autriche) · Interface simple · Support en français · Dès 1€</div>
         </div>
       </div>
       <div style="background:var(--teal);color:var(--navy);font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Outfit', 'Outfit Fallback', sans-serif;">Ouvrir un compte →</div>
     </a>
     <div class="tut-grid">
-      <div class="tut-card"><div class="tut-num">1</div><div class="tut-icon">🎯</div><h3>Choisis ta plateforme</h3><p>Utilise mon comparateur pour trouver la plateforme adaptée à ton profil et budget. Débutant ? Pars sur Bitpanda ou Coinbase.</p></div>
-      <div class="tut-card"><div class="tut-num">2</div><div class="tut-icon">📧</div><h3>Crée ton compte</h3><p>Inscris-toi avec ton adresse e-mail. Utilise un mot de passe fort et unique pour ton compte crypto.</p></div>
-      <div class="tut-card"><div class="tut-num">3</div><div class="tut-icon">🪪</div><h3>Vérifie ton identité (KYC)</h3><p>En Europe, les plateformes régulées exigent une pièce d'identité et un justificatif de domicile. Obligatoire et légal.</p></div>
-      <div class="tut-card"><div class="tut-num">4</div><div class="tut-icon">💶</div><h3>Dépose des euros</h3><p>Virement SEPA = gratuit (1-2 jours). Carte bancaire = rapide mais 0,99–3,99% de frais. Préfère le virement pour économiser.</p></div>
-      <div class="tut-card"><div class="tut-num">5</div><div class="tut-icon">₿</div><h3>Achète ta première crypto</h3><p>Bitcoin ou Ethereum pour commencer. Investis uniquement ce que tu peux perdre. Pense au DCA (investissement régulier).</p></div>
+      <div class="tut-card"><div class="tut-num">1</div><h3>Choisis ta plateforme</h3><p>Utilise mon comparateur pour trouver la plateforme adaptée à ton profil et budget. Débutant ? Pars sur Bitpanda ou Coinbase.</p></div>
+      <div class="tut-card"><div class="tut-num">2</div><h3>Crée ton compte</h3><p>Inscris-toi avec ton adresse e-mail. Utilise un mot de passe fort et unique pour ton compte crypto.</p></div>
+      <div class="tut-card"><div class="tut-num">3</div><h3>Vérifie ton identité (KYC)</h3><p>En Europe, les plateformes régulées exigent une pièce d'identité et un justificatif de domicile. Obligatoire et légal.</p></div>
+      <div class="tut-card"><div class="tut-num">4</div><h3>Dépose des euros</h3><p>Virement SEPA = gratuit (1-2 jours). Carte bancaire = rapide mais 0,99–3,99% de frais. Préfère le virement pour économiser.</p></div>
+      <div class="tut-card"><div class="tut-num">5</div><h3>Achète ta première crypto</h3><p>Bitcoin ou Ethereum pour commencer. Investis uniquement ce que tu peux perdre. Pense au DCA (investissement régulier).</p></div>
     </div>
   </div>
 </section>
@@ -2282,7 +2317,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 
       <!-- Header -->
       <div class="nl-header">
-        <div class="nl-badge">📬 Newsletter COMPAREA</div>
+        <div class="nl-badge">Newsletter COMPAREA</div>
         <h2 class="newsletter-title">Guides & alertes frais<br>chaque semaine</h2>
         <p class="newsletter-sub">Rejoins les investisseurs qui comparent avant d'acheter.<br>100% gratuit · Sans spam · Désabonnement en 1 clic.</p>
       </div>
@@ -2291,7 +2326,6 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
       <form class="nl-form" id="nlForm" onsubmit="submitBrevo(event)">
         <div class="nl-input-row">
           <div class="nl-input-wrap">
-            <span class="nl-input-icon">✉️</span>
             <input
               type="email"
               id="nlEmail"
@@ -2319,7 +2353,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
       </div>
 
       <!-- Social proof -->
-      <p class="nl-proof">Rejoins les lecteurs de comparea.eu 🇫🇷</p>
+      <p class="nl-proof">Rejoins les lecteurs de comparea.eu</p>
 
     </div>
   </div>
@@ -2329,7 +2363,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 <footer>
   <div class="footer-wrap">
     <div class="disclaimer-box">
-      <p><strong>🔗 Liens partenaires :</strong> Certains liens sur ce site sont des liens de parrainage. COMPAREA peut recevoir une commission si tu t'inscris via ces liens, sans coût supplémentaire pour toi. Cela m'aide à maintenir le site gratuit.</p></div><div class="disclaimer-box"><p><strong>⚠️ Avertissement risque :</strong> Les cryptomonnaies sont des actifs très volatils. Investir comporte un risque de perte totale de ton capital. Ce comparateur est fourni à titre informatif uniquement et ne constitue pas un conseil en investissement. Les frais indiqués sont indicatifs — vérifie toujours sur les sites officiels. Voir ma <a href="methodologie.html" style="color:var(--teal);">méthodologie</a> pour comprendre mon modèle économique.</p>
+      <p><strong>Liens partenaires :</strong> Certains liens sur ce site sont des liens de parrainage. COMPAREA peut recevoir une commission si tu t'inscris via ces liens, sans coût supplémentaire pour toi. Cela m'aide à maintenir le site gratuit.</p></div><div class="disclaimer-box"><p><strong>Avertissement risque :</strong> Les cryptomonnaies sont des actifs très volatils. Investir comporte un risque de perte totale de ton capital. Ce comparateur est fourni à titre informatif uniquement et ne constitue pas un conseil en investissement. Les frais indiqués sont indicatifs — vérifie toujours sur les sites officiels. Voir ma <a href="methodologie.html" style="color:var(--teal);">méthodologie</a> pour comprendre mon modèle économique.</p>
     </div>
     <div class="footer-grid">
       <div class="footer-brand">
@@ -2340,7 +2374,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
           </div>
         </div>
         <p>Le comparateur de plateformes crypto indépendant en France. J'aide les investisseurs à faire des choix éclairés.</p>
-        <div class="footer-domain">🌐 comparea.eu</div>
+        <div class="footer-domain">comparea.eu</div>
       </div>
       <div class="footer-col">
         <h4>Plateformes</h4>
@@ -2364,7 +2398,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
         </ul>
       </div>
       <div class="footer-col">
-        <h4>📝 Blog & SEO</h4>
+        <h4>Blog & SEO</h4>
         <ul>
           <li><a href="meilleure-plateforme-crypto-france-2026.html">Meilleure plateforme crypto France 2026</a></li>
           <li><a href="binance-vs-coinbase.html">Binance vs Coinbase 2026</a></li>
@@ -2403,7 +2437,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 // ══════════════════════════════
 const EX = [
   {
-    id:'binance', name:'Binance', letter:'B', tagline:'⚠️ Non agréée MiCA — PSAN radié (07/2026)',
+    id:'binance', name:'Binance', letter:'B', tagline:'Non agréée MiCA — PSAN radié (07/2026)',
     color:'#F0B90B', bg:'rgba(240,185,11,0.12)',
     score:5.88, tags:['pro','lowfee'],
     fees:{ spot:0.10, buy:null, withdraw:1.0, deposit:0, maker:0.075, taker:0.10 },
@@ -2451,7 +2485,7 @@ const EX = [
     best:'Traders avancés & DeFi',
     pros:['Frais spot de 0,20 % / 0,35 % (maker / taker) ; 0,08 % / 0,10 % seulement avec un compte dérivés', 'Wallet Web3 intégré natif', 'Très large choix de cryptos', 'Dérivés & DeFi avancés', 'Copy trading disponible'],
     cons:['Peu connu en France', 'Support FR inexistant', 'Pas de PSAN France (OKX France a cessé son activité) ; agrément MiCA via l\'entité maltaise', 'KYC parfois complexe'],
-    table:{ spot:'0.35%', buy:'1.99%', withdraw:'~1€', kyc:true, france:'⚠️', supportFR:false, staking:true, futures:true, beginner:false, note:6.24 }
+    table:{ spot:'0.35%', buy:'1.99%', withdraw:'~1€', kyc:true, france:'à confirmer', supportFR:false, staking:true, futures:true, beginner:false, note:6.24 }
   },
   {
     id:'crypto', name:'Crypto.com', letter:'C', tagline:'Les cartes crypto & cashback',
@@ -2491,7 +2525,7 @@ const EX = [
     score:8.29, tags:['debutant','france'],
     fees:{ spot:0, buy:2.01, withdraw:0, deposit:0, maker:0, taker:0 },
     best:'Débutants & investisseurs long terme',
-    pros:['DCA crypto automatisé = 0 frais de transaction', 'Actions + ETF + cryptos dans une seule app', 'Licence bancaire (BCE) + ancien PSAN France + MiCA ✔', 'Interface mobile ultra simple', '2% de rémunération sur liquidités'],
+    pros:['DCA crypto automatisé = 0 frais de transaction', 'Actions + ETF + cryptos dans une seule app', 'Licence bancaire (BCE) + ancien PSAN France + MiCA ✓', 'Interface mobile ultra simple', '2% de rémunération sur liquidités'],
     cons:['Achat carte : 2,01 € de frais sur 100 € investis (1 € de frais d\'ordre + 1 % de frais carte)', 'Impossible de retirer les cryptos vers un wallet externe', 'Service client critiqué (temps de réponse)', 'Moins de cryptos (50+)'],
     refLink:'https://refnocode.trade.re/p1rwrs0z',
     table:{ spot:'1€ fixe', buy:'2.01%', withdraw:'N/A', kyc:true, france:true, supportFR:true, staking:false, futures:false, beginner:true, note:8.29 }
@@ -2550,7 +2584,7 @@ function renderHeroCard() {
       </div>
       <div class="hrow-right">
         <div class="hrow-fee ${i===0?'cheap':''}">${tone(e.fees.spot)==='is-fav'?ICON_FAV:tone(e.fees.spot)==='is-unfav'?ICON_UNFAV:''}${e.fees.spot}%</div>
-        <div class="hrow-rank">${i===0?'🏆 Meilleur':'#'+(i+1)}</div>
+        <div class="hrow-rank">${i===0?'Meilleur':'#'+(i+1)}</div>
       </div>
       <span class="hrow-bar" aria-hidden="true" style="--r:${feeMax ? (e.fees.spot/feeMax).toFixed(3) : 0};--i:${i}"></span>
     </div>
@@ -2589,10 +2623,10 @@ function renderCalc() {
     const win = (i===firstValid);
     return `
     <div class="cr-item ${win?'winner':''}">
-      <div class="cr-name">${d.name}${d.compliant?'':' <span style="color:#ff4e6a;font-size:0.72rem;font-weight:700;">⚠️ Non conforme FR</span>'}</div>
+      <div class="cr-name">${d.name}${d.compliant?'':' <span style="color:#ff4e6a;font-size:0.72rem;font-weight:700;">Non conforme FR</span>'}</div>
       <div class="cr-fee">${d.pct}%</div>
       <div class="cr-euros">${d.eur.toFixed(2)} €</div>
-      ${win?'<div class="cr-best">🏆 Meilleur</div>':''}
+      ${win?'<div class="cr-best">Meilleur</div>':''}
     </div>`;
   }).join('');
 }
@@ -2624,7 +2658,7 @@ function renderRanking() {
       <div class="rinfo">
         <h3>${e.name}</h3>
         <div class="rtags">
-          ${e.tags.map(t => `${t==='france'?'🇫🇷 Régulé France':t==='debutant'?'👶 Débutant':t==='lowfee'?'💸 Frais bas':'📈 Pro'}`).join('')}
+          ${e.tags.map(t => `${t==='france'?'Régulé France':t==='debutant'?'Débutant':t==='lowfee'?'Frais bas':'Pro'}`).join(' · ')}
         </div>
       </div>
       <div class="rbar-wrap">
@@ -2658,12 +2692,12 @@ function renderProscons() {
   document.getElementById("pcGrid").innerHTML = EX.map(function(e) {
     var tags = e.tags.map(function(t) {
       var cls = t==="france"?"t-teal":t==="debutant"?"t-teal":t==="lowfee"?"t-gold":"t-muted";
-      var lbl = t==="france"?"🇫🇷 Régulé France":t==="debutant"?"👶 Débutant":t==="lowfee"?"💸 Frais bas":"📈 Pro";
+      var lbl = t==="france"?"Régulé France":t==="debutant"?"Débutant":t==="lowfee"?"Frais bas":"Pro";
       return "<span class=\"rtag " + cls + "\">" + lbl + "</span>";
     }).join("");
     var btn = "";
     if (e.id === "binance") {
-      btn = "<span style=\"margin-left:auto;display:inline-flex;align-items:center;background:rgba(251,17,16,0.10);color:#FB1110;border:1px solid rgba(251,17,16,0.35);padding:6px 14px;border-radius:8px;font-size:0.78rem;font-weight:700;white-space:nowrap\">🇫🇷 Non disponible en France</span>";
+      btn = "<span style=\"margin-left:auto;display:inline-flex;align-items:center;background:rgba(251,17,16,0.10);color:#FB1110;border:1px solid rgba(251,17,16,0.35);padding:6px 14px;border-radius:8px;font-size:0.78rem;font-weight:700;white-space:nowrap\">Non disponible en France</span>";
     } else if (e.id === "bitpanda") {
       btn = "<a href=\"" + BP + "\" target=\"_blank\" rel=\"noopener sponsored\" style=\"margin-left:auto;display:inline-flex;align-items:center;background:rgba(0,229,196,0.12);color:var(--teal);border:1px solid rgba(0,229,196,0.4);padding:6px 14px;border-radius:8px;font-size:0.78rem;font-weight:700;text-decoration:none\">Inscription →</a>";
     } else if (e.id === "coinbase") {
@@ -2762,9 +2796,9 @@ function renderH2H() {
     const lv = L.table[c.key], rv = R.table[c.key];
     const lBool = lv===true, rBool = rv===true;
     rows += `<div class="h2h-row">
-      <div class="h2h-cell ${lBool?'win':'lose'}">${lBool?'✔ Oui':'✗ Non'}</div>
+      <div class="h2h-cell ${lBool?'win':'lose'}">${lBool?'✓ Oui':'✗ Non'}</div>
       <div class="h2h-label">${c.label}</div>
-      <div class="h2h-cell ${rBool?'win':'lose'}">${rBool?'✔ Oui':'✗ Non'}</div>
+      <div class="h2h-cell ${rBool?'win':'lose'}">${rBool?'✓ Oui':'✗ Non'}</div>
     </div>`;
   });
 
@@ -2927,7 +2961,6 @@ function showUpdateBanner() {
 
   banner.innerHTML = `
     <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:200px;">
-      <span style="font-size:1.4rem;">🔔</span>
       <div>
         <div style="font-weight:700;color:var(--gold);font-size:0.9rem;">
           Vérification trimestrielle recommandée
@@ -2989,7 +3022,7 @@ function openCheckPanel() {
       <div style="display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);">
         <div>
           <div style="font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;font-size:1.4rem;letter-spacing:0.06em;color:var(--white);">
-            🔔 Vérification des frais
+            Vérification des frais
           </div>
           <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
             Clique "Vérifier" pour chaque exchange et contrôle les frais officiels
@@ -3004,7 +3037,7 @@ function openCheckPanel() {
 
       <div style="padding:1.2rem 1.5rem;border-top:1px solid var(--border);background:rgba(0,229,196,0.04);">
         <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
-          💡 Si un frais a changé, contacte-moi pour mettre à jour COMPAREA
+          Si un frais a changé, contacte-moi pour mettre à jour COMPAREA
         </div>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
           <button onclick="markAsChecked()" style="background:var(--teal);color:var(--navy);border:none;padding:10px 20px;border-radius:8px;font-weight:700;font-size:0.85rem;cursor:pointer;font-family:'Outfit', 'Outfit Fallback', sans-serif;">
@@ -3047,7 +3080,7 @@ function markAsChecked() {
     'font-size:0.88rem','font-weight:600','color:var(--teal)',
     'transition:all 0.3s','box-shadow:0 8px 32px rgba(0,0,0,0.4)'
   ].join(';');
-  toast.textContent = '✅ Frais marqués comme vérifiés — Prochain rappel dans 3 mois';
+  toast.textContent = 'Frais marqués comme vérifiés — Prochain rappel dans 3 mois';
   document.body.appendChild(toast);
   setTimeout(() => toast.remove(), 4000);
 }
@@ -3058,7 +3091,7 @@ function addUpdateBadge() {
   if (!footer) return;
   const badge = document.createElement('div');
   badge.style.cssText = 'text-align:center;margin-top:1rem;font-size:0.75rem;color:var(--dim);';
-  badge.innerHTML = `📊 Données frais vérifiées en <strong style="color:var(--teal)">Octobre 2026</strong> · Prochain contrôle : <strong style="color:var(--muted)">${getNextCheckDate()}</strong>`;
+  badge.innerHTML = `Données frais vérifiées en <strong style="color:var(--teal)">Octobre 2026</strong> · Prochain contrôle : <strong style="color:var(--muted)">${getNextCheckDate()}</strong>`;
   footer.appendChild(badge);
 }
 
@@ -3135,13 +3168,116 @@ async function submitBrevo(e) {
 
 </script>
 <script>
-/* Univers du hero : les animations du décor s'arrêtent quand le hero sort de l'écran ou que l'onglet est caché (batterie) */
+/* Univers du hero : pause hors écran ou onglet caché (batterie) ; survol et toucher des plateformes */
 (function(){
   var hero=document.getElementById('hero'); if(!hero) return;
   var vis=true;
-  function upd(){ hero.classList.toggle('space-paused', !vis || document.hidden); }
+  function upd(){ var off=!vis||document.hidden; hero.classList.toggle('space-paused', off); if(off) drop(true); }
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; upd(); }).observe(hero);
   document.addEventListener('visibilitychange', upd);
+
+  /* Souris posée sur une plateforme (ou doigt sur mobile) : l'anneau s'arrête, la plateforme se met en avant au
+     premier plan et son nom s'affiche dessous. Le décor reste décoratif (aria-hidden) : les noms des plateformes
+     figurent déjà dans le texte de la page. */
+  var car=hero.querySelector('.space-carousel'); if(!car) return;
+  var pfs=[].slice.call(car.querySelectorAll('.pf'));
+  var layer=null, cur=null, out=0, type='mouse', px=0, py=0, onUI=false, raf=0, timer=0, grace=0;
+  var reduce=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  var UI='a,button,input,select,textarea,label,summary,[role="button"]';
+  function op(el){ return el?parseFloat(getComputedStyle(el).opacity):1; }
+  function ui(t){ return !!(t&&t.closest&&t.closest(UI)); }
+
+  /* La plateforme sous le point : la plus proche du lecteur si deux se croisent ; au doigt, zone d'au moins 44 px */
+  function pick(x, y, touch){
+    var best=null, area=0;
+    for(var i=0;i<pfs.length;i++){
+      var r=pfs[i].getBoundingClientRect(); if(!r.width) continue;
+      var p=touch?Math.max(6,(44-Math.min(r.width,r.height))/2):4;
+      if(x<r.left-p||x>r.right+p||y<r.top-p||y>r.bottom+p) continue;
+      if(op(pfs[i].firstElementChild)<0.5) continue;
+      var a=r.width*r.height; if(a>area){ area=a; best=pfs[i]; }
+    }
+    return best;
+  }
+  /* Le pointeur est-il encore sur la plateforme agrandie ou sur son nom ? */
+  function inside(x, y){
+    if(!cur) return false;
+    var p=8, bs=[cur.el.firstChild.getBoundingClientRect(), cur.el.lastChild.getBoundingClientRect()];
+    for(var i=0;i<2;i++){ var b=bs[i]; if(x>=b.left-p&&x<=b.right+p&&y>=b.top-p&&y<=b.bottom+p) return true; }
+    return false;
+  }
+  function make(pf){
+    var u='<use href="#pf-'+pf.getAttribute('data-pf')+'"/>';
+    var el=document.createElement('div'); el.className='pf-hot gone';
+    el.innerHTML='<div class="pf-hot-logo"><svg class="hk" focusable="false">'+u+'</svg><svg class="hl" focusable="false">'+u+
+      '</svg></div><span class="pf-name"></span>';
+    el.lastChild.textContent=pf.getAttribute('data-name');
+    if(!layer){ layer=document.createElement('div'); layer.className='hero-hot'; layer.setAttribute('aria-hidden','true'); hero.appendChild(layer); }
+    layer.appendChild(el); return el;
+  }
+  /* Au premier plan : part exactement de sa place dans l'anneau (taille, position, éclat), puis grossit */
+  function grab(pf){
+    clearTimeout(grace); grace=0;
+    if(cur&&cur.pf===pf) return;
+    if(cur) drop();
+    hero.classList.add('ring-hold');
+    var el=pf._hot||(pf._hot=make(pf));
+    if(el.classList.contains('gone')){
+      /* Point de départ posé sans transition : exactement la plateforme de l'anneau (s'il rentrait encore,
+         l'anneau n'a pas bougé : il repart simplement d'où il en est) */
+      var r=pf.getBoundingClientRect(), h=hero.getBoundingClientRect();
+      var K=innerWidth<768?1.55:1.32, w=pf.offsetWidth*K, ht=pf.offsetHeight*K;
+      var cx=r.left+r.width/2-h.left, cy=r.top+r.height/2-h.top;
+      el.classList.add('prep'); el.classList.remove('gone');
+      var half=Math.max(w, el.lastChild.offsetWidth)/2+12;
+      var fx=Math.min(Math.max(cx, half), h.width-half), fy=Math.min(Math.max(cy, ht/2+12), h.height-ht/2-56);
+      var o0=op(pf.querySelector('.pf-l'))*op(pf.firstElementChild)*op(car);
+      el.style.cssText='--k:'+K+';--w:'+w+'px;--h:'+ht+'px;--s0:'+(r.width/w).toFixed(4)+';--o0:'+o0.toFixed(3)+
+        ';--dx:'+(cx-fx).toFixed(1)+'px;--dy:'+(cy-fy).toFixed(1)+'px;transform:translate('+fx.toFixed(1)+'px,'+fy.toFixed(1)+'px)';
+      void el.offsetWidth;
+      el.classList.remove('prep');
+    }
+    el.classList.add('on'); pf.classList.add('is-hot');
+    cur={pf:pf, el:el};
+  }
+  /* Retour dans l'anneau, puis l'anneau repart */
+  function drop(now){
+    clearTimeout(timer); clearTimeout(grace); grace=0;
+    if(!cur) return;
+    var c=cur; cur=null; out++;
+    c.el.classList.remove('on');
+    var fin=function(){
+      if(c.done) return; c.done=true; out--;
+      if(!c.el.classList.contains('on')){ c.el.classList.add('gone'); c.pf.classList.remove('is-hot'); }
+      if(!cur&&!out) hero.classList.remove('ring-hold');
+    };
+    if(now||reduce.matches) return fin();
+    c.el.firstChild.addEventListener('transitionend', function f(e){ if(e.propertyName==='transform'){ this.removeEventListener('transitionend', f); fin(); } });
+    setTimeout(fin, 320);
+  }
+  function arm(){ clearTimeout(timer); timer=setTimeout(function(){ drop(); }, 3800); }
+  function move(){
+    raf=0;
+    if(type!=='mouse') return;
+    if(cur&&inside(px, py)){ clearTimeout(grace); grace=0; return; }
+    var pf=onUI?null:pick(px, py, false);
+    if(pf) grab(pf);
+    else if(cur&&!grace) grace=setTimeout(function(){ grace=0; drop(); }, 90);
+  }
+  hero.addEventListener('pointermove', function(e){
+    if(e.pointerType==='touch') return;
+    type='mouse'; px=e.clientX; py=e.clientY; onUI=ui(e.target);
+    if(!raf) raf=requestAnimationFrame(move);
+  });
+  hero.addEventListener('pointerleave', function(e){ if(e.pointerType!=='touch') drop(); });
+  hero.addEventListener('pointerdown', function(e){
+    type=e.pointerType==='mouse'?'mouse':'touch';
+    if(type==='mouse'||ui(e.target)) return;
+    var pf=cur&&inside(e.clientX, e.clientY)?cur.pf:pick(e.clientX, e.clientY, true);
+    if(pf){ grab(pf); arm(); } else drop();
+  });
+  addEventListener('resize', function(){ drop(true); });
+  addEventListener('scroll', function(){ if(cur&&type==='mouse'&&!raf) raf=requestAnimationFrame(move); }, {passive:true});
 })();
 </script>
 </body>
