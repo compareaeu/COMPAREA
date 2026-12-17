@@ -1313,6 +1313,91 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   .tbl-scroll tbody td:nth-child(4):empty { display: none; }
 }
 
+
+/* ═══ REFONTE · UNIVERS « DEUX MONDES » — HERO ═══
+   Au-dessus de l'horizon : le monde des frais annoncés.
+   En dessous : son reflet, le coût réel. Palette verrouillée uniquement. */
+:root {
+  --ink-strong: rgba(255,255,255,0.92);  /* texte courant sur navy */
+  --ink-soft:   rgba(255,255,255,0.80);  /* texte secondaire, toujours ≥ 7:1 */
+  --ring:       0 0 0 2px #00e5c4;
+  --ease-out:   cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+#hero {
+  min-height: 100vh; min-height: 100svh;
+  overflow: hidden; isolation: isolate;
+  background: #0b1426;
+}
+.hero-worlds {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none;
+}
+.hw-reflection { opacity: 0.35; }
+.hw-horizon { stroke-dasharray: 1; stroke-dashoffset: 0; animation: hwDraw 1.4s var(--ease-out) both; }
+@keyframes hwDraw { from { stroke-dashoffset: 1; } }
+
+/* Lisibilité : tailles et contrastes relevés */
+.hero-eyebrow { font-size: 0.9rem; color: #00e5c4; letter-spacing: 0.1em; }
+.hero-title { text-shadow: 0 0 4px #0b1426, 0 2px 24px rgba(11,20,38,0.9); }
+.hero-title .outline { color: rgba(0,229,196,0.12); -webkit-text-stroke: 2px #00e5c4; filter: none; text-shadow: 0 0 28px rgba(0,229,196,0.35); }
+.hero-sub { font-size: 1.125rem; font-weight: 400; line-height: 1.65; color: var(--ink-strong); max-width: 30rem; text-shadow: 0 0 3px #0b1426, 0 0 10px #0b1426, 0 0 18px #0b1426; }
+.hero-eyebrow, .kpi-lbl, .kpi-val { text-shadow: 0 0 3px #0b1426, 0 0 12px #0b1426; }
+.btn-cta, .btn-ghost { font-size: 1.05rem; }
+.btn-ghost { color: #ffffff; border-color: rgba(255,255,255,0.35); }
+.kpi-val { font-size: 2.75rem; }
+.kpi-lbl { font-size: 1rem; color: var(--ink-soft); }
+.hero-kpis { border-top-color: rgba(255,255,255,0.14); }
+
+/* Carte « frais annoncés » posée sur l'horizon */
+.hero-card {
+  background: rgba(11,20,38,0.72);
+  border: 1px solid rgba(0,229,196,0.28);
+  box-shadow: 0 30px 80px rgba(11,20,38,0.8), 0 1px 0 rgba(255,255,255,0.06) inset;
+}
+.hcard-header span { font-size: 0.95rem; color: var(--ink-strong); }
+.live-pill { font-size: 0.85rem; }
+#heroCardRows { min-height: calc(6 * 4.6rem); }     /* place réservée : plus de saut au chargement */
+.hcard-row { min-height: 4.6rem; padding: 0.75rem 1.5rem; border-bottom-color: rgba(255,255,255,0.08); position: relative; }
+.hrow-badge { width: 38px; height: 38px; font-size: 1rem; background: rgba(255,255,255,0.1) !important; color: #ffffff !important; }
+.hrow-name { font-size: 1.05rem; }
+.hrow-sub { font-size: 0.875rem; color: var(--ink-soft); }
+.hrow-fee { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; font-weight: 400; letter-spacing: 0.03em; line-height: 1; display: inline-flex; align-items: center; gap: 0.35rem; font-variant-numeric: tabular-nums; }
+.hrow-rank { font-size: 0.875rem; color: var(--ink-soft); margin-top: 4px; }
+
+/* Code couleur, règle 1 : meilleure(s) valeur(s) / moins bonne(s) valeur(s) de la carte */
+.tone-ico { width: 0.7em; height: 0.7em; flex-shrink: 0; }
+.hcard-row.is-fav .hrow-fee { color: #00e5c4; }
+.hcard-row.is-unfav .hrow-fee { color: #FB1110; text-shadow: 0 0 1px rgba(251,17,16,0.4); }
+.hcard-row.is-unfav { background: rgba(251,17,16,0.06); }
+
+/* Mise en avant turquoise : survol (souris), appui (doigt, le temps de l'appui), clavier */
+.hcard-row { transition: background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .hcard-row:hover { background: rgba(0,229,196,0.08); box-shadow: inset 0 0 0 1px #00e5c4; }
+}
+.hcard-row:active { background: rgba(0,229,196,0.08); box-shadow: inset 0 0 0 1px #00e5c4; }
+.btn-cta:focus-visible, .btn-ghost:focus-visible, #hamburger:focus-visible, .logo:focus-visible {
+  outline: 2px solid #00e5c4; outline-offset: 4px;
+}
+.btn-ghost:active { border-color: #00e5c4; color: #00e5c4; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover { box-shadow: var(--ring); }
+}
+
+@media (max-width: 600px) {
+  .hero-sub { font-size: 1.0625rem; }
+  .kpi-val { font-size: 2.4rem; }
+  .kpi-lbl { font-size: 0.95rem; }
+}
+
+/* Mouvement réduit : rien ne bouge, tout est visible d'emblée */
+@media (prefers-reduced-motion: reduce) {
+  .hw-horizon { animation: none; }
+  #hero .fu { animation: none; opacity: 1; }
+  .eyebrow-dot, .live-dot { animation: none; }
+}
+
 </style>
 </head>
 <body>
@@ -1353,6 +1438,26 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 
 <!-- ═══ HERO ═══ -->
 <section id="hero">
+  <svg class="hero-worlds" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hwHorizon" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#00e5c4" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#00e5c4" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#00e5c4" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="hwBelow" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#00e5c4" stop-opacity=".07"/>
+        <stop offset=".45" stop-color="#0b1426" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="hwSky"><path d="M0 0H1440V860Q720 750 0 860Z"/></clipPath>
+      <clipPath id="hwSea"><path d="M0 860Q720 750 1440 860V900H0Z"/></clipPath>
+    </defs>
+    <g class="hw-stars" fill="#ffffff" clip-path="url(#hwSky)"><circle cx="651" cy="437" r="1.2" opacity="0.38"/><circle cx="1231" cy="148" r="1.2" opacity="0.45"/><circle cx="1142" cy="73" r="1.0" opacity="0.26"/><circle cx="776" cy="694" r="0.6" opacity="0.44"/><circle cx="570" cy="353" r="0.8" opacity="0.45"/><circle cx="1198" cy="49" r="0.6" opacity="0.28"/><circle cx="348" cy="23" r="1.2" opacity="0.33"/><circle cx="851" cy="152" r="0.8" opacity="0.46"/><circle cx="720" cy="517" r="1.2" opacity="0.46"/><circle cx="586" cy="430" r="0.6" opacity="0.48"/><circle cx="454" cy="179" r="1.0" opacity="0.21"/><circle cx="811" cy="84" r="0.6" opacity="0.54"/><circle cx="557" cy="747" r="0.6" opacity="0.29"/><circle cx="1335" cy="41" r="1.2" opacity="0.59"/><circle cx="572" cy="57" r="0.8" opacity="0.51"/><circle cx="388" cy="68" r="1.0" opacity="0.21"/><circle cx="590" cy="720" r="0.8" opacity="0.3"/><circle cx="146" cy="47" r="1.2" opacity="0.27"/><circle cx="805" cy="349" r="0.8" opacity="0.59"/><circle cx="1108" cy="327" r="1.2" opacity="0.25"/><circle cx="606" cy="166" r="1.0" opacity="0.55"/><circle cx="1404" cy="462" r="0.6" opacity="0.28"/><circle cx="568" cy="666" r="0.6" opacity="0.22"/><circle cx="211" cy="344" r="0.6" opacity="0.51"/><circle cx="474" cy="231" r="0.6" opacity="0.23"/><circle cx="301" cy="497" r="0.6" opacity="0.44"/><circle cx="535" cy="354" r="1.2" opacity="0.53"/><circle cx="195" cy="301" r="0.8" opacity="0.32"/><circle cx="329" cy="476" r="0.8" opacity="0.26"/><circle cx="906" cy="432" r="1.2" opacity="0.55"/><circle cx="869" cy="329" r="0.6" opacity="0.24"/><circle cx="738" cy="199" r="1.2" opacity="0.3"/><circle cx="1186" cy="465" r="1.0" opacity="0.41"/><circle cx="1338" cy="762" r="0.8" opacity="0.29"/><circle cx="805" cy="665" r="0.6" opacity="0.31"/><circle cx="1321" cy="159" r="0.6" opacity="0.23"/><circle cx="592" cy="194" r="0.6" opacity="0.27"/><circle cx="531" cy="446" r="0.8" opacity="0.24"/><circle cx="199" cy="351" r="1.0" opacity="0.46"/><circle cx="995" cy="456" r="0.8" opacity="0.44"/></g>
+    <g class="hw-reflection" fill="#00e5c4" clip-path="url(#hwSea)" transform="matrix(1 0 0 -1 0 1660)"><circle cx="651" cy="437" r="1.2" opacity="0.38"/><circle cx="1231" cy="148" r="1.2" opacity="0.45"/><circle cx="1142" cy="73" r="1.0" opacity="0.26"/><circle cx="776" cy="694" r="0.6" opacity="0.44"/><circle cx="570" cy="353" r="0.8" opacity="0.45"/><circle cx="1198" cy="49" r="0.6" opacity="0.28"/><circle cx="348" cy="23" r="1.2" opacity="0.33"/><circle cx="851" cy="152" r="0.8" opacity="0.46"/><circle cx="720" cy="517" r="1.2" opacity="0.46"/><circle cx="586" cy="430" r="0.6" opacity="0.48"/><circle cx="454" cy="179" r="1.0" opacity="0.21"/><circle cx="811" cy="84" r="0.6" opacity="0.54"/><circle cx="557" cy="747" r="0.6" opacity="0.29"/><circle cx="1335" cy="41" r="1.2" opacity="0.59"/><circle cx="572" cy="57" r="0.8" opacity="0.51"/><circle cx="388" cy="68" r="1.0" opacity="0.21"/><circle cx="590" cy="720" r="0.8" opacity="0.3"/><circle cx="146" cy="47" r="1.2" opacity="0.27"/><circle cx="805" cy="349" r="0.8" opacity="0.59"/><circle cx="1108" cy="327" r="1.2" opacity="0.25"/><circle cx="606" cy="166" r="1.0" opacity="0.55"/><circle cx="1404" cy="462" r="0.6" opacity="0.28"/><circle cx="568" cy="666" r="0.6" opacity="0.22"/><circle cx="211" cy="344" r="0.6" opacity="0.51"/><circle cx="474" cy="231" r="0.6" opacity="0.23"/><circle cx="301" cy="497" r="0.6" opacity="0.44"/><circle cx="535" cy="354" r="1.2" opacity="0.53"/><circle cx="195" cy="301" r="0.8" opacity="0.32"/><circle cx="329" cy="476" r="0.8" opacity="0.26"/><circle cx="906" cy="432" r="1.2" opacity="0.55"/><circle cx="869" cy="329" r="0.6" opacity="0.24"/><circle cx="738" cy="199" r="1.2" opacity="0.3"/><circle cx="1186" cy="465" r="1.0" opacity="0.41"/><circle cx="1338" cy="762" r="0.8" opacity="0.29"/><circle cx="805" cy="665" r="0.6" opacity="0.31"/><circle cx="1321" cy="159" r="0.6" opacity="0.23"/><circle cx="592" cy="194" r="0.6" opacity="0.27"/><circle cx="531" cy="446" r="0.8" opacity="0.24"/><circle cx="199" cy="351" r="1.0" opacity="0.46"/><circle cx="995" cy="456" r="0.8" opacity="0.44"/></g>
+    <path class="hw-below" d="M0 860Q720 750 1440 860V900H0Z" fill="url(#hwBelow)"/>
+    <path class="hw-horizon" d="M0 860Q720 750 1440 860" fill="none" stroke="url(#hwHorizon)" stroke-width="1.5" pathLength="1"/>
+    <path class="hw-horizon-echo" d="M0 885Q720 780 1440 885" fill="none" stroke="#00e5c4" stroke-opacity=".12" stroke-width="1"/>
+  </svg>
   <div class="hero-inner">
     <div class="hero-left">
       <div class="hero-eyebrow fu"><div class="eyebrow-dot"></div>Comparateur plateformes crypto — 2026 🇫🇷</div>
@@ -1939,10 +2044,15 @@ const FAQS = [
 // ══════════════════════════════
 //  HERO CARD
 // ══════════════════════════════
+// Icônes du code couleur (règle 1) : décoratives, la couleur n'est jamais seule
+const ICON_FAV = '<svg class="tone-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 2.5 10.5 9.5H1.5Z" fill="currentColor"/></svg>';
+const ICON_UNFAV = '<svg class="tone-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 9.5 1.5 2.5H10.5Z" fill="currentColor"/></svg>';
 function renderHeroCard() {
   const sorted = [...EX].filter(e => e.table.france !== false && e.fees.spot != null).sort((a,b) => a.fees.spot - b.fees.spot).slice(0,6);
+  const feeMin = Math.min(...sorted.map(e => e.fees.spot)), feeMax = Math.max(...sorted.map(e => e.fees.spot));
+  const tone = (v) => feeMin === feeMax ? '' : v === feeMin ? 'is-fav' : v === feeMax ? 'is-unfav' : '';
   document.getElementById('heroCardRows').innerHTML = sorted.map((e,i) => `
-    <div class="hcard-row ${i===0?'best-row':''}">
+    <div class="hcard-row ${i===0?'best-row':''} ${tone(e.fees.spot)}">
       <div class="hrow-left">
         <div class="hrow-badge" style="background:${e.bg};color:${e.color}">${e.letter}</div>
         <div>
@@ -1951,7 +2061,7 @@ function renderHeroCard() {
         </div>
       </div>
       <div class="hrow-right">
-        <div class="hrow-fee ${i===0?'cheap':''}">${e.fees.spot}%</div>
+        <div class="hrow-fee ${i===0?'cheap':''}">${tone(e.fees.spot)==='is-fav'?ICON_FAV:tone(e.fees.spot)==='is-unfav'?ICON_UNFAV:''}${e.fees.spot}%</div>
         <div class="hrow-rank">${i===0?'🏆 Meilleur':'#'+(i+1)}</div>
       </div>
     </div>
@@ -2209,6 +2319,7 @@ renderFAQ();
 //  SCROLL & HERO
 // ══════════════════════════════
 renderHeroCard();
+document.addEventListener('touchstart', function(){}, {passive:true});
 
 window.addEventListener('scroll', () => {
   document.getElementById('stb').classList.toggle('show', window.scrollY > 500);
