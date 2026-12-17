@@ -1398,6 +1398,76 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   .eyebrow-dot, .live-dot { animation: none; }
 }
 
+
+/* ═══ HERO v2 — emil-design-eng · choreograph · animate · apple-design ═══ */
+:root { --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); }
+
+/* Monde parallèle : révélé par la lentille, sous le contenu */
+.hero-parallel {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  clip-path: circle(0px at 50% 50%); opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+.hero-parallel.on { opacity: 1; }
+.hero-parallel svg { width: 100%; height: 100%; display: block; }
+.hero-lens-ring {
+  position: absolute; left: 0; top: 0; width: 180px; height: 180px; z-index: -1;
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  border: 1px solid rgba(0,229,196,0.55);
+  box-shadow: 0 0 24px rgba(0,229,196,0.18), inset 0 0 24px rgba(0,229,196,0.12);
+  transition: opacity 220ms var(--ease-out);
+}
+.hero-lens-ring.on { opacity: 1; }
+
+/* Typographie (apple-design) : approche serrée sur le grand titre */
+.hero-title { letter-spacing: 0.01em; }
+.hero-title .tl { display: inline-block; vertical-align: top; }
+
+/* Entrée chorégraphiée (choreograph) — une seule fois par visite.
+   Titre = lead (monte le plus), sous-titre et CTA = support (montent moins),
+   sur-titre = décoration (fondu seul), carte = son propre conteneur, ses lignes ne s'échelonnent pas. */
+#hero .fu { animation: none; opacity: 1; }
+#hero .hero-eyebrow   { animation: heroFade 500ms var(--ease-out) both; }
+#hero .tl             { animation: heroRise 700ms var(--ease-out) both; animation-delay: var(--d, 0ms); --rise: 18px; }
+#hero .tl-reveal { animation: heroRise 700ms var(--ease-out) both, heroReveal 820ms var(--ease-out) both; animation-delay: 170ms, 230ms; }
+#hero .hero-sub       { animation: heroRise 600ms var(--ease-out) both; animation-delay: 300ms; --rise: 10px; }
+#hero .hero-actions   { animation: heroRise 600ms var(--ease-out) both; animation-delay: 370ms; --rise: 8px; }
+#hero .hero-kpis      { animation: heroRise 600ms var(--ease-out) both; animation-delay: 420ms; --rise: 6px; }
+#hero .hero-card      { animation: heroCard 750ms var(--ease-out) both; animation-delay: 160ms; }
+@keyframes heroFade   { from { opacity: 0; } }
+@keyframes heroRise   { from { opacity: 0; transform: translateY(var(--rise)); } }
+@keyframes heroReveal { from { clip-path: inset(-25% 100% -25% 0); } to { clip-path: inset(-25% -25% -25% 0); } }
+@keyframes heroCard   { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+
+/* Carte : matériau translucide posé sur l'horizon (apple-design §12) */
+.hero-card {
+  background: rgba(11,20,38,0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(0,229,196,0.30);
+  box-shadow: 0 30px 80px rgba(11,20,38,0.85), inset 0 1px 0 rgba(255,255,255,0.10);
+}
+.hcard-header { background: rgba(255,255,255,0.03); }
+@media (prefers-reduced-transparency: reduce) {
+  .hero-card { background: var(--navy2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Boutons : propriétés nommées, courbe forte, appui immédiat */
+#hero .btn-cta, #hero .btn-ghost {
+  transition-property: transform, background-color, color, border-color, box-shadow;
+  transition-duration: 200ms; transition-timing-function: var(--ease-out);
+}
+#hero .btn-cta:active, #hero .btn-ghost:active { transform: scale(0.97); transition-duration: 100ms; }
+.btn-cta { box-shadow: 0 10px 30px rgba(0,229,196,0.22); }
+
+/* Mouvement réduit : le groupe apparaît ensemble, en fondu, sans déplacement */
+@media (prefers-reduced-motion: reduce) {
+  #hero .hero-eyebrow, #hero .tl, #hero .hero-sub, #hero .hero-actions, #hero .hero-kpis, #hero .hero-card {
+    animation: heroFade 250ms ease both; animation-delay: 0ms;
+  }
+  #hero .tl-reveal { animation: heroFade 250ms ease both; }
+  .hero-parallel, .hero-lens-ring { transition: none; }
+}
+
 </style>
 </head>
 <body>
@@ -1462,10 +1532,10 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
     <div class="hero-left">
       <div class="hero-eyebrow fu"><div class="eyebrow-dot"></div>Comparateur plateformes crypto — 2026 🇫🇷</div>
       <h1 class="hero-title fu d1">
-        TROUVE<br>
-        LA <span class="hl">MEILLEURE</span><br>
-        <span class="outline">PLATEFORME</span><br>
-        CRYPTO
+        <span class="tl" style="--d:0ms">TROUVE</span><br>
+        <span class="tl" style="--d:90ms">LA <span class="hl">MEILLEURE</span></span><br>
+        <span class="tl tl-reveal" style="--d:170ms"><span class="outline">PLATEFORME</span></span><br>
+        <span class="tl" style="--d:230ms">CRYPTO</span>
       </h1>
       <p class="hero-sub fu d2">
         COMPAREA compare les frais, la sécurité et les fonctionnalités de Bitvavo, Bitpanda, Trade Republic, Coinhouse, Kraken, Coinbase, SwissBorg et plus. Gratuit, indépendant, mis à jour en continu.
@@ -1490,6 +1560,23 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
       <div id="heroCardRows"></div>
     </div>
   </div>
+  <div class="hero-parallel" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <radialGradient id="hpGlow" cx="50%" cy="89%" r="80%">
+          <stop offset="0" stop-color="#00e5c4" stop-opacity=".38"/>
+          <stop offset=".5" stop-color="#00e5c4" stop-opacity=".14"/>
+          <stop offset="1" stop-color="#00e5c4" stop-opacity=".07"/>
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="#0b1426"/>
+      <rect width="1440" height="900" fill="url(#hpGlow)"/>
+      <line x1="720" y1="805" x2="-600" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="-420" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="-240" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="-60" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="120" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="300" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="480" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="660" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="840" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="1020" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="1200" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="1380" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="1560" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="1740" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><line x1="720" y1="805" x2="1920" y2="0" stroke="#00e5c4" stroke-opacity=".14" stroke-width="1"/><ellipse cx="720" cy="805" rx="180" ry="61" fill="none" stroke="#00e5c4" stroke-opacity="0.7" stroke-width="1.2"/><ellipse cx="720" cy="805" rx="320" ry="108" fill="none" stroke="#00e5c4" stroke-opacity="0.6" stroke-width="1.2"/><ellipse cx="720" cy="805" rx="480" ry="163" fill="none" stroke="#00e5c4" stroke-opacity="0.5" stroke-width="1.2"/><ellipse cx="720" cy="805" rx="660" ry="224" fill="none" stroke="#00e5c4" stroke-opacity="0.42" stroke-width="1.2"/><ellipse cx="720" cy="805" rx="860" ry="292" fill="none" stroke="#00e5c4" stroke-opacity="0.34" stroke-width="1.2"/><ellipse cx="720" cy="805" rx="1080" ry="367" fill="none" stroke="#00e5c4" stroke-opacity="0.28" stroke-width="1.2"/><ellipse cx="720" cy="805" rx="1320" ry="448" fill="none" stroke="#00e5c4" stroke-opacity="0.22" stroke-width="1.2"/>
+      <g fill="#00e5c4"><circle cx="1332" cy="854" r="1.0" opacity="0.51"/><circle cx="442" cy="341" r="1.6" opacity="0.57"/><circle cx="276" cy="400" r="1.3" opacity="0.81"/><circle cx="1298" cy="95" r="2.0" opacity="0.71"/><circle cx="738" cy="661" r="1.6" opacity="0.89"/><circle cx="296" cy="32" r="1.6" opacity="0.83"/><circle cx="894" cy="874" r="1.6" opacity="0.78"/><circle cx="1239" cy="872" r="1.6" opacity="0.83"/><circle cx="453" cy="77" r="2.0" opacity="0.59"/><circle cx="696" cy="712" r="1.3" opacity="0.59"/><circle cx="257" cy="291" r="2.6" opacity="0.6"/><circle cx="165" cy="89" r="1.0" opacity="0.78"/><circle cx="1354" cy="253" r="2.6" opacity="0.67"/><circle cx="532" cy="260" r="1.6" opacity="0.95"/><circle cx="655" cy="196" r="1.3" opacity="0.55"/><circle cx="1129" cy="636" r="2.0" opacity="0.62"/><circle cx="785" cy="827" r="2.6" opacity="0.55"/><circle cx="552" cy="404" r="1.0" opacity="0.53"/><circle cx="599" cy="21" r="1.3" opacity="0.84"/><circle cx="1402" cy="724" r="1.0" opacity="0.77"/><circle cx="1423" cy="674" r="1.6" opacity="0.51"/><circle cx="1135" cy="442" r="1.0" opacity="0.54"/><circle cx="671" cy="177" r="2.0" opacity="0.98"/><circle cx="311" cy="93" r="2.6" opacity="0.82"/><circle cx="994" cy="502" r="1.3" opacity="0.63"/><circle cx="607" cy="811" r="2.0" opacity="0.88"/><circle cx="945" cy="373" r="1.3" opacity="0.95"/><circle cx="990" cy="371" r="1.3" opacity="0.77"/><circle cx="612" cy="269" r="2.6" opacity="0.8"/><circle cx="74" cy="256" r="1.0" opacity="0.82"/><circle cx="479" cy="503" r="2.0" opacity="0.62"/><circle cx="1370" cy="71" r="2.6" opacity="0.84"/><circle cx="164" cy="798" r="2.0" opacity="0.9"/><circle cx="1423" cy="245" r="1.6" opacity="0.69"/><circle cx="1131" cy="128" r="2.0" opacity="0.6"/><circle cx="981" cy="156" r="2.0" opacity="0.87"/><circle cx="1375" cy="378" r="1.6" opacity="0.74"/><circle cx="992" cy="485" r="2.6" opacity="0.59"/><circle cx="767" cy="239" r="1.0" opacity="0.61"/><circle cx="90" cy="801" r="2.0" opacity="0.89"/><circle cx="970" cy="545" r="1.6" opacity="0.84"/><circle cx="587" cy="724" r="1.6" opacity="0.98"/><circle cx="491" cy="349" r="2.0" opacity="0.94"/><circle cx="962" cy="680" r="1.6" opacity="0.77"/><circle cx="995" cy="346" r="1.6" opacity="0.99"/><circle cx="211" cy="334" r="2.6" opacity="0.73"/><circle cx="174" cy="509" r="2.0" opacity="0.5"/><circle cx="53" cy="705" r="1.0" opacity="0.62"/><circle cx="1415" cy="571" r="1.0" opacity="0.7"/><circle cx="115" cy="180" r="2.6" opacity="0.57"/><circle cx="1206" cy="81" r="2.6" opacity="0.7"/><circle cx="978" cy="264" r="1.0" opacity="0.81"/><circle cx="1003" cy="545" r="1.0" opacity="0.99"/><circle cx="1313" cy="164" r="1.0" opacity="0.57"/><circle cx="983" cy="839" r="1.6" opacity="0.73"/><circle cx="1021" cy="513" r="1.0" opacity="0.91"/><circle cx="868" cy="532" r="1.6" opacity="0.51"/><circle cx="505" cy="144" r="1.3" opacity="0.6"/><circle cx="614" cy="285" r="2.6" opacity="0.61"/><circle cx="845" cy="845" r="1.6" opacity="0.77"/><circle cx="316" cy="505" r="1.6" opacity="0.73"/><circle cx="950" cy="860" r="1.3" opacity="0.68"/><circle cx="1414" cy="279" r="1.0" opacity="0.75"/><circle cx="504" cy="189" r="2.6" opacity="0.58"/><circle cx="455" cy="380" r="1.0" opacity="0.66"/><circle cx="615" cy="741" r="2.6" opacity="0.97"/><circle cx="528" cy="860" r="1.0" opacity="0.84"/><circle cx="641" cy="156" r="1.6" opacity="0.79"/><circle cx="1393" cy="483" r="2.6" opacity="0.82"/><circle cx="1172" cy="164" r="2.0" opacity="0.99"/><circle cx="952" cy="387" r="1.0" opacity="0.73"/><circle cx="5" cy="573" r="1.6" opacity="0.53"/><circle cx="49" cy="351" r="1.6" opacity="0.86"/><circle cx="207" cy="886" r="2.6" opacity="0.91"/><circle cx="668" cy="676" r="1.0" opacity="0.71"/><circle cx="989" cy="881" r="1.6" opacity="0.56"/><circle cx="26" cy="468" r="1.3" opacity="0.77"/><circle cx="284" cy="312" r="1.6" opacity="0.63"/><circle cx="409" cy="444" r="2.6" opacity="0.97"/><circle cx="780" cy="304" r="1.0" opacity="0.61"/><circle cx="963" cy="709" r="2.6" opacity="0.58"/><circle cx="992" cy="852" r="1.0" opacity="0.85"/><circle cx="447" cy="226" r="2.6" opacity="0.54"/><circle cx="117" cy="716" r="2.0" opacity="0.98"/><circle cx="910" cy="461" r="1.6" opacity="0.77"/><circle cx="607" cy="572" r="1.0" opacity="0.94"/><circle cx="284" cy="661" r="1.0" opacity="0.83"/><circle cx="190" cy="752" r="2.0" opacity="0.53"/><circle cx="954" cy="128" r="1.0" opacity="0.8"/><circle cx="556" cy="41" r="2.6" opacity="0.71"/><circle cx="66" cy="16" r="1.3" opacity="0.9"/><circle cx="510" cy="525" r="2.6" opacity="0.78"/><circle cx="1405" cy="8" r="2.0" opacity="0.54"/><circle cx="470" cy="604" r="2.6" opacity="0.52"/><circle cx="240" cy="276" r="1.0" opacity="0.57"/><circle cx="201" cy="525" r="1.0" opacity="0.81"/><circle cx="616" cy="456" r="1.3" opacity="0.76"/><circle cx="773" cy="534" r="1.3" opacity="0.92"/><circle cx="383" cy="540" r="2.6" opacity="0.86"/><circle cx="1371" cy="824" r="1.3" opacity="0.56"/><circle cx="620" cy="58" r="2.6" opacity="0.69"/><circle cx="482" cy="731" r="1.3" opacity="0.57"/><circle cx="909" cy="383" r="1.3" opacity="0.58"/><circle cx="792" cy="223" r="1.0" opacity="0.78"/><circle cx="1401" cy="87" r="1.3" opacity="0.87"/><circle cx="220" cy="506" r="1.0" opacity="0.88"/><circle cx="643" cy="48" r="1.6" opacity="0.67"/><circle cx="297" cy="635" r="1.6" opacity="0.65"/><circle cx="1155" cy="820" r="1.0" opacity="0.7"/><circle cx="960" cy="339" r="1.0" opacity="0.59"/><circle cx="1267" cy="850" r="1.0" opacity="0.52"/><circle cx="1335" cy="296" r="1.3" opacity="0.55"/><circle cx="1055" cy="695" r="1.6" opacity="0.97"/><circle cx="912" cy="833" r="1.3" opacity="0.7"/><circle cx="184" cy="247" r="2.6" opacity="0.98"/><circle cx="916" cy="559" r="2.6" opacity="0.82"/><circle cx="737" cy="608" r="1.3" opacity="0.8"/><circle cx="579" cy="305" r="1.3" opacity="0.91"/><circle cx="1284" cy="708" r="2.6" opacity="0.54"/><circle cx="699" cy="316" r="1.0" opacity="0.89"/><circle cx="958" cy="762" r="1.6" opacity="0.59"/><circle cx="27" cy="550" r="1.6" opacity="0.71"/><circle cx="1276" cy="221" r="1.0" opacity="0.91"/><circle cx="754" cy="235" r="1.3" opacity="0.99"/><circle cx="990" cy="883" r="1.3" opacity="0.75"/><circle cx="463" cy="694" r="2.0" opacity="0.67"/><circle cx="782" cy="529" r="1.0" opacity="0.87"/><circle cx="1293" cy="532" r="1.0" opacity="0.53"/><circle cx="183" cy="166" r="2.0" opacity="0.64"/><circle cx="181" cy="152" r="1.6" opacity="0.67"/><circle cx="822" cy="673" r="2.0" opacity="0.96"/><circle cx="1439" cy="185" r="2.6" opacity="0.88"/><circle cx="1298" cy="672" r="1.6" opacity="1.0"/><circle cx="53" cy="589" r="1.3" opacity="0.87"/><circle cx="1214" cy="742" r="2.6" opacity="0.7"/><circle cx="939" cy="114" r="1.0" opacity="0.86"/><circle cx="1315" cy="763" r="2.0" opacity="0.89"/><circle cx="782" cy="127" r="1.3" opacity="0.85"/><circle cx="404" cy="719" r="1.3" opacity="0.55"/><circle cx="1425" cy="529" r="1.0" opacity="0.9"/><circle cx="369" cy="470" r="1.3" opacity="0.92"/><circle cx="1428" cy="379" r="1.3" opacity="0.56"/><circle cx="296" cy="348" r="1.0" opacity="0.93"/><circle cx="174" cy="663" r="1.6" opacity="0.59"/><circle cx="1198" cy="203" r="1.3" opacity="0.5"/><circle cx="985" cy="463" r="2.0" opacity="0.54"/><circle cx="255" cy="173" r="1.0" opacity="0.9"/><circle cx="1295" cy="64" r="1.0" opacity="0.5"/><circle cx="535" cy="664" r="1.0" opacity="0.76"/><circle cx="1007" cy="519" r="1.0" opacity="0.94"/><circle cx="323" cy="55" r="1.3" opacity="0.5"/><circle cx="87" cy="98" r="1.3" opacity="0.97"/><circle cx="1223" cy="625" r="2.0" opacity="0.76"/><circle cx="715" cy="457" r="1.0" opacity="0.94"/><circle cx="798" cy="154" r="1.6" opacity="0.75"/><circle cx="900" cy="765" r="1.0" opacity="0.79"/><circle cx="348" cy="547" r="1.0" opacity="0.67"/><circle cx="1339" cy="469" r="2.6" opacity="0.92"/><circle cx="1180" cy="439" r="1.0" opacity="0.6"/><circle cx="412" cy="832" r="1.6" opacity="0.82"/><circle cx="956" cy="674" r="1.6" opacity="0.89"/><circle cx="323" cy="217" r="1.0" opacity="0.53"/><circle cx="1252" cy="357" r="2.6" opacity="0.69"/><circle cx="586" cy="839" r="2.6" opacity="0.55"/><circle cx="738" cy="202" r="2.0" opacity="0.85"/><circle cx="780" cy="404" r="1.0" opacity="0.74"/><circle cx="109" cy="740" r="2.6" opacity="0.9"/><circle cx="1298" cy="29" r="1.3" opacity="0.77"/><circle cx="553" cy="635" r="2.6" opacity="0.63"/><circle cx="238" cy="306" r="1.3" opacity="0.89"/><circle cx="226" cy="812" r="2.0" opacity="0.58"/><circle cx="1048" cy="22" r="1.3" opacity="0.95"/><circle cx="617" cy="514" r="1.6" opacity="0.57"/><circle cx="1336" cy="27" r="2.6" opacity="0.8"/><circle cx="695" cy="204" r="2.6" opacity="0.91"/><circle cx="648" cy="488" r="1.0" opacity="0.55"/><circle cx="501" cy="716" r="2.6" opacity="0.95"/><circle cx="488" cy="681" r="1.6" opacity="0.98"/><circle cx="980" cy="297" r="1.3" opacity="0.51"/><circle cx="817" cy="412" r="2.6" opacity="0.62"/><circle cx="131" cy="540" r="1.0" opacity="0.89"/><circle cx="538" cy="201" r="2.6" opacity="0.55"/><circle cx="551" cy="99" r="1.3" opacity="0.66"/><circle cx="995" cy="224" r="1.6" opacity="0.56"/><circle cx="356" cy="416" r="1.6" opacity="0.88"/><circle cx="153" cy="639" r="1.3" opacity="0.59"/><circle cx="1035" cy="389" r="2.6" opacity="0.63"/><circle cx="279" cy="783" r="2.6" opacity="0.86"/><circle cx="898" cy="355" r="2.0" opacity="0.65"/><circle cx="1249" cy="353" r="2.0" opacity="0.56"/></g>
+      <circle cx="310" cy="520" r="5" fill="#ffc947"/><circle cx="1090" cy="300" r="6" fill="#ffc947"/><circle cx="860" cy="640" r="3.5" fill="#ffc947"/><circle cx="520" cy="190" r="3.5" fill="#ffc947"/><circle cx="1260" cy="690" r="4" fill="#ffc947"/><circle cx="640" cy="420" r="3" fill="#ffc947"/><circle cx="200" cy="300" r="3" fill="#ffc947"/>
+    </svg>
+  </div>
+  <div class="hero-lens-ring" aria-hidden="true"></div>
 </section>
 
 <!-- ═══ CALCULATEUR ═══ -->
@@ -2320,6 +2407,59 @@ renderFAQ();
 // ══════════════════════════════
 renderHeroCard();
 document.addEventListener('touchstart', function(){}, {passive:true});
+
+// ══════════════════════════════
+//  HERO · LENTILLE « MONDE PARALLÈLE »
+//  Décorative : suit la souris avec un ressort amorti (pas de rebond),
+//  apparaît au doigt pendant l'appui, ne bloque jamais le défilement.
+// ══════════════════════════════
+(function heroLens(){
+  const hero = document.getElementById('hero');
+  const layer = hero && hero.querySelector('.hero-parallel');
+  const ring = hero && hero.querySelector('.hero-lens-ring');
+  if (!layer || !ring) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const R_ON = 170, R_OFF = 90;                 // rayon visible / rayon de départ (jamais depuis 0)
+  const RESPONSE = 0.35, DAMPING = 1;           // ressort critique, réponse 0,35 s
+  const k = Math.pow(2 * Math.PI / RESPONSE, 2), c = 2 * DAMPING * (2 * Math.PI / RESPONSE);
+  const st = { x: 0, y: 0, r: R_OFF, vx: 0, vy: 0, vr: 0, tx: 0, ty: 0, tr: R_OFF };
+  let raf = 0, last = 0, shown = false;
+
+  function paint(){
+    layer.style.clipPath = 'circle(' + st.r.toFixed(1) + 'px at ' + st.x.toFixed(1) + 'px ' + st.y.toFixed(1) + 'px)';
+    ring.style.transform = 'translate(' + (st.x - st.r).toFixed(1) + 'px,' + (st.y - st.r).toFixed(1) + 'px)';
+    ring.style.width = ring.style.height = (st.r * 2).toFixed(1) + 'px';
+  }
+  function step(t){
+    const dt = Math.min(0.032, (t - last) / 1000 || 0.016); last = t;
+    for (const [p, v, tg] of [['x','vx','tx'], ['y','vy','ty'], ['r','vr','tr']]) {
+      const a = -k * (st[p] - st[tg]) - c * st[v];
+      st[v] += a * dt; st[p] += st[v] * dt;
+    }
+    paint();
+    const settled = Math.abs(st.x - st.tx) < 0.2 && Math.abs(st.y - st.ty) < 0.2 && Math.abs(st.r - st.tr) < 0.2 && Math.abs(st.vx) + Math.abs(st.vy) + Math.abs(st.vr) < 0.5;
+    raf = settled ? 0 : requestAnimationFrame(step);
+  }
+  function kick(){ if (reduce.matches) { st.x = st.tx; st.y = st.ty; st.r = st.tr; paint(); return; }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
+  function local(e){ const b = hero.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+  function show(x, y, jump){
+    st.tx = x; st.ty = y; st.tr = R_ON;
+    if (!shown || jump) { st.x = x; st.y = y; st.vx = st.vy = 0; if (!shown) { st.r = R_OFF; st.vr = 0; } }
+    shown = true; layer.classList.add('on'); ring.classList.add('on'); kick();
+  }
+  function hide(){ shown = false; st.tr = R_OFF; layer.classList.remove('on'); ring.classList.remove('on'); kick(); }
+
+  hero.addEventListener('pointermove', function(e){
+    if (e.pointerType === 'mouse' || e.buttons) { const [x, y] = local(e); show(x, y, false); }
+  }, { passive: true });
+  hero.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse') { const [x, y] = local(e); show(x, y, true); }
+  }, { passive: true });
+  hero.addEventListener('pointerleave', hide, { passive: true });
+  hero.addEventListener('pointerup', function(e){ if (e.pointerType !== 'mouse') hide(); }, { passive: true });
+  hero.addEventListener('pointercancel', hide, { passive: true });
+})();
 
 window.addEventListener('scroll', () => {
   document.getElementById('stb').classList.toggle('show', window.scrollY > 500);
