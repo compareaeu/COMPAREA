@@ -1671,8 +1671,9 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 #navbar #hamburger { display: none; }
 #navbar { gap: 24px; }
 #navbar .logo { flex: 0 0 auto; transform-origin: left center; transition: transform 150ms var(--ease-out); }
-#mainNav { position: relative; min-width: 0; margin-left: auto; }
-#mainNav ul { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+/* Les rubriques occupent toute la largeur libre de l'en-tête, réparties régulièrement après le logo */
+#mainNav { position: relative; flex: 1 1 auto; min-width: 0; margin-left: 32px; }
+#mainNav ul { display: flex; align-items: center; justify-content: space-between; gap: 2px; margin: 0; padding: 0; list-style: none; }
 #mainNav li { flex: 0 0 auto; }
 #mainNav a {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
