@@ -1696,7 +1696,8 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 }
 /* Clavier : même zoom et un soulignement (repère indispensable au clavier, jamais visible à la souris) */
 #navbar .logo:focus-visible, #mainNav a:focus-visible { transform: scale(1.08); outline: none; }
-#navbar .logo:focus-visible .logo-text, #mainNav a:not(.nav-btn):focus-visible {
+/* Le soulignement turquoise sous COMPAREA n'apparaît qu'en navigation au clavier, jamais après un clic ou un tap */
+html.nav-clavier #navbar .logo:focus-visible .logo-text, #mainNav a:not(.nav-btn):focus-visible {
   text-decoration: underline 2px #00e5c4; text-underline-offset: 6px;
 }
 #mainNav a.nav-btn:focus-visible { text-decoration: underline 2px #0b1426; text-underline-offset: 4px; }
@@ -3236,6 +3237,13 @@ document.addEventListener('DOMContentLoaded', function() {
   document.addEventListener('pointerup', function () { off(false); }, { passive: true });
   document.addEventListener('pointercancel', function () { off(true); }, { passive: true });
   addEventListener('scroll', function () { if (cur && Date.now() - t0 < 150) off(true); }, { passive: true });
+})();
+
+// ═══ LOGO : soulignement au clavier seulement (certains navigateurs mobiles traitent un tap comme un focus clavier)
+(function () {
+  var root = document.documentElement;
+  addEventListener('keydown', function (e) { if (e.key === 'Tab') root.classList.add('nav-clavier'); }, true);
+  addEventListener('pointerdown', function () { root.classList.remove('nav-clavier'); }, true);
 })();
 
 // ═══ EN-TÊTE : rangée des rubriques qui défile (tablette, mobile) ═══
