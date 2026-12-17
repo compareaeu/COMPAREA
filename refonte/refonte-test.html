@@ -1753,6 +1753,11 @@ html.nav-clavier #navbar .logo:focus-visible .logo-text, #mainNav a:not(.nav-btn
 #navbar a.logo.tap-fx { box-shadow: none !important; color: inherit !important; text-decoration: none !important; }
 @media (prefers-reduced-motion: reduce) { .tap-fx { transform: none !important; } }
 
+/* ═══ REFONTE · TRÈS PETITS ÉCRANS — la grille « Avantages & inconvénients » ne déborde plus ═══
+   Chaque carte demandait au moins 320 px : à 320 px de large (288 px utiles), la page débordait de 32 px sur le
+   côté. La carte prend désormais au plus toute la largeur disponible ; rien ne change dès 352 px. */
+.pc-grid { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+
 /* ═══ REFONTE MOTION · HERO « UNIVERS » ═══
    La planète COMPAREA au centre, et autour d'elle les logos réels des plateformes comparées qui tournent en 3D,
    à vitesse constante, sur le fond navy uni : ce sont eux qui font l'anneau (aucune orbite dessinée). Contours turquoise nets, sans fond ni halo : le navy reste dominant.
