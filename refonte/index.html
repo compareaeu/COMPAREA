@@ -1736,6 +1736,20 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   #mainNav a.nav-btn:hover { background: var(--teal2) !important; }
 }
 
+/* ═══ REFONTE · MOBILE ET TABLETTE — retour visuel au doigt sur tout ce qui est cliquable ═══
+   Au toucher (doigt ou stylet), tout élément cliquable (liens, boutons, onglets, questions de la FAQ…) grossit
+   légèrement et se surligne en turquoise, le temps de l'appui (au moins 120 ms, pour qu'on le voie même sur un tap
+   rapide) : l'effet dure le temps du clic. Rien ne change à la souris. Les liens au milieu d'un texte se surlignent sans grossir (le texte autour
+   ne bouge pas). Si le doigt part en défilement, l'effet s'annule. Les plateformes de l'anneau ne sont pas concernées. */
+.tap-fx {
+  transform: scale(1.06) !important;
+  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out), color 100ms ease, text-decoration-color 100ms ease !important;
+  box-shadow: 0 0 0 3px rgba(0,229,196,0.35), 0 10px 32px rgba(0,229,196,0.28) !important;
+}
+.tap-fx.tap-fx-text { box-shadow: none !important; color: #00e5c4 !important; text-decoration: underline 2px #00e5c4 !important; text-underline-offset: 5px; }
+.tap-fx.tap-fx-inline { transform: none !important; box-shadow: none !important; color: #00e5c4 !important; text-decoration: underline 2px #00e5c4 !important; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .tap-fx { transform: none !important; } }
+
 /* ═══ REFONTE MOTION · HERO « UNIVERS » ═══
    Seules les plateformes : les logos réels des plateformes comparées tournent en rond en 3D, à vitesse
    constante, sur le fond navy uni. Contours turquoise nets, sans fond ni halo : le navy reste dominant.
@@ -3194,6 +3208,33 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+
+// ═══ MOBILE ET TABLETTE : retour visuel au doigt sur tout ce qui est cliquable (zoom + surlignage turquoise) ═══
+(function () {
+  var SEL = 'a[href], button, [onclick], [role="button"], summary, .f-tab, label[for]';
+  var MIN = 120, cur = null, t0 = 0, timer = 0;
+  function off(now) {
+    var el = cur; if (!el) return; cur = null; clearTimeout(timer);
+    var wait = now ? 0 : Math.max(0, MIN - (Date.now() - t0));
+    timer = setTimeout(function () { el.classList.remove('tap-fx', 'tap-fx-text', 'tap-fx-inline'); }, wait);
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    var el = e.target.closest && e.target.closest(SEL);
+    if (!el || el.closest('.hero-space') || el.matches('input, select, textarea')) return;
+    if (cur && cur !== el) { cur.classList.remove('tap-fx', 'tap-fx-text', 'tap-fx-inline'); cur = null; }
+    clearTimeout(timer);
+    var cs = getComputedStyle(el), filled = cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent';
+    var bordered = parseFloat(cs.borderTopWidth) > 0;
+    el.classList.add('tap-fx');
+    if (cs.display === 'inline') el.classList.add('tap-fx-inline');
+    else if (!filled && !bordered) el.classList.add('tap-fx-text');
+    cur = el; t0 = Date.now();
+  }, { passive: true });
+  document.addEventListener('pointerup', function () { off(false); }, { passive: true });
+  document.addEventListener('pointercancel', function () { off(true); }, { passive: true });
+  addEventListener('scroll', function () { if (cur && Date.now() - t0 < 150) off(true); }, { passive: true });
+})();
 
 // ═══ EN-TÊTE : rangée des rubriques qui défile (tablette, mobile) ═══
 // Fondu au bord gauche ou droit tant qu'il reste des rubriques cachées de ce côté.
