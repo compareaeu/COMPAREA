@@ -60,17 +60,7 @@ body {
   line-height: 1.6;
 }
 
-/* ── GRID TEXTURE ── */
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  background-image:
-    linear-gradient(rgba(0,229,196,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,229,196,0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
-  z-index: 0;
-}
+/* Fonds unis : aucun motif (ni quadrillage ni grille de points) */
 
 /* ── GLOW ORBS ── */
 .orb {
@@ -1404,14 +1394,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .hero-inner { align-items: start; }
 @media (min-width: 901px) { .hero-card { margin-top: 2.75rem; } }
 
-/* Décor : grille de points fondue, halo qui dérive, tracé de frais */
-#hero::before {
-  content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  background-image: radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1.2px);
-  background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
-          mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
-}
+/* Décor : halo qui dérive, tracé de frais (fond uni, sans motif) */
 .hero-glow {
   position: absolute; z-index: -1; pointer-events: none;
   width: min(70vw, 900px); aspect-ratio: 1; top: -140px; right: -14%;
@@ -1432,7 +1415,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .hero-title .tl { display: inline-block; vertical-align: top; clip-path: inset(-0.4em -0.6em 0 -0.6em); }
 .hero-title .tl-in { display: inline-block; }
 #hero .fu { animation: none; opacity: 1; }
-#hero .tl-in { animation: lineIn 900ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+#hero .tl-in { animation: lineIn 900ms var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
 @keyframes lineIn { from { transform: translateY(108%); } }
 /* « MEILLEURE » : un surligneur turquoise passe derrière le mot */
 .hero-title .hl { position: relative; z-index: 0; display: inline-block; }
@@ -1447,10 +1430,10 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 /* Support : sur-titre, texte, boutons, chiffres clés — montent moins, arrivent après */
 @keyframes heroFade { from { opacity: 0; } }
 @keyframes heroRise { from { opacity: 0; transform: translateY(var(--rise)); } }
-#hero .hero-eyebrow { animation: heroFade 500ms var(--ease-out) both; }
-#hero .hero-sub     { animation: heroRise 650ms var(--ease-out) 380ms both; --rise: 12px; }
-#hero .hero-actions { animation: heroRise 650ms var(--ease-out) 460ms both; --rise: 10px; }
-#hero .hero-kpis    { animation: heroRise 650ms var(--ease-out) 520ms both; --rise: 8px; }
+#hero .hero-eyebrow { animation: heroFade 500ms var(--ease-out) backwards; }
+#hero .hero-sub     { animation: heroRise 650ms var(--ease-out) 380ms backwards; --rise: 12px; }
+#hero .hero-actions { animation: heroRise 650ms var(--ease-out) 460ms backwards; --rise: 10px; }
+#hero .hero-kpis    { animation: heroRise 650ms var(--ease-out) 520ms backwards; --rise: 8px; }
 
 /* Carte : un seul mouvement d'entrée (balayage de haut en bas), puis les barres mesurent */
 #hero .hero-card { animation: cardWipe 900ms var(--ease-in-out) 220ms backwards; }
@@ -1516,7 +1499,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 /* Mouvement réduit : tout est visible d'emblée, rien ne glisse ni ne dérive */
 @media (prefers-reduced-motion: reduce) {
   #hero .hero-eyebrow, #hero .hero-sub, #hero .hero-actions, #hero .hero-kpis, #hero .hero-card {
-    animation: heroFade 250ms ease both; animation-delay: 0ms;
+    animation: heroFade 250ms ease backwards; animation-delay: 0ms;
   }
   #hero .tl-in, .hero-glow, .ht-line, .ht-area, .hrow-bar { animation: none; }
   .hero-title .hl::after { animation: none; transform: scaleX(1); }
@@ -1556,6 +1539,112 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   .kpi-val { font-size: 1.8rem; }
   .tut-num { font-size: 2.8rem; }
   .rnum { font-size: 1.05rem; letter-spacing: -0.04em; }
+}
+
+/* ═══ REFONTE MOTION · HERO — PROJECTEUR (ui-ux-pro-max · emil-design-eng) ═══
+   Survol souris, appui du doigt ou focus clavier sur un élément cliquable, une plateforme
+   ou un chiffre clé : il passe au premier plan, tout le reste de l'écran s'éteint.
+   Rien ne change au repos : tout reste lisible tant que rien n'est visé. */
+:root { --spot-dim: 0.14; --spot-in: 220ms; --spot-out: 320ms; }
+
+/* Unités qui peuvent s'éteindre (et s'allumer) */
+#navbar .logo, #hamburger, #mainNav a,
+#hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
+#hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row {
+  transition-property: opacity, filter, transform, box-shadow, background-color, border-color, color;
+  transition-duration: var(--spot-out); transition-timing-function: var(--ease-out);
+}
+
+/* 1. Le reste de l'écran s'éteint (souris) */
+@media (hover: hover) and (pointer: fine) {
+  body:has(:is(#navbar .logo, #hamburger, #mainNav a, #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-row):hover)
+    :is(#navbar .logo, #hamburger, #mainNav a, #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
+        #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row):not(:hover) {
+    opacity: var(--spot-dim); filter: saturate(0.4) blur(1.5px); transition-duration: var(--spot-in);
+  }
+  body:has(:is(#hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-row):hover) #hero::after { opacity: 1; }
+}
+/* … au doigt, le temps de l'appui */
+body:has(:is(#navbar .logo, #hamburger, #mainNav a, #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-row):active)
+  :is(#navbar .logo, #hamburger, #mainNav a, #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
+      #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row):not(:active) {
+  opacity: var(--spot-dim); filter: saturate(0.4) blur(1.5px); transition-duration: var(--spot-in);
+}
+body:has(:is(#hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-row):active) #hero::after { opacity: 1; }
+/* … au clavier, tant que l'élément a le focus */
+body:has(:is(#navbar .logo, #hamburger, #mainNav a, #hero .btn-cta, #hero .btn-ghost):focus-visible)
+  :is(#navbar .logo, #hamburger, #mainNav a, #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
+      #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row):not(:focus-visible) {
+  opacity: var(--spot-dim); filter: saturate(0.4) blur(1.5px); transition-duration: var(--spot-in);
+}
+body:has(:is(#hero .btn-cta, #hero .btn-ghost):focus-visible) #hero::after { opacity: 1; }
+
+/* Bouton menu : zone cliquable de 44 px aussi à la souris (ui-ux-pro-max : cible ≥ 24 px) */
+#hamburger { width: 44px; height: 44px; padding: 12px 8px; margin-right: -8px; box-sizing: border-box; }
+
+/* Voile sur le décor du hero (grille, halo, tracé) */
+#hero::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(11,20,38,0.55), rgba(11,20,38,0.85));
+  opacity: 0; transition: opacity var(--spot-out) var(--ease-out);
+}
+
+/* 2. L'élément visé s'allume */
+/* Bouton principal */
+#hero .btn-cta { cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  #hero .btn-cta:hover {
+    transform: scale(1.08); background: #00e5c4; color: #0b1426;
+    box-shadow: 0 0 0 6px rgba(0,229,196,0.22), 0 0 0 1px #00e5c4, 0 22px 70px rgba(0,229,196,0.6);
+    transition-duration: var(--spot-in);
+  }
+  #hero .btn-ghost:hover {
+    transform: scale(1.08); color: #00e5c4; border-color: #00e5c4; background-color: rgba(0,229,196,0.14);
+    box-shadow: 0 0 0 6px rgba(0,229,196,0.18), 0 22px 70px rgba(0,229,196,0.4);
+    transition-duration: var(--spot-in);
+  }
+  #hero .kpi:hover { transform: scale(1.14); transition-duration: var(--spot-in); }
+  #hero .kpi:hover .kpi-val { text-shadow: 0 0 28px rgba(0,229,196,0.75), 0 0 3px #0b1426; }
+  #hero .kpi:hover .kpi-lbl { color: #ffffff; }
+  #navbar .logo:hover, #hamburger:hover, #mainNav a:hover {
+    box-shadow: 0 0 0 2px #00e5c4, 0 0 40px rgba(0,229,196,0.45); border-radius: 10px;
+    transition-duration: var(--spot-in);
+  }
+}
+#hero .btn-cta:focus-visible, #hero .btn-ghost:focus-visible {
+  transform: scale(1.08); outline: 3px solid #00e5c4; outline-offset: 6px;
+  box-shadow: 0 22px 70px rgba(0,229,196,0.55);
+}
+#hero .btn-cta:active, #hero .btn-ghost:active { transform: scale(1.04); transition-duration: 100ms; }
+#hero .btn-ghost:active { color: #00e5c4; border-color: #00e5c4; background-color: rgba(0,229,196,0.14); box-shadow: 0 0 0 6px rgba(0,229,196,0.18), 0 18px 60px rgba(0,229,196,0.4); }
+#hero .btn-cta:active { box-shadow: 0 0 0 6px rgba(0,229,196,0.22), 0 18px 60px rgba(0,229,196,0.6); }
+#hero .kpi { transform-origin: left center; }
+#hero .kpi:active { transform: scale(1.1); }
+#hero .kpi:active .kpi-val { text-shadow: 0 0 28px rgba(0,229,196,0.75), 0 0 3px #0b1426; }
+
+/* Plateforme dans la carte : la ligne devient un bloc lumineux, la carte s'éclaire autour */
+.hero-card { transition: border-color var(--spot-out) var(--ease-out), box-shadow var(--spot-out) var(--ease-out); }
+#hero .hcard-row::before { box-shadow: inset 0 0 0 2px #00e5c4; }
+@media (hover: hover) and (pointer: fine) {
+  #hero .hcard-row:hover {
+    background-color: rgba(0,229,196,0.16); transform: translateX(-4px);
+    box-shadow: inset 6px 0 0 #00e5c4; transition-duration: var(--spot-in);
+  }
+  #hero .hcard-row:hover .hrow-name { color: #ffffff; }
+  #hero .hcard-row:hover .hrow-badge { background: #00e5c4 !important; color: #0b1426 !important; }
+  .hero-card:has(.hcard-row:hover) { border-color: #00e5c4; box-shadow: 0 0 0 1px #00e5c4, 0 30px 90px rgba(0,229,196,0.28); }
+}
+#hero .hcard-row:active { background-color: rgba(0,229,196,0.16); box-shadow: inset 6px 0 0 #00e5c4; }
+#hero .hcard-row:active .hrow-badge { background: #00e5c4 !important; color: #0b1426 !important; }
+.hero-card:has(.hcard-row:active) { border-color: #00e5c4; box-shadow: 0 0 0 1px #00e5c4, 0 30px 90px rgba(0,229,196,0.28); }
+
+/* Mouvement réduit : l'extinction reste (ce n'est pas un mouvement), sans agrandissement ni flou animé */
+@media (prefers-reduced-motion: reduce) {
+  #hero .btn-cta:hover, #hero .btn-ghost:hover, #hero .kpi:hover, #hero .hcard-row:hover,
+  #hero .btn-cta:active, #hero .btn-ghost:active, #hero .kpi:active,
+  #hero .btn-cta:focus-visible, #hero .btn-ghost:focus-visible { transform: none; }
+  #navbar .logo, #hamburger, #mainNav a, #hero .hero-eyebrow, #hero .hero-title, #hero .hero-sub,
+  #hero .btn-cta, #hero .btn-ghost, #hero .kpi, #hero .hcard-header, #hero .hcard-row, #hero::after { transition-duration: 0ms; }
 }
 </style>
 </head>
