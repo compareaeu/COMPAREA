@@ -1667,6 +1667,57 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 @media (prefers-reduced-motion: reduce) {
   #hero .hcard-row .hrow-bar::after { animation: none; }
 }
+
+/* ═══ REFONTE MOTION · HERO « UNIVERS » ═══
+   Fond spatial discret : navy uni conservé, étoiles fines, deux nébuleuses très légères,
+   plateformes comparées qui tournent en rond en 3D (carrousel incliné), en continu. Transform/opacity uniquement ; pause hors écran ;
+   immobiles si « réduire les animations ». Skills : emil-design-eng, fix-layout-shift,
+   break-ui, mobile-native, ui-ux-pro-max. */
+.hero-space { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.space-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.space-stars .tw { animation: twinkle var(--tw) ease-in-out var(--twd) infinite alternate; }
+@keyframes twinkle { to { opacity: 0.08; } }
+/* Carrousel 3D : les plateformes tournent en rond sur un anneau incliné, sans tracé d'orbite ;
+   chacune passe devant puis derrière et prend la place de la suivante. Les tuiles restent face à l'écran. */
+.space-carousel { position: absolute; left: 72%; top: 48%; width: 0; height: 0; perspective: 1100px; }
+.carousel-ring { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateX(-20deg); }
+.pf {
+  --n: 10; --R: 290px; --D: 50s;
+  position: absolute; left: -36px; top: -36px; width: 72px; height: 72px;
+  transform-style: preserve-3d;
+  animation: pfOrbit var(--D) linear infinite;
+  animation-delay: calc(var(--D) / var(--n) * var(--i) * -1);
+  will-change: transform, opacity;
+}
+@keyframes pfOrbit {
+  0%   { transform: rotateY(0deg)   translateZ(var(--R)) rotateY(0deg)    rotateX(20deg); opacity: 0.55; }
+  25%  { opacity: 0.28; }
+  50%  { opacity: 0.1; }
+  75%  { opacity: 0.28; }
+  100% { transform: rotateY(360deg) translateZ(var(--R)) rotateY(-360deg) rotateX(20deg); opacity: 0.55; }
+}
+.pf-logo {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+  border-radius: 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.13);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 30px; letter-spacing: 0.04em; color: #ffffff;
+}
+.pf-logo::before { content: attr(data-l); }  /* monogramme provisoire, en attendant les logos */
+/* Le texte reste au-dessus */
+#hero .hero-inner { position: relative; z-index: 1; }
+/* Hors écran ou onglet caché : tout s'arrête (batterie) */
+#hero.space-paused .pf, #hero.space-paused .space-stars .tw { animation-play-state: paused; }
+@media (max-width: 1023px) { .space-carousel { left: 80%; top: 36%; } .pf { --R: 220px; } }
+@media (max-width: 767px) {
+  /* Mobile : le carrousel passe derrière le texte, très atténué */
+  .space-carousel { left: 72%; top: 150px; opacity: 0.45; }
+  .pf { --R: 150px; width: 52px; height: 52px; left: -26px; top: -26px; }
+  .pf-logo { border-radius: 14px; font-size: 22px; }
+}
+/* Réduire les animations : le décor reste, figé */
+@media (prefers-reduced-motion: reduce) {
+  .pf, .space-stars .tw { animation-play-state: paused; }
+}
 </style>
 </head>
 <body>
@@ -1708,6 +1759,11 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 <!-- ═══ HERO ═══ -->
 <section id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-space" aria-hidden="true">
+    
+    <svg class="space-stars" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><radialGradient id="neb1"><stop offset="0" stop-color="#00e5c4" stop-opacity="0.07"/><stop offset="1" stop-color="#00e5c4" stop-opacity="0"/></radialGradient><radialGradient id="neb2"><stop offset="0" stop-color="#1b2f5c" stop-opacity="0.55"/><stop offset="1" stop-color="#1b2f5c" stop-opacity="0"/></radialGradient></defs><ellipse cx="1080" cy="330" rx="520" ry="300" fill="url(#neb2)"/><ellipse cx="1180" cy="420" rx="340" ry="210" fill="url(#neb1)"/><ellipse cx="260" cy="820" rx="420" ry="200" fill="url(#neb2)"/><circle class="tw" style="--tw:3.4s;--twd:-3.5s" cx="466" cy="136" r="1.4" fill="#ffffff" opacity="0.2"/><circle cx="1310" cy="193" r="0.6" fill="#00e5c4" opacity="0.36"/><circle cx="131" cy="382" r="1.1" fill="#ffffff" opacity="0.23"/><circle cx="904" cy="853" r="1.1" fill="#00e5c4" opacity="0.43"/><circle cx="318" cy="501" r="0.7" fill="#00e5c4" opacity="0.3"/><circle cx="170" cy="278" r="1.4" fill="#ffffff" opacity="0.26"/><circle cx="920" cy="335" r="1.1" fill="#ffffff" opacity="0.48"/><circle cx="891" cy="447" r="1.1" fill="#ffffff" opacity="0.36"/><circle cx="843" cy="408" r="0.8" fill="#ffffff" opacity="0.28"/><circle cx="1123" cy="74" r="0.8" fill="#ffffff" opacity="0.4"/><circle cx="1050" cy="259" r="0.6" fill="#ffffff" opacity="0.23"/><circle class="tw" style="--tw:3.3s;--twd:-3.3s" cx="1090" cy="137" r="0.9" fill="#ffffff" opacity="0.36"/><circle cx="1136" cy="737" r="0.8" fill="#ffffff" opacity="0.47"/><circle cx="835" cy="411" r="0.6" fill="#ffffff" opacity="0.58"/><circle cx="956" cy="55" r="1.4" fill="#ffffff" opacity="0.31"/><circle cx="981" cy="401" r="1.4" fill="#ffffff" opacity="0.34"/><circle cx="32" cy="416" r="0.7" fill="#ffffff" opacity="0.44"/><circle cx="314" cy="259" r="1.4" fill="#ffffff" opacity="0.28"/><circle cx="1255" cy="73" r="0.9" fill="#ffffff" opacity="0.35"/><circle cx="197" cy="387" r="1.1" fill="#ffffff" opacity="0.3"/><circle cx="517" cy="796" r="0.7" fill="#ffffff" opacity="0.24"/><circle cx="334" cy="210" r="0.9" fill="#ffffff" opacity="0.53"/><circle class="tw" style="--tw:6.8s;--twd:-4.1s" cx="406" cy="131" r="1.1" fill="#ffffff" opacity="0.34"/><circle cx="742" cy="556" r="1.4" fill="#ffffff" opacity="0.49"/><circle cx="1254" cy="857" r="1.4" fill="#ffffff" opacity="0.52"/><circle cx="575" cy="93" r="1.4" fill="#ffffff" opacity="0.35"/><circle cx="1418" cy="397" r="0.6" fill="#00e5c4" opacity="0.32"/><circle cx="0" cy="136" r="0.6" fill="#ffffff" opacity="0.58"/><circle cx="101" cy="187" r="0.9" fill="#ffffff" opacity="0.24"/><circle cx="500" cy="328" r="0.6" fill="#ffffff" opacity="0.23"/><circle cx="1408" cy="432" r="0.8" fill="#00e5c4" opacity="0.22"/><circle cx="493" cy="238" r="1.4" fill="#00e5c4" opacity="0.25"/><circle cx="1369" cy="475" r="0.7" fill="#ffffff" opacity="0.47"/><circle class="tw" style="--tw:4.0s;--twd:-2.2s" cx="1092" cy="268" r="1.4" fill="#ffffff" opacity="0.54"/><circle cx="241" cy="695" r="1.1" fill="#ffffff" opacity="0.41"/><circle cx="916" cy="552" r="0.7" fill="#ffffff" opacity="0.52"/><circle cx="1065" cy="204" r="1.1" fill="#ffffff" opacity="0.39"/><circle cx="1425" cy="711" r="0.9" fill="#ffffff" opacity="0.29"/><circle cx="1377" cy="403" r="1.4" fill="#ffffff" opacity="0.59"/><circle cx="525" cy="198" r="0.7" fill="#ffffff" opacity="0.38"/><circle cx="695" cy="887" r="1.1" fill="#ffffff" opacity="0.53"/><circle cx="940" cy="720" r="0.6" fill="#00e5c4" opacity="0.53"/><circle cx="559" cy="640" r="0.7" fill="#ffffff" opacity="0.38"/><circle cx="1136" cy="299" r="1.4" fill="#ffffff" opacity="0.35"/><circle class="tw" style="--tw:5.4s;--twd:-2.8s" cx="1363" cy="652" r="0.7" fill="#00e5c4" opacity="0.6"/><circle cx="944" cy="550" r="1.1" fill="#ffffff" opacity="0.59"/><circle cx="505" cy="494" r="0.7" fill="#ffffff" opacity="0.19"/><circle cx="1046" cy="92" r="1.4" fill="#ffffff" opacity="0.57"/><circle cx="1255" cy="744" r="0.7" fill="#ffffff" opacity="0.19"/><circle cx="722" cy="687" r="0.8" fill="#ffffff" opacity="0.29"/><circle cx="189" cy="819" r="0.8" fill="#ffffff" opacity="0.56"/><circle cx="1174" cy="465" r="1.1" fill="#ffffff" opacity="0.23"/><circle cx="735" cy="786" r="0.7" fill="#ffffff" opacity="0.44"/><circle cx="216" cy="127" r="1.1" fill="#ffffff" opacity="0.48"/><circle cx="469" cy="467" r="1.1" fill="#ffffff" opacity="0.38"/><circle class="tw" style="--tw:5.0s;--twd:-3.4s" cx="1272" cy="51" r="0.7" fill="#ffffff" opacity="0.3"/><circle cx="1094" cy="821" r="0.9" fill="#ffffff" opacity="0.32"/><circle cx="873" cy="179" r="0.8" fill="#ffffff" opacity="0.37"/><circle cx="688" cy="847" r="1.4" fill="#ffffff" opacity="0.4"/><circle cx="1336" cy="831" r="0.7" fill="#00e5c4" opacity="0.53"/><circle cx="175" cy="398" r="0.6" fill="#ffffff" opacity="0.46"/><circle cx="306" cy="273" r="0.6" fill="#ffffff" opacity="0.56"/><circle cx="1031" cy="594" r="0.7" fill="#00e5c4" opacity="0.29"/><circle cx="674" cy="672" r="0.6" fill="#ffffff" opacity="0.35"/><circle cx="1425" cy="749" r="0.7" fill="#ffffff" opacity="0.48"/><circle cx="581" cy="379" r="0.8" fill="#ffffff" opacity="0.31"/><circle class="tw" style="--tw:5.1s;--twd:-1.8s" cx="28" cy="499" r="0.9" fill="#ffffff" opacity="0.48"/><circle cx="1384" cy="102" r="0.7" fill="#00e5c4" opacity="0.59"/><circle cx="382" cy="36" r="0.7" fill="#00e5c4" opacity="0.29"/><circle cx="608" cy="820" r="0.8" fill="#ffffff" opacity="0.35"/><circle cx="741" cy="445" r="0.8" fill="#00e5c4" opacity="0.22"/><circle cx="991" cy="383" r="0.6" fill="#00e5c4" opacity="0.29"/><circle cx="128" cy="234" r="1.1" fill="#00e5c4" opacity="0.54"/><circle cx="1242" cy="408" r="0.8" fill="#ffffff" opacity="0.6"/><circle cx="1318" cy="560" r="0.6" fill="#ffffff" opacity="0.4"/><circle cx="158" cy="145" r="0.6" fill="#ffffff" opacity="0.26"/><circle cx="905" cy="478" r="0.7" fill="#ffffff" opacity="0.3"/><circle class="tw" style="--tw:3.1s;--twd:-3.0s" cx="256" cy="312" r="0.6" fill="#00e5c4" opacity="0.6"/><circle cx="1408" cy="463" r="0.7" fill="#00e5c4" opacity="0.57"/><circle cx="1179" cy="389" r="0.9" fill="#ffffff" opacity="0.41"/><circle cx="1397" cy="277" r="0.7" fill="#ffffff" opacity="0.59"/><circle cx="1198" cy="636" r="1.4" fill="#ffffff" opacity="0.24"/><circle cx="1414" cy="753" r="0.6" fill="#ffffff" opacity="0.21"/><circle cx="368" cy="147" r="0.6" fill="#ffffff" opacity="0.46"/><circle cx="729" cy="874" r="1.1" fill="#ffffff" opacity="0.28"/><circle cx="662" cy="142" r="0.9" fill="#ffffff" opacity="0.18"/><circle cx="474" cy="886" r="0.8" fill="#ffffff" opacity="0.28"/><circle cx="446" cy="321" r="0.6" fill="#00e5c4" opacity="0.32"/><circle class="tw" style="--tw:4.1s;--twd:-0.5s" cx="402" cy="590" r="0.7" fill="#00e5c4" opacity="0.39"/><circle cx="575" cy="38" r="0.6" fill="#ffffff" opacity="0.31"/></svg>
+    <div class="space-carousel"><div class="carousel-ring"><span class="pf" data-pf="binance" style="--i:0"><span class="pf-logo" data-l="B"></span></span><span class="pf" data-pf="coinbase" style="--i:1"><span class="pf-logo" data-l="C"></span></span><span class="pf" data-pf="kraken" style="--i:2"><span class="pf-logo" data-l="K"></span></span><span class="pf" data-pf="bitpanda" style="--i:3"><span class="pf-logo" data-l="P"></span></span><span class="pf" data-pf="okx" style="--i:4"><span class="pf-logo" data-l="O"></span></span><span class="pf" data-pf="crypto" style="--i:5"><span class="pf-logo" data-l="C"></span></span><span class="pf" data-pf="bitvavo" style="--i:6"><span class="pf-logo" data-l="BV"></span></span><span class="pf" data-pf="coinhouse" style="--i:7"><span class="pf-logo" data-l="CH"></span></span><span class="pf" data-pf="traderepublic" style="--i:8"><span class="pf-logo" data-l="TR"></span></span><span class="pf" data-pf="swissborg" style="--i:9"><span class="pf-logo" data-l="SB"></span></span></div></div>
+  </div>
   <div class="hero-inner">
     <div class="hero-left">
       <div class="hero-eyebrow fu"><div class="eyebrow-dot"></div>Comparateur plateformes crypto — 2026 🇫🇷</div>
@@ -2895,6 +2951,16 @@ async function submitBrevo(e) {
 }
 
 
+</script>
+<script>
+/* Univers du hero : pause quand le hero sort de l'écran ou que l'onglet est caché */
+(function(){
+  var hero=document.getElementById('hero'); if(!hero||!('IntersectionObserver' in window)) return;
+  var vis=true;
+  function upd(){ hero.classList.toggle('space-paused', !vis || document.hidden); }
+  new IntersectionObserver(function(e){ vis=e[0].isIntersecting; upd(); }).observe(hero);
+  document.addEventListener('visibilitychange', upd);
+})();
 </script>
 </body>
 </html>
