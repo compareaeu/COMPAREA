@@ -1669,14 +1669,12 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 }
 
 /* ═══ REFONTE MOTION · HERO « UNIVERS » ═══
-   Un univers numérique : un réseau crypto de petits blocs en 3D reliés par des lignes fines, qui tourne
-   lentement et que traversent des transactions lumineuses (une sur trois est validée d'un éclat or) ;
-   autour de lui, les logos réels des plateformes comparées tournent en 3D, à vitesse constante.
-   Contours turquoise nets, sans fond ni halo : le navy reste dominant.
+   Seules les plateformes : les logos réels des plateformes comparées tournent en rond en 3D, à vitesse
+   constante, sur le fond navy uni. Contours turquoise nets, sans fond ni halo : le navy reste dominant.
    Logos : tracés SVG en ligne (aucune image externe). Sources : Simple Icons (CC0), Web3 Icons (MIT),
    theSVG (MIT), 2FA Directory (MIT), Ledger Live (MIT), dépôt officiel Bitvavo (ISC). Ils restent des
-   marques de leurs propriétaires. Réseau : SVG dessiné par un petit script de la page, sans bibliothèque.
-   Anneau en transform/opacity ; tout s'arrête hors écran ; image fixe si « réduire les animations ».
+   marques de leurs propriétaires. Uniquement CSS et SVG ; le petit script de la page ne fait que la pause.
+   Transform/opacity uniquement ; tout s'arrête hors écran ; image fixe si « réduire les animations ».
    Skills : emil-design-eng, choreograph, apple-design, fix-layout-shift, break-ui, mobile-native, ui-ux-pro-max. */
 .hero-space { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .pf-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -1687,7 +1685,6 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   --Rs: clamp(230px, 21vw, 320px);
   --R: calc(var(--Rs) * 1.25);
   --S: clamp(58px, 5vw, 76px);
-  --G: calc(var(--Rs) * 0.86);
   --cx: min(calc(100cqw - var(--Rs) - 6vw), calc(50cqw + 640px - var(--Rs) + 20px)); --cy: 47cqh;
   position: absolute; top: 47%; width: 0; height: 0; opacity: 0.92;
   left: min(calc(100% - var(--Rs) - 6vw), calc(50% + 640px - var(--Rs) + 20px));
@@ -1697,20 +1694,6 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   position: absolute; left: 0; top: 0; transform-style: preserve-3d;
   transform: translateZ(calc(var(--R) * -1)) rotateX(-24deg);
 }
-
-/* Le réseau : le fond de la scène, centré sur l'anneau et dessiné derrière tous les logos (le script le
-   dessine en 3D). Les logos flottent devant lui sans jamais s'y mêler. */
-.space-net {
-  position: absolute; left: 0; top: 0; overflow: visible;
-  width: calc(var(--G) * 2.8); height: calc(var(--G) * 2.8);
-  margin: calc(var(--G) * -1.4) 0 0 calc(var(--G) * -1.4);
-}
-.space-net .n-link { fill: none; stroke: #00e5c4; stroke-width: 1.1px; stroke-linecap: round; }
-.space-net .n-block { fill: none; stroke: #00e5c4; stroke-width: 1.4px; stroke-linejoin: round; }
-.space-net .n-trail { fill: none; stroke-width: 1.6px; stroke-linecap: round; stroke-linejoin: round; }
-.space-net .n-head { fill: #ffffff; }
-.space-net .n-gold { fill: none; stroke: #ffc947; stroke-width: 1.6px; stroke-linejoin: round; }
-.space-net .n-ring { fill: none; stroke: #ffc947; stroke-width: 1.1px; }
 
 /* Chaque logo fait le tour à vitesse constante à l'écran (images clés calculées), toujours face à l'écran */
 .pf {
@@ -1801,7 +1784,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   93.936% { transform: rotateY(346.44deg) translateZ(var(--R)) rotateY(-346.44deg) rotateX(24deg); }
   100% { transform: rotateY(360.00deg) translateZ(var(--R)) rotateY(-360.00deg) rotateX(24deg); }
 }
-/* Le contour : plein éclat devant, atténué derrière (la silhouette, elle, reste opaque : le réseau ne transparaît jamais) */
+/* Le contour : plein éclat devant, atténué derrière (la silhouette, elle, reste opaque) */
 @keyframes pfDepth {
   0% { opacity: 1.000; }
   6.361% { opacity: 0.988; }
@@ -1888,7 +1871,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 @keyframes pfIn { from { opacity: 0; transform: scale(0.94); } }
 
 /* Le logo : un seul contour turquoise, net, sans halo. Dessous, sa silhouette en navy du fond, élargie de
-   quelques pixels : invisible sur le fond, elle découpe proprement le réseau quand le logo passe devant. */
+   quelques pixels : invisible sur le fond, elle masque proprement le logo de derrière quand deux se croisent. */
 .pf-k, .pf-l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pf-k use { fill: #0b1426; stroke: #0b1426; stroke-width: 7px; stroke-linejoin: round; }
 .pf-l use { fill: none; stroke: #00e5c4; stroke-width: 1.5px; stroke-linejoin: round; stroke-linecap: round; }
@@ -1993,7 +1976,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   </div>
   <div class="hero-space" aria-hidden="true">
     <svg class="pf-defs" width="0" height="0" focusable="false"><defs><symbol id="pf-binance" viewBox="-0.720 -0.709 25.440 25.417"><path vector-effect="non-scaling-stroke" d="M16.624 13.9202l2.7175 2.7154-7.353 7.353-7.353-7.352 2.7175-2.7164 4.6355 4.6595 4.6356-4.6595zm4.6366-4.6366L24 12l-2.7154 2.7164L18.5682 12l2.6924-2.7164zm-9.272.001l2.7163 2.6914-2.7164 2.7174v-.001L9.2721 12l2.7164-2.7154zm-9.2722-.001L5.4088 12l-2.6914 2.6924L0 12l2.7164-2.7164zM11.9885.0115l7.353 7.329-2.7174 2.7154-4.6356-4.6356-4.6355 4.6595-2.7174-2.7154 7.353-7.353z"/></symbol><symbol id="pf-coinbase" viewBox="-1.440 -1.440 50.880 50.880"><circle vector-effect="non-scaling-stroke" cx="24" cy="24" r="24"/><path vector-effect="non-scaling-stroke" d="M23.957 32.5a8.54 8.54 0 0 1-4.508-1.396a8.5 8.5 0 0 1-3.072-3.575a8.48 8.48 0 0 1 1.207-8.969a8.54 8.54 0 0 1 12.706-.432a8.5 8.5 0 0 1 2.189 4.172H41a17 17 0 0 0-5.845-11.19A17.07 17.07 0 0 0 23.19 7.022a17.06 17.06 0 0 0-11.495 5.263A16.98 16.98 0 0 0 7 24c0 4.361 1.68 8.556 4.694 11.716a17.07 17.07 0 0 0 23.462 1.173A17 17 0 0 0 41 25.7h-8.521c0 3.4-5.113 6.8-8.522 6.8"/></symbol><symbol id="pf-kraken" viewBox="2.460 4.387 19.080 15.227"><path vector-effect="non-scaling-stroke" d="M11.999 4.927C7.029 4.927 3 8.958 3 13.93v3.858a1.288 1.288 0 0 0 2.573 0V13.93a1.283 1.283 0 1 1 2.57 0v3.858a1.285 1.285 0 1 0 2.571 0V13.93a1.287 1.287 0 1 1 2.573 0v3.858a1.284 1.284 0 1 0 2.569 0V13.93a1.285 1.285 0 1 1 2.573 0v3.858a1.285 1.285 0 0 0 2.571 0V13.93a9 9 0 0 0-9.001-9.003"/></symbol><symbol id="pf-bitpanda" viewBox="12.300 -2.700 65.400 95.400"><path vector-effect="non-scaling-stroke" d="M53.17 7.92c11.91-3.75 19.35 6.71 19.35 13.15v4.14c0 9.78-5.03 14.33-5.03 14.33S75 43.35 75 51.52v5.2c0 13.5-8.23 19.85-15.67 22.21L24.11 90l-7.94-5.8 39.1-12.28c7.2-2.26 11.8-9.6 11.8-14.79v-5.08a6.67 6.67 0 0 0-8.72-6.37l-25.5 8v12.84l-7.93 2.5V16.8ZM15 10.78l7.93 5.8V71.7l28.67-9a7.88 7.88 0 0 0 5.55-7.54v-7.04l1.8-.57a4.7 4.7 0 0 1 6.13 4.5v5.07c0 4.65-4.18 10.94-10.4 12.9L15 82.5V10.78Zm49.59 10.88c0-3.9-4.3-7.68-9.03-6.2l-22.7 7.14v22.8l22.71-7.14c5.45-1.7 9.02-6.39 9.02-12.88Zm-8.43-4.31c3.54-1.12 6.45 1.78 6.45 4.32v3.7c0 5.4-2.85 9.52-7.63 11L34.84 42.7v-8.29l15.32-4.81a6.52 6.52 0 0 0 4.51-6.19v-5.6l1.49-.46ZM43.23.68c6.18-1.96 11.2.82 12.85 2l3.57 2.6a16.95 16.95 0 0 0-7.07.76l-28.47 8.94-7.94-5.8Z"/></symbol><symbol id="pf-okx" viewBox="-0.720 7.905 25.440 8.190"><path vector-effect="non-scaling-stroke" d="M 7.15 8.685 C 7.18 8.705 7.2 8.745 7.2 8.785 L 7.2 15.225 C 7.2 15.265 7.18 15.305 7.15 15.325 C 7.121 15.355 7.082 15.372 7.04 15.375 L 0.16 15.375 C 0.118 15.372 0.079 15.355 0.05 15.325 C 0.02 15.3 0.002 15.264 0 15.225 L 0 8.785 C 0 8.745 0.02 8.705 0.05 8.685 C 0.079 8.655 0.118 8.638 0.16 8.635 L 7.04 8.635 C 7.08 8.635 7.12 8.655 7.15 8.685 Z M 4.8 11.035 C 4.798 10.996 4.78 10.96 4.75 10.935 C 4.721 10.905 4.682 10.887 4.64 10.885 L 2.56 10.885 C 2.52 10.885 2.481 10.899 2.45 10.925 C 2.42 10.95 2.402 10.986 2.4 11.025 L 2.4 12.975 C 2.4 13.015 2.42 13.055 2.45 13.075 C 2.48 13.115 2.52 13.125 2.56 13.125 L 4.64 13.125 C 4.68 13.125 4.72 13.115 4.75 13.085 C 4.78 13.06 4.798 13.024 4.8 12.985 L 4.8 11.035 Z M 21.6 11.035 L 21.6 12.975 C 21.6 13.065 21.53 13.125 21.44 13.125 L 19.36 13.125 C 19.27 13.125 19.2 13.065 19.2 12.975 L 19.2 11.035 C 19.2 10.955 19.27 10.885 19.36 10.885 L 21.44 10.885 C 21.53 10.885 21.6 10.945 21.6 11.035 Z M 19.2 8.785 L 19.2 10.735 C 19.2 10.815 19.13 10.885 19.04 10.885 L 16.96 10.885 C 16.87 10.885 16.8 10.815 16.8 10.735 L 16.8 8.785 C 16.8 8.705 16.87 8.635 16.96 8.635 L 19.04 8.635 C 19.13 8.635 19.2 8.705 19.2 8.785 Z M 24 8.785 L 24 10.735 C 24 10.815 23.93 10.885 23.84 10.885 L 21.76 10.885 C 21.67 10.885 21.6 10.815 21.6 10.735 L 21.6 8.785 C 21.6 8.705 21.67 8.635 21.76 8.635 L 23.84 8.635 C 23.93 8.635 24 8.705 24 8.785 Z M 19.2 13.285 L 19.2 15.225 C 19.2 15.305 19.13 15.375 19.04 15.375 L 16.96 15.375 C 16.87 15.375 16.8 15.305 16.8 15.225 L 16.8 13.275 C 16.8 13.195 16.87 13.125 16.96 13.125 L 19.04 13.125 C 19.13 13.125 19.2 13.195 19.2 13.275 L 19.2 13.285 Z M 24 13.285 L 24 15.225 C 24 15.305 23.93 15.375 23.84 15.375 L 21.76 15.375 C 21.67 15.375 21.6 15.305 21.6 15.225 L 21.6 13.275 C 21.6 13.195 21.67 13.125 21.76 13.125 L 23.84 13.125 C 23.93 13.125 24 13.195 24 13.275 L 24 13.285 Z M 15.6 8.785 L 15.6 10.735 C 15.6 10.815 15.53 10.885 15.44 10.885 L 13.36 10.885 C 13.27 10.885 13.2 10.815 13.2 10.735 L 13.2 8.785 C 13.2 8.705 13.27 8.635 13.36 8.635 L 15.44 8.635 C 15.53 8.635 15.6 8.705 15.6 8.785 Z M 15.6 13.285 L 15.6 15.225 C 15.6 15.305 15.53 15.375 15.44 15.375 L 13.36 15.375 C 13.27 15.375 13.2 15.305 13.2 15.225 L 13.2 13.275 C 13.2 13.195 13.27 13.125 13.36 13.125 L 15.44 13.125 C 15.53 13.125 15.6 13.195 15.6 13.275 L 15.6 13.285 Z M 13.2 12.985 C 13.195 13.069 13.125 13.135 13.04 13.135 L 10.8 13.135 L 10.8 15.215 C 10.8 15.255 10.78 15.295 10.75 15.325 C 10.719 15.351 10.68 15.365 10.64 15.365 L 8.56 15.365 C 8.516 15.368 8.473 15.353 8.44 15.325 C 8.414 15.298 8.399 15.262 8.4 15.225 L 8.4 8.775 C 8.4 8.735 8.41 8.695 8.44 8.675 C 8.472 8.643 8.515 8.625 8.56 8.625 L 10.64 8.625 C 10.68 8.625 10.72 8.645 10.75 8.675 C 10.78 8.695 10.8 8.735 10.8 8.775 L 10.8 10.875 L 13.04 10.875 C 13.08 10.875 13.12 10.885 13.15 10.915 C 13.18 10.945 13.2 10.985 13.2 11.015 L 13.2 12.965 L 13.2 12.985 Z"/></symbol><symbol id="pf-crypto" viewBox="3.663 2.460 16.673 19.080"><path vector-effect="non-scaling-stroke" d="M15.078 17.488h-1.114l-1.321-1.221v-.625l1.372-1.308v-2.083l1.795-1.17 2.048 1.544zm-4.597-3.283.208-1.954-.675-1.752h3.972l-.66 1.752.186 1.954zm.905 2.062-1.322 1.235H8.937l-2.795-4.877 2.062-1.53 1.81 1.156v2.083l1.372 1.308zM8.922 6.893h6.141l.733 3.125H8.204zM11.996 3 4.203 7.504v9L11.996 21l7.8-4.496v-9z"/></symbol><symbol id="pf-bitvavo" viewBox="12.090 18.210 55.820 41.580"><path vector-effect="non-scaling-stroke" d="M36.57,19.79H52.08L29.19,58.21H13.67Z"/><path vector-effect="non-scaling-stroke" d="M50.81,38.87H66.33L54.88,58.21H39.36Z"/></symbol><symbol id="pf-coinhouse" viewBox="-0.777 -0.777 23.781 27.455"><path vector-effect="non-scaling-stroke" d="m0 6.498c1.691-0.99 3.379-1.987 5.074-2.97 1.916-1.11 3.841-2.205 5.76-3.31 1.051-0.604 2.388 0.116 2.396 1.315 0.013 2.517 0 5.033 7e-3 7.55 2e-3 0.585-0.21 1-0.768 1.24-0.648 0.278-1.27 0.619-1.923 0.88-0.74 0.297-1.369-0.115-1.405-0.912-0.031-0.682-8e-3 -1.366-8e-3 -2.05 0-0.186 0.01-0.373 0-0.559-0.048-0.883-0.66-1.287-1.466-0.944-0.365 0.156-0.708 0.367-1.056 0.562-0.51 0.285-1.006 0.598-1.527 0.862-0.436 0.22-0.638 0.528-0.636 1.026 0.013 2.516 0.012 5.033 0 7.55-1e-3 0.46 0.193 0.75 0.584 0.966 1.852 1.018 1.45 0.786 1.494 2.663 0.012 0.497 0.02 0.995-3e-3 1.491-0.041 0.879-0.785 1.317-1.564 0.882-1.477-0.824-2.932-1.689-4.39-2.546-0.206-0.122-0.38-0.298-0.568-0.449v-13.247z"/><path vector-effect="non-scaling-stroke" d="m10.261 25.901c-0.197-0.127-0.39-0.258-0.59-0.379-0.46-0.276-0.7-0.674-0.7-1.214 0-2.485 4e-3 -4.97-3e-3 -7.456-1e-3 -0.63 0.327-1.066 0.835-1.34 0.613-0.33 1.265-0.594 1.908-0.867 0.653-0.277 1.322 0.148 1.347 0.876 0.027 0.807 0.022 1.615 1e-3 2.422-0.012 0.456 0.033 0.931 0.435 1.144 0.436 0.23 0.924 0.187 1.394-0.116 0.665-0.429 1.365-0.81 2.076-1.157 0.662-0.324 0.939-0.81 0.933-1.538-0.017-2.237-0.02-4.474 2e-3 -6.71 7e-3 -0.736-0.28-1.315-0.931-1.551-1.097-0.397-1.427-1.13-1.298-2.218 0.062-0.52-1e-3 -1.055 0.013-1.583 0.03-1.141 0.835-1.576 1.808-0.993 1.282 0.77 2.554 1.56 3.86 2.287 0.608 0.339 0.88 0.74 0.873 1.463-0.032 3.79-0.036 7.58 3e-3 11.37 7e-3 0.751-0.267 1.214-0.879 1.563-2.171 1.24-4.343 2.48-6.507 3.732-1.285 0.743-2.556 1.51-3.834 2.265z"/></symbol><symbol id="pf-traderepublic" viewBox="-0.720 1.079 25.440 21.841"><path vector-effect="non-scaling-stroke" d="M24 12.064v6.45h-.002l-.007.011a.635.635 0 0 1-.466.624l-8.841 2.272c-.264.07-.542.059-.798-.034L10.03 20.02a1.33 1.33 0 0 0-.798-.034L.738 22.183c-.32.081-.643-.132-.722-.476a1 1 0 0 1-.016-.15v-6.45c0-.299.193-.557.466-.624L9.24 12.21c.262-.068.538-.059.798.034l3.863 1.36c.26.09.535.102.798.035l8.563-2.2c.32-.082.646.128.721.474q.016.075.016.15zm-.006-9.623v6.462a.635.635 0 0 1-.465.624l-8.835 2.27c-.263.07-.542.058-.798-.035l-3.864-1.358a1.33 1.33 0 0 0-.798-.034L.74 12.567c-.32.081-.643-.132-.722-.475a1 1 0 0 1-.016-.15v-6.46c0-.299.194-.558.466-.622l8.775-2.272c.262-.067.538-.057.798.034l3.863 1.362c.26.088.536.102.798.034l8.553-2.202c.32-.08.647.13.723.476q.015.075.015.15z"/></symbol><symbol id="pf-swissborg" viewBox="2.460 2.460 19.080 19.080"><path vector-effect="non-scaling-stroke" d="m14.146 3-1.477.838v7.118l.807.458v-5.42l2.768 1.57h.002l.538.304.449-.253v-.428l-3.757-2.13v-.74l.67-.381 3.89 2.209V8.11L16.17 9.165l-.063-.031a.8.8 0 0 0-.35-.085.81.81 0 0 0-.806.817c0 .45.361.816.806.816a.805.805 0 0 0 .797-.733l.008-.07 1.884-1.064 1.749.992v4.391l-1.75.993-7.113-4.04V3.839L9.854 3 5.157 5.666V8.1L3 9.323v5.348l2.157 1.225v2.438L9.854 21l1.477-.838v-7.134l-.807-.457v5.436l-3.308-1.875-.449.253v.428l3.757 2.13v.74l-.67.381-3.89-2.209V15.89l1.867-1.054.063.031a.8.8 0 0 0 .35.085.81.81 0 0 0 .806-.817.81.81 0 0 0-.806-.816.806.806 0 0 0-.798.733l-.006.07-1.886 1.064-1.748-.992V9.802l1.75-.993 7.113 4.039v7.314l1.477.838 4.697-2.666V15.9L21 14.677V9.33l-2.157-1.225V5.666zM5.963 6.145l3.891-2.209.67.38v.741l-4.56 2.585zm.419 2.197 4.142-2.35v4.702zm7.094 4.964 4.142 2.353-4.142 2.348zm0 6.377v-.74l4.56-2.586v1.498l-3.89 2.209z"/></symbol></defs></svg>
-    <div class="space-carousel"><svg class="space-net" focusable="false"></svg><div class="carousel-ring"><span class="pf" data-pf="binance" style="--i:0;--fw:1.000;--fh:1.000;--in:900ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-binance"/></svg><svg class="pf-l" focusable="false"><use href="#pf-binance"/></svg></span></span><span class="pf" data-pf="coinbase" style="--i:1;--fw:0.900;--fh:0.900;--in:1080ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-coinbase"/></svg><svg class="pf-l" focusable="false"><use href="#pf-coinbase"/></svg></span></span><span class="pf" data-pf="kraken" style="--i:2;--fw:1.173;--fh:0.922;--in:1221ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-kraken"/></svg><svg class="pf-l" focusable="false"><use href="#pf-kraken"/></svg></span></span><span class="pf" data-pf="bitpanda" style="--i:3;--fw:0.816;--fh:1.225;--in:1330ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-bitpanda"/></svg><svg class="pf-l" focusable="false"><use href="#pf-bitpanda"/></svg></span></span><span class="pf" data-pf="okx" style="--i:4;--fw:1.546;--fh:0.435;--in:1415ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-okx"/></svg><svg class="pf-l" focusable="false"><use href="#pf-okx"/></svg></span></span><span class="pf" data-pf="crypto" style="--i:5;--fw:0.931;--fh:1.074;--in:1451ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-crypto"/></svg><svg class="pf-l" focusable="false"><use href="#pf-crypto"/></svg></span></span><span class="pf" data-pf="bitvavo" style="--i:6;--fw:1.288;--fh:0.940;--in:1375ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-bitvavo"/></svg><svg class="pf-l" focusable="false"><use href="#pf-bitvavo"/></svg></span></span><span class="pf" data-pf="coinhouse" style="--i:7;--fw:0.926;--fh:1.079;--in:1279ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-coinhouse"/></svg><svg class="pf-l" focusable="false"><use href="#pf-coinhouse"/></svg></span></span><span class="pf" data-pf="traderepublic" style="--i:8;--fw:1.020;--fh:0.867;--in:1155ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-traderepublic"/></svg><svg class="pf-l" focusable="false"><use href="#pf-traderepublic"/></svg></span></span><span class="pf" data-pf="swissborg" style="--i:9;--fw:0.940;--fh:0.940;--in:995ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-swissborg"/></svg><svg class="pf-l" focusable="false"><use href="#pf-swissborg"/></svg></span></span></div></div>
+    <div class="space-carousel"><div class="carousel-ring"><span class="pf" data-pf="binance" style="--i:0;--fw:1.000;--fh:1.000;--in:760ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-binance"/></svg><svg class="pf-l" focusable="false"><use href="#pf-binance"/></svg></span></span><span class="pf" data-pf="coinbase" style="--i:1;--fw:0.900;--fh:0.900;--in:940ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-coinbase"/></svg><svg class="pf-l" focusable="false"><use href="#pf-coinbase"/></svg></span></span><span class="pf" data-pf="kraken" style="--i:2;--fw:1.173;--fh:0.922;--in:1081ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-kraken"/></svg><svg class="pf-l" focusable="false"><use href="#pf-kraken"/></svg></span></span><span class="pf" data-pf="bitpanda" style="--i:3;--fw:0.816;--fh:1.225;--in:1190ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-bitpanda"/></svg><svg class="pf-l" focusable="false"><use href="#pf-bitpanda"/></svg></span></span><span class="pf" data-pf="okx" style="--i:4;--fw:1.546;--fh:0.435;--in:1275ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-okx"/></svg><svg class="pf-l" focusable="false"><use href="#pf-okx"/></svg></span></span><span class="pf" data-pf="crypto" style="--i:5;--fw:0.931;--fh:1.074;--in:1311ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-crypto"/></svg><svg class="pf-l" focusable="false"><use href="#pf-crypto"/></svg></span></span><span class="pf" data-pf="bitvavo" style="--i:6;--fw:1.288;--fh:0.940;--in:1235ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-bitvavo"/></svg><svg class="pf-l" focusable="false"><use href="#pf-bitvavo"/></svg></span></span><span class="pf" data-pf="coinhouse" style="--i:7;--fw:0.926;--fh:1.079;--in:1139ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-coinhouse"/></svg><svg class="pf-l" focusable="false"><use href="#pf-coinhouse"/></svg></span></span><span class="pf" data-pf="traderepublic" style="--i:8;--fw:1.020;--fh:0.867;--in:1015ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-traderepublic"/></svg><svg class="pf-l" focusable="false"><use href="#pf-traderepublic"/></svg></span></span><span class="pf" data-pf="swissborg" style="--i:9;--fw:0.940;--fh:0.940;--in:855ms"><span class="pf-body"><svg class="pf-k" focusable="false"><use href="#pf-swissborg"/></svg><svg class="pf-l" focusable="false"><use href="#pf-swissborg"/></svg></span></span></div></div>
   </div>
 </section>
 
@@ -3152,271 +3135,13 @@ async function submitBrevo(e) {
 
 </script>
 <script>
-/* Univers du hero : réseau crypto, et pause quand le hero sort de l'écran ou que l'onglet est caché.
-   Le réseau est dessiné en SVG par ce petit script, sans bibliothèque : des blocs (petits cubes en 3D) reliés
-   par des lignes fines. Il naît d'un premier bloc, lien après lien, puis tourne lentement, à vitesse constante.
-   De temps en temps, une transaction lumineuse le traverse de bloc en bloc ; une fois sur trois, le bloc
-   d'arrivée est validé (bref éclat or). Tout est vectoriel et redessiné à chaque image : toujours net.
-   « Réduire les animations » : une image fixe du réseau complet, sans transactions. */
+/* Univers du hero : les animations du décor s'arrêtent quand le hero sort de l'écran ou que l'onglet est caché (batterie) */
 (function(){
-  var hero = document.getElementById('hero'); if (!hero) return;
-  var svg = hero.querySelector('.space-net');
-  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var NS = 'http://www.w3.org/2000/svg';
-  var TILT = 24 * Math.PI / 180, CT = Math.cos(TILT), ST = Math.sin(TILT);
-  var SPIN = 110000;                     // un tour du réseau, en ms : vitesse constante
-  var GROW_AT = 200, GROW_V = 2.1;  // naissance : départ (ms) et vitesse de propagation (rayons / s)
-  var TX_AT = 2700;                   // premières transactions, une fois le réseau formé
-  var F = 6, RY = 0.74;                  // distance de la caméra (en rayons) ; réseau un peu aplati
-  var LMAX = 0.3, BMAX = 0.72;          // opacité maxi d'un lien, d'un bloc
-  var TXV = 0.95, TRAIL = 0.3, GOLD = 1500, RING = 1150, RELAY = 450;
-  var vis = true, raf = 0, last = 0, clock = 0, built = false, cost = 0, half = false, odd = false;
-  var W = 0, R = 0, N = 0, P, H, O, NRM, HUB, ARR, FL, edges = [], adj = [], tree = [];
-  var blockEls = [], innerEls = [], linkEls = [], slots = [], nextTx = TX_AT, seed = 1, endGrow = 0, nTx = 0;
-  var V = new Float32Array(3), S = new Float32Array(3), PS = new Float32Array(3), VX = new Float32Array(8), VY = new Float32Array(8);
-  var X, Y, D, RS, A;
-  // Cube : sommets (±1,±1,±1), faces (normale, 4 sommets)
-  var CV = [], FACES = [[0,1,1,3,7,5],[0,-1,0,4,6,2],[1,1,2,6,7,3],[1,-1,0,1,5,4],[2,1,4,5,7,6],[2,-1,0,2,3,1]];
-  for (var c = 0; c < 8; c++) CV.push([(c & 1) ? 1 : -1, (c & 2) ? 1 : -1, (c & 4) ? 1 : -1]);
-
-  function rnd(){ seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
-  function el(name, attrs, parent){ var e = document.createElementNS(NS, name); for (var a in attrs) e.setAttribute(a, attrs[a]); (parent || svg).appendChild(e); return e; }
-  function clamp01(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function eout(x){ x = clamp01(x); return 1 - (1 - x) * (1 - x) * (1 - x); }
-  function einout(x){ x = clamp01(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-  function d3(i, j){ var x = P[i*3] - P[j*3], y = P[i*3+1] - P[j*3+1], z = P[i*3+2] - P[j*3+2]; return Math.sqrt(x * x + y * y + z * z); }
-
-  // Rotation lente autour de l'axe vertical, puis inclinaison vers le lecteur (le même angle que l'anneau des logos)
-  var cp = 1, sp = 0;
-  function rot(x, y, z, out){ var x1 = x * cp + z * sp, z1 = z * cp - x * sp; out[0] = x1; out[1] = y * CT + z1 * ST; out[2] = z1 * CT - y * ST; }
-  function scr(v, out){ var s = F / (F - v[2]); out[0] = R * v[0] * s; out[1] = R * v[1] * s; out[2] = s; }
-
-  function build(){
-    W = svg.clientWidth || parseFloat(getComputedStyle(svg).width) || 0;
-    if (W < 40) return false;
-    R = W / 2.8; seed = 20261217;
-    svg.setAttribute('viewBox', (-W / 2).toFixed(1) + ' ' + (-W / 2).toFixed(1) + ' ' + W.toFixed(1) + ' ' + W.toFixed(1));
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var defs = el('defs', {});
-    // Blocs : répartis régulièrement dans le volume (meilleur candidat), le premier au centre
-    N = W > 560 ? 24 : W > 400 ? 20 : 16;
-    P = new Float32Array(N * 3); H = new Float32Array(N); HUB = new Uint8Array(N); ARR = new Float32Array(N); FL = new Float32Array(N);
-    O = new Float32Array(N * 24); NRM = new Float32Array(N * 18);
-    X = new Float32Array(N); Y = new Float32Array(N); D = new Float32Array(N); RS = new Float32Array(N); A = new Float32Array(N);
-    P[0] = 0.02; P[1] = 0.04; P[2] = -0.03;
-    for (var k = 1; k < N; k++) {
-      var best = -1, bx = 0, by = 0, bz = 0;
-      for (var q = 0; q < 16; q++) {
-        var x, y, z; do { x = rnd() * 2 - 1; y = rnd() * 2 - 1; z = rnd() * 2 - 1; } while (x * x + y * y + z * z > 1);
-        y *= RY; var m = 9;
-        for (var j = 0; j < k; j++) { var dx = x - P[j*3], dy = (y - P[j*3+1]) / RY, dz = z - P[j*3+2]; m = Math.min(m, dx * dx + dy * dy + dz * dz); }
-        if (m > best) { best = m; bx = x; by = y; bz = z; }
-      }
-      P[k*3] = bx; P[k*3+1] = by; P[k*3+2] = bz;
-    }
-    // Liens : graphe de voisinage relatif (aucun lien ne passe près d'un autre bloc), toujours d'un seul tenant
-    edges = []; adj = []; for (k = 0; k < N; k++) adj.push([]);
-    for (var a = 0; a < N; a++) for (var b = a + 1; b < N; b++) {
-      var dab = d3(a, b), ok = true;
-      for (var r = 0; r < N && ok; r++) if (r !== a && r !== b && Math.max(d3(a, r), d3(b, r)) < dab) ok = false;
-      if (ok) { edges.push([a, b, 0]); adj[a].push(b); adj[b].push(a); }
-    }
-    // Quelques blocs « nœuds » plus gros (dont le premier), répartis loin les uns des autres
-    HUB[0] = 1; var hubs = [0];
-    for (var hh = 0; hh < 2; hh++) {
-      var far = -1, fi = 0;
-      for (k = 1; k < N; k++) { if (HUB[k]) continue; var md = 9; for (var u = 0; u < hubs.length; u++) md = Math.min(md, d3(k, hubs[u]));
-        var rr = Math.sqrt(P[k*3] * P[k*3] + P[k*3+2] * P[k*3+2]); if (rr > 0.82) continue; if (md > far) { far = md; fi = k; } }
-      HUB[fi] = 1; hubs.push(fi);
-    }
-    // Chaque bloc : sa taille ; tous orientés de la même façon, comme une structure (sommets et normales précalculés)
-    for (k = 0; k < N; k++) {
-      H[k] = (HUB[k] ? 0.052 : 0.034) * (0.9 + 0.2 * rnd());
-      var ya = 0.62, pa = 0.18, ra = 0; rnd(); rnd(); rnd();
-      var cy = Math.cos(ya), sy = Math.sin(ya), cx = Math.cos(pa), sx = Math.sin(pa), cz = Math.cos(ra), sz = Math.sin(ra);
-      var M = [cy * cz + sy * sx * sz, -cy * sz + sy * sx * cz, sy * cx,  cx * sz, cx * cz, -sx,  -sy * cz + cy * sx * sz, sy * sz + cy * sx * cz, cy * cx];
-      for (c = 0; c < 8; c++) { var v = CV[c]; for (var e = 0; e < 3; e++) O[k*24 + c*3 + e] = H[k] * (M[e*3] * v[0] + M[e*3+1] * v[1] + M[e*3+2] * v[2]); }
-      for (var f = 0; f < 6; f++) { var ax = FACES[f][0], sg = FACES[f][1]; for (e = 0; e < 3; e++) NRM[k*18 + f*3 + e] = sg * M[e*3 + ax]; }
-    }
-    // Naissance : propagation depuis le premier bloc, le long des liens (arbre en largeur)
-    for (k = 0; k < N; k++) ARR[k] = -1;
-    ARR[0] = GROW_AT; tree = []; var queue = [0]; endGrow = GROW_AT;
-    while (queue.length) {
-      var p = queue.shift();
-      adj[p].sort(function(i, j){ return d3(p, i) - d3(p, j); });
-      for (u = 0; u < adj[p].length; u++) { var ch = adj[p][u]; if (ARR[ch] >= 0) continue;
-        ARR[ch] = ARR[p] + 60 + 1000 * d3(p, ch) / GROW_V; tree.push([p, ch]); queue.push(ch); endGrow = Math.max(endGrow, ARR[ch]); }
-    }
-    for (u = 0; u < edges.length; u++) for (var t2 = 0; t2 < tree.length; t2++)
-      if ((tree[t2][0] === edges[u][0] && tree[t2][1] === edges[u][1]) || (tree[t2][0] === edges[u][1] && tree[t2][1] === edges[u][0])) { edges[u][2] = 1; edges[u][3] = tree[t2][0]; }
-    // Calques : liens, puis blocs (chacun son opacité, continue : aucun palier), puis transactions et validations
-    linkEls = []; blockEls = []; innerEls = [];
-    for (k = 0; k < edges.length; k++) linkEls.push({ e: el('path', { 'class': 'n-link' }), o: -1, on: false });
-    for (k = 0; k < N; k++) blockEls.push({ e: el('path', { 'class': 'n-block' }), o: -1, on: false });
-    for (k = 0; k < N; k++) innerEls.push(HUB[k] ? { e: el('path', { 'class': 'n-block' }), o: -1, on: false } : null);
-    slots = [];
-    for (k = 0; k < 3; k++) {
-      var g = el('linearGradient', { id: 'nTx' + k, gradientUnits: 'userSpaceOnUse' }, defs);
-      el('stop', { offset: '0', 'stop-color': '#00e5c4', 'stop-opacity': '0' }, g);
-      el('stop', { offset: '0.75', 'stop-color': '#00e5c4', 'stop-opacity': '0.9' }, g);
-      el('stop', { offset: '1', 'stop-color': '#ffffff', 'stop-opacity': '1' }, g);
-      slots.push({ tx: null, g: g, trail: el('path', { 'class': 'n-trail', stroke: 'url(#nTx' + k + ')' }), head: el('circle', { 'class': 'n-head', r: '0' }),
-        gold: el('path', { 'class': 'n-gold', 'stroke-opacity': '0' }), ring: el('circle', { 'class': 'n-ring', r: '0' }), on: false });
-    }
-    nextTx = Math.max(TX_AT, clock + 600);
-    return true;
-  }
-
-  // Un bloc : ses faces tournées vers le lecteur (contours nets, sans les arêtes cachées)
-  function cube(k, sc){
-    var b = k * 3, s, x, y, z, str = '', vx = VX, vy = VY;
-    rot(P[b], P[b+1], P[b+2], V); var cx = V[0], cy = V[1], cz = V[2];
-    for (var c = 0; c < 8; c++) {
-      rot(O[k*24 + c*3], O[k*24 + c*3 + 1], O[k*24 + c*3 + 2], S);
-      x = cx + S[0] * sc; y = cy + S[1] * sc; z = cz + S[2] * sc; s = F / (F - z);
-      vx[c] = Math.round(R * x * s * 10) / 10; vy[c] = Math.round(R * y * s * 10) / 10;
-    }
-    for (var f = 0; f < 6; f++) {
-      rot(NRM[k*18 + f*3], NRM[k*18 + f*3 + 1], NRM[k*18 + f*3 + 2], S);
-      var fx = cx + S[0] * H[k] * sc, fy = cy + S[1] * H[k] * sc, fz = cz + S[2] * H[k] * sc;
-      if (S[0] * -fx + S[1] * -fy + S[2] * (F - fz) <= 0) continue;
-      var fc = FACES[f];
-      str += 'M' + vx[fc[2]] + ' ' + vy[fc[2]] + 'L' + vx[fc[3]] + ' ' + vy[fc[3]] + 'L' + vx[fc[4]] + ' ' + vy[fc[4]] + 'L' + vx[fc[5]] + ' ' + vy[fc[5]] + 'Z';
-    }
-    return str;
-  }
-
-  function put(o, d, op){
-    if (!d) { if (o.on) { o.e.setAttribute('d', ''); o.on = false; } return; }
-    o.e.setAttribute('d', d); o.on = true;
-    if (Math.abs(op - o.o) > 0.003) { o.o = op; o.e.setAttribute('stroke-opacity', op.toFixed(3)); }
-  }
-  function draw(t){
-    var ph = t / SPIN * 2 * Math.PI; cp = Math.cos(ph); sp = Math.sin(ph);
-    var k, i, j;
-    for (i = 0; i < N; i++) {
-      rot(P[i*3], P[i*3+1], P[i*3+2], V); scr(V, PS);
-      X[i] = PS[0]; Y[i] = PS[1]; D[i] = V[2]; RS[i] = R * H[i] * PS[2] * 1.55;
-      A[i] = reduce ? 1 : eout((t - ARR[i]) / 380);
-    }
-    // Liens : ils poussent d'un bloc à l'autre à la naissance, puis restent ; plus pâles au fond
-    for (k = 0; k < edges.length; k++) {
-      var E = edges[k], d = ''; i = E[0]; j = E[1];
-      var g = 1, from = i, to = j, show = true;
-      if (!reduce) {
-        if (E[2]) { from = E[3]; to = from === i ? j : i; g = clamp01((t - ARR[from] - 60) / Math.max(1, ARR[to] - ARR[from] - 60)); show = g > 0; }
-        else { g = eout((t - Math.max(ARR[i], ARR[j]) - 120) / 420); show = g > 0; }
-      }
-      var dx = X[to] - X[from], dy = Y[to] - Y[from], len = Math.sqrt(dx * dx + dy * dy);
-      var ux = dx / len, uy = dy / len, a0 = RS[from], a1 = E[2] ? Math.max(a0, Math.min(len - RS[to], len * g)) : len - RS[to];
-      if (show && len > RS[from] + RS[to] + 2 && a1 > a0)
-        d = 'M' + Math.round((X[from] + ux * a0) * 10) / 10 + ' ' + Math.round((Y[from] + uy * a0) * 10) / 10
-          + 'L' + Math.round((X[from] + ux * a1) * 10) / 10 + ' ' + Math.round((Y[from] + uy * a1) * 10) / 10;
-      var q = (D[i] + D[j]) / 2;
-      put(linkEls[k], d, LMAX * (0.18 + 0.82 * Math.pow(clamp01((q + 1.05) / 2.1), 1.4)) * (E[2] ? 1 : g));
-    }
-    // Blocs : plus lumineux devant ; un relais de transaction les éclaire un instant
-    for (i = 0; i < N; i++) {
-      if (A[i] <= 0) { put(blockEls[i], '', 0); if (innerEls[i]) put(innerEls[i], '', 0); continue; }
-      var dq = clamp01((D[i] + 1.05) / 2.1), o = BMAX * (0.22 + 0.78 * Math.pow(dq, 1.3)) * A[i];
-      if (FL[i] > 0) { var fr = 1 - (t - FL[i]) / RELAY; if (fr > 0) o = Math.min(1, o + 0.45 * fr); else FL[i] = 0; }
-      var sc = 0.55 + 0.45 * A[i];
-      put(blockEls[i], cube(i, sc), o);
-      if (innerEls[i]) put(innerEls[i], cube(i, sc * 0.42), o * 0.55);
-    }
-    if (!reduce) drawTx(t);
-  }
-
-  // Transactions : une lueur qui va de bloc en bloc (3 à 5 liens), puis le bloc d'arrivée est validé
-  function spawn(t){
-    for (var tries = 0; tries < 30; tries++) {
-      var path = [(rnd() * N) | 0], hops = 3 + ((rnd() * 3) | 0), seen = {};
-      seen[path[0]] = 1;
-      while (path.length <= hops) {
-        var cur = path[path.length - 1], nb = adj[cur].filter(function(n){ return !seen[n]; });
-        if (!nb.length) break;
-        var nx = nb[(rnd() * nb.length) | 0]; seen[nx] = 1; path.push(nx);
-      }
-      if (path.length < 4) continue;
-      var cum = [0]; for (var k = 1; k < path.length; k++) cum.push(cum[k - 1] + d3(path[k - 1], path[k]));
-      var L = cum[cum.length - 1];
-      nTx++;
-      return { path: path, cum: cum, L: L, t0: t, dur: Math.min(3400, Math.max(1600, 1000 * L / TXV)), hop: 1, gold: nTx % 3 === 1 };
-    }
-    return null;
-  }
-  function at(tx, s, out){
-    var k = 1; while (k < tx.cum.length - 1 && tx.cum[k] < s) k++;
-    var a = tx.path[k - 1], b = tx.path[k], f = (s - tx.cum[k - 1]) / Math.max(1e-6, tx.cum[k] - tx.cum[k - 1]);
-    rot(P[a*3] + (P[b*3] - P[a*3]) * f, P[a*3+1] + (P[b*3+1] - P[a*3+1]) * f, P[a*3+2] + (P[b*3+2] - P[a*3+2]) * f, V); scr(V, out);
-    return k;
-  }
-  function drawTx(t){
-    var s, k;
-    if (t >= nextTx) {
-      for (s = 0; s < 3; s++) if (!slots[s].tx && !slots[s].on) { slots[s].tx = spawn(t); break; }
-      nextTx = t + 1100 + rnd() * 1200;
-    }
-    for (s = 0; s < 3; s++) {
-      var sl = slots[s], tx = sl.tx;
-      if (!tx) continue;
-      var e = t - tx.t0, u = einout(e / tx.dur), sh = u * tx.L, drain = clamp01((e - tx.dur) / 320);
-      var st = Math.max(0, sh - TRAIL * (1 - drain)), dst = tx.path[tx.path.length - 1];
-      // Trajet visible : de la queue à la tête, en passant par les blocs intermédiaires
-      var kh = at(tx, sh, PS), hx = PS[0], hy = PS[1], kt = at(tx, st, PS), d = 'M' + PS[0].toFixed(1) + ' ' + PS[1].toFixed(1), tx0 = PS[0], ty0 = PS[1];
-      for (k = kt; k < kh; k++) d += 'L' + X[tx.path[k]].toFixed(1) + ' ' + Y[tx.path[k]].toFixed(1);
-      d += 'L' + hx.toFixed(1) + ' ' + hy.toFixed(1);
-      while (tx.hop < tx.path.length - 1 && tx.cum[tx.hop] <= sh) { FL[tx.path[tx.hop]] = t; tx.hop++; }
-      sl.trail.setAttribute('d', drain >= 1 ? '' : d);
-      sl.g.setAttribute('x1', tx0.toFixed(1)); sl.g.setAttribute('y1', ty0.toFixed(1)); sl.g.setAttribute('x2', hx.toFixed(1)); sl.g.setAttribute('y2', hy.toFixed(1));
-      sl.head.setAttribute('cx', hx.toFixed(1)); sl.head.setAttribute('cy', hy.toFixed(1)); sl.head.setAttribute('r', (1.7 * (1 - drain)).toFixed(2));
-      // Arrivée : le bloc reçoit la transaction (il s'éclaire) ; une fois sur trois, il est validé :
-      // éclat or et fin cercle or qui s'en éloigne (rare, donc précieux)
-      var ge = e - tx.dur;
-      if (ge >= 0 && !tx.gold) { if (!tx.hit) { tx.hit = true; FL[dst] = t; } if (drain >= 1) { sl.tx = null; sl.on = false; continue; } }
-      else if (ge >= 0) {
-        var gv = 1 - ge / GOLD, rv = ge / RING;
-        sl.gold.setAttribute('d', gv > 0 ? cube(dst, 1) : '');
-        sl.gold.setAttribute('stroke-opacity', gv > 0 ? (0.95 * eout(gv)).toFixed(3) : '0');
-        sl.ring.setAttribute('cx', X[dst].toFixed(1)); sl.ring.setAttribute('cy', Y[dst].toFixed(1));
-        sl.ring.setAttribute('r', rv < 1 ? (RS[dst] * (1.1 + 2.6 * eout(rv))).toFixed(2) : '0');
-        sl.ring.setAttribute('stroke-opacity', rv < 1 ? (0.7 * (1 - rv)).toFixed(3) : '0');
-        if (gv <= 0 && rv >= 1) { sl.tx = null; sl.on = false; continue; }
-      }
-      sl.on = true;
-    }
-  }
-
-  function running(){ return built && vis && !document.hidden && !reduce; }
-  // Si un appareil peine (dessin trop long), le réseau passe à une image sur deux ; les logos restent fluides.
-  function frame(now){
-    raf = 0;
-    var dt = now - last; last = now;
-    clock += dt > 0 && dt < 100 ? dt : 16.7;   // après une pause : reprise sans saut
-    odd = !odd;
-    if (!half || odd) {
-      var t0 = performance.now(); draw(clock);
-      cost = cost * 0.92 + (performance.now() - t0) * 0.08; if (cost > 6) half = true;
-    }
-    if (running()) raf = requestAnimationFrame(frame);
-  }
-  function update(){
-    hero.classList.toggle('space-paused', !vis || document.hidden);
-    if (running()) { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-    else if (raf) { cancelAnimationFrame(raf); raf = 0; }
-  }
-  if (svg) {
-    built = build();
-    if (built) draw(reduce ? endGrow + 1000 : 0);
-    if (window.ResizeObserver) new ResizeObserver(function(){
-      var w = svg.clientWidth;
-      if (w && Math.abs(w - W) > 1) { built = build(); if (built) draw(reduce ? endGrow + 1000 : clock); update(); }
-    }).observe(svg);
-  }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ vis = en[0].isIntersecting; update(); }).observe(hero);
-  document.addEventListener('visibilitychange', update);
-  update();
+  var hero=document.getElementById('hero'); if(!hero) return;
+  var vis=true;
+  function upd(){ hero.classList.toggle('space-paused', !vis || document.hidden); }
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; upd(); }).observe(hero);
+  document.addEventListener('visibilitychange', upd);
 })();
 </script>
 </body>
