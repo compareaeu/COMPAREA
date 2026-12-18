@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WM7WFJTBEH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WM7WFJTBEH');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Méthodologie — COMPAREA</title>
+<meta name="description" content="Comment je compare les plateformes crypto : critères, pondérations, sources, limites assumées et modèle économique transparent.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://comparea.eu/methodologie.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:    #0b1426;
+  --navy2:   #0f1d35;
+  --navy3:   #142440;
+  --panel:   #182d4e;
+  --panel2:  #1e3560;
+  --border:  #2a4a7a;
+  --teal:    #00e5c4;
+  --teal2:   #00bfa3;
+  --gold:    #ffc947;
+  --red:     #ff4e6a;
+  --white:   #ffffff;
+  --muted:   #a8bdd4;
+  --dim:     #5a7499;
+  --r:       12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,229,196,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,196,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAVBAR ── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+  background: rgba(5,13,26,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  color: var(--white);
+}
+.logo-mark {
+  width: 36px; height: 36px;
+  background: var(--teal);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: var(--navy);
+  letter-spacing: 0.05em;
+}
+
+nav ul { display: flex; gap: 1.2rem; list-style: none; }
+nav a {
+  color: var(--muted); text-decoration: none;
+  font-size: 0.88rem; font-weight: 500;
+  transition: color 0.2s; letter-spacing: 0.02em;
+}
+nav a:hover { color: var(--teal); }
+nav a.current { color: var(--teal); }
+
+.nav-btn {
+  background: var(--teal);
+  color: var(--navy) !important;
+  font-weight: 700 !important;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem !important;
+  transition: all 0.2s;
+}
+.nav-btn:hover { background: var(--teal2) !important; }
+
+/* ── HAMBURGER ── */
+#hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px; height: 20px;
+  background: none; border: none;
+  cursor: pointer; padding: 0; z-index: 300;
+}
+#hamburger span {
+  display: block; width: 100%; height: 2px;
+  background: var(--white); border-radius: 2px;
+  transition: all 0.3s ease;
+}
+#hamburger.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+#hamburger.open span:nth-child(2) { opacity: 0; }
+#hamburger.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+#mainNav.mobile-open ul {
+  display: flex !important;
+  flex-direction: column;
+  position: fixed;
+  top: 64px; left: 0; right: 0;
+  background: rgba(5,13,26,0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0 1.5rem;
+  gap: 0 !important;
+  z-index: 250;
+}
+#mainNav.mobile-open ul li a {
+  display: block;
+  padding: 14px 2rem;
+  font-size: 1rem !important;
+  border-bottom: 1px solid rgba(42,74,122,0.3);
+  color: var(--muted) !important;
+}
+#mainNav.mobile-open ul li:last-child a { border-bottom: none; }
+#mainNav.mobile-open .nav-btn {
+  margin: 0.8rem 2rem 0 !important;
+  text-align: center;
+  border-radius: 8px !important;
+  display: block !important;
+  border-bottom: none !important;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 140px 2rem 4rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--teal);
+  margin-bottom: 1rem;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.2rem;
+  color: var(--white);
+}
+h1 .hl { color: var(--teal); }
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 720px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.update-tag {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: rgba(0,229,196,0.06);
+  border: 1px solid rgba(0,229,196,0.2);
+  padding: 6px 14px;
+  border-radius: 100px;
+}
+
+/* ── SECTIONS ── */
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  padding: 3rem 0;
+}
+
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin: 1.5rem 0 0.6rem;
+}
+
+p {
+  color: #c8daf0;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+strong { color: var(--white); }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+ul.std-list, ol.std-list {
+  margin: 0.5rem 0 1.2rem;
+  padding-left: 1.5rem;
+  color: #c8daf0;
+}
+ul.std-list li, ol.std-list li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* ── ANCHOR BOX ── */
+.anchor-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  margin: 1.5rem 0;
+}
+.anchor-box.warn {
+  background: rgba(255,201,71,0.06);
+  border-color: rgba(255,201,71,0.25);
+}
+.anchor-box.info {
+  background: rgba(0,229,196,0.05);
+  border-color: rgba(0,229,196,0.2);
+}
+.anchor-box p:last-child { margin-bottom: 0; }
+.anchor-box-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.6rem;
+}
+.anchor-box.warn .anchor-box-title { color: var(--gold); }
+
+/* ── TABLE PONDERATION ── */
+.weight-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+.weight-table th {
+  background: var(--panel2);
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c5d8ee;
+  border-bottom: 1px solid var(--border);
+}
+.weight-table td {
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid rgba(30,58,95,0.4);
+  font-size: 0.88rem;
+  vertical-align: top;
+  color: #ddeaf8;
+}
+.weight-table tr:last-child td { border-bottom: none; }
+.weight-table .weight-pct {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  color: var(--teal);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ── PARTNERS LIST ── */
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 1.2rem 0;
+}
+.partner-pill {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+}
+.partner-pill .status {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.partner-pill .status.active {
+  background: rgba(0,229,196,0.12);
+  color: var(--teal);
+  border: 1px solid rgba(0,229,196,0.3);
+}
+.partner-pill .status.pending {
+  background: rgba(255,201,71,0.1);
+  color: var(--gold);
+  border: 1px solid rgba(255,201,71,0.3);
+}
+
+/* ── TOC ── */
+.toc {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  margin: 2rem 0 3rem;
+}
+.toc-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+.toc ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: toc;
+}
+.toc li {
+  counter-increment: toc;
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(42,74,122,0.4);
+}
+.toc li:last-child { border-bottom: none; }
+.toc li::before {
+  content: counter(toc, decimal-leading-zero);
+  font-family: 'Bebas Neue', sans-serif;
+  color: var(--teal);
+  margin-right: 0.8rem;
+  font-size: 0.9rem;
+}
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--teal); text-decoration: none; }
+
+/* ── BARÈME DE NOTATION ── */
+.bareme-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 1.2rem 0 2rem;
+}
+.bareme-item {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.3rem;
+}
+.bareme-crit {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+}
+.bareme-scale {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 8px 14px;
+  font-size: 0.85rem;
+}
+.bareme-score {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-align: right;
+  color: var(--white);
+}
+.bareme-score.s-high { color: var(--teal); }
+.bareme-score.s-mid  { color: var(--gold); }
+.bareme-score.s-low  { color: var(--red); }
+.bareme-desc { color: #c8daf0; line-height: 1.5; }
+
+/* ── TABLEAU NOTES DETAILLÉ ── */
+.notes-table-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+.notes-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.notes-table th {
+  background: var(--panel2);
+  padding: 0.7rem 0.6rem;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c5d8ee;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.notes-table th:first-child { text-align: left; padding-left: 1rem; }
+.notes-table th:last-child { background: rgba(0,229,196,0.08); color: var(--teal); }
+
+.notes-table td {
+  padding: 0.7rem 0.6rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(30,58,95,0.4);
+  color: #ddeaf8;
+  position: relative;
+  cursor: help;
+}
+.notes-table td:first-child {
+  text-align: left;
+  padding-left: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  white-space: nowrap;
+  cursor: default;
+}
+.notes-table tr:last-child td { border-bottom: none; }
+.notes-table tr:hover td { background: rgba(0,229,196,0.025); }
+
+.note-cell { font-weight: 600; }
+.n-good { color: var(--teal); }
+.n-mid  { color: var(--gold); }
+.n-low  { color: var(--red); }
+
+.notes-table .score-final {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--teal);
+  background: rgba(0,229,196,0.05);
+}
+
+/* Infobulle desktop */
+.notes-table td[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--white);
+  width: 240px;
+  max-width: 260px;
+  white-space: normal;
+  text-align: left;
+  z-index: 10;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+.notes-table td[data-tip]:hover::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--teal);
+  z-index: 11;
+  pointer-events: none;
+}
+
+/* Légende compacte */
+.notes-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.notes-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.notes-legend .dot-mini {
+  width: 10px; height: 10px; border-radius: 50%;
+  display: inline-block;
+}
+
+/* Indication mobile pour info au tap */
+.mobile-hint {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 760px) {
+  .mobile-hint { display: block; }
+  /* Sur mobile, l'infobulle s'affiche en bas du tableau, pas en flottant */
+  .notes-table td[data-tip]:hover::after,
+  .notes-table td[data-tip]:hover::before { display: none; }
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy2);
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  margin-top: 4rem;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+footer p {
+  font-size: 0.82rem;
+  color: var(--dim);
+}
+footer a { color: var(--muted); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  #hamburger { display: flex; }
+  nav ul { display: none; }
+  .hero { padding-top: 110px; }
+}
+
+/* ── SECTION 6 : COÛT DU MAUVAIS CHOIX ── */
+.institutional-callout {
+  background: linear-gradient(135deg, rgba(0,229,196,0.06) 0%, rgba(0,229,196,0.01) 100%);
+  border: 1px solid rgba(0,229,196,0.25);
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  margin: 1.5rem 0 2rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.institutional-callout .ic-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: rgba(0,229,196,0.12);
+  border: 1px solid rgba(0,229,196,0.3);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+.institutional-callout .ic-body { flex: 1; }
+.institutional-callout .ic-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.4rem;
+}
+.institutional-callout p {
+  margin-bottom: 0.5rem;
+  font-size: 0.92rem;
+}
+.institutional-callout p:last-child { margin-bottom: 0; }
+
+.simul-hypotheses {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem 1.5rem;
+  margin: 1.5rem 0;
+}
+.simul-hypotheses-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.7rem;
+}
+.simul-hypotheses ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.simul-hypotheses li {
+  font-size: 0.88rem;
+  padding: 4px 0;
+  color: #ddeaf8;
+}
+.simul-hypotheses li strong {
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+}
+
+.simul-table-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+.simul-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.simul-table th {
+  background: var(--panel2);
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c5d8ee;
+  border-bottom: 1px solid var(--border);
+}
+.simul-table th:nth-child(2),
+.simul-table th:nth-child(3) { text-align: right; }
+.simul-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(30,58,95,0.4);
+  color: #ddeaf8;
+  font-size: 0.88rem;
+}
+.simul-table td:nth-child(2),
+.simul-table td:nth-child(3) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.simul-table tr:last-child td { border-bottom: none; }
+.simul-table .plat-name { font-weight: 600; color: var(--white); }
+.simul-table .plat-name a {
+  font-size: 0.72rem;
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: underline;
+}
+.simul-table .plat-name a:hover { color: var(--teal); }
+.simul-table .frais-bas { color: var(--teal); font-weight: 600; }
+.simul-table .frais-haut { color: var(--red); font-weight: 600; }
+
+.profil-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 1.8rem 0;
+}
+.profil-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  text-align: center;
+}
+.profil-card .pc-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.profil-card .pc-amount {
+  font-size: 0.82rem;
+  color: #c8daf0;
+  margin-bottom: 0.7rem;
+}
+.profil-card .pc-cost {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--teal);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.profil-card .pc-detail {
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+
+.disclaimer-box {
+  background: rgba(255,201,71,0.05);
+  border: 1px solid rgba(255,201,71,0.2);
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem;
+  margin: 1.5rem 0;
+  font-size: 0.85rem;
+  color: #d4c89a;
+}
+.disclaimer-box strong { color: var(--gold); }
+.disclaimer-box p { margin-bottom: 0.5rem; color: inherit; }
+.disclaimer-box p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<header id="navbar">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">C</div>
+    <div>
+      <div class="logo-text">COMPAREA</div>
+    </div>
+  </a>
+
+  <button id="hamburger" onclick="document.getElementById('mainNav').classList.toggle('mobile-open'); this.classList.toggle('open');" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav id="mainNav">
+    <ul>
+      <li><a href="index.html#classement">Classement</a></li>
+      <li><a href="index.html#calculateur">Calculateur</a></li>
+      <li><a href="index.html#comparaison">Tableau</a></li>
+      <li><a href="index.html#h2h">Versus</a></li>
+      <li><a href="index.html#tutoriel">Guide</a></li>
+      <li><a href="methodologie.html" class="current">Méthodologie</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="index.html#calculateur" class="nav-btn">Calculer →</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-eyebrow"><span class="dot"></span>Transparence éditoriale</div>
+  <h1>Ma <span class="hl">méthodologie</span></h1>
+  <p class="hero-sub">
+    La plupart des sites qui comparent les plateformes crypto ne précisent ni comment ils évaluent, ni qui les rémunère. Moi, je fais l'inverse. Cette page détaille ma méthode, mes critères, ce que je fais réellement, ce que je ne fais pas, et comment je gagne de l'argent. Si quelque chose ici n'est pas clair, écris-moi : <a href="mailto:comparea.eu@gmail.com">comparea.eu@gmail.com</a>.
+  </p>
+  <span class="update-tag">📅 Mise à jour : décembre 2026 · correction régulation Binance le 28/09/2026 · correction frais carte Kraken le 29/09/2026 · correction régulation OKX le 30/09/2026 · frais Kraken Pro mis à jour le 16/10/2026 · notes « Frais réels » et mesures V2/V3 le 26/11/2026 · frais spot Coinbase le 01/12/2026 · OKX, Bitvavo, Coinhouse, SwissBorg et retrait Kraken le 08/12/2026</span>
+</div>
+
+<!-- ═══ CONTENT ═══ -->
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">Sommaire</div>
+    <ol>
+      <li><a href="#qui-nous-sommes">Qui je suis</a></li>
+      <li><a href="#ce-que-nous-faisons">Ce que je fais concrètement</a></li>
+      <li><a href="#criteres">Mes critères et pondérations</a></li>
+      <li><a href="#bareme">Barème de notation par critère</a></li>
+      <li><a href="#notes-detaillees">Notes détaillées par plateforme</a></li>
+      <li><a href="#cout-mauvais-choix">Combien peut te coûter le mauvais choix</a></li>
+      <li><a href="#sources">Sources et références</a></li>
+      <li><a href="#ce-que-nous-ne-faisons-pas">Ce que je ne fais pas</a></li>
+      <li><a href="#remuneration">Comment je gagne de l'argent</a></li>
+      <li><a href="#limites">Limites assumées</a></li>
+      <li><a href="#contact">Tu as détecté une erreur ?</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. Qui nous sommes -->
+  <section id="qui-nous-sommes">
+    <h2>1. Qui je suis</h2>
+    <p>COMPAREA est mon site, indépendant, et je le tiens seul. Pas d'équipe d'experts, pas de média adossé à un groupe. Je suis un seul rédacteur : je synthétise des sources publiques, je teste des plateformes avec mes propres comptes, et je documente ce que j'observe.</p>
+
+    <h3>Je ne suis pas :</h3>
+    <ul class="std-list">
+      <li>conseiller en investissement (CIF)</li>
+      <li>conseiller fiscal</li>
+      <li>trader professionnel</li>
+      <li>analyste financier certifié</li>
+    </ul>
+
+    <p>Je suis un utilisateur qui teste, mesure et compare. Rien de plus, rien de moins.</p>
+  </section>
+
+  <!-- 2. Ce que nous faisons -->
+  <section id="ce-que-nous-faisons">
+    <h2>2. Ce que je fais concrètement</h2>
+
+    <h3>Pour les plateformes testées en argent réel</h3>
+    <p>J'ai mesuré en argent réel un <strong>aller-retour de 100 €</strong> (achat puis revente, jusqu'à l'argent revenu sur mon compte bancaire) sur cinq plateformes, selon deux protocoles qui ne sont <strong>pas comparables entre eux</strong> :</p>
+    <ul class="std-list">
+      <li><strong>Paiement par carte bancaire (septembre 2026, mêmes conditions, quatre plateformes le même jour)</strong> : Bitpanda 3,48 € perdus, Coinbase 8,66 €, Crypto.com 8,83 €, SwissBorg 9,15 € (offre standard).</li>
+      <li><strong>Paiement par virement bancaire (2 novembre 2026)</strong> : Trade Republic 2,77 € perdus. D'autres plateformes testées par virement seront ajoutées au fil des vidéos.</li>
+    </ul>
+    <h3>Pour les autres plateformes étudiées</h3>
+    <p>Pour les plateformes que je n'ai pas testées en transaction complète (Bitvavo, Kraken, Coinhouse, OKX, KuCoin, Bybit et Binance à ce jour), je procède par <strong>analyse approfondie</strong> : examen de l'interface depuis mes comptes ouverts quand c'est possible, vérification des grilles tarifaires officielles, simulation de devis d'achat sans validation, contrôle du statut réglementaire auprès du registre AMF.</p>
+
+    <div class="anchor-box info">
+      <div class="anchor-box-title">📝 Étiquetage</div>
+      <p>Les articles dédiés sont étiquetés "Analyse" ou "Test" selon le type d'examen effectué. La différence est explicite en haut de chaque article.</p>
+    </div>
+  </section>
+
+  <!-- 3. Critères -->
+  <section id="criteres">
+    <h2>3. Mes critères et pondérations</h2>
+    <p>Mon score global est calculé sur <strong>7 critères pondérés</strong>. Les pondérations sont calibrées à partir des attentes documentées des investisseurs (sondage Kraken sur 1000+ utilisateurs, étude ADAN/KPMG/IPSOS sur les Français et la crypto, recommandations institutionnelles AMF et Bercy) et adaptées au contexte français. Chaque critère est noté de 0 à 10.</p>
+
+    <table class="weight-table">
+      <thead>
+        <tr>
+          <th>Critère</th>
+          <th>Poids</th>
+          <th>Ce que j'évalue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Régulation</strong><br><span style="color:var(--muted);font-size:0.78rem;">PSAN AMF + MiCA</span></td>
+          <td><span class="weight-pct">20%</span></td>
+          <td>Agrément MiCA (CASP), ancien enregistrement PSAN de l'AMF (régime transitoire terminé en juillet 2026), ancienneté, juridiction du siège social, historique réglementaire (sanctions, sorties de marché).</td>
+        </tr>
+        <tr>
+          <td><strong>Sécurité et historique</strong></td>
+          <td><span class="weight-pct">18%</span></td>
+          <td>Ancienneté de la plateforme, hacks passés (montants et remboursement), proportion en cold storage déclarée, présence d'une assurance ou fonds de garantie, audits publics (proof of reserves), authentification forte.</td>
+        </tr>
+        <tr>
+          <td><strong>Frais réels</strong></td>
+          <td><span class="weight-pct">18%</span></td>
+          <td>Frais d'achat, frais de retrait, spread (différence entre prix d'achat et prix de revente). Mesurés sur un aller-retour réel de 100 € pour les plateformes testées en argent réel (note = 10 moins les euros perdus, arrondie, minimum 0), sur grilles officielles vérifiées ou simulation d'achat pour les autres. Présentés sur des montants concrets (100 €, 1 000 €) plutôt qu'en pourcentages abstraits.</td>
+        </tr>
+        <tr>
+          <td><strong>Expérience utilisateur</strong></td>
+          <td><span class="weight-pct">15%</span></td>
+          <td>Clarté de l'interface, parcours d'achat, qualité de l'application mobile, gestion des erreurs, accompagnement débutant. Évaluation subjective documentée par captures d'écran.</td>
+        </tr>
+        <tr>
+          <td><strong>Support et accompagnement FR</strong></td>
+          <td><span class="weight-pct">10%</span></td>
+          <td>Disponibilité d'un support en français, canaux disponibles (chat, téléphone, email), délais de réponse, IFU fiscal intégré (qui évite le formulaire 3916-bis), accompagnement spécifique aux résidents français.</td>
+        </tr>
+        <tr>
+          <td><strong>Offre crypto et fonctionnalités</strong></td>
+          <td><span class="weight-pct">10%</span></td>
+          <td>Nombre de cryptomonnaies disponibles, type d'actifs (majeures, altcoins, stablecoins), services annexes (staking, futures, carte, DCA automatisé).</td>
+        </tr>
+        <tr>
+          <td><strong>Méthodes de dépôt et retrait FR</strong></td>
+          <td><span class="weight-pct">9%</span></td>
+          <td>Virement SEPA (frais et délais), carte bancaire, virement instantané, plafonds, méthodes acceptées pour les utilisateurs français spécifiquement.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Comment se compose le score global</h3>
+    <p>Pour chaque plateforme, j'attribue une note de 0 à 10 sur chacun des 7 critères, puis j'applique les pondérations ci-dessus. Le score global est la somme pondérée des 7 notes, sur 10.</p>
+
+    <p>Exemple : si une plateforme obtient 10/10 en régulation, 9/10 en sécurité, 8/10 en frais, etc., son score global est calculé comme suit : (10 × 0.20) + (9 × 0.18) + (8 × 0.18) + ... = score final sur 10.</p>
+
+    <h3 id="bareme">Comment j'attribue les notes de 0 à 10</h3>
+    <p>Voici les barèmes utilisés pour chaque critère. Ils te permettent de vérifier que mes notes correspondent bien à des réalités observables.</p>
+
+    <div class="bareme-grid">
+
+      <div class="bareme-item">
+        <div class="bareme-crit">Régulation (PSAN AMF + MiCA)</div>
+        <div class="bareme-scale">
+          <div class="bareme-score s-high">10</div><div class="bareme-desc">PSAN France + MiCA + siège en France ou ancienneté d'enregistrement supérieure à 2 ans</div>
+          <div class="bareme-score s-high">8-9</div><div class="bareme-desc">PSAN France enregistré, MiCA obtenu ou en cours, siège dans l'UE</div>
+          <div class="bareme-score s-mid">6-7</div><div class="bareme-desc">PSAN France obtenu récemment, ou MiCA seul, ou historique réglementaire chargé (sanctions DOJ, sorties de marché)</div>
+          <div class="bareme-score s-mid">4-5</div><div class="bareme-desc">Régulation européenne hors France, MiCA en cours, pas PSAN</div>
+          <div class="bareme-score s-low">0-3</div><div class="bareme-desc">Aucune régulation FR/EU, zone grise, risque sanction AMF</div>
+        </div>
+      </div>
+
+      <div class="bareme-item">
+        <div class="bareme-crit">Sécurité et historique</div>
+        <div class="bareme-scale">
+          <div class="bareme-score s-high">10</div><div class="bareme-desc">Plus de 10 ans d'existence, jamais hacké significativement, cold storage majoritaire, assurance ou fonds de garantie</div>
+          <div class="bareme-score s-high">8-9</div><div class="bareme-desc">Pas de hack majeur ou hacks anciens entièrement remboursés, sécurité reconnue, audits publics</div>
+          <div class="bareme-score s-mid">6-7</div><div class="bareme-desc">Hack passé remboursé, sécurité correcte mais historique mitigé</div>
+          <div class="bareme-score s-mid">4-5</div><div class="bareme-desc">Hack récent ou répété, KYC inégal, transparence partielle</div>
+          <div class="bareme-score s-low">0-3</div><div class="bareme-desc">Hacks majeurs non remboursés, opacité, antécédents graves</div>
+        </div>
+      </div>
+
+      <div class="bareme-item">
+        <div class="bareme-crit">Frais réels</div>
+        <div class="bareme-scale">
+          <div class="bareme-score s-high">10</div><div class="bareme-desc">Spot ≤ 0.10%, retrait SEPA gratuit, achat carte ≤ 1.5%</div>
+          <div class="bareme-score s-high">8-9</div><div class="bareme-desc">Spot ≤ 0.30%, SEPA gratuit ou très bas, carte ≤ 2%</div>
+          <div class="bareme-score s-mid">6-7</div><div class="bareme-desc">Spot 0.30–0.50%, frais modérés sur l'ensemble du parcours</div>
+          <div class="bareme-score s-mid">4-5</div><div class="bareme-desc">Spot 0.50–1%, carte ≥ 3%, ou spread caché significatif</div>
+          <div class="bareme-score s-low">0-3</div><div class="bareme-desc">Frais &gt; 1.5% sur la majorité des opérations, spread élevé</div>
+        </div>
+      </div>
+
+      <div class="bareme-item">
+        <div class="bareme-crit">Expérience utilisateur</div>
+        <div class="bareme-scale">
+          <div class="bareme-score s-high">10</div><div class="bareme-desc">Interface très claire, parcours d'achat en 3 clics, app mobile excellente, adapté aux débutants</div>
+          <div class="bareme-score s-high">8-9</div><div class="bareme-desc">Interface intuitive, accompagnement, peu de friction</div>
+          <div class="bareme-score s-mid">6-7</div><div class="bareme-desc">Interface fonctionnelle mais ergonomie perfectible</div>
+          <div class="bareme-score s-mid">4-5</div><div class="bareme-desc">Interface complexe, orientée pro, déroutante pour un débutant</div>
+          <div class="bareme-score s-low">0-3</div><div class="bareme-desc">Interface inutilisable sans formation préalable</div>
+        </div>
+      </div>
+
+      <div class="bareme-item">
+        <div class="bareme-crit">Support et accompagnement FR</div>
+        <div class="bareme-scale">
+          <div class="bareme-score s-high">10</div><div class="bareme-desc">Support FR natif (chat, email, téléphone), IFU fiscal intégré (pas de 3916-bis à remplir), conseiller dédié</div>
+          <div class="bareme-score s-high">8-9</div><div class="bareme-desc">Support FR disponible, IFU intégré, délais de réponse corrects</div>
+          <div class="bareme-score s-mid">6-7</div><div class="bareme-desc">Support FR partiel, IFU partiel, ou délais longs</div>
+          <div class="bareme-score s-mid">4-5</div><div class="bareme-desc">Support en anglais avec FR limité, pas d'IFU</div>
+          <div class="bareme-score s-low">0-3</div><div class="bareme-desc">Aucun support FR, aucune intégration fiscale française</div>
+        </div>
+      </div>
+
+      <div class="bareme-item">
+        <div class="bareme-crit">Offre crypto et fonctionnalités</div>
+        <div class="bareme-scale">
+          <div class="bareme-score s-high">10</div><div class="bareme-desc">300+ cryptomonnaies, staking, futures, options, services annexes (carte, NFT, Web3)</div>
+          <div class="bareme-score s-high">8-9</div><div class="bareme-desc">150-300 cryptos, staking, quelques fonctionnalités avancées</div>
+          <div class="bareme-score s-mid">6-7</div><div class="bareme-desc">100-200 cryptos, staking, peu de fonctions avancées</div>
+          <div class="bareme-score s-mid">4-5</div><div class="bareme-desc">50-100 cryptos, offre basique</div>
+          <div class="bareme-score s-low">0-3</div><div class="bareme-desc">Moins de 50 cryptos, pas de staking, offre très limitée</div>
+        </div>
+      </div>
+
+      <div class="bareme-item">
+        <div class="bareme-crit">Méthodes de dépôt et retrait FR</div>
+        <div class="bareme-scale">
+          <div class="bareme-score s-high">10</div><div class="bareme-desc">SEPA gratuit + retrait € gratuit + carte + virement instantané + plafonds confortables</div>
+          <div class="bareme-score s-high">8-9</div><div class="bareme-desc">SEPA OK, carte, plusieurs méthodes, plafonds raisonnables</div>
+          <div class="bareme-score s-mid">6-7</div><div class="bareme-desc">SEPA OK mais certaines limitations, méthodes restreintes</div>
+          <div class="bareme-score s-mid">4-5</div><div class="bareme-desc">SEPA limité, P2P principalement, plafonds bas</div>
+          <div class="bareme-score s-low">0-3</div><div class="bareme-desc">SEPA non garanti, dépôts uniquement crypto-to-crypto ou P2P</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="anchor-box info">
+      <div class="anchor-box-title">📏 Deux bases de calcul pour la note « Frais réels »</div>
+      <p>Pour les plateformes testées en argent réel (Trade Republic, Bitpanda, Coinbase, Crypto.com, SwissBorg), la note « Frais réels » est calculée avec une règle fixe : <strong>10 moins le nombre d'euros perdus sur un aller-retour de 100 €</strong>, arrondi à l'entier, minimum 0. Pour les autres plateformes, la note repose sur les grilles tarifaires officielles (et, pour Kraken, sur une simulation d'achat). Ces deux bases ne sont pas strictement comparables ; elles le deviendront à mesure que je testerai les autres plateformes. Les mesures par carte (septembre 2026) et par virement (novembre 2026) sont, elles aussi, deux séries distinctes.</p>
+    </div>
+
+    <div class="anchor-box warn">
+      <div class="anchor-box-title">⚠️ Précision honnête</div>
+      <p>Les <strong>poids</strong> sont calibrés sur des sources publiques citables. Les <strong>notes par critère</strong>, en revanche, restent une appréciation éditoriale documentée — pas une mesure scientifique. Deux observateurs raisonnables avec les mêmes données pourraient attribuer 7 ou 8 sur la sécurité d'une plateforme donnée. Je publie mes notes en toute transparence et j'accepte la contradiction documentée.</p>
+    </div>
+
+    <h3 id="notes-detaillees">Notes détaillées par plateforme</h3>
+    <p>Voici les notes attribuées à chaque plateforme sur chacun des 7 critères, ainsi que le score global obtenu après pondération. Les plateformes sont classées par score décroissant. <span class="mobile-hint">📱 Sur mobile : fais défiler le tableau horizontalement.</span></p>
+
+    <div class="anchor-box warn">
+      <div class="anchor-box-title">⚠️ Correction du 28/09/2026</div>
+      <p>La note régulation de <strong>Binance</strong> a été revue à la baisse : son enregistrement PSAN France (n° E2022-037) a été <strong>radié le 02/07/2026</strong> à l'issue de la période transitoire vers le régime MiCA, et aucun agrément MiCA n'est vérifiable à ce jour (demande déposée en Grèce retirée le 24/06/2026). Sa note régulation passe de 7/10 à 1/10 et son score global de 7.08 à 5.88, ce qui la fait reculer de la 8ᵉ à la 11ᵉ position. Source : liste des DASP radiés de l'AMF. <strong>Mise à jour du 26/11/2026 :</strong> selon plusieurs médias qui citent un e-mail de Binance France à ses clients, les comptes français seront clôturés le 31 décembre 2026 ; je n'ai pas trouvé cette annonce sur une page officielle de Binance (<a href="binance-vs-coinbase.html" style="color:var(--teal)">détails et sources</a>).</p>
+    </div>
+
+    <div class="notes-table-wrap">
+      <table class="notes-table">
+        <thead>
+          <tr>
+            <th>Plateforme</th>
+            <th title="Régulation (20%)">Régul.</th>
+            <th title="Sécurité (18%)">Sécur.</th>
+            <th title="Frais (18%)">Frais</th>
+            <th title="Expérience utilisateur (15%)">UX</th>
+            <th title="Support FR (10%)">Sup. FR</th>
+            <th title="Offre (10%)">Offre</th>
+            <th title="Dépôt/Retrait FR (9%)">Dép. FR</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+
+                    <tr>
+            <td>Bitvavo</td>
+            <td class="note-cell n-good" data-tip="10/10 — PSAN France + MiCA, double régulation, siège Pays-Bas avec passeport européen.">10</td>
+            <td class="note-cell n-good" data-tip="9/10 — Garantie 100 000 € via Bunq (FGDR), custody pro, pas de hack significatif, audits réguliers.">9</td>
+            <td class="note-cell n-good" data-tip="8/10 — Spot 0,25 % (maker 0,15 %), retrait SEPA gratuit, dépôt SEPA et Apple Pay gratuits ; achat par carte à 1,00 % de dépôt (soit ~1,25 % avec le trading). Barème : spot ≤ 0,30 %, SEPA gratuit, carte ≤ 2 % → note 8 inchangée.">8</td>
+            <td class="note-cell n-good" data-tip="9/10 — Interface claire et simple, orientée débutants européens, app mobile soignée.">9</td>
+            <td class="note-cell n-good" data-tip="8/10 — Support FR disponible, IFU intégré pour la déclaration fiscale.">8</td>
+            <td class="note-cell n-mid"  data-tip="6/10 — 200+ cryptos, staking flexible jusqu'à 32.9% APY, pas de futures ni de carte.">6</td>
+            <td class="note-cell n-good" data-tip="10/10 — SEPA et retrait € gratuits, virement instantané, plafonds confortables (pas de paiement par carte).">10</td>
+            <td class="score-final">8.71</td>
+          </tr>
+
+          <tr>
+            <td>Bitpanda</td>
+            <td class="note-cell n-good" data-tip="9/10 — PSAN France + MiCA, basé Autriche, ancienneté solide.">9</td>
+            <td class="note-cell n-good" data-tip="8/10 — Pas de hack majeur, custody pro, bonne réputation EU.">8</td>
+            <td class="note-cell n-mid"  data-tip="7/10 — Mesuré en argent réel (carte, septembre 2026) : 3,48 € perdus sur un aller-retour de 100 €. Grille : achat de Bitcoin 0,99 %.">7</td>
+            <td class="note-cell n-good" data-tip="10/10 — Interface la plus simple du marché EU, référence absolue pour débutants.">10</td>
+            <td class="note-cell n-good" data-tip="9/10 — Support FR natif, IFU intégré pour la déclaration française.">9</td>
+            <td class="note-cell n-mid"  data-tip="7/10 — 400+ actifs (crypto + stocks + ETF + métaux), staking, pas de futures.">7</td>
+            <td class="note-cell n-good" data-tip="9/10 — SEPA gratuit, carte, virement instantané, plafonds confortables.">9</td>
+            <td class="score-final">8.41</td>
+          </tr>
+
+          <tr>
+            <td>Trade Republic</td>
+            <td class="note-cell n-good" data-tip="10/10 — Licence bancaire BCE + PSAN France + MiCA. Cadre réglementaire le plus complet du marché.">10</td>
+            <td class="note-cell n-good" data-tip="9/10 — Banque agréée BCE, garantie dépôts EUR, jamais de hack, mais cryptos non retirables vers wallet externe.">9</td>
+            <td class="note-cell n-mid"  data-tip="7/10 — Mesuré en argent réel (virement, 2 novembre 2026) : 2,77 € perdus sur un aller-retour de 100 €. Grille : 1 € fixe par ordre.">7</td>
+            <td class="note-cell n-good" data-tip="10/10 — App mobile ultra-simple, intégration actions/ETF/crypto dans une seule interface.">10</td>
+            <td class="note-cell n-mid"  data-tip="7/10 — Support FR, IFU intégré pour actions ; limité pour crypto.">7</td>
+            <td class="note-cell n-low"  data-tip="4/10 — ~50 cryptos, pas de staking ni de futures, impossible de retirer les cryptos vers un wallet externe.">4</td>
+            <td class="note-cell n-good" data-tip="9/10 — SEPA, carte, plafonds bancaires, virement instantané.">9</td>
+            <td class="score-final">8.29</td>
+          </tr>
+
+          <tr>
+            <td>Coinhouse</td>
+            <td class="note-cell n-good" data-tip="10/10 — 1er PSAN France (2020), MiCA, siège Paris, registre AMF natif.">10</td>
+            <td class="note-cell n-good" data-tip="9/10 — Cold storage Ledger Vault, partenariat institutionnel, pas de hack.">9</td>
+            <td class="note-cell n-low"  data-tip="4/10 — Grille Particuliers/Classic (PDF du 6 décembre 2026, vérifiée) : achat SEPA 0,99 %, carte 1,99 %, vente 1,29 %. Parmi les plus élevés.">4</td>
+            <td class="note-cell n-good" data-tip="8/10 — Interface simple, accompagnement personnalisé pour débutants.">8</td>
+            <td class="note-cell n-good" data-tip="10/10 — Support FR + téléphone + conseiller dédié, IFU intégré (déclaration simplifiée).">10</td>
+            <td class="note-cell n-mid"  data-tip="5/10 — ~70 cryptos, staking, pas de futures, offre limitée pour traders avancés.">5</td>
+            <td class="note-cell n-good" data-tip="9/10 — SEPA, carte, virement, plafonds OK.">9</td>
+            <td class="score-final">7.85</td>
+          </tr>
+
+          <tr style="background:rgba(255,201,71,0.05);">
+            <td>Kraken</td>
+            <td class="note-cell n-good" data-tip="9/10 — Agrément MiCA obtenu juin 2025 (Payward Europe Solutions Limited, Irlande, régulateur CBI), passeporté dans l'UE ; PSAN France historique (via rachat BCM) ; réputation conformité forte.">9</td>
+            <td class="note-cell n-good" data-tip="10/10 — Jamais hacké depuis 2011, référence sécurité mondiale, cold storage majoritaire.">10</td>
+            <td class="note-cell n-low"  data-tip="3/10 — Grille : spot 0,40 % maker / 0,80 % taker au palier d'entrée (mise à jour 16/10/2026), SEPA gratuit. Simulation d'achat par carte (devis sans validation, 29/09/2026) : 6,68 € de frais sur 100 € investis, très au-dessus du 1,50 % affiché. Aucun aller-retour réalisé : cette note repose sur une simulation, pas sur une mesure en argent réel.">3</td>
+            <td class="note-cell n-mid"  data-tip="6/10 — Interface fonctionnelle mais moins moderne, app correcte, courbe d'apprentissage moyenne.">6</td>
+            <td class="note-cell n-good" data-tip="8/10 — Support FR disponible 24/7, IFU intégré, qualité de service reconnue.">8</td>
+            <td class="note-cell n-good" data-tip="8/10 — 200+ cryptos, staking, futures, margin trading.">8</td>
+            <td class="note-cell n-good" data-tip="9/10 — SEPA gratuit, carte, virement instantané, plafonds OK.">9</td>
+            <td class="score-final" style="color:#ffc947">7.45</td>
+          </tr>
+
+          <tr>
+            <td>Coinbase</td>
+            <td class="note-cell n-good" data-tip="9/10 — PSAN France + MiCA (licence CASP Luxembourg), coté NASDAQ, conformité forte.">9</td>
+            <td class="note-cell n-good" data-tip="9/10 — Jamais hacké significativement, assurance sur fonds custodiaux, transparence d'entreprise cotée.">9</td>
+            <td class="note-cell n-low"  data-tip="1/10 — Mesuré en argent réel (carte, septembre 2026) : 8,66 € perdus sur un aller-retour de 100 €. Grille : achat carte 3,99 %, spot 0,50 % (taker, palier d'entrée UE, depuis le 16/09/2026).">1</td>
+            <td class="note-cell n-good" data-tip="10/10 — Interface la plus intuitive du marché US/EU, parfaite pour débutants.">10</td>
+            <td class="note-cell n-good" data-tip="8/10 — Support FR disponible, IFU intégré.">8</td>
+            <td class="note-cell n-mid"  data-tip="7/10 — ~250 cryptos, staking, pas de futures en EU.">7</td>
+            <td class="note-cell n-good" data-tip="8/10 — SEPA OK, carte, virement instantané.">8</td>
+            <td class="score-final">7.32</td>
+          </tr>
+
+          <tr>
+            <td>Crypto.com</td>
+            <td class="note-cell n-good" data-tip="8/10 — Agrément MiCA obtenu janvier 2025 (Foris DAX MT Limited, Malte, régulateur MFSA), passeporté dans l'UE. Pas de PSAN France historique.">8</td>
+            <td class="note-cell n-mid"  data-tip="7/10 — Hack 2022 de 35M$ remboursé, sécurité renforcée depuis.">7</td>
+            <td class="note-cell n-low"  data-tip="1/10 — Mesuré en argent réel (carte, septembre 2026) : 8,83 € perdus sur un aller-retour de 100 €. Grille : achat carte 2,99 %.">1</td>
+            <td class="note-cell n-good" data-tip="8/10 — App mobile soignée, carte Visa avec cashback crypto.">8</td>
+            <td class="note-cell n-mid"  data-tip="5/10 — Support FR limité, IFU partiel.">5</td>
+            <td class="note-cell n-good" data-tip="9/10 — 350+ cryptos, staking, futures, écosystème complet (carte, NFT, DeFi).">9</td>
+            <td class="note-cell n-good" data-tip="8/10 — SEPA OK, carte, plusieurs méthodes.">8</td>
+            <td class="score-final">6.36</td>
+          </tr>
+
+          <tr>
+            <td>OKX</td>
+            <td class="note-cell n-good" data-tip="8/10 — Agrément MiCA obtenu janvier 2025 (OKX Europe Limited, Malte, régulateur MFSA), passeporté dans 29 États de l'UE. Pas de PSAN France (l'entité OKX France a été radiée le 28/07/2025 pour arrêt d'activité, remplacée par le service depuis l'entité maltaise agréée). Note corrigée le 30/09/2026.">8</td>
+            <td class="note-cell n-mid"  data-tip="7/10 — Proof of reserves publié, pas de hack majeur récent, mais moins établi historiquement.">7</td>
+            <td class="note-cell n-mid" data-tip="6/10 — Spot seul dans l'UE : 0,20 % maker / 0,35 % taker (grille OKX Europe, vérifiée le 08/12/2026) ; le barème 0,08 % / 0,10 % est réservé au compte avec dérivés. Note recalculée le 08/12/2026 (10→6).">6</td>
+            <td class="note-cell n-mid"  data-tip="5/10 — Interface complexe orientée pro.">5</td>
+            <td class="note-cell n-low"  data-tip="2/10 — Pas de support FR.">2</td>
+            <td class="note-cell n-good" data-tip="9/10 — 350+ cryptos, DeFi, futures, Web3 wallet intégré.">9</td>
+            <td class="note-cell n-mid"  data-tip="5/10 — SEPA limité EU, carte.">5</td>
+            <td class="score-final">6.24</td>
+          </tr>
+
+          <tr>
+            <td>SwissBorg</td>
+            <td class="note-cell n-good" data-tip="8/10 — Agrément MiCA AMF obtenu mars 2026, pas de PSAN historique.">8</td>
+            <td class="note-cell n-mid"  data-tip="6/10 — Incident sécurité partenaire septembre 2025, communication mitigée.">6</td>
+            <td class="note-cell n-low"  data-tip="1/10 — Mesuré en argent réel (carte, septembre 2026, offre standard) : 9,15 € perdus sur un aller-retour de 100 €. Grille : 2,25 % à l'achat par carte (SwissBorg Pricing Policy, mise à jour du 8 octobre 2026).">1</td>
+            <td class="note-cell n-good" data-tip="9/10 — App premium très soignée, DCA Auto-Invest, smart yields automatisés.">9</td>
+            <td class="note-cell n-mid"  data-tip="5/10 — Support partiel FR, déclaration 3916-bis : dépend de l'entité qui détient ton compte (ex-entité estonienne, ou BlockNodes SAS en France après migration), à vérifier.">5</td>
+            <td class="note-cell n-mid"  data-tip="7/10 — 120+ cryptos, staking auto, pas de futures.">7</td>
+            <td class="note-cell n-mid"  data-tip="7/10 — SEPA, carte, retrait 0.10%.">7</td>
+            <td class="score-final">6.04</td>
+          </tr>
+
+          <tr>
+            <td>Bybit</td>
+            <td class="note-cell n-mid"  data-tip="6/10 — Statut MiCA à confirmer sur le registre AMF / ESMA (relevé du 26/11/2026).">6</td>
+            <td class="note-cell n-mid"  data-tip="6/10 — Hack 1.5 Md$ février 2025 (le plus gros de l'histoire crypto), remboursé mais très récent.">6</td>
+            <td class="note-cell n-mid"  data-tip="7/10 — Note provisoire, sans test en argent réel (barème des grilles). Spot 0,10 % ; achat par carte : au moins 2,10 € de frais plateforme affichés (cartes EEE), hors coût caché, relevé du 26/11/2026. Passait de 10 à 7 le 26/11/2026.">7</td>
+            <td class="note-cell n-mid"  data-tip="5/10 — Orienté traders, débutant moyen.">5</td>
+            <td class="note-cell n-low"  data-tip="3/10 — Support FR limité.">3</td>
+            <td class="note-cell n-good" data-tip="9/10 — 700+ cryptos, futures, copy trading.">9</td>
+            <td class="note-cell n-mid"  data-tip="5/10 — SEPA limité, P2P principalement.">5</td>
+            <td class="score-final">5.94</td>
+          </tr>
+
+
+          <tr style="background:rgba(255,78,106,0.06);">
+            <td>Binance</td>
+            <td class="note-cell n-low"  data-tip="1/10 — PSAN France (E2022-037) radié le 02/07/2026, à l'issue de la période transitoire MiCA. Aucun agrément MiCA vérifiable à ce jour ; demande grecque (HCMC) retirée le 24/06/2026. Source : liste des DASP radiés de l'AMF.">1</td>
+            <td class="note-cell n-mid"  data-tip="7/10 — Hack 2019 (remboursé via SAFU), cold storage, mais antécédents réglementaires pèsent.">7</td>
+            <td class="note-cell n-good" data-tip="10/10 — Spot 0.10%, parmi les plus bas du marché, réduction supplémentaire avec BNB.">10</td>
+            <td class="note-cell n-low"  data-tip="4/10 — Interface complexe, orientée pro, déroutante pour débutants.">4</td>
+            <td class="note-cell n-low"  data-tip="3/10 — Pas de support FR natif, IFU partiel uniquement.">3</td>
+            <td class="note-cell n-good" data-tip="10/10 — 350+ cryptos, staking, futures, options, Earn, NFT — offre la plus large.">10</td>
+            <td class="note-cell n-good" data-tip="8/10 — SEPA gratuit, carte 1.8%, virement instantané.">8</td>
+            <td class="score-final" style="color:#ff4e6a">5.88</td>
+          </tr>
+
+          <tr>
+            <td>KuCoin</td>
+            <td class="note-cell n-low"  data-tip="2/10 — Statut MiCA à confirmer sur le registre AMF / ESMA (relevé du 26/11/2026) ; KYC partiel.">2</td>
+            <td class="note-cell n-mid"  data-tip="5/10 — Hack 2020 de 280 M$, KYC inégal, transparence partielle.">5</td>
+            <td class="note-cell n-mid"  data-tip="5/10 — Note provisoire, sans test en argent réel. Spot 0,10 % (grille Lv0 non lue directement) ; achat par carte non chiffré (prestataires tiers, frais affiché à la confirmation ; fourchette non officielle de 2,50 à 6 € sur 100 €). Passait de 10 à 5 le 26/11/2026.">5</td>
+            <td class="note-cell n-mid"  data-tip="5/10 — Interface complexe, orientée pro.">5</td>
+            <td class="note-cell n-low"  data-tip="1/10 — Aucun support FR.">1</td>
+            <td class="note-cell n-good" data-tip="10/10 — 700+ cryptos, paradis des altcoins, lending, Earn.">10</td>
+            <td class="note-cell n-low"  data-tip="3/10 — SEPA limité, P2P, risque opérationnel pour les utilisateurs français.">3</td>
+            <td class="score-final">4.32</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notes-legend">
+      <span><span class="dot-mini" style="background:var(--teal)"></span>Bon (8-10)</span>
+      <span><span class="dot-mini" style="background:var(--gold)"></span>Moyen (5-7)</span>
+      <span><span class="dot-mini" style="background:var(--red)"></span>Faible (0-4)</span>
+      <span style="color:var(--dim);">💡 Survole une note pour voir la justification.</span>
+    </div>
+  </section>
+
+  <!-- 4. Combien peut te coûter le mauvais choix -->
+  <section id="cout-mauvais-choix">
+    <h2>4. Combien peut te coûter le mauvais choix</h2>
+
+    <p>Les écarts de frais entre plateformes paraissent faibles en pourcentage (1 % ici, 4 % là). Sur la durée d'un investissement et sur plusieurs milliers d'euros, ils représentent en réalité des sommes significatives. Cette section te montre concrètement de quoi il s'agit, à partir de scénarios chiffrés.</p>
+
+    <div class="institutional-callout">
+      <div class="ic-icon">🏛️</div>
+      <div class="ic-body">
+        <div class="ic-label">Cadre institutionnel</div>
+        <p>L'<strong>AMF</strong> (Autorité des marchés financiers) et l'<strong>INC</strong> (Institut national de la consommation) recommandent explicitement de <strong>comparer les frais</strong> avant de choisir une plateforme crypto. Cette section applique cette recommandation à l'aide d'un calcul transparent, à partir des grilles tarifaires officielles publiées par chaque plateforme.</p>
+        <p>Référence : <a href="https://www.inc-conso.fr/content/comment-choisir-une-plateforme-pour-investir-en-crypto-monnaies-avec-lamf" target="_blank" rel="noopener">INC × AMF — Comment choisir une plateforme pour investir en crypto-monnaies ?</a></p>
+      </div>
+    </div>
+
+    <h3>Hypothèses du calcul</h3>
+
+    <div class="simul-hypotheses">
+      <div class="simul-hypotheses-title">Scénario type retenu</div>
+      <ul>
+        <li>▸ Profil : investisseur particulier français en stratégie <strong>DCA</strong> (Dollar Cost Averaging — achats réguliers).</li>
+        <li>▸ Montant mensuel : <strong>100 €</strong>.</li>
+        <li>▸ Durée : <strong>5 ans</strong>.</li>
+        <li>▸ Total investi : <strong>6 000 €</strong> sur 60 achats successifs.</li>
+        <li>▸ Méthode de paiement : <strong>carte bancaire</strong> (le mode le plus courant pour un débutant).</li>
+        <li>▸ Source des frais : grilles tarifaires officielles publiées par chaque plateforme, datées d'octobre 2026 — à l'exception de Kraken, dont le chiffre (6,68 %) provient d'une simulation d'achat par carte (devis relevé sans validation de l'achat) effectuée par moi le 29/09/2026 : le taux affiché sur la grille officielle (1,50 %) sous-estimait fortement le coût annoncé au moment du devis. Ce chiffre n'est pas une mesure en argent réel. Pour SwissBorg, le taux de 2,25 % (offre Standard, France, minimum 5 €) provient de sa Pricing Policy, mise à jour du 8 octobre 2026.</li>
+      </ul>
+    </div>
+
+    <h3>Coût des frais cumulés sur 5 ans, par plateforme</h3>
+
+    <div class="simul-table-wrap">
+      <table class="simul-table">
+        <thead>
+          <tr>
+            <th>Plateforme</th>
+            <th>Frais d'achat (carte)</th>
+            <th>Coût total sur 5 ans</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="plat-name">Bitpanda<a href="https://cdn.bitpanda.com/terms-and-conditions/cost-transparency-crypto-bitpanda-fr-latest.pdf" target="_blank" rel="noopener">grille officielle ↗</a></td>
+            <td>0,99 % (Bitcoin)</td>
+            <td class="frais-bas">59 €</td>
+          </tr>
+          <tr>
+            <td class="plat-name">Bitvavo<a href="https://bitvavo.com/fr/fees" target="_blank" rel="noopener">grille officielle ↗</a></td>
+            <td>1,25 %</td>
+            <td>75 €</td>
+          </tr>
+          <tr>
+            <td class="plat-name">Binance<a href="https://www.binance.com/fr/fee/schedule" target="_blank" rel="noopener">grille officielle ↗</a></td>
+            <td>1,80 %</td>
+            <td>108 €</td>
+          </tr>
+          <tr>
+            <td class="plat-name">SwissBorg (standard)<a href="https://swissborg.com/legal/pricing-policy" target="_blank" rel="noopener">Pricing Policy, 8 oct. 2026 ↗</a></td>
+            <td>2,25 %</td>
+            <td>135 €</td>
+          </tr>
+          <tr>
+            <td class="plat-name">Crypto.com<a href="https://crypto.com/fr/fees" target="_blank" rel="noopener">grille officielle ↗</a></td>
+            <td>2,99 %</td>
+            <td>179 €</td>
+          </tr>
+          <tr>
+            <td class="plat-name">Coinbase (achat simple)<a href="https://www.coinbase.com/legal/fees" target="_blank" rel="noopener">grille officielle ↗</a></td>
+            <td>3,99 %</td>
+            <td>239 €</td>
+          </tr>
+          <tr style="background:rgba(255,78,106,0.06);">
+            <td class="plat-name">Kraken<a href="https://www.kraken.com/fr-fr/features/fee-schedule" target="_blank" rel="noopener">grille officielle ↗</a> <span style="font-size:0.68rem;color:var(--gold);">(simulation d'achat)</span></td>
+            <td>6,68 %</td>
+            <td class="frais-haut">401 €</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:0.85rem;color:var(--muted);">Note : pour Bitpanda, 0,99 % est le taux de l'achat de Bitcoin ; les autres cryptoactifs sont à 1,49 % et les petites capitalisations à 2,49 % (grille officielle, version du 8 juillet 2026). Pour Bitvavo, 1,25 % = 1,00 % de frais de dépôt par carte + 0,25 % de frais de trading (taker, palier d'entrée), d'après la grille officielle. Le dépôt par SEPA ou Apple Pay est gratuit : le coût tombe alors à 0,25 %.</p>
+
+    <p style="font-size:0.85rem;color:var(--muted);">Grilles officielles consultées le 15/12/2026 : <a href="https://bitvavo.com/fr/fees" target="_blank" rel="noopener">Bitvavo ↗</a> · <a href="https://cdn.bitpanda.com/terms-and-conditions/cost-transparency-crypto-bitpanda-fr-latest.pdf" target="_blank" rel="noopener">Bitpanda (transparence des coûts, version du 8 juillet 2026) ↗</a> · <a href="https://swissborg.com/legal/pricing-policy" target="_blank" rel="noopener">SwissBorg (Pricing Policy, 8 oct. 2026) ↗</a> · <a href="https://cms-www.coinhouse.com/wp-content/uploads/2026/12/CH_-GrilleTarifaire_Web_FR_DEC26.pdf" target="_blank" rel="noopener">Coinhouse (grille du 6 déc. 2026) ↗</a>.</p>
+
+    <p>Écart entre la plateforme la moins chère (Bitpanda, 59 €, achat de Bitcoin) et la plus chère (Kraken, 401 € — simulation d'achat par carte, à ne pas utiliser sur cette plateforme) : <strong>342 € de différence</strong> sur 6 000 € investis. Soit l'équivalent d'environ <strong>3,4 mois d'investissement</strong> (342 € pour 100 € investis par mois). Hors Kraken (dont le virement SEPA reste gratuit et largement préférable), l'écart avec la 2ᵉ plus chère (Coinbase, 239 €) reste de 180 €.</p>
+
+    <h3>Ce que j'ai réellement mesuré (aller-retour de 100 €)</h3>
+    <p>Le tableau ci-dessus porte sur les frais d'achat affichés. Voici, en parallèle, ce que j'ai réellement perdu sur un aller-retour de 100 € (achat puis revente, argent revenu sur mon compte bancaire). Les deux séries ne sont pas comparables entre elles.</p>
+
+    <div class="simul-table-wrap">
+      <table class="simul-table">
+        <thead>
+          <tr><th>Plateforme (paiement par carte, septembre 2026)</th><th>Reçu</th><th>Perdu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="plat-name">Bitpanda</td><td>96,52 €</td><td class="frais-bas">3,48 €</td></tr>
+          <tr><td class="plat-name">Coinbase</td><td>91,34 €</td><td>8,66 €</td></tr>
+          <tr><td class="plat-name">Crypto.com</td><td>91,17 €</td><td>8,83 €</td></tr>
+          <tr><td class="plat-name">SwissBorg (offre standard)</td><td>90,85 €</td><td class="frais-haut">9,15 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="simul-table-wrap">
+      <table class="simul-table">
+        <thead>
+          <tr><th>Plateforme (paiement par virement, 2 novembre 2026)</th><th>Reçu</th><th>Perdu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="plat-name">Trade Republic</td><td>97,23 €</td><td class="frais-bas">2,77 €</td></tr>
+          <!-- Revolut : mesure disponible (93,25 € reçus / 6,75 € perdus, virement, 02/11/2026), à ajouter quand la plateforme sera intégrée au site -->
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Impact selon ton profil d'investisseur</h3>
+
+    <div class="profil-grid">
+      <div class="profil-card">
+        <div class="pc-label">Prudent</div>
+        <div class="pc-amount">50 €/mois sur 5 ans</div>
+        <div class="pc-cost">~165 €</div>
+        <div class="pc-detail">d'écart maximum entre la meilleure et la pire plateforme (sur 3 000 € investis)</div>
+      </div>
+      <div class="profil-card">
+        <div class="pc-label">Standard</div>
+        <div class="pc-amount">100 €/mois sur 5 ans</div>
+        <div class="pc-cost">~325 €</div>
+        <div class="pc-detail">d'écart maximum (sur 6 000 € investis)</div>
+      </div>
+      <div class="profil-card">
+        <div class="pc-label">Engagé</div>
+        <div class="pc-amount">200 €/mois sur 5 ans</div>
+        <div class="pc-cost">~650 €</div>
+        <div class="pc-detail">d'écart maximum (sur 12 000 € investis)</div>
+      </div>
+    </div>
+
+    <p>Voilà pourquoi je chiffre systématiquement les écarts entre plateformes. <strong>Sur 5 000 € investis, le mauvais choix (achat carte sur la plateforme la plus chère de ce tableau) peut te coûter jusqu'à 334 € de frais, contre 49,50 € sur la moins chère (Bitpanda : 0,99 % pour un achat de Bitcoin, d'après sa grille officielle) : environ 285 € d'écart.</strong> Ce n'est pas une promesse — c'est un calcul à partir de chiffres publics, de simulations et de mes propres tests, que tu peux vérifier toi-même via les liens ci-dessus.</p>
+
+    <div class="disclaimer-box">
+      <p><strong>Ce que cette simulation ne couvre pas</strong></p>
+      <p>▸ Le <strong>spread</strong> (écart entre prix d'achat et prix de revente) n'est pas inclus dans ce calcul. Son montant varie selon les plateformes ; je le mesure sur mes tests en argent réel (voir ci-dessous).</p>
+      <p>▸ Les <strong>frais de retrait</strong> (envoi vers un wallet externe ou virement en euros) varient selon la plateforme et la crypto retirée. Ils ne sont pas inclus ici.</p>
+      <p>▸ Les <strong>frais de change</strong> (si tu utilises une carte non-€) ne sont pas inclus.</p>
+      <p>▸ Les frais affichés peuvent <strong>évoluer</strong>. Les chiffres ci-dessus correspondent aux grilles tarifaires publiées en octobre 2026 (à l'exception de Kraken, basé sur une simulation d'achat — voir note ci-dessus) et sont mis à jour à chaque révision majeure.</p>
+      <p>▸ Ce calcul n'est <strong>pas un conseil en investissement</strong>. Il illustre uniquement l'impact des frais d'achat sur la durée. La performance d'un investissement crypto dépend de bien d'autres facteurs.</p>
+    </div>
+  </section>
+
+  <!-- 5. Sources -->
+  <section id="sources">
+    <h2>5. Sources et références</h2>
+    <p>Les pondérations ci-dessus s'appuient sur les sources publiques suivantes :</p>
+
+    <ul class="std-list">
+      <li><strong>Sondage Kraken (2024-2025)</strong> : enquête sur plus de 1 000 utilisateurs d'exchanges crypto. Confiance (trustworthiness) : 26% comme critère #1, frais 16%, sécurité technique 14%. 79% des répondants déclarent préférer payer plus cher sur un exchange de confiance.</li>
+      <li><strong>Étude ADAN × KPMG × IPSOS (édition 2024)</strong> : "Web 3 et crypto en France et en Europe", sondage IPSOS sur 2 001 Français. Les freins à l'investissement (méconnaissance 48%, risque 30%) montrent que la réassurance institutionnelle pèse significativement dans le contexte français.</li>
+      <li><strong>Position officielle AMF</strong> : guide "Investir en crypto-actifs : quel professionnel choisir ?" — la régulation PSAN/PSCA est présentée comme critère premier.</li>
+      <li><strong>Bercy (economie.gouv.fr)</strong> : recommandations grand public pour l'investissement crypto. Régulation et sécurité technique comme critères institutionnels.</li>
+      <li><strong>INC (Institut national de la consommation)</strong> et <strong>UFC-Que Choisir</strong> : convergence éditoriale sur la priorité régulation puis sécurité puis frais.</li>
+      <li><strong>Médias spécialisés francophones</strong> : Cryptoast et Journal du Coin, qui hiérarchisent régulièrement régulation / sécurité / frais / liquidité / UX comme socle de leur évaluation.</li>
+    </ul>
+
+    <p>Les <strong>grilles tarifaires</strong> sont vérifiées directement sur les pages officielles des plateformes (vérifiées en octobre 2026 lors de ma dernière revue). Le <strong>statut réglementaire</strong> est contrôlé sur les registres de l'AMF et de l'ESMA (le registre PSAN/PSCA de l'AMF correspond à l'ancien régime).</p>
+  </section>
+
+  <!-- 5. Ce que nous ne faisons pas -->
+  <section id="ce-que-nous-ne-faisons-pas">
+    <h2>6. Ce que je ne fais pas</h2>
+
+    <ul class="std-list">
+      <li><strong>Pas de conseil en investissement.</strong> Je ne dis jamais "achète ceci" ou "cette crypto va monter". Je compare des plateformes, pas des actifs.</li>
+      <li><strong>Pas de prédiction de cours.</strong> Aucun graphique commenté, aucune cible de prix.</li>
+      <li><strong>Pas de conseil fiscal personnalisé.</strong> Je publie des synthèses pédagogiques basées sur le BOFIP et les textes officiels, jamais d'optimisation personnalisée. Pour ta déclaration, consulte un fiscaliste.</li>
+      <li><strong>Mon classement est multi-critères, pas universel.</strong> Le meilleur choix dépend de ton profil. Mes filtres ("Débutants", "Pro", "Régulé France", "Frais bas") permettent d'adapter le classement à ta situation. Le rang #1 dans la vue globale reflète l'équilibre que je juge pertinent pour un investisseur français en 2026, pas une vérité absolue.</li>
+    </ul>
+  </section>
+
+  <!-- 6. Rémunération -->
+  <section id="remuneration">
+    <h2>7. Comment je gagne de l'argent</h2>
+    <p>Mon site est financé par des <strong>liens de parrainage</strong>. Chaque plateforme crypto propose à ses utilisateurs un programme de parrainage : lorsque tu t'inscris via un de mes liens, je reçois une récompense (généralement en crypto, parfois en euros), versée par la plateforme. Cela ne change rien pour toi : aucun coût supplémentaire, et fréquemment un avantage pour toi aussi (réduction de frais ou bonus de bienvenue selon la plateforme).</p>
+
+    <div class="anchor-box info">
+      <div class="anchor-box-title">ℹ️ Précision importante</div>
+      <p>Ces liens de parrainage sont les programmes standards que chaque utilisateur peut activer depuis son propre compte. Je ne suis pas dans une relation contractuelle privilégiée avec ces plateformes — ce qui signifie aussi qu'aucune n'a son mot à dire sur ce que j'écris.</p>
+    </div>
+
+    <h3>Mes partenaires de parrainage</h3>
+    <div class="partner-grid">
+      <div class="partner-pill">Bitpanda <span class="status active">Actif</span></div>
+      <div class="partner-pill">Bitvavo <span class="status active">Actif</span></div>
+      <div class="partner-pill">Coinbase <span class="status active">Actif</span></div>
+      <div class="partner-pill">Coinhouse <span class="status pending">À venir</span></div>
+      <div class="partner-pill">Crypto.com <span class="status active">Actif</span></div>
+      <div class="partner-pill">Kraken <span class="status active">Actif</span></div>
+      <div class="partner-pill">SwissBorg <span class="status active">Actif</span></div>
+      <div class="partner-pill">Trade Republic <span class="status active">Actif</span></div>
+    </div>
+
+    <h3>Plateformes étudiées sans lien de parrainage</h3>
+    <p>OKX, KuCoin, Bybit. Je les analyse mais ne perçois aucune récompense si tu t'y inscris.</p>
+
+    <h3>Statut administratif</h3>
+    <div class="anchor-box warn">
+      <div class="anchor-box-title">📋 État au 26/11/2026</div>
+      <p>La structure juridique éditrice du site est en cours de finalisation. Les liens de parrainage sont activés et trackés sur le site ; les récompenses correspondantes seront versées après finalisation administrative. <strong>Aucune récompense n'a encore été perçue à ce jour.</strong></p>
+    </div>
+
+    <h3>Ce que ça change pour ma méthodologie</h3>
+    <p><strong>Rien dans la mesure des frais ou la description des interfaces</strong>, qui sont des faits vérifiables. Cela influence en revanche le choix des plateformes que je priorise pour les tests vidéo (je teste d'abord celles qui ont du sens pour mon modèle économique). Si je découvre qu'une plateforme partenaire est devenue mauvaise sur mes critères, je le dis : la crédibilité long terme vaut davantage qu'une récompense ponctuelle. Exemple avec Kraken, partenaire actif : ma propre simulation d'achat par carte (6,68 % de frais, le plus élevé de toutes les plateformes) m'a fait baisser sa note "Frais réels" de 8/10 à 3/10 et son score global de 8.35 à 7.45, la faisant reculer de la 2ᵉ à la 5ᵉ position — alors même que ça me coûte en visibilité sur un lien rémunérateur.</p>
+
+    <p>Concrètement, le classement actuel place Bitvavo en #1, Bitpanda en #2, Trade Republic en #3, Kraken en #5 (rétrogradé depuis la 2ᵉ place), Coinbase en #6, Crypto.com en #7 et SwissBorg en #9 — des plateformes partenaires de parrainage, sauf Coinhouse (lien à venir). Si mon modèle économique influençait mes classements, ces écarts ne ressembleraient pas à ce qu'ils sont. Le 26/11/2026, mes propres mesures en argent réel ont d'ailleurs fait reculer Coinbase (de la 4ᵉ à la 6ᵉ place), Crypto.com et SwissBorg, trois plateformes partenaires.</p>
+  </section>
+
+  <!-- 7. Limites -->
+  <section id="limites">
+    <h2>8. Limites assumées</h2>
+
+    <ul class="std-list">
+      <li><strong>Je suis seul.</strong> Pas d'audit externe, pas de comité éditorial. Ma meilleure protection contre l'erreur : la documentation systématique (captures, vidéos quand elles existent, sources liées).</li>
+      <li><strong>Le marché évolue.</strong> Mes comparatifs reflètent l'état observé à la date de publication, indiquée sur chaque article. Les frais changent, les fonctionnalités évoluent, les agréments aussi. Je mets à jour dès que possible.</li>
+      <li><strong>Mon expertise.</strong> Je ne suis pas développeur blockchain, pas auditeur sécurité, pas juriste spécialisé. Sur ces sujets pointus, je renvoie vers des sources spécialisées plutôt que d'improviser.</li>
+      <li><strong>Mes tests.</strong> Mes transactions filmées portent typiquement sur un montant de 100 €. Les frais peuvent différer sensiblement sur des montants plus élevés. Je le signale quand c'est pertinent.</li>
+      <li><strong>Les notes</strong> par critère sont contestables. Voir le bloc précédent sur la grille des coefficients. J'attribue les notes en justifiant chaque choix, mais c'est un jugement éditorial, pas une mesure objective.</li>
+    </ul>
+  </section>
+
+  <!-- 8. Contact / erreur -->
+  <section id="contact">
+    <h2>9. Tu as détecté une erreur ?</h2>
+    <p>Écris à <a href="mailto:comparea.eu@gmail.com">comparea.eu@gmail.com</a>. Toute correction factuelle documentée sera intégrée et créditée si tu le souhaites. Je publierai un journal des corrections en bas de chaque article concerné.</p>
+  </section>
+
+  <div class="anchor-box" style="margin-top:3rem;text-align:center;">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0;">Cette méthodologie est elle-même susceptible d'évoluer. Les modifications majeures seront signalées en haut de page pendant 30 jours.</p>
+  </div>
+
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>© 2026 COMPAREA (comparea.eu) — <a href="index.html">Retour à l'accueil</a> · <a href="mailto:comparea.eu@gmail.com">Contact</a> · <a href="mentions-legales.html">Mentions légales</a></p>
+</footer>
+
+</body>
+</html>

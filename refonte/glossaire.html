@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WM7WFJTBEH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WM7WFJTBEH');
+</script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Décryptage Crypto — Définitions simples | COMPAREA</title>
+  <meta name="description" content="Décryptage crypto complet : définitions simples de Bitcoin, exchange, staking, DCA, wallet, blockchain, PSAN et plus encore. Comprendre la crypto en français.">
+  <meta name="keywords" content="glossaire crypto, définition bitcoin, qu'est-ce qu'un exchange, staking définition, DCA crypto, blockchain explication, wallet crypto, MiCA, PSAN France">
+  <link rel="canonical" href="https://comparea.eu/glossaire.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Décryptage Crypto — Définitions simples | COMPAREA">
+  <meta property="og:description" content="Tous les termes crypto expliqués simplement en français. Bitcoin, exchange, staking, DCA, wallet...">
+  <meta property="og:url" content="https://comparea.eu/glossaire.html">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD FAQ Schema pour SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"C'est quoi une cryptomonnaie ?","acceptedAnswer":{"@type":"Answer","text":"Une cryptomonnaie est une monnaie numérique décentralisée qui utilise la cryptographie pour sécuriser les transactions. Elle fonctionne sans banque centrale."}},
+      {"@type":"Question","name":"C'est quoi le Bitcoin ?","acceptedAnswer":{"@type":"Answer","text":"Le Bitcoin est la première et la plus connue des cryptomonnaies, créée en 2009. Son offre est limitée à 21 millions d'unités."}},
+      {"@type":"Question","name":"C'est quoi un exchange crypto ?","acceptedAnswer":{"@type":"Answer","text":"Un exchange est une plateforme en ligne qui permet d'acheter, vendre et échanger des cryptomonnaies contre des euros ou d'autres cryptos."}},
+      {"@type":"Question","name":"C'est quoi le staking ?","acceptedAnswer":{"@type":"Answer","text":"Le staking consiste à bloquer ses cryptomonnaies sur une plateforme pour recevoir des récompenses, comme un compte épargne."}},
+      {"@type":"Question","name":"C'est quoi le DCA ?","acceptedAnswer":{"@type":"Answer","text":"Le DCA (Dollar Cost Averaging) est une stratégie qui consiste à investir un montant fixe régulièrement pour lisser le prix d'achat."}}
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy:   #0b1426;
+      --navy2:  #0f1d35;
+      --navy3:  #142440;
+      --panel:  #182d4e;
+      --panel2: #1e3560;
+      --border: #2a4a7a;
+      --teal:   #00e5c4;
+      --teal2:  #00bfa3;
+      --gold:   #ffc947;
+      --red:    #ff4e6a;
+      --white:  #ffffff;
+      --muted:  #a8bdd4;
+      --dim:    #5a7499;
+      --r:      12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ═══ NAVBAR ═══ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 200; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      background: rgba(5,13,30,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem; color: var(--navy); font-weight: 700;
+    }
+    .nav-logo-text { font-weight: 700; font-size: 1rem; color: var(--white); letter-spacing: 0.04em; }
+    .nav-logo-sub { font-size: 0.72rem; color: var(--teal); }
+    .nav-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--panel); border: 1px solid var(--border);
+      color: var(--muted); padding: 8px 16px; border-radius: 8px;
+      text-decoration: none; font-size: 0.85rem; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .nav-back:hover { color: var(--teal); border-color: var(--teal); }
+
+    /* ═══ HERO ═══ */
+    #hero {
+      padding: 120px 2rem 60px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(0,229,196,0.08) 0%, transparent 65%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,229,196,0.1); border: 1px solid rgba(0,229,196,0.3);
+      color: var(--teal); padding: 6px 16px; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    #hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: 0.04em; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    #hero h1 span { color: var(--teal); }
+    #hero p {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 600px; margin: 0 auto 2rem;
+    }
+
+    /* ═══ SEARCH ═══ */
+    .search-wrap {
+      max-width: 560px; margin: 0 auto 1rem;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%; padding: 14px 20px 14px 48px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 100px; color: var(--white);
+      font-family: 'Outfit', sans-serif; font-size: 0.95rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .search-wrap input:focus { border-color: var(--teal); }
+    .search-wrap input::placeholder { color: var(--dim); }
+    .search-icon {
+      position: absolute; left: 16px; top: 50%;
+      transform: translateY(-50%); color: var(--dim); font-size: 1.1rem;
+    }
+    .search-count {
+      text-align: center; font-size: 0.82rem;
+      color: var(--dim); margin-top: 0.5rem;
+    }
+
+    /* ═══ CATEGORIES ═══ */
+    #categories {
+      padding: 2rem 2rem 0;
+      max-width: 1100px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: center;
+    }
+    .cat-btn {
+      padding: 6px 16px; border-radius: 100px;
+      background: var(--panel); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+    }
+    .cat-btn:hover, .cat-btn.active {
+      background: rgba(0,229,196,0.1);
+      border-color: var(--teal); color: var(--teal);
+    }
+
+    /* ═══ GLOSSAIRE GRID ═══ */
+    #glossaire {
+      padding: 3rem 2rem 6rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .glossaire-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .term-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .term-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+    .term-card.open { border-color: var(--teal); }
+
+    .term-head {
+      display: flex; align-items: center; gap: 14px;
+      padding: 1.2rem 1.4rem;
+    }
+    .term-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .term-name {
+      font-size: 1rem; font-weight: 700; color: var(--white);
+    }
+    .term-cat {
+      font-size: 0.72rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px;
+    }
+    .term-arrow {
+      margin-left: auto; color: var(--dim);
+      font-size: 1rem; transition: transform 0.2s;
+    }
+    .term-card.open .term-arrow { transform: rotate(180deg); color: var(--teal); }
+
+    .term-body {
+      display: none;
+      padding: 0 1.4rem 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+    .term-card.open .term-body { display: block; }
+
+    .term-def {
+      font-size: 0.9rem; color: var(--muted);
+      line-height: 1.7; padding-top: 1rem;
+    }
+    .term-example {
+      margin-top: 0.8rem;
+      background: var(--navy3);
+      border-left: 3px solid var(--teal);
+      padding: 0.7rem 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.83rem; color: var(--muted);
+    }
+    .term-example strong { color: var(--teal); }
+
+    .term-tag {
+      display: inline-block; margin-top: 0.8rem;
+      background: rgba(0,229,196,0.1); border: 1px solid rgba(0,229,196,0.2);
+      color: var(--teal); padding: 3px 10px; border-radius: 100px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+    }
+
+    /* ═══ ALPHABET NAV ═══ */
+    .alpha-nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      justify-content: center; margin-bottom: 2rem;
+    }
+    .alpha-btn {
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px; background: var(--panel);
+      border: 1px solid var(--border); color: var(--muted);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      transition: all 0.2s; font-family: 'Outfit', sans-serif;
+      text-decoration: none;
+    }
+    .alpha-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .alpha-btn.has-terms { color: var(--white); }
+
+    /* ═══ NO RESULTS ═══ */
+    #no-results {
+      display: none; text-align: center;
+      padding: 3rem; color: var(--muted);
+    }
+
+    /* ═══ CTA SECTION ═══ */
+    #cta-section {
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    #cta-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem; letter-spacing: 0.06em;
+      margin-bottom: 0.8rem;
+    }
+    #cta-section p { color: var(--muted); margin-bottom: 1.5rem; }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--teal); color: var(--navy);
+      font-weight: 700; font-size: 0.95rem;
+      padding: 14px 28px; border-radius: 100px;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-cta:hover { background: var(--teal2); transform: translateY(-2px); }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      background: var(--navy2); border-top: 1px solid var(--border);
+      padding: 2rem; text-align: center;
+      color: var(--dim); font-size: 0.82rem;
+    }
+    footer a { color: var(--teal); text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .glossaire-grid { grid-template-columns: 1fr; }
+      #navbar { padding: 0 1rem; }
+      #hero { padding: 100px 1rem 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="/logo.jpeg" alt="COMPAREA" style="width:36px;height:36px;border-radius:8px;object-fit:cover;">
+    <div>
+      <div class="nav-logo-text">COMPAREA</div>
+      <div class="nav-logo-sub">comparea.eu</div>
+    </div>
+  </a>
+  <a href="index.html" class="nav-back">← Retour au comparateur</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-label">🔍 Décryptage Crypto</div>
+  <h1>La crypto<br><span>décryptée simplement</span></h1>
+  <p>Tout le vocabulaire crypto en français, expliqué pour les débutants comme pour les experts.</p>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Rechercher un terme... ex: Bitcoin, staking, DCA">
+  </div>
+  <div class="search-count" id="searchCount">33 termes disponibles</div>
+</section>
+
+<!-- CATEGORIES -->
+<div id="categories">
+  <button class="cat-btn active" onclick="filterCat('all',this)">Tous</button>
+  <button class="cat-btn" onclick="filterCat('base',this)">🔵 Les bases</button>
+  <button class="cat-btn" onclick="filterCat('plateforme',this)">🏦 Plateformes</button>
+  <button class="cat-btn" onclick="filterCat('strategie',this)">📈 Stratégies</button>
+  <button class="cat-btn" onclick="filterCat('technique',this)">⚙️ Technique</button>
+  <button class="cat-btn" onclick="filterCat('france',this)">🇫🇷 France & Légal</button>
+</div>
+
+<!-- GLOSSAIRE -->
+<section id="glossaire">
+  <div class="glossaire-grid" id="glossaireGrid"></div>
+  <div id="no-results">
+    <div style="font-size:2rem;margin-bottom:1rem;">🔍</div>
+    <div>Aucun terme trouvé pour cette recherche.</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-section">
+  <h2>Prêt à investir ?</h2>
+  <p>Maintenant que tu maîtrises le vocabulaire, compare les meilleures plateformes crypto en France.</p>
+  <a href="index.html" class="btn-cta">Comparer gratuitement → comparea.eu 🇫🇷</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 COMPAREA (comparea.eu) — Tous droits réservés &nbsp;|&nbsp;
+  <a href="index.html">Comparateur</a> &nbsp;|&nbsp;
+  <a href="mentions-legales.html">Mentions légales</a></p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;">Données indicatives — Ce glossaire est fourni à titre éducatif uniquement. Ceci n'est pas un conseil en investissement.</p>
+</footer>
+
+<script>
+const TERMS = [
+  // ── LES BASES ──
+  {
+    id:"cryptomonnaie", name:"Cryptomonnaie", cat:"base",
+    icon:"💰", bg:"rgba(0,229,196,0.12)", color:"var(--teal)",
+    def:"Une cryptomonnaie est une monnaie numérique décentralisée qui utilise la cryptographie pour sécuriser les transactions. Contrairement à l'euro ou au dollar, elle ne dépend d'aucune banque centrale ni gouvernement.",
+    example:"<strong>Exemple :</strong> Le Bitcoin (BTC) et l'Ethereum (ETH) sont les deux cryptomonnaies les plus connues.",
+    tag:"Les bases"
+  },
+  {
+    id:"bitcoin", name:"Bitcoin (BTC)", cat:"base",
+    icon:"₿", bg:"rgba(255,201,71,0.12)", color:"var(--gold)",
+    def:"Le Bitcoin est la première cryptomonnaie, créée en 2009 par Satoshi Nakamoto. Son offre est strictement limitée à 21 millions d'unités, ce qui le rend rare par conception. C'est l'actif numérique le plus connu et le plus capitalisé au monde.",
+    example:"<strong>Exemple :</strong> En 2009, 1 BTC valait quelques centimes. En 2026, il vaut environ 70 000€.",
+    tag:"Les bases"
+  },
+  {
+    id:"ethereum", name:"Ethereum (ETH)", cat:"base",
+    icon:"⬡", bg:"rgba(98,126,234,0.12)", color:"#7b93f0",
+    def:"Ethereum est la 2ème cryptomonnaie par capitalisation. C'est une plateforme décentralisée qui permet de créer des applications (DApps), des contrats intelligents et des tokens. L'ETH est le carburant de ce réseau.",
+    example:"<strong>Exemple :</strong> Les NFTs, la DeFi et de nombreux projets crypto sont construits sur Ethereum.",
+    tag:"Les bases"
+  },
+  {
+    id:"blockchain", name:"Blockchain", cat:"technique",
+    icon:"⛓️", bg:"rgba(0,229,196,0.08)", color:"var(--teal)",
+    def:"La blockchain est un registre numérique public, transparent et immuable. Chaque transaction est enregistrée dans un 'bloc' qui s'ajoute à une chaîne de blocs précédents. Personne ne peut modifier ou effacer ces données.",
+    example:"<strong>Exemple :</strong> Imagine un grand livre de comptes que tout le monde peut voir, mais que personne ne peut effacer.",
+    tag:"Technique"
+  },
+  {
+    id:"wallet", name:"Wallet (Portefeuille)", cat:"technique",
+    icon:"👛", bg:"rgba(255,201,71,0.08)", color:"var(--gold)",
+    def:"Un wallet est un portefeuille numérique qui te permet de stocker, envoyer et recevoir des cryptomonnaies. Il contient tes clés privées (comme un mot de passe ultra-sécurisé) qui prouvent que tu es le propriétaire de tes cryptos.",
+    example:"<strong>Exemple :</strong> Ledger et Trezor sont des wallets physiques (hardware wallets) très sécurisés.",
+    tag:"Technique"
+  },
+  // ── PLATEFORMES ──
+  {
+    id:"exchange", name:"Exchange (Plateforme)", cat:"plateforme",
+    icon:"🏦", bg:"rgba(0,229,196,0.12)", color:"var(--teal)",
+    def:"Un exchange est une plateforme en ligne qui permet d'acheter, vendre et échanger des cryptomonnaies contre des euros ou d'autres cryptos. C'est l'équivalent d'une banque ou d'un courtier pour les cryptomonnaies.",
+    example:"<strong>Exemple :</strong> Coinbase, Kraken, Bitpanda et Bitvavo sont des exchanges populaires en France.",
+    tag:"Plateformes"
+  },
+  {
+    id:"frais-spot", name:"Frais spot", cat:"plateforme",
+    icon:"💸", bg:"rgba(255,78,106,0.08)", color:"var(--red)",
+    def:"Les frais spot sont les commissions prélevées par la plateforme lorsque tu achètes ou vends une cryptomonnaie au prix du marché. Ils sont exprimés en pourcentage du montant de la transaction.",
+    example:"<strong>Exemple :</strong> Bitvavo = 0,25% de frais (taker). Pour 1 000€ investis, tu paies 2,50€ de frais.",
+    tag:"Plateformes"
+  },
+  {
+    id:"kyc", name:"KYC (Vérification)", cat:"plateforme",
+    icon:"🆔", bg:"rgba(255,201,71,0.08)", color:"var(--gold)",
+    def:"Le KYC (Know Your Customer) est la vérification obligatoire de ton identité demandée par les plateformes crypto. Tu dois fournir une pièce d'identité et parfois un justificatif de domicile. C'est une obligation légale anti-blanchiment.",
+    example:"<strong>Exemple :</strong> Avant d'acheter du Bitcoin sur Coinbase, tu dois scanner ton passeport.",
+    tag:"Plateformes"
+  },
+  {
+    id:"sepa", name:"Virement SEPA", cat:"plateforme",
+    icon:"🏧", bg:"rgba(0,229,196,0.08)", color:"var(--teal)",
+    def:"Le virement SEPA est le mode de dépôt le plus courant pour approvisionner ton compte sur une plateforme crypto depuis un compte bancaire européen. Il est généralement gratuit et prend 1 à 2 jours ouvrés.",
+    example:"<strong>Exemple :</strong> Tu vires 500€ depuis ton compte BNP vers ton compte Bitvavo via SEPA.",
+    tag:"Plateformes"
+  },
+  {
+    id:"staking", name:"Staking", cat:"strategie",
+    icon:"💰", bg:"rgba(0,210,110,0.1)", color:"#00d26a",
+    def:"Le staking consiste à 'bloquer' tes cryptomonnaies sur une plateforme ou un réseau pendant une durée définie pour recevoir des récompenses, comme des intérêts. C'est l'équivalent d'un livret épargne mais en crypto.",
+    example:"<strong>Exemple :</strong> Tu bloques 1 ETH sur Kraken pendant 30 jours et reçois des récompenses de ~5%/an.",
+    tag:"Stratégies"
+  },
+  // ── STRATEGIES ──
+  {
+    id:"dca", name:"DCA (Dollar Cost Averaging)", cat:"strategie",
+    icon:"📅", bg:"rgba(0,229,196,0.1)", color:"var(--teal)",
+    def:"Le DCA est une stratégie d'investissement qui consiste à investir un montant fixe à intervalles réguliers (ex: 50€ chaque semaine), quelle que soit le prix du marché. Cela permet de lisser le prix d'achat et de réduire l'impact de la volatilité.",
+    example:"<strong>Exemple :</strong> Plutôt que d'investir 600€ en une fois, tu investis 50€ par mois pendant 12 mois.",
+    tag:"Stratégies"
+  },
+  {
+    id:"hodl", name:"HODL", cat:"strategie",
+    icon:"💎", bg:"rgba(255,201,71,0.1)", color:"var(--gold)",
+    def:"HODL est un terme crypto signifiant 'garder' ses cryptomonnaies sur le long terme sans les vendre, même lors des baisses. C'est l'opposé du trading actif. L'origine est une faute de frappe du mot 'hold' devenue culte dans la communauté.",
+    example:"<strong>Exemple :</strong> Acheter du Bitcoin en 2017 et ne pas vendre même lors de la chute de 2018.",
+    tag:"Stratégies"
+  },
+  {
+    id:"bull-market", name:"Bull Market", cat:"strategie",
+    icon:"🐂", bg:"rgba(0,210,110,0.08)", color:"#00d26a",
+    def:"Un bull market (marché haussier) est une période prolongée de hausse des prix des cryptomonnaies. C'est la phase où tout monte, où l'optimisme est général et où les médias parlent de crypto partout.",
+    example:"<strong>Exemple :</strong> 2020-2021 était un bull market : le Bitcoin est passé de 7 000€ à 60 000€.",
+    tag:"Stratégies"
+  },
+  {
+    id:"bear-market", name:"Bear Market", cat:"strategie",
+    icon:"🐻", bg:"rgba(255,78,106,0.08)", color:"var(--red)",
+    def:"Un bear market (marché baissier) est une période prolongée de baisse des prix. C'est la phase où les cryptos perdent de la valeur, où les médias annoncent la 'mort du Bitcoin' et où beaucoup d'investisseurs paniquent.",
+    example:"<strong>Exemple :</strong> En 2022, le Bitcoin a perdu 75% de sa valeur en quelques mois.",
+    tag:"Stratégies"
+  },
+  {
+    id:"volatilite", name:"Volatilité", cat:"strategie",
+    icon:"📊", bg:"rgba(255,140,0,0.1)", color:"#ff8c00",
+    def:"La volatilité mesure l'ampleur des variations de prix d'un actif. Une forte volatilité signifie que le prix peut monter ou descendre fortement en peu de temps. Le Bitcoin est connu pour sa très forte volatilité comparé aux actions ou à l'or.",
+    example:"<strong>Exemple :</strong> Le Bitcoin peut perdre ou gagner 10% en une seule journée.",
+    tag:"Stratégies"
+  },
+  // ── TECHNIQUE ──
+  {
+    id:"altcoin", name:"Altcoin", cat:"technique",
+    icon:"🔷", bg:"rgba(98,126,234,0.1)", color:"#7b93f0",
+    def:"Un altcoin (alternative coin) désigne toute cryptomonnaie autre que le Bitcoin. Ethereum, Solana, BNB, XRP sont des altcoins. Ils sont généralement plus volatils que le Bitcoin et peuvent offrir des rendements plus importants mais aussi des risques plus élevés.",
+    example:"<strong>Exemple :</strong> Solana (SOL), Cardano (ADA), Avalanche (AVAX) sont des altcoins populaires.",
+    tag:"Technique"
+  },
+  {
+    id:"defi", name:"DeFi (Finance Décentralisée)", cat:"technique",
+    icon:"⚙️", bg:"rgba(0,229,196,0.08)", color:"var(--teal)",
+    def:"La DeFi regroupe tous les services financiers (prêts, épargne, échanges) qui fonctionnent sans intermédiaire comme une banque, grâce à des contrats intelligents sur la blockchain. Tout est automatisé et transparent.",
+    example:"<strong>Exemple :</strong> Uniswap permet d'échanger des cryptos sans passer par une plateforme centralisée.",
+    tag:"Technique"
+  },
+  {
+    id:"contrat-intelligent", name:"Contrat intelligent (Smart Contract)", cat:"technique",
+    icon:"📜", bg:"rgba(255,201,71,0.08)", color:"var(--gold)",
+    def:"Un smart contract est un programme informatique qui s'exécute automatiquement sur la blockchain lorsque des conditions prédéfinies sont remplies. Il remplace les intermédiaires (notaires, banques) pour certaines transactions.",
+    example:"<strong>Exemple :</strong> Si X paie Y euros, alors le contrat transfère automatiquement la propriété d'un bien numérique.",
+    tag:"Technique"
+  },
+  {
+    id:"nft", name:"NFT (Token Non Fongible)", cat:"technique",
+    icon:"🖼️", bg:"rgba(98,126,234,0.1)", color:"#7b93f0",
+    def:"Un NFT est un certificat de propriété numérique unique enregistré sur la blockchain. Contrairement aux cryptomonnaies classiques, chaque NFT est unique et non interchangeable. Ils peuvent représenter des œuvres d'art, des objets dans des jeux, etc.",
+    example:"<strong>Exemple :</strong> Un NFT peut être l'image d'un singe numérique dont tu es l'unique propriétaire.",
+    tag:"Technique"
+  },
+  {
+    id:"halving", name:"Halving Bitcoin", cat:"technique",
+    icon:"✂️", bg:"rgba(255,201,71,0.1)", color:"var(--gold)",
+    def:"Le halving est un événement qui se produit tous les 4 ans et qui divise par 2 la récompense accordée aux mineurs de Bitcoin. Cela réduit la production de nouveaux Bitcoins et crée historiquement une hausse des prix.",
+    example:"<strong>Exemple :</strong> Le dernier halving a eu lieu en avril 2024. Le prochain sera en 2028.",
+    tag:"Technique"
+  },
+  {
+    id:"mining", name:"Minage (Mining)", cat:"technique",
+    icon:"⛏️", bg:"rgba(255,140,0,0.08)", color:"#ff8c00",
+    def:"Le minage est le processus par lequel des ordinateurs très puissants valident les transactions sur la blockchain et créent de nouveaux Bitcoins. Les mineurs sont récompensés en BTC pour leur travail. C'est énergivore et nécessite du matériel spécialisé.",
+    example:"<strong>Exemple :</strong> Des fermes de mineurs en Islande utilisent la géothermie pour miner du Bitcoin.",
+    tag:"Technique"
+  },
+  // ── FRANCE & LEGAL ──
+  {
+    id:"mica", name:"MiCA (Markets in Crypto-Assets)", cat:"france",
+    icon:"🇪🇺", bg:"rgba(0,229,196,0.1)", color:"var(--teal)",
+    def:"MiCA est le règlement européen sur les crypto-actifs. Depuis juillet 2026, il remplace en France le régime PSAN : une plateforme doit détenir un agrément MiCA (statut CASP) pour opérer légalement auprès des investisseurs français.",
+    example:"<strong>Exemple :</strong> Vérifie toujours le statut MiCA d'une plateforme sur le registre de l'AMF / ESMA avant de t'inscrire.",
+    tag:"France & Légal"
+  },
+  {
+    id:"psan", name:"PSAN (Prestataire de Services)", cat:"france",
+    icon:"🇫🇷", bg:"rgba(0,229,196,0.1)", color:"var(--teal)",
+    def:"Le PSAN (Prestataire de Services sur Actifs Numériques) était le statut, enregistré auprès de l'AMF (Autorité des Marchés Financiers), qui autorisait une plateforme crypto à opérer en France. Ce régime a pris fin en juillet 2026 : les plateformes doivent désormais détenir un agrément MiCA (CASP).",
+    example:"<strong>Exemple :</strong> Binance, qui était enregistrée PSAN, a été radiée du registre de l'AMF le 2 juillet 2026 et n'a pas d'agrément MiCA.",
+    tag:"France & Légal"
+  },
+  {
+    id:"flat-tax", name:"Flat Tax (PFU)", cat:"france",
+    icon:"🧾", bg:"rgba(255,78,106,0.08)", color:"var(--red)",
+    def:"En France, les plus-values crypto sont soumises à la flat tax de 31,4% (12,8% d'impôt + 18,6% de prélèvements sociaux). Elle s'applique sur tes gains nets lors de la conversion en euros. Tu es exonéré si le total de tes cessions de l'année est inférieur à 305€.",
+    example:"<strong>Exemple :</strong> Tu vends du BTC et réalises 1 000€ de gain. Tu dois déclarer et payer 314€ d'impôts (31,4%).",
+    tag:"France & Légal"
+  },
+  {
+    id:"amf", name:"AMF (Autorité des Marchés Financiers)", cat:"france",
+    icon:"⚖️", bg:"rgba(255,201,71,0.08)", color:"var(--gold)",
+    def:"L'AMF est le régulateur français des marchés financiers. En matière de crypto, elle tenait le registre des PSAN (régime terminé en juillet 2026) et publie une liste noire des plateformes frauduleuses à éviter.",
+    example:"<strong>Exemple :</strong> Avant d'utiliser une plateforme inconnue, vérifie qu'elle n'est pas sur la liste noire de l'AMF.",
+    tag:"France & Légal"
+  },
+  {
+    id:"declaration", name:"Déclaration fiscale crypto", cat:"france",
+    icon:"📋", bg:"rgba(0,229,196,0.08)", color:"var(--teal)",
+    def:"En France, tu dois déclarer tes comptes crypto détenus à l'étranger (formulaire 3916-bis) chaque année lors de ta déclaration d'impôts, même si tu n'as pas converti en euros. Le formulaire 2086 ne concerne que les années où tu as réalisé des cessions (plus-values).",
+    example:"<strong>Exemple :</strong> Si tu as un compte sur une plateforme étrangère (Kraken, Coinbase...), tu dois le déclarer chaque année.",
+    tag:"France & Légal"
+  },
+  {
+    id:"plus-value", name:"Plus-value crypto", cat:"france",
+    icon:"📈", bg:"rgba(0,210,110,0.08)", color:"#00d26a",
+    def:"Une plus-value est réalisée lorsque tu vends ou échange tes cryptos contre des euros à un prix supérieur à celui d'achat. En France, elle est imposable à 31,4% (flat tax). L'échange crypto contre crypto n'est pas un fait générateur d'imposition.",
+    example:"<strong>Exemple :</strong> Tu achètes 1 BTC à 50 000€ et le vends à 70 000€. Ta plus-value est de 20 000€.",
+    tag:"France & Légal"
+  },
+  // ── AUTRES TERMES IMPORTANTS ──
+  {
+    id:"fomo", name:"FOMO", cat:"strategie",
+    icon:"😰", bg:"rgba(255,78,106,0.08)", color:"var(--red)",
+    def:"FOMO signifie 'Fear Of Missing Out' (peur de rater quelque chose). En crypto, c'est la peur de rater une hausse qui pousse les investisseurs à acheter dans la panique au mauvais moment, souvent au sommet d'un cycle.",
+    example:"<strong>Exemple :</strong> Acheter du Bitcoin à 60 000$ en 2021 parce que 'tout le monde' en parle, puis le voir chuter à 15 000$.",
+    tag:"Stratégies"
+  },
+  {
+    id:"dyor", name:"DYOR (Fais tes recherches)", cat:"strategie",
+    icon:"🔬", bg:"rgba(0,229,196,0.1)", color:"var(--teal)",
+    def:"DYOR signifie 'Do Your Own Research' (Fais tes propres recherches). C'est un conseil fondamental de la communauté crypto : ne jamais investir sur un projet sans avoir compris son fonctionnement, son équipe et ses risques.",
+    example:"<strong>Exemple :</strong> Avant d'acheter un nouveau token, lis son whitepaper et vérifie son équipe.",
+    tag:"Stratégies"
+  },
+  {
+    id:"marketcap", name:"Capitalisation boursière", cat:"base",
+    icon:"💹", bg:"rgba(0,229,196,0.08)", color:"var(--teal)",
+    def:"La capitalisation boursière (market cap) d'une cryptomonnaie est sa valeur totale sur le marché. Elle se calcule en multipliant le prix unitaire par le nombre total de tokens en circulation.",
+    example:"<strong>Exemple :</strong> BTC à 70 000€ × 19,7M de BTC en circulation = ~1 380 milliards de capitalisation.",
+    tag:"Les bases"
+  },
+  {
+    id:"dominance", name:"Dominance Bitcoin", cat:"technique",
+    icon:"👑", bg:"rgba(255,201,71,0.1)", color:"var(--gold)",
+    def:"La dominance Bitcoin mesure la part du Bitcoin dans la capitalisation totale du marché crypto. Quand elle monte, les altcoins souffrent généralement. Quand elle baisse, les altcoins surperforment souvent.",
+    example:"<strong>Exemple :</strong> Si la dominance BTC est à 55%, le Bitcoin représente 55% de tout le marché crypto.",
+    tag:"Technique"
+  },
+  {
+    id:"liquidite", name:"Liquidité", cat:"plateforme",
+    icon:"🌊", bg:"rgba(98,126,234,0.1)", color:"#7b93f0",
+    def:"La liquidité désigne la facilité avec laquelle on peut acheter ou vendre un actif sans que son prix soit impacté. Un marché liquide a beaucoup d'acheteurs et de vendeurs. Le Bitcoin est très liquide, les petits altcoins beaucoup moins.",
+    example:"<strong>Exemple :</strong> Vendre 1M€ de Bitcoin est facile. Vendre 1M€ d'un petit altcoin peut faire chuter son prix.",
+    tag:"Plateformes"
+  },
+  {
+    id:"stablecoin", name:"Stablecoin", cat:"base",
+    icon:"⚓", bg:"rgba(0,210,110,0.1)", color:"#00d26a",
+    def:"Un stablecoin est une cryptomonnaie dont la valeur est indexée sur un actif stable comme le dollar ou l'euro. Il permet de rester dans l'écosystème crypto sans subir la volatilité du marché.",
+    example:"<strong>Exemple :</strong> USDT et USDC sont des stablecoins indexés sur le dollar américain. 1 USDT = 1 USD.",
+    tag:"Les bases"
+  },
+];
+
+let currentCat = 'all';
+let currentSearch = '';
+
+function renderTerms() {
+  const grid = document.getElementById('glossaireGrid');
+  const noRes = document.getElementById('no-results');
+  const count = document.getElementById('searchCount');
+
+  let filtered = TERMS.filter(t => {
+    const matchCat = currentCat === 'all' || t.cat === currentCat;
+    const matchSearch = !currentSearch ||
+      t.name.toLowerCase().includes(currentSearch) ||
+      t.def.toLowerCase().includes(currentSearch) ||
+      t.tag.toLowerCase().includes(currentSearch);
+    return matchCat && matchSearch;
+  });
+
+  // Trier par ordre alphabétique
+  filtered.sort((a,b) => a.name.localeCompare(b.name, 'fr'));
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    noRes.style.display = 'block';
+    count.textContent = '0 terme trouvé';
+    return;
+  }
+
+  noRes.style.display = 'none';
+  count.textContent = filtered.length + ' terme' + (filtered.length > 1 ? 's' : '') + ' disponible' + (filtered.length > 1 ? 's' : '');
+
+  grid.innerHTML = filtered.map(t => `
+    <div class="term-card" id="card-${t.id}" onclick="toggleCard('${t.id}')">
+      <div class="term-head">
+        <div class="term-icon" style="background:${t.bg};color:${t.color}">${t.icon}</div>
+        <div>
+          <div class="term-name">${t.name}</div>
+          <div class="term-cat">${t.tag}</div>
+        </div>
+        <div class="term-arrow">▼</div>
+      </div>
+      <div class="term-body">
+        <div class="term-def">${t.def}</div>
+        <div class="term-example">${t.example}</div>
+        <span class="term-tag">${t.tag}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCard(id) {
+  const card = document.getElementById('card-' + id);
+  card.classList.toggle('open');
+}
+
+function filterCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTerms();
+}
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  currentSearch = this.value.toLowerCase().trim();
+  renderTerms();
+});
+
+// Init
+renderTerms();
+</script>
+
+</body>
+</html>

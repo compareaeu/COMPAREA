@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WM7WFJTBEH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WM7WFJTBEH');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos — COMPAREA</title>
+<meta name="description" content="Qui est derrière COMPAREA, pourquoi ce site existe, comment il fonctionne et ce qu'il ne fait pas. Transparence complète sur le projet et son modèle économique.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://comparea.eu/a-propos.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:    #0b1426;
+  --navy2:   #0f1d35;
+  --navy3:   #142440;
+  --panel:   #182d4e;
+  --panel2:  #1e3560;
+  --border:  #2a4a7a;
+  --teal:    #00e5c4;
+  --teal2:   #00bfa3;
+  --gold:    #ffc947;
+  --red:     #ff4e6a;
+  --white:   #ffffff;
+  --muted:   #a8bdd4;
+  --dim:     #5a7499;
+  --r:       12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,229,196,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,196,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAVBAR ── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+  background: rgba(5,13,26,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  color: var(--white);
+}
+.logo-mark {
+  width: 36px; height: 36px;
+  background: var(--teal);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: var(--navy);
+  letter-spacing: 0.05em;
+}
+
+nav ul { display: flex; gap: 1.2rem; list-style: none; }
+nav a {
+  color: var(--muted); text-decoration: none;
+  font-size: 0.88rem; font-weight: 500;
+  transition: color 0.2s; letter-spacing: 0.02em;
+}
+nav a:hover { color: var(--teal); }
+nav a.current { color: var(--teal); }
+
+.nav-decryptage {
+  background: rgba(0,229,196,0.08) !important;
+  border: 1px solid rgba(0,229,196,0.25) !important;
+  color: var(--teal) !important;
+  font-weight: 600 !important;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  font-size: 0.85rem !important;
+  transition: all 0.2s !important;
+}
+.nav-decryptage:hover {
+  background: rgba(0,229,196,0.15) !important;
+  border-color: var(--teal) !important;
+}
+
+.nav-btn {
+  background: var(--teal);
+  color: var(--navy) !important;
+  font-weight: 700 !important;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem !important;
+  transition: all 0.2s;
+}
+.nav-btn:hover { background: var(--teal2) !important; }
+
+/* ── HAMBURGER ── */
+#hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px; height: 20px;
+  background: none; border: none;
+  cursor: pointer; padding: 0; z-index: 300;
+}
+#hamburger span {
+  display: block; width: 100%; height: 2px;
+  background: var(--white); border-radius: 2px;
+  transition: all 0.3s ease;
+}
+#hamburger.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+#hamburger.open span:nth-child(2) { opacity: 0; }
+#hamburger.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+#mainNav.mobile-open ul {
+  display: flex !important;
+  flex-direction: column;
+  position: fixed;
+  top: 64px; left: 0; right: 0;
+  background: rgba(5,13,26,0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0 1.5rem;
+  gap: 0 !important;
+  z-index: 250;
+}
+#mainNav.mobile-open ul li a {
+  display: block;
+  padding: 14px 2rem;
+  font-size: 1rem !important;
+  border-bottom: 1px solid rgba(42,74,122,0.3);
+  color: var(--muted) !important;
+}
+#mainNav.mobile-open ul li:last-child a { border-bottom: none; }
+#mainNav.mobile-open .nav-decryptage {
+  margin: 0.5rem 2rem !important;
+  text-align: center;
+  border-radius: 8px !important;
+  border-bottom: none !important;
+}
+#mainNav.mobile-open .nav-btn {
+  margin: 0.8rem 2rem 0 !important;
+  text-align: center;
+  border-radius: 8px !important;
+  display: block !important;
+  border-bottom: none !important;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 140px 2rem 4rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--teal);
+  margin-bottom: 1rem;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.2rem;
+  color: var(--white);
+}
+h1 .hl { color: var(--teal); }
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 720px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ── CONTENU ── */
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+section { padding: 2.5rem 0; border-top: 1px solid var(--border); }
+section:first-child { border-top: none; }
+
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+h2 .hl { color: var(--teal); }
+
+p {
+  color: #c8daf0;
+  margin-bottom: 1rem;
+  font-size: 0.97rem;
+  line-height: 1.75;
+}
+p:last-child { margin-bottom: 0; }
+
+strong { color: var(--white); }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── CARTE FONDATEUR ── */
+.founder-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.8rem 2rem;
+  margin: 1.5rem 0;
+  display: flex;
+  gap: 1.6rem;
+  align-items: flex-start;
+}
+.founder-avatar {
+  flex-shrink: 0;
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  color: var(--navy);
+  letter-spacing: 0.04em;
+}
+.founder-body { flex: 1; }
+.founder-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+.founder-role {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.8rem;
+}
+.founder-body p {
+  font-size: 0.92rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ── BLOCS VALEURS ── */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 1.5rem 0;
+}
+.value-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem 1.4rem;
+}
+.value-icon {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+.value-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+.value-desc {
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── TIMELINE VISION ── */
+.vision-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  position: relative;
+}
+.vision-list::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--teal), rgba(0,229,196,0.1));
+}
+.vision-list li {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  padding: 0.8rem 0;
+  position: relative;
+}
+.vision-dot {
+  flex-shrink: 0;
+  width: 38px; height: 38px;
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+}
+.vision-dot.active {
+  border-color: var(--teal);
+  color: var(--navy);
+  background: var(--teal);
+  font-weight: 700;
+}
+.vision-body { flex: 1; padding-top: 6px; }
+.vision-year {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.2rem;
+}
+.vision-text {
+  font-size: 0.9rem;
+  color: #c8daf0;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── ANCHOR BOX ── */
+.anchor-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  margin: 1.5rem 0;
+}
+.anchor-box.info {
+  background: rgba(0,229,196,0.05);
+  border-color: rgba(0,229,196,0.2);
+}
+.anchor-box.warn {
+  background: rgba(255,201,71,0.06);
+  border-color: rgba(255,201,71,0.25);
+}
+.anchor-box-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.6rem;
+}
+.anchor-box.warn .anchor-box-title { color: var(--gold); }
+.anchor-box p:last-child { margin-bottom: 0; }
+
+/* ── LISTE STANDARD ── */
+ul.std-list {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.5rem;
+  color: #c8daf0;
+}
+ul.std-list li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy2);
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+footer p { font-size: 0.82rem; color: var(--dim); }
+footer a { color: var(--muted); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  #hamburger { display: flex; }
+  nav ul { display: none; }
+  .hero { padding-top: 110px; }
+  .founder-card { flex-direction: column; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<header id="navbar">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">C</div>
+    <div><div class="logo-text">COMPAREA</div></div>
+  </a>
+
+  <button id="hamburger" onclick="document.getElementById('mainNav').classList.toggle('mobile-open'); this.classList.toggle('open');" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav id="mainNav">
+    <ul>
+      <li><a href="index.html#classement">Classement</a></li>
+      <li><a href="index.html#calculateur">Calculateur</a></li>
+      <li><a href="index.html#comparaison">Tableau</a></li>
+      <li><a href="index.html#h2h">Versus</a></li>
+      <li><a href="index.html#pays">Par pays</a></li>
+      <li><a href="index.html#tutoriel">Guide</a></li>
+      <li><a href="methodologie.html">Méthodologie</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="a-propos.html" class="current">À propos</a></li>
+      <li><a href="glossaire.html" class="nav-decryptage">🔍 Décryptage</a></li>
+      <li><a href="index.html#calculateur" class="nav-btn">Calculer →</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-eyebrow"><span class="dot"></span>Le projet</div>
+  <h1>À <span class="hl">propos</span></h1>
+  <p class="hero-sub">
+    Qui est derrière COMPAREA, pourquoi ce site existe, comment il fonctionne et ce qu'il ne fait pas. Tout est ici, sans filtre.
+  </p>
+</div>
+
+<!-- ═══ CONTENU ═══ -->
+<div class="container">
+
+  <!-- QUI EST COMPAREA -->
+  <section>
+    <h2>Qu'est-ce que <span class="hl">COMPAREA</span> ?</h2>
+    <p>COMPAREA est un comparateur indépendant de plateformes crypto, conçu pour les investisseurs particuliers en France. Son rôle : mesurer les vraies différences entre les plateformes disponibles sur le marché français — frais réels, statut réglementaire (MiCA, ancien régime PSAN), expérience utilisateur, support en français — et les présenter de manière chiffrée, transparente et vérifiable.</p>
+    <p>Le statut réglementaire s'appuie aujourd'hui sur le règlement européen Markets in Crypto-Assets (MiCA), qui a remplacé en juillet 2026 l'ancien enregistrement en tant que Prestataire de Services sur Actifs Numériques (PSAN) auprès de l'Autorité des Marchés Financiers (AMF). Je contrôle l'agrément MiCA et je conserve l'historique PSAN.</p>
+    <p>La plupart des comparateurs qui existent aujourd'hui ne montrent pas leur méthode, ne citent pas leurs sources et ne précisent pas qui les rémunère. COMPAREA fait l'inverse : <a href="methodologie.html">tout est documenté sur la page Méthodologie</a>, y compris le modèle économique.</p>
+  </section>
+
+  <!-- POURQUOI -->
+  <section>
+    <h2>Pourquoi ce site <span class="hl">existe</span> ?</h2>
+    <p>Sur 5 000 € investis en crypto, le mauvais choix de plateforme peut te coûter jusqu'à 334 € de frais, contre 49,50 € sur la moins chère du tableau (simulation d'achat par carte ; pour Bitpanda, 0,99 % sur un achat de Bitcoin selon sa grille officielle — détail en section 4 de la <a href="methodologie.html#cout-mauvais-choix">méthodologie</a>). Ce n'est pas une opinion — c'est un calcul à partir de grilles tarifaires officielles, de simulations et de mes propres mesures, réalisé dans le cadre des recommandations de l'Autorité des Marchés Financiers (AMF) et de l'Institut National de la Consommation (INC) sur la comparaison des frais.</p>
+    <p>Le problème n'est pas que l'information n'existe pas. Le problème, c'est qu'elle est éparpillée, présentée en pourcentages abstraits, et rarement mise en perspective sur la durée d'un investissement réel. COMPAREA centralise, chiffre et contextualise — pour que tu puisses choisir en connaissance de cause, pas par défaut.</p>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <span class="value-icon">📐</span>
+        <div class="value-title">Chiffré</div>
+        <p class="value-desc">Les frais sont présentés en euros sur des montants concrets, pas en pourcentages abstraits.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">🔍</span>
+        <div class="value-title">Transparent</div>
+        <p class="value-desc">La méthode de notation, les pondérations et les justifications sont toutes publiques et contestables.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">🏛️</span>
+        <div class="value-title">Ancré dans la réglementation</div>
+        <p class="value-desc">L'agrément MiCA est le premier critère d'évaluation. MiCA est le règlement européen Markets in Crypto-Assets ; il a remplacé en juillet 2026 l'enregistrement PSAN auprès de l'Autorité des Marchés Financiers (AMF). Pas un détail.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">🎯</span>
+        <div class="value-title">Ciblé</div>
+        <p class="value-desc">Conçu pour l'investisseur particulier français, pas pour le trader professionnel ou le spéculateur.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUI EST DERRIERE -->
+  <section>
+    <h2>Qui est <span class="hl">derrière</span> ?</h2>
+
+    <div class="founder-card">
+      <div class="founder-avatar">E</div>
+      <div class="founder-body">
+        <div class="founder-name">Eder</div>
+        <div class="founder-role">Fondateur — COMPAREA</div>
+        <p>COMPAREA est un projet solo. Pas d'équipe d'experts, pas de rédaction externalisée, pas de média adossé à un groupe. Je suis un utilisateur qui a cherché à comprendre les vraies différences entre les plateformes crypto disponibles en France — et qui n'a pas trouvé de réponse chiffrée, sourcée et honnête sur ce sujet.</p>
+        <p>Ce site est ma réponse à ce manque. Je ne suis pas conseiller en investissement, pas analyste financier, pas juriste spécialisé. Je suis quelqu'un qui mesure, compare et documente — et qui assume ses limites publiquement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CE QU'ON NE FAIT PAS -->
+  <section>
+    <h2>Ce que COMPAREA <span class="hl">ne fait pas</span></h2>
+    <p>Être clair sur ses limites est aussi important qu'être clair sur ses forces.</p>
+
+    <ul class="std-list">
+      <li><strong>Pas de conseil en investissement.</strong> COMPAREA ne dit jamais "achète cette crypto" ou "cette plateforme est faite pour toi". Je compare des plateformes, pas des actifs. Pour toute décision personnelle d'investissement, consulte un Conseiller en Investissements Financiers (CIF) agréé.</li>
+      <li><strong>Pas de prédiction de cours.</strong> Aucun graphique commenté, aucune cible de prix, aucun "Bitcoin à X€ d'ici 6 mois".</li>
+      <li><strong>Pas de conseil fiscal personnalisé.</strong> Mes synthèses sur la fiscalité crypto sont pédagogiques, basées sur les textes officiels. Pour ta déclaration, consulte un fiscaliste.</li>
+      <li><strong>Pas d'infaillibilité.</strong> Mes notes sont des appréciations éditoriales documentées, pas des mesures scientifiques. Les frais évoluent, les agréments changent. Je mets à jour dès que possible.</li>
+    </ul>
+
+    <div class="anchor-box info">
+      <div class="anchor-box-title">📋 En cas d'erreur</div>
+      <p>Si tu identifies une erreur factuelle — un frais incorrect, un statut réglementaire périmé, une note contestable — écris à <a href="mailto:comparea.eu@gmail.com">comparea.eu@gmail.com</a>. Toute correction documentée sera intégrée et créditée si tu le souhaites.</p>
+    </div>
+  </section>
+
+  <!-- MODELE ECONOMIQUE -->
+  <section>
+    <h2>Comment COMPAREA <span class="hl">gagne de l'argent</span></h2>
+    <p>COMPAREA est financé par des <strong>liens de parrainage</strong>. Lorsque tu t'inscris sur une plateforme via un de mes liens, je reçois une récompense versée par la plateforme. Cela ne change rien pour toi : aucun coût supplémentaire, et souvent un avantage (réduction de frais ou bonus de bienvenue).</p>
+
+    <div class="anchor-box warn">
+      <div class="anchor-box-title">⚠️ Ce que ça change — et ce que ça ne change pas</div>
+      <p>Le modèle de parrainage influence le choix des plateformes que je teste en priorité. Il n'influence pas les notes ni les classements. Le fait que SwissBorg soit classé #9, et que mes propres mesures en argent réel aient fait reculer Coinbase et Crypto.com — trois partenaires de parrainage — en est la démonstration concrète.</p>
+      <p>Le détail complet de mes partenaires et le statut administratif actuel sont disponibles sur la <a href="methodologie.html#remuneration">page Méthodologie</a>.</p>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section>
+    <h2>La <span class="hl">vision</span></h2>
+    <p>L'objectif de COMPAREA est de devenir la référence du comparatif de plateformes crypto — d'abord en France, puis en Europe, puis sur le marché anglophone. C'est une ambition de long terme, construite étape par étape.</p>
+
+    <ul class="vision-list">
+      <li>
+        <div class="vision-dot active">AN 1</div>
+        <div class="vision-body">
+          <div class="vision-year">Maintenant — Fondations</div>
+          <p class="vision-text">Établir COMPAREA comme référence francophone du comparatif crypto. Poser les fondations : méthodologie publique, classement sourcé, chaîne YouTube lancée.</p>
+        </div>
+      </li>
+      <li>
+        <div class="vision-dot">AN 2</div>
+        <div class="vision-body">
+          <div class="vision-year">Consolidation FR</div>
+          <p class="vision-text">La méthode COMPAREA devient citée comme référence en France. Tests en transaction réelle publiés pour les 5 plateformes principales.</p>
+        </div>
+      </li>
+      <li>
+        <div class="vision-dot">AN 3</div>
+        <div class="vision-body">
+          <div class="vision-year">Ouverture européenne</div>
+          <p class="vision-text">Lancement d'une version anglaise. Ouverture au marché européen (UK, Benelux, DACH). La méthode de comparaison chiffrée s'exporte naturellement.</p>
+        </div>
+      </li>
+      <li>
+        <div class="vision-dot">AN 5</div>
+        <div class="vision-body">
+          <div class="vision-year">Référence européenne</div>
+          <p class="vision-text">Référence européenne établie sur le comparatif de plateformes crypto réglementées par le règlement Markets in Crypto-Assets (MiCA). Début de traction sur le marché américain via SEO long-tail.</p>
+        </div>
+      </li>
+      <li>
+        <div class="vision-dot">AN 7+</div>
+        <div class="vision-body">
+          <div class="vision-year">Ambition mondiale</div>
+          <p class="vision-text">Référence mondiale du comparatif de plateformes crypto pour l'investisseur particulier. Le Coin Bureau de la comparaison, pas de l'analyse de marché.</p>
+        </div>
+      </li>
+    </ul>
+
+    <p>Ce chemin suppose de publier régulièrement, d'améliorer la méthode, et de ne pas abandonner lors des premières semaines sans traction. La crédibilité se construit en années, pas en semaines.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section>
+    <h2><span class="hl">Contact</span></h2>
+    <p>Pour toute question, correction ou suggestion : <a href="mailto:comparea.eu@gmail.com">comparea.eu@gmail.com</a></p>
+    <p>Pour les demandes presse ou partenariat : même adresse, avec l'objet "Presse" ou "Partenariat".</p>
+    <p>Temps de réponse habituel : sous 48 heures en semaine.</p>
+  </section>
+
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>© 2026 COMPAREA (comparea.eu) — <a href="index.html">Retour à l'accueil</a> · <a href="methodologie.html">Méthodologie</a> · <a href="mailto:comparea.eu@gmail.com">Contact</a> · <a href="mentions-legales.html">Mentions légales</a></p>
+</footer>
+
+</body>
+</html>
