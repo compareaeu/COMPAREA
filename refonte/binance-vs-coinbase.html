@@ -170,6 +170,11 @@
       .page{padding:1.5rem 1rem 4rem;}
     }
   </style>
+<style id="logos-pf-css">
+/* Logos des plateformes : couleurs d'origine, sans pastille ; la boîte garde sa taille (pas de décalage) */
+.logo-pf-boite { background: none !important; border: 0 !important; box-shadow: none !important; }
+.logo-pf { display: block; width: 100%; height: 80%; overflow: visible; }
+</style>
 <style id="entete-css">
 /* Polices de secours calibrées (fix-layout-shift) */
 @font-face { font-family: 'Bebas Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica');
@@ -329,6 +334,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 </style>
 </head>
 <body>
+<svg class="logos-pf-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><symbol id="logo-binance" viewBox="2.643 2.64 18.714 18.72"><path fill="#F0B90B" d="m7.068 12-2.03 2.03L3.003 12l2.03-2.03zm4.935-4.935 3.482 3.483 2.03-2.03L12.003 3 6.485 8.518l2.03 2.03zm6.964 2.905L16.937 12l2.03 2.03 2.03-2.03zm-6.964 6.965L8.52 13.452l-2.03 2.03L12.003 21l5.512-5.518-2.03-2.03zm0-2.905 2.03-2.03-2.03-2.03L9.967 12z"></path></symbol><symbol id="logo-coinbase" viewBox="2.779 2.64 18.442 18.72"><path fill="#0052FF" d="M12.151 6.721c-2.925 0-4.943 2.246-4.944 5.296 0 3.016 2.051 5.262 4.977 5.262 2.119 0 3.8-1.341 4.406-3.285h4.238C20.054 18.184 16.557 21 12.185 21c-5.178 0-9.046-3.821-9.046-8.983S7.107 3 12.185 3c4.472 0 7.902 2.816 8.676 6.972H16.59c-.639-1.944-2.32-3.251-4.439-3.251"></path></symbol></defs></svg>
 
 <!-- ═══ EN-TÊTE COMPAREA : identique sur toutes les pages ═══ -->
 <header id="entete" class="entete">
@@ -525,7 +531,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <div class="verdict-grid">
     <div class="verdict-card verdict-binance">
-      <div class="verdict-logo" style="background:rgba(240,185,11,0.15);color:var(--binance)">B</div>
+      <div class="verdict-logo logo-pf-boite" style="background:rgba(240,185,11,0.15);color:var(--binance)"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-binance"/></svg></div>
       <div class="verdict-name" style="color:var(--binance)">Binance</div>
       <div class="verdict-best" style="color:var(--red)">⛔ Non accessible en France</div>
       <ul class="verdict-points" style="--c:var(--binance)">
@@ -535,7 +541,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </ul>
     </div>
     <div class="verdict-card verdict-coinbase">
-      <div class="verdict-logo" style="background:rgba(0,82,255,0.15);color:#6699ff">C</div>
+      <div class="verdict-logo logo-pf-boite" style="background:rgba(0,82,255,0.15);color:#6699ff"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-coinbase"/></svg></div>
       <div class="verdict-name" style="color:#6699ff">Coinbase</div>
       <div class="verdict-best" style="color:#6699ff">🏆 Meilleur pour</div>
       <ul class="verdict-points">
@@ -847,7 +853,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <!-- Verdict final -->
   <div class="verdict-grid" style="margin-top:2rem;">
     <div class="verdict-card verdict-binance">
-      <div class="verdict-logo" style="background:rgba(240,185,11,0.15);color:var(--binance)">B</div>
+      <div class="verdict-logo logo-pf-boite" style="background:rgba(240,185,11,0.15);color:var(--binance)"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-binance"/></svg></div>
       <div class="verdict-name" style="color:var(--binance)">Binance — non accessible en France</div>
       <ul class="verdict-points" style="margin-top:0.8rem;">
         <li style="color:var(--muted)"><span style="color:var(--red)">✗</span> PSAN radié depuis le 02/07/2026</li>
@@ -857,7 +863,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </ul>
     </div>
     <div class="verdict-card verdict-coinbase">
-      <div class="verdict-logo" style="background:rgba(0,82,255,0.15);color:#6699ff">C</div>
+      <div class="verdict-logo logo-pf-boite" style="background:rgba(0,82,255,0.15);color:#6699ff"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-coinbase"/></svg></div>
       <div class="verdict-name" style="color:#6699ff">Choisis Coinbase si...</div>
       <ul class="verdict-points" style="margin-top:0.8rem;">
         <li style="color:var(--muted)"><span style="color:#6699ff">✓</span> Tu débutes en crypto</li>
