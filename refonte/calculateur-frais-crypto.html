@@ -2063,6 +2063,15 @@ html.nav-clavier #navbar .logo:focus-visible .logo-text, #mainNav a:not(.nav-btn
 .page-outil > .section:first-child { padding-top: calc(var(--entete-h) + 3.5rem); }
 @media (max-width: 600px) { .page-outil > .section:first-child { padding-top: calc(var(--entete-h) + 2rem); } }
 </style>
+<style id="liens-croises-css">
+.lien-croise { margin: 1.4rem 0 0; font-size: 0.9rem; line-height: 1.6; }
+.lien-croise.lien-croise-calc { max-width: 780px; margin-left: auto; margin-right: auto; } /* aligné sur l'encadré du calculateur */
+.lien-croise a { display: inline-block; padding: 11px 0; color: var(--teal); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) and (pointer: fine) { .lien-croise a:hover { text-decoration-thickness: 2px; } }
+.lien-croise a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+</style>
 <style id="entete-css">
 /* ═══ EN-TÊTE COMPAREA — identique sur toutes les pages
    Ordinateur (≥ 1181 px) : deux rangées. Téléphone et tablette (≤ 1180 px) : logo et bouton « Menu ».
@@ -2403,6 +2412,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
       <div class="calc-results-grid" id="calcResults"></div>
     </div>
+    <p class="lien-croise lien-croise-calc"><a href="frais-achat-crypto.html">Combien coûte vraiment un achat de 100&nbsp;€ par carte&nbsp;: les frais relevés, plateforme par plateforme</a></p>
   </div>
 </section>
 </main>
@@ -2437,12 +2447,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <div class="footer-col">
         <h4>Guides</h4>
         <ul>
-          <li><a href="index.html#tutoriel">Acheter Bitcoin France</a></li>
-          <li><a href="index.html#tutoriel">Guide crypto débutant</a></li>
+          <li><a href="comment-acheter-bitcoin-france.html#etapes">Acheter Bitcoin France</a></li>
+          <li><a href="comment-acheter-bitcoin-france.html#etapes">Guide crypto débutant</a></li>
           <li><a href="index.html#faq">Crypto sans KYC</a></li>
-          <li><a href="index.html#calculateur">Calculer mes frais</a></li>
-          <li><a href="index.html#h2h">Binance vs Coinbase</a></li>
-          <li><a href="index.html#classement">Meilleur exchange 2026</a></li>
+          <li><a href="calculateur-frais-crypto.html">Calculer mes frais</a></li>
+          <li><a href="comparer-2-plateformes-crypto.html">Binance vs Coinbase</a></li>
+          <li><a href="meilleure-plateforme-crypto-france-2026.html#classement-7-criteres">Meilleur exchange 2026</a></li>
         </ul>
       </div>
       <div class="footer-col">
