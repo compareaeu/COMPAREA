@@ -407,6 +407,11 @@
   /* colonne de 760 px : le texte se replie avant le bouton, qui reste à droite tant qu'il y a la place */
   .encadres-partenaires > a > div:first-child { flex:1 1 18rem; min-width:0; }
 </style>
+<style id="logos-pf-css">
+/* Logos des plateformes : couleurs d'origine, sans pastille ; la boîte garde sa taille (pas de décalage) */
+.logo-pf-boite { background: none !important; border: 0 !important; box-shadow: none !important; }
+.logo-pf { display: block; width: 100%; height: 80%; overflow: visible; }
+</style>
 <style id="entete-css">
 /* ═══ EN-TÊTE COMPAREA — identique sur toutes les pages
    Ordinateur (≥ 1181 px) : deux rangées. Téléphone et tablette (≤ 1180 px) : logo et bouton « Menu ».
@@ -560,6 +565,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 </style>
 </head>
 <body>
+<svg class="logos-pf-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><symbol id="logo-crypto" viewBox="3.843 2.64 16.313 18.72"><g fill="#FFFFFF"><path d="M15.078 17.488h-1.114l-1.321-1.221v-.625l1.372-1.308v-2.083l1.795-1.17 2.048 1.544zm-4.597-3.283.208-1.954-.675-1.752h3.972l-.66 1.752.186 1.954zm.905 2.062-1.322 1.235H8.937l-2.795-4.877 2.062-1.53 1.81 1.156v2.083l1.372 1.308zM8.922 6.893h6.141l.733 3.125H8.204zM11.996 3 4.203 7.504v9L11.996 21l7.8-4.496v-9z"></path></g></symbol><symbol id="logo-coinbase" viewBox="2.779 2.64 18.442 18.72"><path fill="#0052FF" d="M12.151 6.721c-2.925 0-4.943 2.246-4.944 5.296 0 3.016 2.051 5.262 4.977 5.262 2.119 0 3.8-1.341 4.406-3.285h4.238C20.054 18.184 16.557 21 12.185 21c-5.178 0-9.046-3.821-9.046-8.983S7.107 3 12.185 3c4.472 0 7.902 2.816 8.676 6.972H16.59c-.639-1.944-2.32-3.251-4.439-3.251"></path></symbol><symbol id="logo-bitpanda" viewBox="13.2 -1.8 63.6 93.6"><g fill="#FFFFFF"><path d="M53.17 7.92c11.91-3.75 19.35 6.71 19.35 13.15v4.14c0 9.78-5.03 14.33-5.03 14.33S75 43.35 75 51.52v5.2c0 13.5-8.23 19.85-15.67 22.21L24.11 90l-7.94-5.8 39.1-12.28c7.2-2.26 11.8-9.6 11.8-14.79v-5.08a6.67 6.67 0 0 0-8.72-6.37l-25.5 8v12.84l-7.93 2.5V16.8ZM15 10.78l7.93 5.8V71.7l28.67-9a7.88 7.88 0 0 0 5.55-7.54v-7.04l1.8-.57a4.7 4.7 0 0 1 6.13 4.5v5.07c0 4.65-4.18 10.94-10.4 12.9L15 82.5V10.78Zm49.59 10.88c0-3.9-4.3-7.68-9.03-6.2l-22.7 7.14v22.8l22.71-7.14c5.45-1.7 9.02-6.39 9.02-12.88Zm-8.43-4.31c3.54-1.12 6.45 1.78 6.45 4.32v3.7c0 5.4-2.85 9.52-7.63 11L34.84 42.7v-8.29l15.32-4.81a6.52 6.52 0 0 0 4.51-6.19v-5.6l1.49-.46ZM43.23.68c6.18-1.96 11.2.82 12.85 2l3.57 2.6a16.95 16.95 0 0 0-7.07.76l-28.47 8.94-7.94-5.8Z" fill-rule="evenodd"></path></g></symbol></defs></svg>
 
 <!-- NAV -->
 <!-- ═══ EN-TÊTE COMPAREA : identique sur toutes les pages ═══ -->
@@ -867,7 +873,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <!-- Bandeau Crypto.com -->
       <a href="https://crypto.com/app/nbz62e7ctg" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(17,153,250,0.06);border:1px solid rgba(17,153,250,0.25);border-radius:14px;padding:1rem 1.5rem;text-decoration:none;margin-bottom:1.2rem;transition:border-color 0.2s;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:40px;height:40px;background:rgba(17,153,250,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:#4db8ff;font-size:1.1rem;flex-shrink:0;">C</div>
+          <div class="logo-pf-boite" style="width:40px;height:40px;background:rgba(17,153,250,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:#4db8ff;font-size:1.1rem;flex-shrink:0;"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-crypto"/></svg></div>
           <div>
             <div style="font-weight:700;color:var(--white);font-size:0.95rem;">Crypto.com — Carte Visa avec cashback crypto</div>
             <div style="font-size:0.78rem;color:var(--muted);">Carte gratuite · Cashback en CRO · App soignée · Disponible en France</div>
@@ -878,7 +884,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <!-- Bandeau Coinbase -->
       <a href="https://coinbase.com/join/99WQY8T?src=referral-link" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(0,229,196,0.04);border:1px solid var(--border);border-radius:14px;padding:1rem 1.5rem;text-decoration:none;margin-bottom:1.2rem;transition:border-color 0.2s;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:40px;height:40px;background:var(--panel);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:var(--teal);font-size:1.1rem;flex-shrink:0;">C</div>
+          <div class="logo-pf-boite" style="width:40px;height:40px;background:var(--panel);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:var(--teal);font-size:1.1rem;flex-shrink:0;"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-coinbase"/></svg></div>
           <div>
             <div style="font-weight:700;color:var(--white);font-size:0.95rem;">Coinbase — La plus simple pour débuter</div>
             <div style="font-size:0.78rem;color:var(--muted);">Interface intuitive · Support français · Coté en Bourse · Licence MiCA (Luxembourg)</div>
@@ -889,7 +895,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <!-- Bandeau Bitpanda -->
       <a href="https://www.bitpanda.com/?ref=354824805571018004" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(0,229,196,0.06);border:1px solid rgba(0,229,196,0.25);border-radius:14px;padding:1rem 1.5rem;text-decoration:none;margin-bottom:1.5rem;transition:border-color 0.2s;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:40px;height:40px;background:rgba(0,229,196,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:var(--teal);font-size:1.1rem;flex-shrink:0;">P</div>
+          <div class="logo-pf-boite" style="width:40px;height:40px;background:rgba(0,229,196,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:var(--teal);font-size:1.1rem;flex-shrink:0;"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"/></svg></div>
           <div>
             <div style="font-weight:700;color:var(--white);font-size:0.95rem;">Bitpanda — La plateforme idéale pour débuter</div>
             <div style="font-size:0.78rem;color:var(--muted);">Réglementé MiCA (Autriche) · Interface simple · Support en français · Dès 1€</div>
