@@ -474,27 +474,316 @@ footer a { color: var(--teal); text-decoration: none; }
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
+<style id="entete-css">
+/* Polices de secours calibrées (fix-layout-shift) */
+@font-face { font-family: 'Bebas Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 59.8%; ascent-override: 90%; descent-override: 30%; line-gap-override: 0%; }
+@font-face { font-family: 'Outfit Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 98.3%; ascent-override: 100%; descent-override: 26%; line-gap-override: 0%; }
+
+/* ═══ EN-TÊTE COMPAREA — identique sur toutes les pages
+   Ordinateur (≥ 1181 px) : deux rangées. Téléphone et tablette (≤ 1180 px) : logo et bouton « Menu ».
+   Skills : emil-design-eng (180 ms ease-out, sortie immédiate, rien au clavier), mobile-native (cibles de 44 px,
+   survol réservé à la souris, :active au doigt), break-ui (320 px, zoom 200 %), fix-layout-shift (hauteurs fixes,
+   polices de secours calibrées), ui-ux-pro-max (contenu jamais caché sous l'en-tête, ordre de tabulation = ordre visuel). */
+:root { --entete-h: 107px; }
+@media (max-width: 1180px) { :root { --entete-h: 65px; } }
+html { scroll-padding-top: calc(var(--entete-h) + 16px); }
+.entete-espace { height: var(--entete-h); }
+/* pages dont l'ancien en-tête (64 px) était déjà compensé par leur propre marge du haut */
+.entete-espace.entete-espace-complement { height: calc(var(--entete-h) - 64px); }
+
+#entete {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  box-sizing: border-box; height: auto; margin: 0 14px; padding: 0 20px;
+  /* jamais plus large que l'écran : sur téléphone, si le contenu d'une page déborde,
+     une barre fixe s'étire à la largeur du contenu et le bouton « Menu » sort de l'écran */
+  max-width: calc(100vw - 28px);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 60px 46px; align-items: center;
+  background: #0b1426; color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.18); border-top: 0; border-radius: 0 0 16px 16px;
+  box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transition: none;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 16px; font-weight: 400;
+  line-height: 1.4; letter-spacing: normal; text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+#entete.est-ouvert { border-radius: 0; }
+/* Remise à zéro : les règles propres à chaque page (nav, ul, a…) ne touchent pas l'en-tête */
+#entete nav { position: static; top: auto; z-index: auto; display: block; height: auto; margin: 0; padding: 0;
+  background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#entete ul { display: flex; margin: 0; padding: 0; list-style: none; gap: 0; }
+#entete li { margin: 0; padding: 0; list-style: none; }
+#entete a { color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; transition: none; touch-action: manipulation; }
+#entete a:hover { color: inherit; text-decoration: none; }
+#entete button, #entete summary { margin: 0; padding: 0; font: inherit; color: inherit; background: none; border: 0;
+  cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+#entete a:focus-visible, #entete button:focus-visible, #entete summary:focus-visible { outline: none; }
+#entete .entete-chevron { display: block; flex-shrink: 0; width: 12px; height: 12px; transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* Logo */
+#entete .entete-logo { grid-row: 1; grid-column: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  transform-origin: left center; transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+#entete .entete-logo img { display: block; flex-shrink: 0; width: 36px; height: 36px; max-width: none; border-radius: 8px; object-fit: cover; }
+#entete .entete-marque { display: flex; flex-direction: column; line-height: 1.6; white-space: nowrap; }
+#entete .entete-nom { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.5rem; letter-spacing: 0.12em; color: #ffffff; }
+#entete .entete-domaine { font-size: 0.7rem; letter-spacing: 0.03em; color: #a8bdd4; }
+
+/* Rangée du haut : Méthodologie, Blog, À propos, Décryptage, « Calculer → » */
+#entete .entete-pages { grid-row: 1; grid-column: 2; justify-self: end; min-width: 0; }
+#entete .entete-pages ul { align-items: center; gap: 2px; }
+#entete .entete-pages a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px;
+  font-size: 15px; font-weight: 500; line-height: 1; white-space: nowrap; color: #ffffff;
+  transform-origin: center; transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+#entete a.entete-cta { justify-content: center; min-height: 40px; margin-left: 10px; padding: 0 18px; border-radius: 10px;
+  background: #00e5c4; color: #0b1426; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap;
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease; }
+
+/* Rangée du bas : les 5 entrées */
+#entete .entete-rubriques { grid-row: 2; grid-column: 1 / -1; align-self: stretch; margin: 0 -20px; padding: 0 8px;
+  border-top: 1px solid rgba(255,255,255,0.08); }
+#entete .entete-rubriques > ul { height: 100%; align-items: center; justify-content: space-between; }
+#entete .entete-rubrique > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px;
+  font-size: 15px; font-weight: 500; line-height: 1; white-space: nowrap; color: #ffffff; list-style: none;
+  transform-origin: center; transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+#entete .entete-rubrique > summary::-webkit-details-marker { display: none; }
+#entete .entete-rubrique[open] > summary { color: #00e5c4; }
+#entete .entete-rubrique[open] > summary .entete-chevron { transform: rotate(180deg); }
+/* Le panneau : une ligne, le lien. Il prolonge l'en-tête (même bordure), s'ouvre en 180 ms et se ferme aussitôt. */
+#entete .entete-panneau { position: absolute; top: 100%; left: -1px; right: -1px; padding: 14px 20px 16px;
+  background: #0b1426; border: 1px solid rgba(255,255,255,0.18); border-top: 1px solid rgba(255,255,255,0.08);
+  border-radius: 0 0 16px 16px; animation: entete-deroule 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+#entete .entete-panneau a { display: inline-block; padding: 8px 0; font-size: 16px; font-weight: 500; line-height: 1.5; color: #ffffff;
+  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(0,229,196,0.7); text-underline-offset: 6px;
+  overflow-wrap: anywhere; }
+#entete .entete-rubrique.sans-anim > .entete-panneau { animation: none; }
+#entete .entete-rubrique.sans-anim .entete-chevron { transition: none; }
+
+/* Bouton « Menu » et sa liste : téléphone et tablette seulement */
+#entete .entete-menu, #entete .entete-liste { display: none; }
+
+@keyframes entete-deroule { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes entete-fondu { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 1180px) {
+  #entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  #entete .entete-logo { height: 64px; }
+  #entete .entete-pages, #entete .entete-rubriques { display: none; }
+  #entete .entete-menu { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 44px; padding: 0 14px;
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; font-size: 15px; font-weight: 600; line-height: 1; color: #ffffff;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+  #entete .entete-menu[aria-expanded="true"] { color: #00e5c4; }
+  #entete .entete-menu[aria-expanded="true"] .entete-chevron { transform: rotate(180deg); }
+  #entete .entete-menu.sans-anim .entete-chevron { transition: none; }
+  #entete .entete-liste:not([hidden]) { display: block; position: absolute; top: 100%; left: -1px; right: -1px;
+    max-height: calc(100vh - var(--entete-h) - 12px); max-height: calc(100dvh - var(--entete-h) - 12px);
+    overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 16px;
+    background: #0b1426; border: 1px solid rgba(255,255,255,0.18); border-top: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0 0 16px 16px; animation: entete-deroule 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+  #entete .entete-liste.sans-anim { animation: none; }
+  #entete .entete-liste-rubriques { display: block; }
+  #entete .entete-liste-rubriques li { padding: 12px 0 6px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  #entete .entete-liste-nom { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.3; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #00e5c4; }
+  #entete .entete-liste-rubriques a { display: block; min-height: 44px; padding: 6px 0 8px; font-size: 16px; font-weight: 500;
+    line-height: 1.45; color: #ffffff; text-decoration: underline; text-decoration-thickness: 1px;
+    text-decoration-color: rgba(0,229,196,0.7); text-underline-offset: 5px; overflow-wrap: anywhere; }
+  #entete .entete-liste-pages { flex-wrap: wrap; gap: 0 22px; padding: 8px 0 4px; }
+  #entete .entete-liste-pages a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #ffffff; }
+  #entete .entete-liste a.entete-cta { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 8px 0 0; }
+}
+@media (max-width: 1023px) {
+  #entete { margin: 0; padding: 0 16px; max-width: 100vw; }
+}
+
+/* Au doigt : retour immédiat à l'appui */
+#entete .entete-menu:active, #entete a.entete-cta:active, #entete .entete-rubrique > summary:active { transform: scale(0.97); }
+#entete .entete-panneau a:active, #entete .entete-liste a:not(.entete-cta):active { color: #00e5c4; }
+
+/* Souris : zoom (200 ms à l'aller, 150 ms au retour) ; le lien du panneau passe en turquoise */
+@media (hover: hover) and (pointer: fine) {
+  #entete .entete-logo:hover, #entete .entete-pages a:hover, #entete .entete-rubrique > summary:hover { transform: scale(1.08); transition-duration: 200ms; }
+  #entete a.entete-cta:hover { background: #00bfa3; }
+  #entete .entete-panneau a:hover, #entete .entete-liste a:not(.entete-cta):hover { color: #00e5c4; text-decoration-color: #00e5c4; }
+  #entete .entete-menu:hover { border-color: rgba(255,255,255,0.4); }
+}
+
+/* Clavier : même zoom, et un soulignement visible seulement en navigation au clavier */
+#entete .entete-logo:focus-visible, #entete .entete-pages a:focus-visible, #entete .entete-rubrique > summary:focus-visible { transform: scale(1.08); }
+html.nav-clavier #entete .entete-logo:focus-visible .entete-nom,
+html.nav-clavier #entete .entete-pages a:not(.entete-cta):focus-visible,
+html.nav-clavier #entete summary:focus-visible .entete-libelle,
+html.nav-clavier #entete .entete-menu:focus-visible .entete-libelle,
+html.nav-clavier #entete .entete-liste-pages a:focus-visible { text-decoration: underline 2px #00e5c4; text-underline-offset: 6px; }
+html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline 2px #0b1426; text-underline-offset: 4px; }
+#entete .entete-menu:focus-visible { border-color: rgba(255,255,255,0.5); }
+#entete .entete-panneau a:focus-visible, #entete .entete-liste-rubriques a:focus-visible { color: #00e5c4; text-decoration-color: #00e5c4; text-decoration-thickness: 2px; }
+
+/* Animations réduites : aucun mouvement ; les panneaux apparaissent en fondu, le survol passe par la couleur */
+@media (prefers-reduced-motion: reduce) {
+  #entete .entete-logo, #entete .entete-pages a, #entete a.entete-cta, #entete .entete-rubrique > summary,
+  #entete .entete-menu, #entete .entete-chevron { transition: none; }
+  #entete .entete-logo:hover, #entete .entete-pages a:hover, #entete .entete-rubrique > summary:hover,
+  #entete .entete-logo:focus-visible, #entete .entete-pages a:focus-visible, #entete .entete-rubrique > summary:focus-visible,
+  #entete .entete-menu:active, #entete a.entete-cta:active, #entete .entete-rubrique > summary:active { transform: none; }
+  #entete .entete-panneau, #entete .entete-liste:not([hidden]) { animation-name: entete-fondu; animation-duration: 150ms; animation-timing-function: ease-out; }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  #entete .entete-logo:hover .entete-nom, #entete .entete-pages a:not(.entete-cta):hover, #entete .entete-rubrique > summary:hover { color: #00e5c4; }
+}
+</style>
 </head>
 <body>
 
 <div id="progress"></div>
 
 <!-- NAVBAR -->
-<nav id="navbar">
-  <a href="/" class="logo">
-    <div class="logo-mark">C</div>
-    <div>
-      <div class="logo-text">COMP<span style="color:var(--teal)">AREA</span></div>
-      <div style="font-size:0.65rem;color:var(--dim);font-family:'Outfit',sans-serif;letter-spacing:0.02em;">comparea.eu</div>
-    </div>
+<!-- ═══ EN-TÊTE COMPAREA : identique sur toutes les pages ═══ -->
+<header id="entete" class="entete">
+  <a href="/" class="entete-logo">
+    <img src="data:image/jpeg;base64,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" alt="" width="36" height="36">
+    <span class="entete-marque"><span class="entete-nom">COMPAREA</span>
+      <span class="entete-domaine">comparea.eu</span></span>
   </a>
-  <ul>
-    <li><a href="/#classement">Classement</a></li>
-    <li><a href="/#comparaison">Comparer</a></li>
-    <li><a href="/#calculateur">Frais</a></li>
-    <li><a href="/glossaire.html" class="nav-cta">Accéder →</a></li>
-  </ul>
-</nav>
+  <nav class="entete-pages" aria-label="Pages">
+    <ul>
+      <li><a href="methodologie.html">Méthodologie</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="glossaire.html">Décryptage</a></li>
+      <li><a href="calculateur-frais-crypto.html" class="entete-cta">Calculer →</a></li>
+    </ul>
+  </nav>
+  <nav class="entete-rubriques" aria-label="Rubriques">
+    <ul>
+      <li>
+        <details class="entete-rubrique">
+          <summary><span class="entete-libelle">Meilleure plateforme crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="entete-panneau"><a href="meilleure-plateforme-crypto-france-2026.html#classement-7-criteres">Classement des meilleures plateformes crypto en France, noté sur 7&nbsp;critères</a></div>
+        </details>
+      </li>
+      <li>
+        <details class="entete-rubrique">
+          <summary><span class="entete-libelle">Calculateur de frais crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="entete-panneau"><a href="calculateur-frais-crypto.html">Calcule et compare les frais de chaque plateforme pour ton montant&nbsp;: achat par carte, trading spot, dépôt, retrait</a></div>
+        </details>
+      </li>
+      <li>
+        <details class="entete-rubrique">
+          <summary><span class="entete-libelle">Frais d'achat crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="entete-panneau"><a href="frais-achat-crypto.html">Combien coûte vraiment un achat de 100&nbsp;€ par carte&nbsp;: les frais relevés, plateforme par plateforme</a></div>
+        </details>
+      </li>
+      <li>
+        <details class="entete-rubrique">
+          <summary><span class="entete-libelle">Comparer 2&nbsp;plateformes</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="entete-panneau"><a href="comparer-2-plateformes-crypto.html">Compare deux plateformes crypto critère par critère</a></div>
+        </details>
+      </li>
+      <li>
+        <details class="entete-rubrique">
+          <summary><span class="entete-libelle">Débuter en crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="entete-panneau"><a href="comment-acheter-bitcoin-france.html#etapes">Choisir sa plateforme, ouvrir un compte et acheter sa première crypto en 5&nbsp;étapes</a></div>
+        </details>
+      </li>
+    </ul>
+  </nav>
+  <button type="button" class="entete-menu" aria-expanded="false" aria-controls="entete-liste"><span class="entete-libelle">Menu</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div id="entete-liste" class="entete-liste" hidden>
+    <ul class="entete-liste-rubriques">
+      <li><span class="entete-liste-nom">Meilleure plateforme crypto</span><a href="meilleure-plateforme-crypto-france-2026.html#classement-7-criteres">Classement des meilleures plateformes crypto en France, noté sur 7&nbsp;critères</a></li>
+      <li><span class="entete-liste-nom">Calculateur de frais crypto</span><a href="calculateur-frais-crypto.html">Calcule et compare les frais de chaque plateforme pour ton montant&nbsp;: achat par carte, trading spot, dépôt, retrait</a></li>
+      <li><span class="entete-liste-nom">Frais d'achat crypto</span><a href="frais-achat-crypto.html">Combien coûte vraiment un achat de 100&nbsp;€ par carte&nbsp;: les frais relevés, plateforme par plateforme</a></li>
+      <li><span class="entete-liste-nom">Comparer 2&nbsp;plateformes</span><a href="comparer-2-plateformes-crypto.html">Compare deux plateformes crypto critère par critère</a></li>
+      <li><span class="entete-liste-nom">Débuter en crypto</span><a href="comment-acheter-bitcoin-france.html#etapes">Choisir sa plateforme, ouvrir un compte et acheter sa première crypto en 5&nbsp;étapes</a></li>
+    </ul>
+    <ul class="entete-liste-pages">
+      <li><a href="methodologie.html">Méthodologie</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="glossaire.html">Décryptage</a></li>
+    </ul>
+    <a href="calculateur-frais-crypto.html" class="entete-cta">Calculer →</a>
+  </div>
+</header>
+<script>
+// En-tête : panneaux des 5 entrées (ordinateur) et bouton « Menu » (téléphone, tablette).
+// Échap et un clic ailleurs referment ; un seul panneau ouvert à la fois ; pas d'animation au clavier.
+(function () {
+  var entete = document.getElementById('entete');
+  if (!entete) return;
+  var racine = document.documentElement;
+  // Repère de focus visible seulement au clavier (certains navigateurs mobiles traitent un tap comme un focus clavier)
+  addEventListener('keydown', function (e) { if (e.key === 'Tab') racine.classList.add('nav-clavier'); }, true);
+  addEventListener('pointerdown', function () { racine.classList.remove('nav-clavier'); }, true);
+
+  var rubriques = [].slice.call(entete.querySelectorAll('details.entete-rubrique'));
+  var bouton = entete.querySelector('.entete-menu');
+  var liste = document.getElementById('entete-liste');
+
+  function menuOuvert() { return !!(bouton && liste) && bouton.getAttribute('aria-expanded') === 'true'; }
+  function etat() {
+    entete.classList.toggle('est-ouvert', menuOuvert() || rubriques.some(function (d) { return d.open; }));
+  }
+  function fermerRubriques(sauf) {
+    rubriques.forEach(function (d) { if (d !== sauf && d.open) d.open = false; });
+  }
+  function menu(ouvrir, auClavier) {
+    if (!bouton || !liste) return;
+    bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+    bouton.classList.toggle('sans-anim', !!auClavier);
+    liste.classList.toggle('sans-anim', !!auClavier);
+    liste.hidden = !ouvrir;
+    etat();
+  }
+
+  rubriques.forEach(function (d) {
+    // Entrée ou Espace : le clic arrive avec detail = 0, le panneau s'ouvre sans animation
+    d.querySelector('summary').addEventListener('click', function (e) { d.classList.toggle('sans-anim', e.detail === 0); });
+    d.addEventListener('toggle', function () { if (d.open) fermerRubriques(d); etat(); });
+    d.addEventListener('focusout', function (e) {
+      if (d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
+    });
+  });
+
+  if (bouton && liste) {
+    bouton.addEventListener('click', function (e) { menu(!menuOuvert(), e.detail === 0); });
+    liste.addEventListener('focusout', function (e) {
+      if (menuOuvert() && e.relatedTarget && !liste.contains(e.relatedTarget) && e.relatedTarget !== bouton) menu(false);
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    var actif = document.activeElement;
+    rubriques.forEach(function (d) {
+      if (!d.open) return;
+      var dedans = d.contains(actif);
+      d.open = false;
+      if (dedans) d.querySelector('summary').focus();
+    });
+    if (menuOuvert()) {
+      var dansMenu = liste.contains(actif) || actif === bouton;
+      menu(false);
+      if (dansMenu) bouton.focus();
+    }
+  });
+
+  // Clic ou toucher ailleurs : on referme. Clic sur un lien de l'en-tête : on referme aussi (ancre de la même page).
+  document.addEventListener('click', function (e) {
+    var lien = e.target.closest && e.target.closest('#entete a[href]');
+    rubriques.forEach(function (d) { if (d.open && (lien || !d.contains(e.target))) d.open = false; });
+    if (menuOuvert() && (lien || (!liste.contains(e.target) && !bouton.contains(e.target)))) menu(false);
+  });
+
+  // Passage ordinateur ↔ téléphone : tout se referme
+  if (window.matchMedia) {
+    var mq = matchMedia('(max-width: 1180px)');
+    var bascule = function () { fermerRubriques(null); menu(false); };
+    if (mq.addEventListener) mq.addEventListener('change', bascule); else if (mq.addListener) mq.addListener(bascule);
+  }
+})();
+</script>
+<div class="entete-espace entete-espace-complement" aria-hidden="true"></div>
 
 <div class="article-wrap">
 
