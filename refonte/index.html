@@ -20,7 +20,8 @@
     classement: 'meilleure-plateforme-crypto-france-2026.html#classement-7-criteres',
     comparaison: 'frais-achat-crypto.html',
     h2h: 'comparer-2-plateformes-crypto.html',
-    tutoriel: 'comment-acheter-bitcoin-france.html#etapes'
+    tutoriel: 'comment-acheter-bitcoin-france.html#etapes',
+    avis: 'meilleure-plateforme-crypto-france-2026.html#classement-7-criteres'
   };
   function va() {
     var a = location.hash.slice(1);
@@ -493,92 +494,6 @@ nav a:hover { color: var(--teal); }
 .cr-euros { font-size: 0.72rem; color: var(--muted); }
 .cr-best { font-size: 0.65rem; color: var(--teal); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
 
-/* ═══ RANKING ═══ */
-.filter-row {
-  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem;
-}
-
-.f-tab {
-  padding: 8px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: transparent; color: var(--muted);
-  font-size: 0.82rem; font-weight: 600;
-  cursor: pointer; transition: all 0.15s;
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
-  letter-spacing: 0.02em;
-}
-@media (hover: hover) and (pointer: fine) {
-.f-tab:hover { border-color: var(--teal); color: var(--teal); }
-}
-.f-tab.on { background: var(--teal); color: var(--navy); border-color: var(--teal); }
-
-.rank-list { display: flex; flex-direction: column; gap: 10px; }
-
-.rank-row {
-  display: grid;
-  grid-template-columns: 56px 56px 1fr auto auto;
-  align-items: center; gap: 1.5rem;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.2rem 1.8rem;
-  transition: all 0.2s;
-  cursor: pointer;
-}
-
-@media (hover: hover) and (pointer: fine) {
-.rank-row:hover { border-color: var(--teal); transform: translateX(4px); }
-}
-
-.rank-row.r1 { border-left: 3px solid var(--gold); }
-.rank-row.r2 { border-left: 3px solid #b0b0b0; }
-.rank-row.r3 { border-left: 3px solid #cd9060; }
-
-.rnum {
-  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
-  font-size: 2rem; letter-spacing: 0.04em;
-  color: var(--dim); text-align: center;
-}
-.rank-row.r1 .rnum { color: var(--gold); }
-.rank-row.r2 .rnum { color: #c8c8c8; }
-.rank-row.r3 .rnum { color: #cd9060; }
-
-.rlogo {
-  width: 44px; height: 44px; border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.1rem;
-  flex-shrink: 0;
-}
-
-.rinfo h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; color: #ffffff; }
-.rtags { display: flex; gap: 5px; flex-wrap: wrap; }
-.rtag {
-  font-size: 0.68rem; font-weight: 600; padding: 2px 8px;
-  border-radius: 100px; letter-spacing: 0.04em;
-}
-.t-teal { background: rgba(0,229,196,0.12); color: var(--teal); }
-.t-gold { background: rgba(255,201,71,0.12); color: var(--gold); }
-.t-muted { background: rgba(123,146,176,0.12); color: var(--muted); }
-.t-red { background: rgba(255,78,106,0.1); color: var(--red); }
-
-.rbar-wrap { min-width: 160px; }
-.rbar-track {
-  background: var(--navy3); border-radius: 100px;
-  height: 6px; overflow: hidden; margin-bottom: 5px;
-}
-.rbar-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width 0.8s ease; }
-.rbar-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: #8aa8c8; }
-
-.rscore {
-  text-align: right; white-space: nowrap;
-}
-.rscore-val {
-  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
-  font-size: 2rem; color: #00e5c4; letter-spacing: 0.04em; line-height: 1;
-}
-.rscore-lbl { font-size: 0.7rem; color: #8aa8c8; }
-
 /* ═══ COMPARISON TABLE ═══ */
 .tbl-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); }
 
@@ -625,80 +540,6 @@ tbody td {
 .ico-yes { color: var(--teal); font-size: 1rem; }
 .ico-no  { color: var(--red); opacity: 0.7; }
 .ico-par { color: var(--gold); }
-
-/* ═══ PROS/CONS CARDS ═══ */
-.pc-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 16px;
-}
-
-.pc-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px; overflow: hidden;
-  transition: border-color 0.2s;
-}
-@media (hover: hover) and (pointer: fine) {
-.pc-card:hover { border-color: var(--teal); }
-}
-
-.pc-head {
-  display: flex; align-items: center; gap: 14px;
-  padding: 1.4rem 1.5rem;
-  border-bottom: 1px solid var(--border);
-  position: relative;
-}
-
-.pc-logo {
-  width: 46px; height: 46px; border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.1rem; flex-shrink: 0;
-}
-
-.pc-head h3 { font-size: 1.05rem; font-weight: 700; color: #ffffff; }
-.pc-head .pc-tagline { font-size: 0.78rem; color: #a8bdd4; margin-top: 2px; }
-
-.pc-score-badge {
-  margin-left: auto;
-  background: rgba(0,229,196,0.12);
-  border: 1px solid rgba(0,229,196,0.25);
-  color: var(--teal);
-  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
-  font-size: 1.2rem; letter-spacing: 0.06em;
-  padding: 6px 12px; border-radius: 8px;
-}
-
-.pc-body { display: grid; grid-template-columns: 1fr 1fr; }
-
-.pc-pros, .pc-cons {
-  padding: 1.2rem 1.4rem;
-}
-.pc-cons { border-left: 1px solid var(--border); }
-
-.pc-pros h4 {
-  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em;
-  font-weight: 700; color: var(--teal); margin-bottom: 0.7rem;
-}
-.pc-cons h4 {
-  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em;
-  font-weight: 700; color: var(--red); margin-bottom: 0.7rem;
-}
-
-.pc-pros ul, .pc-cons ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
-
-.pc-pros li, .pc-cons li {
-  font-size: 0.8rem; color: #b8cfe6;
-  display: flex; gap: 6px; align-items: flex-start; line-height: 1.4;
-}
-.pc-pros li::before { content:'✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
-.pc-cons li::before { content:'✗'; color: var(--red); font-weight: 700; flex-shrink: 0; }
-
-.pc-foot {
-  padding: 0.9rem 1.5rem;
-  border-top: 1px solid var(--border);
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-}
-.pc-best { margin-left: auto; font-size: 0.75rem; color: var(--muted); font-style: italic; }
 
 /* ═══ HEAD-TO-HEAD ═══ */
 .h2h-box {
@@ -1051,17 +892,12 @@ footer {
   .hero-card { display: none; }
   .hero-kpis { gap: 1.5rem; }
   .calc-inputs { grid-template-columns: 1fr 1fr; }
-  .rank-row { grid-template-columns: 48px 44px 1fr auto; }
-  .rbar-wrap { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .h2h-content .h2h-row { font-size: 0.8rem; }
-  .pc-body { grid-template-columns: 1fr; }
-  .pc-cons { border-left: none; border-top: 1px solid var(--border); }
 }
 @media (max-width: 600px) {
   .calc-inputs { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
-  .rank-row { grid-template-columns: 44px 1fr auto; }
   .rlogo { display: none; }
   .hero-kpis { gap: 1rem; }
 }
@@ -1283,22 +1119,20 @@ footer {
 /* ═══ MOBILE & TACTILE (F4 / F5) ═══ */
 html { -webkit-tap-highlight-color: transparent; }
 a, button, select, input, [onclick] { touch-action: manipulation; }
-button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user-select: none; }
+button, .btn-cta, .btn-ghost, .nav-btn, .podium-carte { -webkit-user-select: none; user-select: none; }
 
 /* Retour tactile immédiat à l'appui (remplace le survol absent au doigt) */
-.btn-cta, .btn-ghost, .nav-btn, .f-tab, .nl-btn, .newsletter-btn, .pc-foot a {
+.btn-cta, .btn-ghost, .nav-btn, .nl-btn, .newsletter-btn, .podium-carte, .cmp-btn {
   transition-property: transform, background-color, border-color, color, opacity;
 }
-.btn-cta:active, .btn-ghost:active, .nav-btn:active, .f-tab:active,
-.nl-btn:active, .newsletter-btn:active, .pc-foot a:active { transform: scale(0.97); }
+.btn-cta:active, .btn-ghost:active, .nav-btn:active,
+.nl-btn:active, .newsletter-btn:active, .podium-carte:active, .cmp-btn:active { transform: scale(0.97); }
 
 @media (pointer: coarse) {
   /* iOS zoome sur un champ < 16px : on passe à 16px au doigt seulement */
-  .inp-grp input, .inp-grp select, .h2h-sel, .nl-input { font-size: 16px; }
+  .inp-grp input, .inp-grp select, .h2h-sel, .nl-input, .cmp-sel { font-size: 16px; }
   /* Cibles tactiles de 44px minimum */
   .inp-grp input, .inp-grp select, .h2h-sel { min-height: 44px; }
-  .f-tab { min-height: 44px; }
-  .pc-foot a { min-height: 44px; display: inline-flex; align-items: center; }
   #hamburger { width: 44px; height: 44px; padding: 12px 8px; margin-right: -8px; }
   .footer-col ul { gap: 0; }
   .footer-col a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -1774,10 +1608,6 @@ html.nav-clavier #navbar .logo:focus-visible .logo-text, #mainNav a:not(.nav-btn
 #navbar a.logo.tap-fx { box-shadow: none !important; color: inherit !important; text-decoration: none !important; }
 @media (prefers-reduced-motion: reduce) { .tap-fx { transform: none !important; } }
 
-/* ═══ REFONTE · TRÈS PETITS ÉCRANS — la grille « Avantages & inconvénients » ne déborde plus ═══
-   Chaque carte demandait au moins 320 px : à 320 px de large (288 px utiles), la page débordait de 32 px sur le
-   côté. La carte prend désormais au plus toute la largeur disponible ; rien ne change dès 352 px. */
-.pc-grid { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 
 /* ═══ REFONTE MOTION · HERO « UNIVERS » ═══
    La planète COMPAREA au centre, et autour d'elle les logos réels des plateformes comparées qui tournent en 3D,
@@ -2235,6 +2065,55 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 @media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover .entete-nom, #entete .entete-pages a:not(.entete-cta):hover, #entete .entete-rubrique > summary:hover { color: #00e5c4; }
 }
+
+/* ═══ REFONTE 22/12 · PODIUM ET BLOC « COMPARER 2 PLATEFORMES » ═══
+   Skills : fix-layout-shift (hauteur réservée avant le rendu des cartes), break-ui (noms longs, 320 px),
+   mobile-native (survol réservé à la souris, cibles de 44 px, champs à 16 px au doigt),
+   emil-design-eng (appui à 0,97, 160 ms ease-out), ui-ux-pro-max (étiquettes de champs, focus visible). */
+.podium-lbl { font-size: 0.9rem; color: #b8cfe6; margin: 0; }
+.podium { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; display: grid; gap: 12px; min-height: 252px; }
+.podium-carte {
+  display: grid; grid-template-columns: auto auto minmax(0,1fr) auto; grid-template-areas: "pos logo nom note" "pos logo jauge jauge";
+  align-items: center; column-gap: 12px; row-gap: 8px; min-height: 76px; box-sizing: border-box;
+  padding: 14px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  color: #ffffff; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: border-color 160ms cubic-bezier(0.23,1,0.32,1), transform 160ms cubic-bezier(0.23,1,0.32,1);
+}
+.podium-carte:focus-visible { outline: 2px solid #00e5c4; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .podium-carte:hover { border-color: #00e5c4; } }
+.podium-pos { grid-area: pos; font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 2rem; line-height: 1; color: #b8cfe6; min-width: 1ch; text-align: center; }
+.podium-logo { grid-area: logo; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+.podium-logo .logo-pf { height: 100%; }
+.podium-nom { grid-area: nom; font-weight: 700; font-size: 1rem; overflow-wrap: anywhere; }
+.podium-note { grid-area: note; font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.7rem; line-height: 1; color: #00e5c4; letter-spacing: 0.03em; }
+.jauge { grid-area: jauge; display: block; height: 6px; border-radius: 100px; background: var(--navy3); overflow: hidden; }
+.jauge-rempli { display: block; height: 100%; width: calc(var(--n) * 100%); border-radius: inherit; background: #00e5c4; }
+.podium-item.rang-1 .podium-carte { border-color: #ffc947; }
+.podium-item.rang-1 .podium-pos { color: #ffc947; }
+@media (min-width: 768px) {
+  .podium { grid-template-columns: repeat(3, minmax(0,1fr)); align-items: end; gap: 16px; min-height: 236px; }
+  .podium-item.rang-2 { order: 1; } .podium-item.rang-1 { order: 2; } .podium-item.rang-3 { order: 3; }
+  .podium-carte { grid-template-columns: minmax(0,1fr); grid-template-areas: "pos" "logo" "nom" "note" "jauge"; justify-items: center; text-align: center; row-gap: 10px; padding: 20px 18px; }
+  .podium-logo { width: 44px; height: 44px; }
+  .jauge { width: 100%; }
+  .podium-item.rang-1 .podium-carte { padding-top: 40px; padding-bottom: 28px; }
+}
+.podium-suite { text-align: center; margin: 1.6rem 0 0; }
+.podium-tout { display: inline-flex; align-items: center; min-height: 44px; color: #00e5c4; font-weight: 600; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .podium-tout:hover { text-decoration: underline; } }
+.podium-tout:focus-visible { outline: 2px solid #00e5c4; outline-offset: 3px; border-radius: 4px; }
+.podium-notes-maj, .mention-parrainage { text-align: center; font-size: 0.8rem; color: #a8bdd4; margin: 0.6rem 0 0; }
+.cmp-form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: stretch; max-width: 720px; margin: 0 auto; }
+.cmp-champ { flex: 1 1 220px; min-width: 0; }
+.cmp-sel {
+  width: 100%; min-height: 48px; box-sizing: border-box; padding: 12px 14px; background: var(--navy3); color: #ffffff;
+  border: 1px solid var(--border); border-radius: var(--r); font: 600 0.95rem 'Outfit', 'Outfit Fallback', sans-serif; cursor: pointer;
+}
+.cmp-sel option { background: var(--navy3); }
+.cmp-sel:focus-visible { outline: 2px solid #00e5c4; outline-offset: 2px; }
+.cmp-btn { min-height: 48px; border: 0; cursor: pointer; font-family: 'Outfit', 'Outfit Fallback', sans-serif; flex: 0 0 auto; }
+@media (max-width: 600px) { .cmp-btn { flex: 1 1 100%; justify-content: center; } }
+.vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 </style>
 <script src="infobulles.js?v=2026-12-22" defer></script>
 </head>
@@ -2420,15 +2299,31 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 </section>
 
-<!-- ═══ PROS/CONS ═══ -->
-<section class="section" id="avis">
+<!-- ═══ PODIUM (3 plateformes les mieux notées, calculé depuis donnees-comparea.js) ═══ -->
+<section class="section" id="podium" aria-labelledby="titre-podium">
   <div class="container">
     <div class="section-header center">
-      <div class="sec-label">Analyse détaillée</div>
-      <h2 class="sec-title">Avantages & inconvénients</h2>
-      <p class="sec-sub">Tout ce que tu dois savoir avant de choisir ton exchange crypto.</p>
+      <h2 class="sec-title" id="titre-podium">Les 3 plateformes crypto les mieux notées</h2>
+      <p class="podium-lbl">Note COMPAREA sur 10</p>
     </div>
-    <div class="pc-grid" id="pcGrid"></div>
+    <ol class="podium" id="podiumListe"></ol>
+    <p class="podium-suite"><a class="podium-tout" href="meilleure-plateforme-crypto-france-2026.html">Voir le classement complet →</a></p>
+    <p class="podium-notes-maj" id="podiumNotesMaj" hidden></p>
+    <p class="mention-parrainage">Certains liens sur ce site sont des liens de parrainage.</p>
+  </div>
+</section>
+
+<!-- ═══ COMPARER 2 PLATEFORMES (envoie vers l'outil, qui lit ?a=…&b=…) ═══ -->
+<section class="section section-alt" id="comparer" aria-labelledby="titre-comparer">
+  <div class="container">
+    <div class="section-header center">
+      <h2 class="sec-title" id="titre-comparer">Comparer 2 plateformes</h2>
+    </div>
+    <form class="cmp-form" method="get" action="comparer-2-plateformes-crypto.html">
+      <div class="cmp-champ"><label class="vh" for="cmpA">Première plateforme</label><select class="cmp-sel" id="cmpA" name="a"></select></div>
+      <div class="cmp-champ"><label class="vh" for="cmpB">Deuxième plateforme</label><select class="cmp-sel" id="cmpB" name="b"></select></div>
+      <button type="submit" class="btn-cta cmp-btn">Comparer</button>
+    </form>
   </div>
 </section>
 
@@ -2579,7 +2474,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <!-- ═══ JAVASCRIPT ═══ -->
-<script src="donnees-comparea.js?v=2026-12-18"></script>
+<script src="donnees-comparea.js?v=2026-12-22"></script>
 <script>
 // ══════════════════════════════
 //  DATA
@@ -2637,49 +2532,38 @@ function renderHeroCard() {
 }
 
 // ══════════════════════════════
-//  PROS/CONS
+//  PODIUM ET BLOC « COMPARER »
 // ══════════════════════════════
-function renderProscons() {
-  var LP = DONNEES.liensPartenaires;
-  var BP = LP.bitpanda, CB = LP.coinbase, CC = LP.crypto, BV = LP.bitvavo, SB = LP.swissborg;
-  document.getElementById("pcGrid").innerHTML = EX.map(function(e) {
-    var tags = e.tags.map(function(t) {
-      var cls = t==="france"?"t-teal":t==="debutant"?"t-teal":t==="lowfee"?"t-gold":"t-muted";
-      var lbl = t==="france"?"Régulé France":t==="debutant"?"Débutant":t==="lowfee"?"Frais bas":"Pro";
-      return "<span class=\"rtag " + cls + "\">" + lbl + "</span>";
-    }).join("");
-    var btn = "";
-    if (e.id === "binance") {
-      btn = "<span style=\"margin-left:auto;display:inline-flex;align-items:center;background:rgba(251,17,16,0.10);color:#FB1110;border:1px solid rgba(251,17,16,0.35);padding:6px 14px;border-radius:8px;font-size:0.78rem;font-weight:700;white-space:nowrap\">Non disponible en France</span>";
-    } else if (e.id === "bitpanda") {
-      btn = "<a href=\"" + BP + "\" target=\"_blank\" rel=\"noopener sponsored\" style=\"margin-left:auto;display:inline-flex;align-items:center;background:rgba(0,229,196,0.12);color:var(--teal);border:1px solid rgba(0,229,196,0.4);padding:6px 14px;border-radius:8px;font-size:0.78rem;font-weight:700;text-decoration:none\">Inscription →</a>";
-    } else if (e.id === "coinbase") {
-      btn = "<a href=\"" + CB + "\" target=\"_blank\" rel=\"noopener sponsored\" style=\"margin-left:auto;display:inline-flex;align-items:center;background:rgba(0,82,255,0.12);color:#6699ff;border:1px solid rgba(0,82,255,0.4);padding:6px 14px;border-radius:8px;font-size:0.78rem;font-weight:700;text-decoration:none\">Inscription →</a>";
-    } else if (e.id === "crypto") {
-      btn = "<a href=\"" + CC + "\" target=\"_blank\" rel=\"noopener sponsored\" style=\"margin-left:auto;display:inline-flex;align-items:center;background:rgba(17,153,250,0.12);color:#4db8ff;border:1px solid rgba(17,153,250,0.4);padding:6px 14px;border-radius:8px;font-size:0.78rem;font-weight:700;text-decoration:none\">Inscription →</a>";
-    } else if (e.id === "bitvavo") {
-      btn = "<a href=\"" + BV + "\" target=\"_blank\" rel=\"noopener sponsored\" style=\"margin-left:auto;display:inline-flex;align-items:center;background:rgba(26,83,240,0.12);color:#1A53F0;border:1px solid rgba(26,83,240,0.4);padding:6px 14px;border-radius:8px;font-size:0.78rem;font-weight:700;text-decoration:none\">Inscription →</a>";
-    } else if (e.id === "swissborg") {
-      btn = "<a href=\"" + SB + "\" target=\"_blank\" rel=\"noopener sponsored\" style=\"margin-left:auto;display:inline-flex;align-items:center;background:rgba(1,195,141,0.12);color:#01C38D;border:1px solid rgba(1,195,141,0.4);padding:6px 14px;border-radius:8px;font-size:0.78rem;font-weight:700;text-decoration:none\">Inscription →</a>";
-    }
-    var pros = e.pros.map(function(p){ return "<li>" + p + "</li>"; }).join("");
-    var cons = e.cons.map(function(c){ return "<li>" + c + "</li>"; }).join("");
-    var card = "<div class=\"pc-card\">";
-    card += "<div class=\"pc-head\">";
-    card += "<div class=\"pc-logo logo-pf-boite\"><svg class=\"logo-pf\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#logo-" + e.id + "\"/></svg></div>";
-    card += "<div><h3>" + e.name + "</h3><div class=\"pc-tagline\">" + e.tagline + "</div></div>";
-    card += "<div class=\"pc-score-badge\">" + e.score + "/10</div>";
-    card += "</div>";
-    card += "<div class=\"pc-body\">";
-    card += "<div class=\"pc-pros\"><h4>Avantages</h4><ul>" + pros + "</ul></div>";
-    card += "<div class=\"pc-cons\"><h4>Inconvénients</h4><ul>" + cons + "</ul></div>";
-    card += "</div>";
-    card += "<div class=\"pc-foot\">" + tags + "<span class=\"pc-best\">Idéal: " + e.best + "</span>" + btn + "</div>";
-    card += "</div>";
-    return card;
-  }).join("");
+// Tout est calculé depuis donnees-comparea.js : tri par note décroissante, égalité par ordre alphabétique,
+// seules les plateformes disponibles en France (availableFR) montent sur le podium.
+function renderPodium() {
+  const liste = document.getElementById('podiumListe');
+  if (!liste || !DONNEES.classement) return;
+  const top = DONNEES.classement().filter(p => p.availableFR).slice(0, 3);
+  liste.innerHTML = top.map((p, i) => {
+    const note = DONNEES.noteTexte(p.score);
+    return `<li class="podium-item rang-${i + 1}"><a class="podium-carte" href="meilleure-plateforme-crypto-france-2026.html#${p.ancre}">
+      <span class="podium-pos">${i + 1}</span>
+      <span class="podium-logo logo-pf-boite"><svg class="logo-pf" role="img" aria-label="${p.name}" focusable="false"><use href="#logo-${p.id}"/></svg></span>
+      <span class="podium-nom">${p.name}</span>
+      <span class="podium-note">${note}</span>
+      <span class="jauge" role="img" aria-label="Note ${note} sur 10"><span class="jauge-rempli" style="--n:${(p.score / 10).toFixed(4)}"></span></span>
+    </a></li>`;
+  }).join('');
+  const maj = document.getElementById('podiumNotesMaj');
+  if (maj && DONNEES.NOTES_MAJ_LE && DONNEES.NOTES_MAJ_LE !== 'à confirmer') { maj.textContent = 'Notes mises à jour le ' + DONNEES.NOTES_MAJ_LE; maj.hidden = false; }
 }
-renderProscons();
+function renderComparer() {
+  const a = document.getElementById('cmpA'), b = document.getElementById('cmpB');
+  if (!a || !b || !DONNEES.classement) return;
+  const liste = DONNEES.classement();
+  const opts = liste.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+  a.innerHTML = opts; b.innerHTML = opts;
+  if (liste[0]) a.value = liste[0].id;
+  if (liste[1]) b.value = liste[1].id;
+}
+renderPodium();
+renderComparer();
 
 // ══════════════════════════════
 // ══════════════════════════════

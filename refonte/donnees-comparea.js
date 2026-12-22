@@ -32,7 +32,7 @@ var grillesFrais = {
 // Les plateformes
 var plateformes = [
   {
-    id:'binance', name:'Binance', letter:'B', tagline:'Non agréée MiCA — PSAN radié (07/2026)',
+    id:'binance', ancre:'classement-binance', availableFR:false, name:'Binance', letter:'B', tagline:'Non agréée MiCA — PSAN radié (07/2026)',
     color:'#F0B90B', bg:'rgba(240,185,11,0.12)',
     score:5.88, tags:['pro','lowfee'],
     fees:{ spot:0.10, buy:null, withdraw:1.0, deposit:0, maker:0.075, taker:0.10 },
@@ -43,7 +43,7 @@ var plateformes = [
     table:{ spot:'0.10%', buy:'1.8%', withdraw:'~1€', kyc:true, france:false, supportFR:false, staking:true, futures:true, beginner:false, note:5.88 }
   },
   {
-    id:'coinbase', name:'Coinbase', letter:'C', tagline:'L\'exchange le plus simple',
+    id:'coinbase', ancre:'classement-coinbase', availableFR:true, name:'Coinbase', letter:'C', tagline:'L\'exchange le plus simple',
     color:'#0052FF', bg:'rgba(0,82,255,0.12)',
     score:7.32, tags:['debutant','france'],
     fees:{ spot:0.50, buy:4.86, withdraw:1.5, deposit:0, maker:0.25, taker:0.50 },
@@ -53,7 +53,7 @@ var plateformes = [
     table:{ spot:'0.50%', buy:'3.99%', withdraw:'~1.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.32 }
   },
   {
-    id:'kraken', name:'Kraken', letter:'K', tagline:'La référence sécurité absolue',
+    id:'kraken', ancre:'classement-kraken', availableFR:true, name:'Kraken', letter:'K', tagline:'La référence sécurité absolue',
     color:'#5741D9', bg:'rgba(87,65,217,0.12)',
     score:7.45, tags:['pro','france'],
     fees:{ spot:0.80, buy:6.68, withdraw:0.9, deposit:0, maker:0.40, taker:0.80 },
@@ -63,7 +63,7 @@ var plateformes = [
     table:{ spot:'0.80%', buy:'6.68%', withdraw:'~0.9€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:7.45 }
   },
   {
-    id:'bitpanda', name:'Bitpanda', letter:'P', tagline:'Le meilleur exchange européen',
+    id:'bitpanda', ancre:'classement-bitpanda', availableFR:true, name:'Bitpanda', letter:'P', tagline:'Le meilleur exchange européen',
     color:'#00D4AA', bg:'rgba(0,212,170,0.12)',
     score:8.41, tags:['debutant','france'],
     fees:{ spot:0.15, buy:1.86, withdraw:1.5, deposit:0, maker:0.10, taker:0.15 },
@@ -73,7 +73,7 @@ var plateformes = [
     table:{ spot:'0.15%', buy:'0.99%', withdraw:'~1.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.41 }
   },
   {
-    id:'okx', name:'OKX', letter:'O', tagline:'L\'alternative puissante & DeFi.Avancé',
+    id:'okx', ancre:'classement-okx', availableFR:true, name:'OKX', letter:'O', tagline:'L\'alternative puissante & DeFi.Avancé',
     color:'#6C63FF', bg:'rgba(108,99,255,0.12)',
     score:6.24, tags:['pro'],
  fees:{ spot:0.35, buy:1.99, withdraw:1.0, deposit:0, maker:0.20, taker:0.35 },
@@ -83,7 +83,7 @@ var plateformes = [
     table:{ spot:'0.35%', buy:'1.99%', withdraw:'~1€', kyc:true, france:'à confirmer', supportFR:false, staking:true, futures:true, beginner:false, note:6.24 }
   },
   {
-    id:'crypto', name:'Crypto.com', letter:'C', tagline:'Les cartes crypto & cashback',
+    id:'crypto', ancre:'classement-crypto-com', availableFR:true, name:'Crypto.com', letter:'C', tagline:'Les cartes crypto & cashback',
     color:'#1199FA', bg:'rgba(17,153,250,0.12)',
     score:6.36, tags:['debutant','france'],
     fees:{ spot:0.50, buy:5.31, withdraw:1.5, deposit:0, maker:0.25, taker:0.50 },
@@ -93,7 +93,7 @@ var plateformes = [
     table:{ spot:'0.50%', buy:'2.99%', withdraw:'~1.5€', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.36 }
   },
   {
-    id:'bitvavo', name:'Bitvavo', letter:'BV', tagline:'Licence MiCA européenne, frais bas',
+    id:'bitvavo', ancre:'classement-bitvavo', availableFR:true, name:'Bitvavo', letter:'BV', tagline:'Licence MiCA européenne, frais bas',
     color:'#1A53F0', bg:'rgba(26,83,240,0.12)',
     score:8.71, tags:['debutant','france','lowfee'],
     fees:{ spot:0.25, buy:1.25, withdraw:0, deposit:0, maker:0.15, taker:0.25 },
@@ -104,7 +104,7 @@ var plateformes = [
     table:{ spot:'0.25%', buy:'1.25%', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.71 }
   },
   {
-    id:'coinhouse', name:'Coinhouse', letter:'CH', tagline:'Pionnier français (1er PSAN, 2020) — 100% français',
+    id:'coinhouse', ancre:'classement-coinhouse', availableFR:true, name:'Coinhouse', letter:'CH', tagline:'Pionnier français (1er PSAN, 2020) — 100% français',
     color:'#FF6B35', bg:'rgba(255,107,53,0.12)',
     score:7.85, tags:['debutant','france'],
     fees:{ spot:0.99, buy:2.63, withdraw:0.29, deposit:0, maker:0.99, taker:0.99 },
@@ -115,7 +115,7 @@ var plateformes = [
     table:{ spot:'0.99% achat / 1.29% vente', buy:'1.99%', withdraw:'0,29% (min 1,49€, max 150€)', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.85 }
   },
   {
-    id:'traderepublic', name:'Trade Republic', letter:'TR', tagline:'La néo-banque qui démocratise l\'investissement',
+    id:'traderepublic', ancre:'classement-trade-republic', availableFR:true, name:'Trade Republic', letter:'TR', tagline:'La néo-banque qui démocratise l\'investissement',
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:8.29, tags:['debutant','france'],
     fees:{ spot:0, buy:2.01, withdraw:0, deposit:0, maker:0, taker:0 },
@@ -126,7 +126,7 @@ var plateformes = [
     table:{ spot:'1€ fixe', buy:'2.01%', withdraw:'N/A', kyc:true, france:true, supportFR:true, staking:false, futures:false, beginner:true, note:8.29 }
   },
   {
-    id:'swissborg', name:'SwissBorg', letter:'SB', tagline:'Gestion de patrimoine crypto intelligente',
+    id:'swissborg', ancre:'classement-swissborg', availableFR:true, name:'SwissBorg', letter:'SB', tagline:'Gestion de patrimoine crypto intelligente',
     color:'#01C38D', bg:'rgba(1,195,141,0.12)',
     score:6.04, tags:['debutant','france'],
     fees:{ spot:null, buy:2.25, withdraw:0.10, deposit:0, maker:null, taker:null },
@@ -139,5 +139,24 @@ var plateformes = [
   }
 ];
 
-window.COMPAREA_DONNEES = { maj: maj, liensPartenaires: liensPartenaires, grillesFrais: grillesFrais, plateformes: plateformes };
+// Date de mise à jour des notes : tant qu'elle vaut 'à confirmer', aucune date n'est affichée
+var NOTES_MAJ_LE = 'à confirmer';
+
+// Note à 2 décimales avec virgule : 8.71 → « 8,71 »
+function noteTexte(n) { return Number(n).toFixed(2).replace('.', ','); }
+
+// Classement calculé : note décroissante, égalité départagée par ordre alphabétique du nom.
+// Les plateformes non disponibles en France (availableFR:false) passent en dernier.
+function classement() {
+  return plateformes.slice().sort(function (a, b) {
+    if (a.availableFR !== b.availableFR) return a.availableFR ? -1 : 1;
+    return (b.score - a.score) || a.name.localeCompare(b.name, 'fr');
+  });
+}
+
+// Libellé « Frais de trading (spot) » : le texte de table.spot (Trade Republic : « 1€ fixe »)
+function fraisSpot(p) { return p.table.spot; }
+
+window.COMPAREA_DONNEES = { maj: maj, NOTES_MAJ_LE: NOTES_MAJ_LE, liensPartenaires: liensPartenaires, grillesFrais: grillesFrais, plateformes: plateformes,
+  noteTexte: noteTexte, classement: classement, fraisSpot: fraisSpot };
 })();

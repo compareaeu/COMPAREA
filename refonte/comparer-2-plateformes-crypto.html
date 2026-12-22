@@ -2448,7 +2448,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <!-- ═══ JAVASCRIPT ═══ -->
-<script src="donnees-comparea.js?v=2026-12-18"></script>
+<script src="donnees-comparea.js?v=2026-12-22"></script>
 <script>
 // ══════════════════════════════
 //  DATA
@@ -2478,8 +2478,12 @@ function initH2H() {
   const opts = EX.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
   document.getElementById('h2hLeft').innerHTML = opts;
   document.getElementById('h2hRight').innerHTML = opts;
-  document.getElementById('h2hLeft').value = 'kraken';
-  document.getElementById('h2hRight').value = 'coinbase';
+  // Paires reçues de l'accueil (?a=…&b=…) ; sinon, la paire par défaut Kraken / Coinbase
+  const ids = EX.map(e => e.id);
+  let pa = null, pb = null;
+  try { const q = new URLSearchParams(location.search); pa = q.get('a'); pb = q.get('b'); } catch (err) {}
+  document.getElementById('h2hLeft').value = ids.indexOf(pa) > -1 ? pa : 'kraken';
+  document.getElementById('h2hRight').value = ids.indexOf(pb) > -1 ? pb : 'coinbase';
   renderH2H();
 }
 
