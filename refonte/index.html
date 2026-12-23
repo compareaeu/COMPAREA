@@ -688,6 +688,8 @@ footer {
   display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 3rem; margin-bottom: 3rem;
 }
+/* À partir de 1100 px : la marque et les 4 colonnes de liens sur une seule ligne (23/12) */
+@media (min-width: 1100px) { .footer-grid { grid-template-columns: 1.3fr repeat(4, 1fr); gap: 2.5rem; } }
 
 .footer-brand p {
   font-size: 0.83rem; color: #8aa8c8;
@@ -2564,7 +2566,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <li><a href="comment-acheter-bitcoin-france.html">Comment acheter du Bitcoin en France</a></li>
           <li><a href="fiscalite-crypto-france-2026.html">Fiscalité crypto en France</a></li>
           <li><a href="#faq">Crypto sans KYC en France</a></li>
-          <li><a href="glossaire.html">Glossaire crypto</a></li>
+          <li><a href="glossaire.html">Décryptage crypto : définitions simples</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -2575,7 +2577,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <li><a href="a-propos.html">À propos</a></li>
           <li><a href="mailto:comparea.eu@gmail.com">Contact</a></li>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
-          <li><a href="mentions-legales.html">Confidentialité</a></li>
+          <li><a href="mentions-legales.html#donnees-personnelles">Confidentialité</a></li>
         </ul>
       </div>
     </div>
