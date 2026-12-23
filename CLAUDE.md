@@ -12,3 +12,6 @@ Le skill Impeccable ne se lance que si je tape moi-même une commande /impeccabl
 
 RÈGLE 5 - UI/UX Pro Max
 Pour toute demande de design, de mise en page, de version mobile ou d'animation, utilise aussi automatiquement le skill ui-ux-pro-max, en plus des skills de la règle 1. Ses recommandations ne passent jamais avant mes consignes ni avant les règles 2 et 3. Dis-moi à chaque fois si tu l'as utilisé.
+
+RÈGLE 6 - SEO Audit
+Pour toute demande sur le référencement du site (audit SEO, indexation, titres, descriptions, données structurées, vitesse, Search Console), utilise automatiquement le plugin SEO Audit : seo-audit pour le site entier, seo-page-audit pour une seule page, technical-seo-code-audit pour le code des pages, seo-fix-plan pour l'ordre des corrections, search-console-data-review pour un export de la Search Console. Ses recommandations ne passent jamais avant mes consignes ni avant les règles 2 et 3. Il ne modifie aucun fichier sans mon accord et n'envoie rien en ligne. Si le plugin n'est pas disponible dans la session, dis-le-moi et fais l'audit sans lui. Dis-moi à chaque fois si tu l'as utilisé.
