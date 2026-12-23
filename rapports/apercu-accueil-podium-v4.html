@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- APERÇU AUTONOME v4 : v3 + bloc « Comment acheter ton premier Bitcoin en France ? » (animation v2 : cercles tracés un par un, traits qui les relient) à la place de « Comparer 2 plateformes ». Scripts intégrés, sans GA. Ne pas téléverser. -->
+<!-- APERÇU AUTONOME v4 (version finale du 23/12) : v3 + bloc « Comment acheter ton premier Bitcoin en France ? » à la place de « Comparer 2 plateformes », même fond que le hero et le podium, animation finale (cercle et texte ensemble, 600 ms par étape, ~3 s). Données et infobulles intégrées pour s'ouvrir par double-clic. Ne pas téléverser. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>COMPAREA — Comparateur Plateformes Crypto #1 en France</title>
@@ -36,7 +36,6 @@
 </script>
 
 <!-- Google tag (gtag.js) -->
-
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -2134,11 +2133,14 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 @media (min-width: 700px) { .podium-texte, .podium-liens a { font-size: 18px; } .podium-titre { font-size: clamp(2.5rem, 4vw, 3rem); } }
 .podium-notes-maj { text-align: center; font-size: 0.8rem; color: #a8bdd4; margin: 0.6rem 0 0; }
 @media (max-width: 479px) { .bloc-podium { padding-left: 1rem; padding-right: 1rem; } }
-/* Parcours « acheter ton premier Bitcoin » (23/12, animation v2) : chaque cercle se trace puis le trait relie le suivant.
-   Skills : emil-design-eng (ease-out, séquence lisible étape par étape, textes jamais animés), fix-layout-shift
-   (stroke-dashoffset, transform et opacity uniquement : rien ne bouge dans la mise en page), break-ui (liste verticale
-   sous 900 px, 320 px sans débordement), mobile-native (chaque étape se forme quand le doigt la fait entrer à l'écran),
-   ui-ux-pro-max (contraste, mouvement réduit, liste sémantique, décor aria-hidden). */
+/* Parcours « acheter ton premier Bitcoin » (23/12, version finale) : chaque cercle se trace, son texte apparaît avec lui,
+   puis le trait relie l'étape suivante. Même fond que le hero et le podium (var(--navy) = #0b1426) : une seule zone continue.
+   Skills : emil-design-eng (ease-out, chronologie lisible étape par étape, texte qui monte de 8 px avec son cercle),
+   fix-layout-shift (opacity, transform et stroke-dashoffset uniquement : le texte garde sa place, CLS = 0), break-ui
+   (liste verticale sous 900 px, 320 px sans débordement), mobile-native (chaque étape se forme quand le doigt la fait entrer
+   à l'écran), ui-ux-pro-max (contraste, mouvement réduit, focus clavier, impression, décor aria-hidden). */
+#acheter { background: var(--navy); padding-top: 0; padding-bottom: 5rem; margin-top: -2rem; }
+@media (max-width: 699px) { #acheter { margin-top: -3rem; } }
 .acheter-titre { text-align: center; margin: 0 auto 2.4rem; max-width: 22em; scroll-margin-top: calc(var(--entete-h, 120px) + 24px); }
 @media (min-width: 700px) { .acheter-titre { font-size: clamp(2.5rem, 4vw, 3rem); } }
 @media (max-width: 479px) { #acheter { padding-left: 1rem; padding-right: 1rem; } }
@@ -2148,7 +2150,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   display: flex; flex-direction: column; gap: var(--ecart);
 }
 .parcours-etape {
-  --d-anneau: 250ms; /* le cercle se trace quand le trait qui vient de l'étape précédente est arrivé */
+  --d-anneau: 300ms; /* le cercle démarre quand le trait venu de l'étape précédente (300 ms) l'atteint */
   position: relative; display: grid; grid-template-columns: var(--cercle) minmax(0, 1fr);
   grid-template-rows: auto 1fr; column-gap: 18px; align-items: start;
 }
@@ -2176,24 +2178,41 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   .parcours-trait-rempli { transform-origin: left center; }
 }
 @media (min-width: 900px) and (max-width: 1099px) { .parcours-etape { padding: 0 6px; } .parcours-libelle { font-size: 18px; } }
-/* Animation. « parcours-attente » (posée par le script) = état pâle ; chaque étape reçoit ensuite « est-joue »
-   (séquence animée) ou « est-fini » (état final direct si elle n'a jamais été vue). Le trait qui mène à l'étape i
-   est dans l'étape i-1 : il reçoit « sortie-joue » / « sortie-fini » en même temps que l'étape i. */
+/* Animation. « parcours-attente » (posée par le script) = anneaux et traits pâles, pas d'icône, texte à opacité 0
+   (il garde sa place et reste dans le HTML). Chaque étape reçoit ensuite « est-joue » (séquence animée) ou « est-fini »
+   (état final direct). Le trait qui mène à l'étape i est dans l'étape i-1 : il reçoit « sortie-joue » / « sortie-fini ». */
 .parcours-attente .parcours-etape .anneau-trace { stroke-dashoffset: 100; }
 .parcours-attente .parcours-etape .anneau-fond { opacity: 0; }
 .parcours-attente .parcours-etape .parcours-icone { opacity: 0; }
+.parcours-attente .parcours-etape .parcours-num,
+.parcours-attente .parcours-etape .parcours-libelle { opacity: 0; transform: translateY(8px); }
 .parcours-attente .parcours-etape .parcours-trait-rempli { transform: scaleY(0); }
 @media (min-width: 900px) { .parcours-attente .parcours-etape .parcours-trait-rempli { transform: scaleX(0); } }
 .parcours-attente .parcours-etape.est-joue .anneau-trace, .parcours-attente .parcours-etape.est-fini .anneau-trace { stroke-dashoffset: 0; }
 .parcours-attente .parcours-etape.est-joue .anneau-fond, .parcours-attente .parcours-etape.est-fini .anneau-fond { opacity: 0.12; }
 .parcours-attente .parcours-etape.est-joue .parcours-icone, .parcours-attente .parcours-etape.est-fini .parcours-icone { opacity: 1; }
+.parcours-attente .parcours-etape.est-joue .parcours-num, .parcours-attente .parcours-etape.est-fini .parcours-num,
+.parcours-attente .parcours-etape.est-joue .parcours-libelle, .parcours-attente .parcours-etape.est-fini .parcours-libelle { opacity: 1; transform: none; }
 .parcours-attente .parcours-etape.sortie-joue .parcours-trait-rempli, .parcours-attente .parcours-etape.sortie-fini .parcours-trait-rempli { transform: none; }
-.parcours-attente .parcours-etape.est-joue .anneau-trace { transition: stroke-dashoffset 350ms cubic-bezier(0.33, 1, 0.68, 1) var(--d-anneau); }
+/* Chronologie d'une étape (t = 0 au départ du cercle) : contour 0 → 550 ms ; numéro et libellé 0 → 450 ms ;
+   fond et icône 350 → 600 ms ; trait vers l'étape suivante 300 → 600 ms (il appartient à l'étape suivante, voir le script). */
+.parcours-attente .parcours-etape.est-joue .anneau-trace { transition: stroke-dashoffset 550ms cubic-bezier(0.33, 1, 0.68, 1) var(--d-anneau); }
+.parcours-attente .parcours-etape.est-joue .parcours-num,
+.parcours-attente .parcours-etape.est-joue .parcours-libelle { transition: opacity 450ms cubic-bezier(0.33, 1, 0.68, 1) var(--d-anneau), transform 450ms cubic-bezier(0.33, 1, 0.68, 1) var(--d-anneau); }
 .parcours-attente .parcours-etape.est-joue .anneau-fond,
-.parcours-attente .parcours-etape.est-joue .parcours-icone { transition: opacity 250ms cubic-bezier(0.33, 1, 0.68, 1) calc(var(--d-anneau) + 250ms); }
-.parcours-attente .parcours-etape.sortie-joue .parcours-trait-rempli { transition: transform 250ms cubic-bezier(0.33, 1, 0.68, 1); }
+.parcours-attente .parcours-etape.est-joue .parcours-icone { transition: opacity 250ms cubic-bezier(0.33, 1, 0.68, 1) calc(var(--d-anneau) + 350ms); }
+.parcours-attente .parcours-etape.sortie-joue .parcours-trait-rempli { transition: transform 300ms cubic-bezier(0.33, 1, 0.68, 1); }
 @media (prefers-reduced-motion: reduce) {
-  .parcours .anneau-trace, .parcours .anneau-fond, .parcours .parcours-icone, .parcours .parcours-trait-rempli { transition: none !important; }
+  .parcours .anneau-trace, .parcours .anneau-fond, .parcours .parcours-icone, .parcours .parcours-num,
+  .parcours .parcours-libelle, .parcours .parcours-trait-rempli { transition: none !important; }
+}
+/* Impression : toujours l'état final */
+@media print {
+  .parcours .anneau-trace { stroke-dashoffset: 0 !important; }
+  .parcours .anneau-fond { opacity: 0.12 !important; }
+  .parcours .parcours-icone, .parcours .parcours-num, .parcours .parcours-libelle { opacity: 1 !important; transform: none !important; }
+  .parcours .parcours-trait-rempli { transform: none !important; }
+  .parcours * { transition: none !important; }
 }
 .parcours-lien { display: flex; justify-content: center; margin: 2.6rem 0 0; text-align: center; }
 .parcours-lien a { display: inline-flex; align-items: center; min-height: 44px; color: #00e5c4; font-weight: 700; font-size: 16px; text-decoration: none; }
@@ -2637,8 +2656,8 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 </section>
 
-<!-- ═══ ACHETER TON PREMIER BITCOIN (parcours en 5 étapes, remplace « Comparer 2 plateformes ») ═══ -->
-<section class="section section-alt" id="acheter" aria-labelledby="titre-acheter">
+<!-- ═══ ACHETER TON PREMIER BITCOIN (parcours en 5 étapes, remplace « Comparer 2 plateformes » ; même fond que le hero et le podium) ═══ -->
+<section class="section" id="acheter" aria-labelledby="titre-acheter">
   <div class="container">
     <h2 class="sec-title acheter-titre" id="titre-acheter">Comment acheter ton premier Bitcoin en France ?</h2>
     <ol class="parcours" id="parcours" role="list">
@@ -3154,41 +3173,50 @@ function animerJauges() {
   io.observe(scene);
 }
 function animerParcours() {
-  // Même schéma que les jauges : « parcours-attente » (état pâle) n'est posée que si IntersectionObserver existe et sans
-  // mouvement réduit ; sinon l'état final reste affiché. Chaque étape a son observateur (seuil 0,5), joue une seule fois,
-  // et toujours après la précédente. Une étape jamais vue et déjà dépassée (au-dessus de l'écran) passe à l'état final.
+  // Même schéma que les jauges : « parcours-attente » (état pâle, texte invisible) n'est posée que si IntersectionObserver
+  // existe et sans mouvement réduit ; sinon l'état final reste affiché. Chaque étape a son observateur (seuil 0,5), joue
+  // une seule fois et seulement après la séquence de la précédente (600 ms entre deux cercles sur ordinateur).
   const p = document.getElementById('parcours');
   if (!p || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const etapes = [].slice.call(p.querySelectorAll('.parcours-etape'));
-  const TRAIT = 250;      // durée du trait = délai avant le tracé du cercle (--d-anneau)
-  const DEUX_TIERS = 108; // contour de 350 ms en ease-out (0.33, 1, 0.68, 1) : 2/3 tracés à 108 ms, le trait suivant part
-  const vues = new Set();
-  let prochaine = 0, departAnneau = -Infinity, minuterie = 0;
+  const TRAIT = 300;          // durée du trait = délai avant le départ du cercle suivant (--d-anneau)
+  const DEPART_TRAIT = 300;   // le trait vers l'étape suivante part 300 ms après le départ du cercle
+  const GARDE_FOU = 6000;     // 6 s après l'entrée du visuel à l'écran, plus aucune étape ne peut rester invisible
+  const vues = new Set(), observateurs = [];
+  let prochaine = 0, departCercle = -Infinity, minuterie = 0;
   p.classList.add('parcours-attente');
+  const faite = i => /\best-(joue|fini)\b/.test(etapes[i].className);
   function finir(i) {
+    if (faite(i)) return;
     etapes[i].classList.add('est-fini');
     if (i > 0) etapes[i - 1].classList.add('sortie-fini');
   }
   function jouer(i) {
-    void etapes[i].offsetWidth; // l'état pâle est bien calculé avant le départ des transitions
+    void etapes[i].offsetWidth; // l'état de départ est bien calculé avant les transitions
     etapes[i].classList.add('est-joue');
     if (i > 0) etapes[i - 1].classList.add('sortie-joue');
-    departAnneau = performance.now() + (i > 0 ? TRAIT : 0);
+    departCercle = performance.now() + (i > 0 ? TRAIT : 0);
   }
   function avancer() {
     clearTimeout(minuterie);
     while (prochaine < etapes.length) {
+      if (faite(prochaine)) { prochaine++; continue; }
       if (!vues.has(prochaine)) {
-        // Jamais vue : si elle est déjà au-dessus de l'écran (arrivée plus bas dans la page, défilement rapide),
-        // elle passe à l'état final ; sinon on attend qu'elle soit vue (sur ordinateur, les 5 étapes sont sur la
-        // même ligne mais n'atteignent pas toutes la moitié de leur hauteur au même instant).
+        // Jamais vue et déjà dépassée (au-dessus de l'écran : ancre, rechargement, défilement rapide) : état final.
+        // Sinon on attend qu'elle soit vue (sur ordinateur, les 5 étapes n'atteignent pas la moitié au même instant).
         if (etapes[prochaine].getBoundingClientRect().bottom <= 0) { finir(prochaine++); continue; }
         return;
       }
-      const reste = departAnneau + DEUX_TIERS - performance.now();
+      const reste = departCercle + DEPART_TRAIT - performance.now();
       if (reste > 0) { minuterie = setTimeout(avancer, reste); return; }
       jouer(prochaine++);
     }
+  }
+  function toutFinir() {
+    clearTimeout(minuterie);
+    etapes.forEach((li, i) => finir(i));
+    prochaine = etapes.length;
+    observateurs.forEach(o => o.disconnect());
   }
   etapes.forEach((li, i) => {
     const io = new IntersectionObserver(entrees => {
@@ -3198,7 +3226,25 @@ function animerParcours() {
       avancer();
     }, { threshold: 0.5 });
     io.observe(li);
+    observateurs.push(io);
   });
+  // Focus clavier dans une étape pas encore jouée (ex. le mot MiCA) : cette étape et les précédentes passent à l'état final.
+  p.addEventListener('focusin', ev => {
+    const li = ev.target.closest && ev.target.closest('.parcours-etape');
+    const i = etapes.indexOf(li);
+    if (i < 0 || faite(i)) return;
+    for (let j = 0; j <= i; j++) finir(j);
+    prochaine = Math.max(prochaine, i + 1);
+    avancer();
+  });
+  // Garde-fou : 6 s après l'entrée du visuel à l'écran, toute étape encore invisible passe à l'état final.
+  const entree = new IntersectionObserver(entrees => {
+    if (!entrees.some(e => e.isIntersecting)) return;
+    entree.disconnect();
+    setTimeout(() => { if (etapes.some((li, i) => !faite(i))) toutFinir(); }, GARDE_FOU);
+  });
+  entree.observe(p);
+  observateurs.push(entree);
 }
 renderPodium();
 animerParcours();
