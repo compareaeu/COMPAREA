@@ -180,13 +180,6 @@
       font-size:1.2rem;padding:5px 12px;border-radius:8px;
     }
     .ex-card-body{padding:1.2rem 1.5rem;}
-    .ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-    .ex-pros h4{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--teal);margin-bottom:0.5rem;}
-    .ex-cons h4{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--red);margin-bottom:0.5rem;}
-    .ex-pros ul,.ex-cons ul{list-style:none;display:flex;flex-direction:column;gap:4px;}
-    .ex-pros li,.ex-cons li{font-size:0.82rem;color:#b8cfe6;display:flex;gap:6px;line-height:1.4;}
-    .ex-pros li::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;}
-    .ex-cons li::before{content:'✗';color:var(--red);font-weight:700;flex-shrink:0;}
     .ex-card-foot{
       padding:1rem 1.5rem;border-top:1px solid var(--border);
       display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
@@ -253,7 +246,6 @@
     footer a{color:var(--teal);}
 
     @media(max-width:640px){
-      .ex-grid{grid-template-columns:1fr;}
       .page{padding:1.5rem 1rem 4rem;}
     }
 
@@ -276,62 +268,67 @@
     #classement-7-criteres .sec-label::before{content:'';width:24px;height:2px;background:var(--teal);}
     #classement-7-criteres h2{margin:0 0 0.8rem;padding-top:0;border-top:0;line-height:1.15;}
     #classement-7-criteres .sec-sub{font-size:1rem;color:#b8cfe6;max-width:560px;font-weight:300;margin-bottom:0;}
-    #classement-7-criteres .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem;}
-    #classement-7-criteres .f-tab{
-      padding:8px 16px;border-radius:8px;border:1px solid var(--border);
-      background:transparent;color:var(--muted);font-size:0.82rem;font-weight:600;
-      cursor:pointer;font-family:'Outfit','Outfit Fallback',sans-serif;letter-spacing:0.02em;
-      transition-property:transform,background-color,border-color,color;transition-duration:0.15s;
-      touch-action:manipulation;-webkit-user-select:none;user-select:none;
-    }
-    #classement-7-criteres .f-tab.on{background:var(--teal);color:var(--navy);border-color:var(--teal);}
-    #classement-7-criteres .f-tab:active{transform:scale(0.97);}
-    #classement-7-criteres .rank-list{display:flex;flex-direction:column;gap:10px;}
-    #classement-7-criteres .rank-row{
-      display:grid;grid-template-columns:56px 56px 1fr auto auto;
-      align-items:center;gap:1.5rem;background:var(--panel);
-      border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.8rem;
-      transition:border-color 0.2s,transform 0.2s;cursor:pointer;touch-action:manipulation;
-    }
-    #classement-7-criteres .rank-row.r1{border-left:3px solid var(--gold);}
-    #classement-7-criteres .rank-row.r2{border-left:3px solid #b0b0b0;}
-    #classement-7-criteres .rank-row.r3{border-left:3px solid #cd9060;}
-    #classement-7-criteres .rnum{font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:2rem;letter-spacing:0.04em;color:var(--dim);text-align:center;}
-    #classement-7-criteres .rank-row.r1 .rnum{color:var(--gold);}
-    #classement-7-criteres .rank-row.r2 .rnum{color:#c8c8c8;}
-    #classement-7-criteres .rank-row.r3 .rnum{color:#cd9060;}
-    #classement-7-criteres .rlogo{
-      width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-      font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:1.1rem;flex-shrink:0;
-    }
-    #classement-7-criteres .rinfo h3{font-size:1rem;font-weight:700;margin:0 0 4px;color:#ffffff;}
-    #classement-7-criteres .rtags{display:flex;gap:5px;flex-wrap:wrap;}
-    #classement-7-criteres .rbar-wrap{min-width:160px;}
-    #classement-7-criteres .rbar-track{background:var(--navy3);border-radius:100px;height:6px;overflow:hidden;margin-bottom:5px;}
-    #classement-7-criteres .rbar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width 0.8s ease;}
-    #classement-7-criteres .rbar-labels{display:flex;justify-content:space-between;font-size:0.7rem;color:#8aa8c8;}
-    #classement-7-criteres .rscore{text-align:right;white-space:nowrap;}
-    #classement-7-criteres .rscore-val{font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:2rem;color:#00e5c4;letter-spacing:0.04em;line-height:1;}
-    #classement-7-criteres .rscore-lbl{font-size:0.7rem;color:#8aa8c8;}
     #classement-7-criteres a[rel~="sponsored"]{touch-action:manipulation;}
     #classement-7-criteres a[rel~="sponsored"] > div:first-child{flex:1 1 18rem;min-width:0;}
-    @media (hover:hover) and (pointer:fine){
-      #classement-7-criteres .f-tab:hover{border-color:var(--teal);color:var(--teal);}
-      #classement-7-criteres .f-tab.on:hover{color:var(--navy);}
-      #classement-7-criteres .rank-row:hover{border-color:var(--teal);transform:translateX(4px);}
-    }
-    @media (pointer:coarse){ #classement-7-criteres .f-tab{min-height:44px;} }
-    @media (max-width:900px){
-      #classement-7-criteres .rank-row{grid-template-columns:48px 44px 1fr auto;}
-      #classement-7-criteres .rbar-wrap{display:none;}
-    }
-    @media (max-width:600px){
-      #classement-7-criteres .rank-row{grid-template-columns:44px 1fr auto;}
-      #classement-7-criteres .rlogo{display:none;}
+    /* Fiches-lignes du classement (22/12/2026). Skills : break-ui (arguments longs, 320 px), fix-layout-shift
+       (hauteur réservée, contenu complet déjà dans la page), mobile-native (cibles de 44 px, survol à la souris
+       seulement), emil-design-eng (appui 0,97 et fondu 160 ms à l'ouverture), ui-ux-pro-max (bouton aria-expanded,
+       focus visible, titre H3 qui reçoit le focus). */
+    #classement-7-criteres .cl-intro{margin:0 0 0.6rem;}
+    #classement-7-criteres .cl-notes{margin:0 0 1.4rem;}
+    #classement-7-criteres .cl-notes a{color:var(--teal);font-weight:600;}
+    #classement-7-criteres .cl-liste{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:12px;min-height:1200px;}
+    #classement-7-criteres .cl-liste.est-pret{min-height:0;}
+    #classement-7-criteres .cl-ligne{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}
+    #classement-7-criteres .cl-tete{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,auto);align-items:center;column-gap:12px;}
+    #classement-7-criteres .cl-pos{font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:1.9rem;line-height:1;color:#b8cfe6;min-width:1.4ch;text-align:center;}
+    #classement-7-criteres .cl-logo{width:36px;height:36px;display:flex;align-items:center;justify-content:center;}
+    #classement-7-criteres .cl-logo .logo-pf{height:100%;}
+    #classement-7-criteres .cl-nom{font-weight:700;font-size:1.02rem;color:#ffffff;overflow-wrap:anywhere;}
+    #classement-7-criteres .cl-note{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:110px;}
+    #classement-7-criteres .cl-chiffre{font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:1.7rem;line-height:1;color:#00e5c4;letter-spacing:0.03em;}
+    #classement-7-criteres .cl-sur{font-size:0.8rem;color:#a8bdd4;font-family:'Outfit','Outfit Fallback',sans-serif;letter-spacing:0;margin-left:2px;}
+    #classement-7-criteres .cl-jauge{display:block;width:110px;height:6px;border-radius:100px;background:var(--navy3);overflow:hidden;}
+    #classement-7-criteres .cl-jauge-rempli{display:block;height:100%;width:calc(var(--n) * 100%);background:#00e5c4;border-radius:inherit;}
+    #classement-7-criteres .cl-indispo{font-size:0.82rem;font-weight:700;color:#FB1110;text-align:right;}
+    #classement-7-criteres .cl-frais{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(42,74,122,0.6);font-size:0.88rem;color:#b8cfe6;}
+    #classement-7-criteres .cl-frais strong{color:#ffffff;}
+    #classement-7-criteres .cl-cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin-top:12px;}
+    #classement-7-criteres .cl-args{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+    #classement-7-criteres .cl-args li{display:grid;grid-template-columns:1.1em minmax(0,1fr);column-gap:6px;font-size:0.88rem;line-height:1.45;color:#dbe7f3;}
+    #classement-7-criteres .cl-signe{font-weight:700;font-size:1rem;line-height:1.3;}
+    #classement-7-criteres .cl-plus .cl-signe{color:#00e5c4;}
+    #classement-7-criteres .cl-moins .cl-signe{color:#FB1110;}
+    #classement-7-criteres .cl-texte{overflow-wrap:anywhere;}
+    #classement-7-criteres .cl-profil{display:block;font-size:0.74rem;color:#8aa8c8;margin-top:2px;}
+    #classement-7-criteres .cl-apercu .cl-args li:nth-child(n+4){display:none;}
+    #classement-7-criteres .cl-voir{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 2px;background:none;border:0;
+      color:#00e5c4;font:600 0.88rem 'Outfit','Outfit Fallback',sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+      transition:transform 160ms cubic-bezier(0.23,1,0.32,1);}
+    #classement-7-criteres .cl-voir:active{transform:scale(0.97);}
+    #classement-7-criteres .cl-voir:focus-visible,#classement-7-criteres .cl-detail h3:focus-visible{outline:2px solid #00e5c4;outline-offset:3px;border-radius:4px;}
+    #classement-7-criteres .lib-tel,#classement-7-criteres .cl-voir.sans-ordi{display:none;}
+    #classement-7-criteres .cl-detail h3{font-size:1rem;margin:14px 0 0;color:#ffffff;outline:none;}
+    #classement-7-criteres .cl-detail.est-ouvert{animation:cl-fondu 160ms cubic-bezier(0.23,1,0.32,1);}
+    @keyframes cl-fondu{from{opacity:0}to{opacity:1}}
+    #classement-7-criteres .cl-parrainage,#classement-7-criteres .cl-maj{font-size:0.8rem;color:#a8bdd4;margin:1rem 0 0;}
+    @media (hover:hover) and (pointer:fine){ #classement-7-criteres .cl-voir:hover{text-decoration:underline;} }
+    @media (max-width:640px){
+      #classement-7-criteres .cl-ligne{padding:14px;}
+      #classement-7-criteres .cl-tete{grid-template-columns:auto auto minmax(0,1fr);row-gap:8px;}
+      #classement-7-criteres .cl-note{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-width:0;}
+      #classement-7-criteres .cl-jauge{flex:1 1 auto;width:auto;}
+      #classement-7-criteres .cl-indispo{text-align:left;}
+      #classement-7-criteres .cl-cols{grid-template-columns:1fr;}
+      #classement-7-criteres .cl-apercu .cl-args li:nth-child(n+2){display:none;}
+      #classement-7-criteres .lib-ordi{display:none;}
+      #classement-7-criteres .lib-tel{display:inline;}
+      #classement-7-criteres .cl-voir.sans-ordi{display:inline-flex;}
+      #classement-7-criteres .cl-voir.sans-tel{display:none;}
     }
     @media (prefers-reduced-motion:reduce){
-      #classement-7-criteres .rank-row:hover,#classement-7-criteres .f-tab:active{transform:none;}
-      #classement-7-criteres .rbar-fill{transition:none;}
+      #classement-7-criteres .cl-detail.est-ouvert{animation:none;}
+      #classement-7-criteres .cl-voir:active{transform:none;}
     }
   </style>
 <style id="logos-pf-css">
@@ -492,7 +489,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <script src="infobulles.js?v=2026-12-22" defer></script>
 </head>
 <body>
-<svg class="logos-pf-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><symbol id="logo-bitvavo" viewBox="12.617 18.737 54.766 40.526"><path d="M36.57,19.79H52.08L29.19,58.21H13.67Z" style="fill:#0051FF"></path><path d="M50.81,38.87H66.33L54.88,58.21H39.36Z" style="fill:#0051FF"></path></symbol><symbol id="logo-swissborg" viewBox="2.64 2.64 18.72 18.72"><path fill="#01C38D" fill-rule="evenodd" d="m14.146 3-1.477.838v7.118l.807.458v-5.42l2.768 1.57h.002l.538.304.449-.253v-.428l-3.757-2.13v-.74l.67-.381 3.89 2.209V8.11L16.17 9.165l-.063-.031a.8.8 0 0 0-.35-.085.81.81 0 0 0-.806.817c0 .45.361.816.806.816a.805.805 0 0 0 .797-.733l.008-.07 1.884-1.064 1.749.992v4.391l-1.75.993-7.113-4.04V3.839L9.854 3 5.157 5.666V8.1L3 9.323v5.348l2.157 1.225v2.438L9.854 21l1.477-.838v-7.134l-.807-.457v5.436l-3.308-1.875-.449.253v.428l3.757 2.13v.74l-.67.381-3.89-2.209V15.89l1.867-1.054.063.031a.8.8 0 0 0 .35.085.81.81 0 0 0 .806-.817.81.81 0 0 0-.806-.816.806.806 0 0 0-.798.733l-.006.07-1.886 1.064-1.748-.992V9.802l1.75-.993 7.113 4.039v7.314l1.477.838 4.697-2.666V15.9L21 14.677V9.33l-2.157-1.225V5.666zM5.963 6.145l3.891-2.209.67.38v.741l-4.56 2.585zm.419 2.197 4.142-2.35v4.702zm7.094 4.964 4.142 2.353-4.142 2.348zm0 6.377v-.74l4.56-2.586v1.498l-3.89 2.209z" clip-rule="evenodd"></path></symbol><symbol id="logo-coinbase" viewBox="2.779 2.64 18.442 18.72"><path fill="#0052FF" d="M12.151 6.721c-2.925 0-4.943 2.246-4.944 5.296 0 3.016 2.051 5.262 4.977 5.262 2.119 0 3.8-1.341 4.406-3.285h4.238C20.054 18.184 16.557 21 12.185 21c-5.178 0-9.046-3.821-9.046-8.983S7.107 3 12.185 3c4.472 0 7.902 2.816 8.676 6.972H16.59c-.639-1.944-2.32-3.251-4.439-3.251"></path></symbol><symbol id="logo-bitpanda" viewBox="13.2 -1.8 63.6 93.6"><g fill="#FFFFFF"><path d="M53.17 7.92c11.91-3.75 19.35 6.71 19.35 13.15v4.14c0 9.78-5.03 14.33-5.03 14.33S75 43.35 75 51.52v5.2c0 13.5-8.23 19.85-15.67 22.21L24.11 90l-7.94-5.8 39.1-12.28c7.2-2.26 11.8-9.6 11.8-14.79v-5.08a6.67 6.67 0 0 0-8.72-6.37l-25.5 8v12.84l-7.93 2.5V16.8ZM15 10.78l7.93 5.8V71.7l28.67-9a7.88 7.88 0 0 0 5.55-7.54v-7.04l1.8-.57a4.7 4.7 0 0 1 6.13 4.5v5.07c0 4.65-4.18 10.94-10.4 12.9L15 82.5V10.78Zm49.59 10.88c0-3.9-4.3-7.68-9.03-6.2l-22.7 7.14v22.8l22.71-7.14c5.45-1.7 9.02-6.39 9.02-12.88Zm-8.43-4.31c3.54-1.12 6.45 1.78 6.45 4.32v3.7c0 5.4-2.85 9.52-7.63 11L34.84 42.7v-8.29l15.32-4.81a6.52 6.52 0 0 0 4.51-6.19v-5.6l1.49-.46ZM43.23.68c6.18-1.96 11.2.82 12.85 2l3.57 2.6a16.95 16.95 0 0 0-7.07.76l-28.47 8.94-7.94-5.8Z" fill-rule="evenodd"></path></g></symbol><symbol id="logo-kraken" viewBox="2.64 4.567 18.72 14.867"><path fill="#5741D9" d="M11.999 4.927C7.029 4.927 3 8.958 3 13.93v3.858a1.288 1.288 0 0 0 2.573 0V13.93a1.283 1.283 0 1 1 2.57 0v3.858a1.285 1.285 0 1 0 2.571 0V13.93a1.287 1.287 0 1 1 2.573 0v3.858a1.284 1.284 0 1 0 2.569 0V13.93a1.285 1.285 0 1 1 2.573 0v3.858a1.285 1.285 0 0 0 2.571 0V13.93a9 9 0 0 0-9.001-9.003"></path></symbol><symbol id="logo-binance" viewBox="2.643 2.64 18.714 18.72"><path fill="#F0B90B" d="m7.068 12-2.03 2.03L3.003 12l2.03-2.03zm4.935-4.935 3.482 3.483 2.03-2.03L12.003 3 6.485 8.518l2.03 2.03zm6.964 2.905L16.937 12l2.03 2.03 2.03-2.03zm-6.964 6.965L8.52 13.452l-2.03 2.03L12.003 21l5.512-5.518-2.03-2.03zm0-2.905 2.03-2.03-2.03-2.03L9.967 12z"></path></symbol></defs></svg>
+<svg class="logos-pf-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><symbol id="logo-bitvavo" viewBox="12.617 18.737 54.766 40.526"><path d="M36.57,19.79H52.08L29.19,58.21H13.67Z" style="fill:#0051FF"></path><path d="M50.81,38.87H66.33L54.88,58.21H39.36Z" style="fill:#0051FF"></path></symbol><symbol id="logo-swissborg" viewBox="2.64 2.64 18.72 18.72"><path fill="#01C38D" fill-rule="evenodd" d="m14.146 3-1.477.838v7.118l.807.458v-5.42l2.768 1.57h.002l.538.304.449-.253v-.428l-3.757-2.13v-.74l.67-.381 3.89 2.209V8.11L16.17 9.165l-.063-.031a.8.8 0 0 0-.35-.085.81.81 0 0 0-.806.817c0 .45.361.816.806.816a.805.805 0 0 0 .797-.733l.008-.07 1.884-1.064 1.749.992v4.391l-1.75.993-7.113-4.04V3.839L9.854 3 5.157 5.666V8.1L3 9.323v5.348l2.157 1.225v2.438L9.854 21l1.477-.838v-7.134l-.807-.457v5.436l-3.308-1.875-.449.253v.428l3.757 2.13v.74l-.67.381-3.89-2.209V15.89l1.867-1.054.063.031a.8.8 0 0 0 .35.085.81.81 0 0 0 .806-.817.81.81 0 0 0-.806-.816.806.806 0 0 0-.798.733l-.006.07-1.886 1.064-1.748-.992V9.802l1.75-.993 7.113 4.039v7.314l1.477.838 4.697-2.666V15.9L21 14.677V9.33l-2.157-1.225V5.666zM5.963 6.145l3.891-2.209.67.38v.741l-4.56 2.585zm.419 2.197 4.142-2.35v4.702zm7.094 4.964 4.142 2.353-4.142 2.348zm0 6.377v-.74l4.56-2.586v1.498l-3.89 2.209z" clip-rule="evenodd"></path></symbol><symbol id="logo-coinbase" viewBox="2.779 2.64 18.442 18.72"><path fill="#0052FF" d="M12.151 6.721c-2.925 0-4.943 2.246-4.944 5.296 0 3.016 2.051 5.262 4.977 5.262 2.119 0 3.8-1.341 4.406-3.285h4.238C20.054 18.184 16.557 21 12.185 21c-5.178 0-9.046-3.821-9.046-8.983S7.107 3 12.185 3c4.472 0 7.902 2.816 8.676 6.972H16.59c-.639-1.944-2.32-3.251-4.439-3.251"></path></symbol><symbol id="logo-bitpanda" viewBox="13.2 -1.8 63.6 93.6"><g fill="#FFFFFF"><path d="M53.17 7.92c11.91-3.75 19.35 6.71 19.35 13.15v4.14c0 9.78-5.03 14.33-5.03 14.33S75 43.35 75 51.52v5.2c0 13.5-8.23 19.85-15.67 22.21L24.11 90l-7.94-5.8 39.1-12.28c7.2-2.26 11.8-9.6 11.8-14.79v-5.08a6.67 6.67 0 0 0-8.72-6.37l-25.5 8v12.84l-7.93 2.5V16.8ZM15 10.78l7.93 5.8V71.7l28.67-9a7.88 7.88 0 0 0 5.55-7.54v-7.04l1.8-.57a4.7 4.7 0 0 1 6.13 4.5v5.07c0 4.65-4.18 10.94-10.4 12.9L15 82.5V10.78Zm49.59 10.88c0-3.9-4.3-7.68-9.03-6.2l-22.7 7.14v22.8l22.71-7.14c5.45-1.7 9.02-6.39 9.02-12.88Zm-8.43-4.31c3.54-1.12 6.45 1.78 6.45 4.32v3.7c0 5.4-2.85 9.52-7.63 11L34.84 42.7v-8.29l15.32-4.81a6.52 6.52 0 0 0 4.51-6.19v-5.6l1.49-.46ZM43.23.68c6.18-1.96 11.2.82 12.85 2l3.57 2.6a16.95 16.95 0 0 0-7.07.76l-28.47 8.94-7.94-5.8Z" fill-rule="evenodd"></path></g></symbol><symbol id="logo-kraken" viewBox="2.64 4.567 18.72 14.867"><path fill="#5741D9" d="M11.999 4.927C7.029 4.927 3 8.958 3 13.93v3.858a1.288 1.288 0 0 0 2.573 0V13.93a1.283 1.283 0 1 1 2.57 0v3.858a1.285 1.285 0 1 0 2.571 0V13.93a1.287 1.287 0 1 1 2.573 0v3.858a1.284 1.284 0 1 0 2.569 0V13.93a1.285 1.285 0 1 1 2.573 0v3.858a1.285 1.285 0 0 0 2.571 0V13.93a9 9 0 0 0-9.001-9.003"></path></symbol><symbol id="logo-binance" viewBox="2.643 2.64 18.714 18.72"><path fill="#F0B90B" d="m7.068 12-2.03 2.03L3.003 12l2.03-2.03zm4.935-4.935 3.482 3.483 2.03-2.03L12.003 3 6.485 8.518l2.03 2.03zm6.964 2.905L16.937 12l2.03 2.03 2.03-2.03zm-6.964 6.965L8.52 13.452l-2.03 2.03L12.003 21l5.512-5.518-2.03-2.03zm0-2.905 2.03-2.03-2.03-2.03L9.967 12z"></path></symbol><symbol id="logo-traderepublic" viewBox="-0.48 1.319 24.96 21.361"><g fill="#FFFFFF"><path d="M24 12.064v6.45h-.002l-.007.011a.635.635 0 0 1-.466.624l-8.841 2.272c-.264.07-.542.059-.798-.034L10.03 20.02a1.33 1.33 0 0 0-.798-.034L.738 22.183c-.32.081-.643-.132-.722-.476a1 1 0 0 1-.016-.15v-6.45c0-.299.193-.557.466-.624L9.24 12.21c.262-.068.538-.059.798.034l3.863 1.36c.26.09.535.102.798.035l8.563-2.2c.32-.082.646.128.721.474q.016.075.016.15zm-.006-9.623v6.462a.635.635 0 0 1-.465.624l-8.835 2.27c-.263.07-.542.058-.798-.035l-3.864-1.358a1.33 1.33 0 0 0-.798-.034L.74 12.567c-.32.081-.643-.132-.722-.475a1 1 0 0 1-.016-.15v-6.46c0-.299.194-.558.466-.622l8.775-2.272c.262-.067.538-.057.798.034l3.863 1.362c.26.088.536.102.798.034l8.553-2.202c.32-.08.647.13.723.476q.015.075.015.15z"></path></g></symbol><symbol id="logo-coinhouse" viewBox="-0.518 -0.518 23.263 26.937"><path d="m0 6.498c1.691-0.99 3.379-1.987 5.074-2.97 1.916-1.11 3.841-2.205 5.76-3.31 1.051-0.604 2.388 0.116 2.396 1.315 0.013 2.517 0 5.033 7e-3 7.55 2e-3 0.585-0.21 1-0.768 1.24-0.648 0.278-1.27 0.619-1.923 0.88-0.74 0.297-1.369-0.115-1.405-0.912-0.031-0.682-8e-3 -1.366-8e-3 -2.05 0-0.186 0.01-0.373 0-0.559-0.048-0.883-0.66-1.287-1.466-0.944-0.365 0.156-0.708 0.367-1.056 0.562-0.51 0.285-1.006 0.598-1.527 0.862-0.436 0.22-0.638 0.528-0.636 1.026 0.013 2.516 0.012 5.033 0 7.55-1e-3 0.46 0.193 0.75 0.584 0.966 1.852 1.018 1.45 0.786 1.494 2.663 0.012 0.497 0.02 0.995-3e-3 1.491-0.041 0.879-0.785 1.317-1.564 0.882-1.477-0.824-2.932-1.689-4.39-2.546-0.206-0.122-0.38-0.298-0.568-0.449v-13.247z" fill="#FFFFFF"></path><path d="m10.261 25.901c-0.197-0.127-0.39-0.258-0.59-0.379-0.46-0.276-0.7-0.674-0.7-1.214 0-2.485 4e-3 -4.97-3e-3 -7.456-1e-3 -0.63 0.327-1.066 0.835-1.34 0.613-0.33 1.265-0.594 1.908-0.867 0.653-0.277 1.322 0.148 1.347 0.876 0.027 0.807 0.022 1.615 1e-3 2.422-0.012 0.456 0.033 0.931 0.435 1.144 0.436 0.23 0.924 0.187 1.394-0.116 0.665-0.429 1.365-0.81 2.076-1.157 0.662-0.324 0.939-0.81 0.933-1.538-0.017-2.237-0.02-4.474 2e-3 -6.71 7e-3 -0.736-0.28-1.315-0.931-1.551-1.097-0.397-1.427-1.13-1.298-2.218 0.062-0.52-1e-3 -1.055 0.013-1.583 0.03-1.141 0.835-1.576 1.808-0.993 1.282 0.77 2.554 1.56 3.86 2.287 0.608 0.339 0.88 0.74 0.873 1.463-0.032 3.79-0.036 7.58 3e-3 11.37 7e-3 0.751-0.267 1.214-0.879 1.563-2.171 1.24-4.343 2.48-6.507 3.732-1.285 0.743-2.556 1.51-3.834 2.265z" fill="#267BBF"></path></symbol><symbol id="logo-crypto" viewBox="3.843 2.64 16.313 18.72"><g fill="#FFFFFF"><path d="M15.078 17.488h-1.114l-1.321-1.221v-.625l1.372-1.308v-2.083l1.795-1.17 2.048 1.544zm-4.597-3.283.208-1.954-.675-1.752h3.972l-.66 1.752.186 1.954zm.905 2.062-1.322 1.235H8.937l-2.795-4.877 2.062-1.53 1.81 1.156v2.083l1.372 1.308zM8.922 6.893h6.141l.733 3.125H8.204zM11.996 3 4.203 7.504v9L11.996 21l7.8-4.496v-9z"></path></g></symbol><symbol id="logo-okx" viewBox="-0.48 8.145 24.96 7.71"><g fill="#FFFFFF"><path d="M 7.15 8.685 C 7.18 8.705 7.2 8.745 7.2 8.785 L 7.2 15.225 C 7.2 15.265 7.18 15.305 7.15 15.325 C 7.121 15.355 7.082 15.372 7.04 15.375 L 0.16 15.375 C 0.118 15.372 0.079 15.355 0.05 15.325 C 0.02 15.3 0.002 15.264 0 15.225 L 0 8.785 C 0 8.745 0.02 8.705 0.05 8.685 C 0.079 8.655 0.118 8.638 0.16 8.635 L 7.04 8.635 C 7.08 8.635 7.12 8.655 7.15 8.685 Z M 4.8 11.035 C 4.798 10.996 4.78 10.96 4.75 10.935 C 4.721 10.905 4.682 10.887 4.64 10.885 L 2.56 10.885 C 2.52 10.885 2.481 10.899 2.45 10.925 C 2.42 10.95 2.402 10.986 2.4 11.025 L 2.4 12.975 C 2.4 13.015 2.42 13.055 2.45 13.075 C 2.48 13.115 2.52 13.125 2.56 13.125 L 4.64 13.125 C 4.68 13.125 4.72 13.115 4.75 13.085 C 4.78 13.06 4.798 13.024 4.8 12.985 L 4.8 11.035 Z M 21.6 11.035 L 21.6 12.975 C 21.6 13.065 21.53 13.125 21.44 13.125 L 19.36 13.125 C 19.27 13.125 19.2 13.065 19.2 12.975 L 19.2 11.035 C 19.2 10.955 19.27 10.885 19.36 10.885 L 21.44 10.885 C 21.53 10.885 21.6 10.945 21.6 11.035 Z M 19.2 8.785 L 19.2 10.735 C 19.2 10.815 19.13 10.885 19.04 10.885 L 16.96 10.885 C 16.87 10.885 16.8 10.815 16.8 10.735 L 16.8 8.785 C 16.8 8.705 16.87 8.635 16.96 8.635 L 19.04 8.635 C 19.13 8.635 19.2 8.705 19.2 8.785 Z M 24 8.785 L 24 10.735 C 24 10.815 23.93 10.885 23.84 10.885 L 21.76 10.885 C 21.67 10.885 21.6 10.815 21.6 10.735 L 21.6 8.785 C 21.6 8.705 21.67 8.635 21.76 8.635 L 23.84 8.635 C 23.93 8.635 24 8.705 24 8.785 Z M 19.2 13.285 L 19.2 15.225 C 19.2 15.305 19.13 15.375 19.04 15.375 L 16.96 15.375 C 16.87 15.375 16.8 15.305 16.8 15.225 L 16.8 13.275 C 16.8 13.195 16.87 13.125 16.96 13.125 L 19.04 13.125 C 19.13 13.125 19.2 13.195 19.2 13.275 L 19.2 13.285 Z M 24 13.285 L 24 15.225 C 24 15.305 23.93 15.375 23.84 15.375 L 21.76 15.375 C 21.67 15.375 21.6 15.305 21.6 15.225 L 21.6 13.275 C 21.6 13.195 21.67 13.125 21.76 13.125 L 23.84 13.125 C 23.93 13.125 24 13.195 24 13.275 L 24 13.285 Z M 15.6 8.785 L 15.6 10.735 C 15.6 10.815 15.53 10.885 15.44 10.885 L 13.36 10.885 C 13.27 10.885 13.2 10.815 13.2 10.735 L 13.2 8.785 C 13.2 8.705 13.27 8.635 13.36 8.635 L 15.44 8.635 C 15.53 8.635 15.6 8.705 15.6 8.785 Z M 15.6 13.285 L 15.6 15.225 C 15.6 15.305 15.53 15.375 15.44 15.375 L 13.36 15.375 C 13.27 15.375 13.2 15.305 13.2 15.225 L 13.2 13.275 C 13.2 13.195 13.27 13.125 13.36 13.125 L 15.44 13.125 C 15.53 13.125 15.6 13.195 15.6 13.275 L 15.6 13.285 Z M 13.2 12.985 C 13.195 13.069 13.125 13.135 13.04 13.135 L 10.8 13.135 L 10.8 15.215 C 10.8 15.255 10.78 15.295 10.75 15.325 C 10.719 15.351 10.68 15.365 10.64 15.365 L 8.56 15.365 C 8.516 15.368 8.473 15.353 8.44 15.325 C 8.414 15.298 8.399 15.262 8.4 15.225 L 8.4 8.775 C 8.4 8.735 8.41 8.695 8.44 8.675 C 8.472 8.643 8.515 8.625 8.56 8.625 L 10.64 8.625 C 10.68 8.625 10.72 8.645 10.75 8.675 C 10.78 8.695 10.8 8.735 10.8 8.775 L 10.8 10.875 L 13.04 10.875 C 13.08 10.875 13.12 10.885 13.15 10.915 C 13.18 10.945 13.2 10.985 13.2 11.015 L 13.2 12.965 L 13.2 12.985 Z"></path></g></symbol></defs></svg>
 
 <!-- NAVBAR -->
 <!-- ═══ EN-TÊTE COMPAREA : identique sur toutes les pages ═══ -->
@@ -722,7 +719,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <thead>
         <tr>
           <th>Plateforme</th>
-          <th>Frais spot</th>
+          <th>Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)</th>
           <th>Agrément MiCA</th>
           <th>Support FR</th>
           <th>Débutant</th>
@@ -798,8 +795,9 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <section id="classement-7-criteres" aria-labelledby="titre-classement-7-criteres">
     <div class="section-header">
       <div class="sec-label">Classement 2026</div>
-      <h2 id="titre-classement-7-criteres">Quelle plateforme crypto choisir en France&nbsp;? Le classement sur 7 critères</h2>
-      <p class="sec-sub">Classement pondéré sur 7 critères : régulation (MiCA), sécurité, frais, expérience utilisateur, support FR, offre crypto et méthodes de dépôt. <a href="methodologie.html#notes-detaillees" style="color:var(--teal);">Voir le détail des notes par plateforme →</a></p>
+      <h2 id="titre-classement-7-criteres">Classement des meilleures plateformes crypto en France</h2>
+      <p class="sec-sub cl-intro">Je note chaque plateforme crypto sur 10 pour que tu puisses les comparer. Trois critères comptent le plus : le statut MiCA en France, la sécurité et les frais. Viennent ensuite la facilité d'utilisation, le support en français, le choix de cryptos, les dépôts et les retraits.</p>
+      <p class="sec-sub cl-notes"><a href="methodologie.html#notes-detaillees">Vois le détail des notes par plateforme&nbsp;→</a></p>
     </div>
     <!-- Bandeau Bitvavo -->
     <a href="https://bitvavo.com/invite?a=2EB3642D10" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(26,83,240,0.06);border:1px solid rgba(26,83,240,0.25);border-radius:14px;padding:1rem 1.5rem;text-decoration:none;margin-bottom:1.5rem;transition:border-color 0.2s;flex-wrap:wrap;">
@@ -824,14 +822,9 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
       <div style="background:rgba(1,195,141,0.8);color:#fff;font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Outfit', 'Outfit Fallback', sans-serif;">Ouvrir un compte →</div>
     </a>
-    <div class="filter-row">
-      <button class="f-tab on" onclick="setFilter('all',this)">Toutes</button>
-      <button class="f-tab" onclick="setFilter('debutant',this)">Débutants</button>
-      <button class="f-tab" onclick="setFilter('pro',this)">Pro / Avancé</button>
-      <button class="f-tab" onclick="setFilter('france',this)">Régulé France</button>
-      <button class="f-tab" onclick="setFilter('lowfee',this)">Frais bas</button>
-    </div>
-    <div class="rank-list" id="rankList"></div>
+    <ol class="cl-liste" id="classementListe" aria-labelledby="titre-classement-7-criteres"></ol>
+    <p class="cl-maj" id="classementNotesMaj" hidden></p>
+    <p class="cl-parrainage">Certains liens sur ce site sont des liens de parrainage.</p>
   </section>
 
   <!-- CLASSEMENT -->
@@ -849,34 +842,13 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <h3>Coinbase</h3>
           <div class="ex-tagline">L'interface la plus simple et intuitive</div>
         </div>
-        <div class="ex-score">7.32/10</div>
+        <div class="ex-score">7,32/10</div>
       </div>
       <div class="ex-card-body">
         <p>Coinbase est <strong>la plateforme la plus simple pour débuter en crypto</strong>. Son interface ultra-intuitive, son support en français et sa cotation en Bourse (NASDAQ) en font l'exchange le plus rassurant pour les nouveaux investisseurs. Ses frais sont élevés : 8,66 € perdus sur un aller-retour de 100 € payé par carte (mesuré en septembre 2026). La simplicité a un coût.</p>
-        <div class="ex-grid">
-          <div class="ex-pros">
-            <h4>Avantages</h4>
-            <ul>
-              <li>Interface la plus intuitive</li>
-              <li>Coté en Bourse (NASDAQ)</li>
-              <li>Support client en français</li>
-              <li>Assurance sur les fonds</li>
-              <li>Disponible en français</li>
-            </ul>
-          </div>
-          <div class="ex-cons">
-            <h4>Inconvénients</h4>
-            <ul>
-              <li>Frais élevés : 8,66 € perdus sur un aller-retour de 100 € payé par carte (mesuré en septembre 2026) ; spot 0.50%</li>
-              <li>Spread caché dans les prix</li>
-              <li>Moins de cryptos disponibles</li>
-              <li>Retrait parfois lent</li>
-            </ul>
-          </div>
-        </div>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais spot : <strong>0.50%</strong> · MiCA : <strong style="color:var(--teal)">✔</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.50%</strong> · MiCA : <strong style="color:var(--teal)">✔</strong></div>
         <a href="https://coinbase.com/join/99WQY8T?src=referral-link" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(0,82,255,0.15);color:#6699ff;border:1px solid rgba(0,82,255,0.4);">S'inscrire sur Coinbase →</a>
       </div>
     </div>
@@ -893,41 +865,20 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <h3>Bitpanda</h3>
           <div class="ex-tagline">La plateforme européenne la plus complète</div>
         </div>
-        <div class="ex-score">8.41/10</div>
+        <div class="ex-score">8,41/10</div>
       </div>
       <div class="ex-card-body">
         <p>Bitpanda est une plateforme autrichienne <strong>100% réglementée en Europe (agrément MiCA)</strong>. Elle se distingue par sa capacité à investir dès 1€, son système de DCA automatique et la possibilité d'acheter des actions, ETF et métaux précieux en plus des cryptos.</p>
-        <div class="ex-grid">
-          <div class="ex-pros">
-            <h4>Avantages</h4>
-            <ul>
-              <li>Interface simple et claire</li>
-              <li>Agrément MiCA</li>
-              <li>DCA automatique disponible</li>
-              <li>Actions, ETF et métaux aussi</li>
-              <li>Support en français</li>
-            </ul>
-          </div>
-          <div class="ex-cons">
-            <h4>Inconvénients</h4>
-            <ul>
-              <li>Moins de cryptos disponibles</li>
-              <li>Pas de futures ni dérivés</li>
-              <li>Achat de Bitcoin à 0,99 % selon la grille (3,48 € perdus sur un aller-retour de 100 € mesuré en septembre 2026)</li>
-              <li>Pas de trading avancé</li>
-            </ul>
-          </div>
-        </div>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais spot : <strong>0.15%</strong> · MiCA : <strong style="color:var(--teal)">✔</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.15%</strong> · MiCA : <strong style="color:var(--teal)">✔</strong></div>
         <a href="https://www.bitpanda.com/?ref=354824805571018004" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(0,212,170,0.15);color:#00D4AA;border:1px solid rgba(0,212,170,0.4);">S'inscrire sur Bitpanda →</a>
       </div>
     </div>
   </div>
 
   <!-- KRAKEN -->
-  <h2 id="kraken">Kraken — Sécurité irréprochable, mais évite la carte</h2>
+  <h2 id="kraken">Kraken — Agréée MiCA, mais évite la carte</h2>
 
   <div class="ex-cards">
     <div class="ex-card">
@@ -935,36 +886,15 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="ex-logo logo-pf-boite" style="background:rgba(87,65,217,0.15);color:#5741D9"><svg class="logo-pf" role="img" aria-label="Kraken" focusable="false"><use href="#logo-kraken"/></svg></div>
         <div>
           <h3>Kraken</h3>
-          <div class="ex-tagline">La référence sécurité absolue depuis 2011 — mais achat carte à éviter</div>
+          <div class="ex-tagline">Agréée MiCA, virement SEPA gratuit — mais achat carte à éviter</div>
         </div>
-        <div class="ex-score" style="color:var(--gold)">7.45/10</div>
+        <div class="ex-score" style="color:var(--gold)">7,45/10</div>
       </div>
       <div class="ex-card-body">
-        <p>Kraken est l'exchange qui n'a <strong>jamais été hacké depuis sa création en 2011</strong>. Idéale pour les investisseurs qui privilégient la sécurité, avec un virement SEPA gratuit, mais des frais Pro en hausse (0.40% maker / 0.80% taker au palier d'entrée). Mais attention à l'achat par carte bancaire : ma simulation d'achat (devis sans validation, 29/09/2026) affiche <strong>6,68€ de frais sur 100€ investis</strong> — le montant le plus élevé relevé parmi les plateformes comparées sur ce site. Dépose toujours par virement SEPA sur Kraken.</p>
-        <div class="ex-grid">
-          <div class="ex-pros">
-            <h4>Avantages</h4>
-            <ul>
-              <li>Jamais hacké depuis 2011</li>
-              <li>Frais dégressifs selon le volume (0.40% / 0.80% au palier d'entrée)</li>
-              <li>Virement SEPA gratuit</li>
-              <li>Support client en français</li>
-              <li>500+ cryptomonnaies</li>
-            </ul>
-          </div>
-          <div class="ex-cons">
-            <h4>Inconvénients</h4>
-            <ul>
-              <li>Achat carte élevé : 6,68€/100€ (simulation d'achat, sans test en argent réel)</li>
-              <li>Interface moins moderne</li>
-              <li>KYC parfois lent</li>
-              <li>App mobile perfectible</li>
-            </ul>
-          </div>
-        </div>
+        <p>Kraken est agréée MiCA par la Banque centrale d'Irlande. En juin 2024, <strong>une faille du système de dépôt a été exploitée</strong> (près de 3 M$ retirés de la trésorerie de Kraken, aucun actif client en danger selon Kraken). Idéale pour les investisseurs qui privilégient la sécurité, avec un virement SEPA gratuit, mais des frais Pro de 0.40% maker / 0.80% taker au palier d'entrée. Mais attention à l'achat par carte bancaire : ma simulation d'achat (devis sans validation, 29/09/2026) affiche <strong>6,68€ de frais sur 100€ investis</strong> — le montant le plus élevé relevé parmi les plateformes comparées sur ce site. Dépose toujours par virement SEPA sur Kraken.</p>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais spot : <strong>0.80%</strong> · Achat carte : <strong style="color:var(--red)">6,68€/100€</strong> · MiCA : <strong style="color:var(--teal)">✔</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.80%</strong> · Achat carte : <strong style="color:var(--red)">6,68€/100€</strong> · MiCA : <strong style="color:var(--teal)">✔</strong></div>
         <a href="https://invite.kraken.com/JDNW/y2v1ml9c" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(87,65,217,0.15);color:#9b8ee8;border:1px solid rgba(87,65,217,0.4);">S'inscrire sur Kraken →</a>
       </div>
     </div>
@@ -987,28 +917,9 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
       <div class="ex-card-body">
         <p>Binance affiche des frais spot parmi les plus bas du marché (<strong>0.10%</strong>) et reste l'exchange le plus liquide au monde. Mais depuis la radiation de son enregistrement PSAN (02/07/2026) et faute d'agrément MiCA, elle n'est plus une option légale pour un résident français en 2026 — quels que soient ses avantages tarifaires par ailleurs.</p>
-        <div class="ex-grid">
-          <div class="ex-pros">
-            <h4>Avantages (hors France)</h4>
-            <ul>
-              <li>Frais spot parmi les plus bas : 0.10%</li>
-              <li>Plus de 350 cryptomonnaies</li>
-              <li>Liquidité maximale mondiale</li>
-            </ul>
-          </div>
-          <div class="ex-cons">
-            <h4>Inconvénients</h4>
-            <ul>
-              <li>PSAN radié depuis le 02/07/2026</li>
-              <li>Pas d'agrément MiCA</li>
-              <li>Ouverture de compte impossible pour un résident FR</li>
-              <li>Pas de support en français</li>
-            </ul>
-          </div>
-        </div>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais spot : <strong>0.10%</strong> · PSAN radié (07/2026) · MiCA : <strong style="color:var(--red)">✗</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.10%</strong> · PSAN radié (07/2026) · MiCA : <strong style="color:var(--red)">✗</strong></div>
       </div>
       <p style="font-size:0.78rem;color:var(--dim);padding:0 1.5rem 1.2rem;">Pas de lien d'inscription : la plateforme n'est plus accessible légalement aux résidents français.</p>
     </div>
@@ -1050,7 +961,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </div>
     <div class="faq-item">
       <div class="faq-q">Quelle plateforme est la plus sécurisée ?</div>
-      <div class="faq-a"><strong>Kraken</strong> est généralement considérée comme la plateforme la plus sécurisée — elle n'a jamais été hackée depuis sa création en 2011. Coinbase offre également une excellente sécurité avec son statut de société cotée en Bourse.</div>
+      <div class="faq-a">Aucune plateforme n'est à l'abri d'un incident. <strong>Kraken</strong> est agréée MiCA, mais une faille du système de dépôt a été exploitée en juin 2024 (près de 3 M$ retirés de sa trésorerie, aucun actif client en danger selon Kraken). <strong>Coinbase</strong> est cotée au Nasdaq et a une assurance contre le vol qui couvre une partie des cryptos conservées ; elle a subi une fuite de données clients en mai 2025, sans accès aux fonds.</div>
     </div>
   </div>
 
@@ -1085,42 +996,80 @@ const DONNEES = window.COMPAREA_DONNEES || { maj: '', liensPartenaires: {}, gril
 const EX = DONNEES.plateformes;
 
 // ══════════════════════════════
-//  RANKING
+//  CLASSEMENT (fiches-lignes)
 // ══════════════════════════════
-let currentFilter = 'all';
+// Tout vient de donnees-comparea.js : position calculée (note décroissante, égalité par ordre alphabétique),
+// note à virgule, frais spot, arguments sourcés et profils. Binance (availableFR:false) est placée en dernier.
+(function () {
+  const liste = document.getElementById('classementListe');
+  if (!liste || !DONNEES.classement) return;
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${esc(a.texte)}<span class="cl-profil">Profil : ${esc(a.profil)}</span></span></li>`;
+  const colonnes = (plus, moins) => `<div class="cl-cols">
+      ${plus.length ? `<ul class="cl-args cl-plus" aria-label="Avantages">${plus.map(li).join('')}</ul>` : '<span></span>'}
+      ${moins.length ? `<ul class="cl-args cl-moins" aria-label="Inconvénients">${moins.map(li).join('')}</ul>` : ''}
+    </div>`;
+  const autres = n => n + (n > 1 ? ' autres' : ' autre');
+  liste.innerHTML = DONNEES.classement().map((p, i) => {
+    const plus = p.arguments.filter(a => a.signe === '+'), moins = p.arguments.filter(a => a.signe !== '+');
+    const total = plus.length + moins.length;
+    const vusOrdi = Math.min(plus.length, 3) + Math.min(moins.length, 3), vusTel = Math.min(plus.length, 1) + Math.min(moins.length, 1);
+    const resteOrdi = total - vusOrdi, resteTel = total - vusTel;
+    const note = DONNEES.noteTexte(p.score);
+    const noteHtml = p.availableFR
+      ? `<span class="cl-note"><span class="cl-chiffre">${note}<span class="cl-sur">/10</span></span><span class="cl-jauge" role="img" aria-label="Note ${note} sur 10"><span class="cl-jauge-rempli" style="--n:${(p.score / 10).toFixed(4)}"></span></span></span>`
+      : `<span class="cl-note"><span class="cl-indispo">Non disponible en France</span></span>`;
+    const bouton = (resteOrdi > 0 || resteTel > 0)
+      ? `<button type="button" class="cl-voir${resteOrdi > 0 ? '' : ' sans-ordi'}${resteTel > 0 ? '' : ' sans-tel'}" aria-expanded="false" aria-controls="detail-${p.ancre}">`
+        + (resteOrdi > 0 ? `<span class="lib-ordi">Tout voir (${autres(resteOrdi)})</span>` : '')
+        + (resteTel > 0 ? `<span class="lib-tel">Voir tout (${autres(resteTel)})</span>` : '') + `</button>`
+      : '';
+    return `<li class="cl-ligne" id="${p.ancre}">
+      <div class="cl-tete">
+        <span class="cl-pos">${i + 1}</span>
+        <span class="cl-logo logo-pf-boite"><svg class="logo-pf" role="img" aria-label="${esc(p.name)}" focusable="false"><use href="#logo-${p.id}"/></svg></span>
+        <span class="cl-nom">${esc(p.name)}</span>
+        ${noteHtml}
+      </div>
+      <p class="cl-frais">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>${esc(DONNEES.fraisSpot(p))}</strong></p>
+      <div class="cl-apercu">${colonnes(plus.slice(0, 3), moins.slice(0, 3))}${bouton}</div>
+      <div class="cl-detail" id="detail-${p.ancre}" hidden="until-found">
+        <h3 tabindex="-1">Avantages et inconvénients de ${esc(p.name)}</h3>
+        ${colonnes(plus, moins)}
+      </div>
+    </li>`;
+  }).join('');
+  liste.classList.add('est-pret');
+  const maj = document.getElementById('classementNotesMaj');
+  if (maj && DONNEES.NOTES_MAJ_LE && DONNEES.NOTES_MAJ_LE !== 'à confirmer') { maj.textContent = 'Notes mises à jour le ' + DONNEES.NOTES_MAJ_LE; maj.hidden = false; }
 
-function setFilter(f, btn) {
-  currentFilter = f;
-  document.querySelectorAll('.f-tab').forEach(t => t.classList.remove('on'));
-  btn.classList.add('on');
-  renderRanking();
-}
-
-function renderRanking() {
-  const list = currentFilter === 'all' ? EX : EX.filter(e => e.tags.includes(currentFilter));
-  const sorted = [...list].sort((a,b) => b.score - a.score);
-  document.getElementById('rankList').innerHTML = sorted.map((e,i) => `
-    <div class="rank-row r${Math.min(i+1,4)}" onclick="var a=document.getElementById('avis');if(a){a.scrollIntoView({behavior:'smooth'})}else{location.href='index.html#avis'}">
-      <div class="rnum">#${i+1}</div>
-      <div class="rlogo" style="background:${e.bg};color:${e.color}">${e.letter}</div>
-      <div class="rinfo">
-        <h3>${e.name}</h3>
-        <div class="rtags">
-          ${e.tags.map(t => `${t==='france'?'Régulé France':t==='debutant'?'Débutant':t==='lowfee'?'Frais bas':'Pro'}`).join(' · ')}
-        </div>
-      </div>
-      <div class="rbar-wrap">
-        <div class="rbar-track"><div class="rbar-fill" style="width:${e.score*10}%"></div></div>
-        <div class="rbar-labels">Frais: ${e.table.spot}${e.best}</div>
-      </div>
-      <div class="rscore">
-        <div class="rscore-val">${e.score}</div>
-        <div class="rscore-lbl">/10</div>
-      </div>
-    </div>
-  `).join('');
-}
-renderRanking();
+  // Ouvrir sur place : l'aperçu laisse la place à la liste complète (déjà présente dans la page, masquée)
+  function ouvrir(ligne, focus) {
+    const detail = ligne.querySelector('.cl-detail'), apercu = ligne.querySelector('.cl-apercu');
+    if (!detail || !detail.hidden) return;
+    detail.hidden = false; detail.classList.add('est-ouvert');
+    if (apercu) apercu.hidden = true;
+    const b = ligne.querySelector('.cl-voir'); if (b) b.setAttribute('aria-expanded', 'true');
+    if (focus) detail.querySelector('h3').focus({ preventScroll: true });
+  }
+  liste.addEventListener('click', e => {
+    const b = e.target.closest('.cl-voir');
+    if (b) ouvrir(b.closest('.cl-ligne'), true);
+  });
+  // Recherche dans la page (Ctrl+F) : le navigateur ouvre la liste complète qui contient le mot
+  liste.addEventListener('beforematch', e => { const l = e.target.closest('.cl-ligne'); if (l) ouvrir(l, false); }, true);
+  // Arrivée avec une ancre #classement-… : la fiche s'ouvre et vient à l'écran
+  function ancre() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id.indexOf('classement-') !== 0) return;
+    const l = document.getElementById(id);
+    if (!l || !l.classList.contains('cl-ligne')) return;
+    ouvrir(l, false);
+    l.scrollIntoView({ block: 'start', behavior: 'instant' });   // directement, sans long défilement animé
+  }
+  ancre();
+  window.addEventListener('hashchange', ancre);
+})();
 </script>
 </body>
 </html>
