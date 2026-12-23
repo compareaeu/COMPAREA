@@ -1119,14 +1119,14 @@ footer {
 /* ═══ MOBILE & TACTILE (F4 / F5) ═══ */
 html { -webkit-tap-highlight-color: transparent; }
 a, button, select, input, [onclick] { touch-action: manipulation; }
-button, .btn-cta, .btn-ghost, .nav-btn, .podium-carte { -webkit-user-select: none; user-select: none; }
+button, .btn-cta, .btn-ghost, .nav-btn, .pile-lien { -webkit-user-select: none; user-select: none; }
 
 /* Retour tactile immédiat à l'appui (remplace le survol absent au doigt) */
-.btn-cta, .btn-ghost, .nav-btn, .nl-btn, .newsletter-btn, .podium-carte, .cmp-btn {
+.btn-cta, .btn-ghost, .nav-btn, .nl-btn, .newsletter-btn, .cmp-btn {
   transition-property: transform, background-color, border-color, color, opacity;
 }
 .btn-cta:active, .btn-ghost:active, .nav-btn:active,
-.nl-btn:active, .newsletter-btn:active, .podium-carte:active, .cmp-btn:active { transform: scale(0.97); }
+.nl-btn:active, .newsletter-btn:active, .cmp-btn:active { transform: scale(0.97); }
 
 @media (pointer: coarse) {
   /* iOS zoome sur un champ < 16px : on passe à 16px au doigt seulement */
@@ -2070,35 +2070,54 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
    Skills : fix-layout-shift (hauteur réservée avant le rendu des cartes), break-ui (noms longs, 320 px),
    mobile-native (survol réservé à la souris, cibles de 44 px, champs à 16 px au doigt),
    emil-design-eng (appui à 0,97, 160 ms ease-out), ui-ux-pro-max (étiquettes de champs, focus visible). */
-.podium-lbl { font-size: 0.9rem; color: #b8cfe6; margin: 0; }
-.podium { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; display: grid; gap: 12px; min-height: 252px; }
-.podium-carte {
-  display: grid; grid-template-columns: auto auto minmax(0,1fr) auto; grid-template-areas: "pos logo nom note" "pos logo jauge jauge";
-  align-items: center; column-gap: 12px; row-gap: 8px; min-height: 76px; box-sizing: border-box;
-  padding: 14px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-  color: #ffffff; text-decoration: none; -webkit-tap-highlight-color: transparent;
-  transition: border-color 160ms cubic-bezier(0.23,1,0.32,1), transform 160ms cubic-bezier(0.23,1,0.32,1);
+/* Podium du 23/12 : le bloc prolonge le hero (même fond #0b1426 que #hero, lu dans son code ; sans bordure ni halo propre).
+   Marches en SVG (coordonnées du modèle 1248 × 832), piles logo / nom / note posées au-dessus, alignées par unités de conteneur :
+   1 unité du modèle = 100cqw / 982 (largeur du podium, x 132 → 1114). */
+.bloc-podium { background: #0b1426; padding-top: 1.5rem; }
+.podium-titre { text-align: center; margin: 0 auto 2.2rem; max-width: 22em; }
+.podium-scene { container-type: inline-size; max-width: 960px; margin: 0 auto; }
+.podium-piles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 309fr 364fr 309fr; grid-template-areas: "p2 p1 p3"; align-items: end; min-height: calc(var(--tuile) + 7.4rem); --u: calc(100cqw / 982); --tuile: clamp(52px, 9.4cqw, 92px); }
+.podium-pile { position: relative; z-index: 1; display: flex; justify-content: center; min-width: 0; }
+.podium-pile.rang-1 { grid-area: p1; margin-bottom: calc(12px - 10 * var(--u)); }
+.podium-pile.rang-2 { grid-area: p2; margin-bottom: calc(12px - 71 * var(--u)); }
+.podium-pile.rang-3 { grid-area: p3; margin-bottom: calc(12px - 109 * var(--u)); }
+.pile-lien {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; min-height: 44px; box-sizing: border-box;
+  padding: 6px 4px; border-radius: 14px; color: #ffffff; text-decoration: none; text-align: center; -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms cubic-bezier(0.23,1,0.32,1);
 }
-.podium-carte:focus-visible { outline: 2px solid #00e5c4; outline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) { .podium-carte:hover { border-color: #00e5c4; } }
-.podium-pos { grid-area: pos; font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 2rem; line-height: 1; color: #b8cfe6; min-width: 1ch; text-align: center; }
-.podium-logo { grid-area: logo; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
-.podium-logo .logo-pf { height: 100%; }
-.podium-nom { grid-area: nom; font-weight: 700; font-size: 1rem; overflow-wrap: anywhere; }
-.podium-note { grid-area: note; font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.7rem; line-height: 1; color: #00e5c4; letter-spacing: 0.03em; }
-.jauge { grid-area: jauge; display: block; height: 6px; border-radius: 100px; background: var(--navy3); overflow: hidden; }
-.jauge-rempli { display: block; height: 100%; width: calc(var(--n) * 100%); border-radius: inherit; background: #00e5c4; }
-.podium-item.rang-1 .podium-carte { border-color: #ffc947; }
-.podium-item.rang-1 .podium-pos { color: #ffc947; }
-@media (min-width: 768px) {
-  .podium { grid-template-columns: repeat(3, minmax(0,1fr)); align-items: end; gap: 16px; min-height: 236px; }
-  .podium-item.rang-2 { order: 1; } .podium-item.rang-1 { order: 2; } .podium-item.rang-3 { order: 3; }
-  .podium-carte { grid-template-columns: minmax(0,1fr); grid-template-areas: "pos" "logo" "nom" "note" "jauge"; justify-items: center; text-align: center; row-gap: 10px; padding: 20px 18px; }
-  .podium-logo { width: 44px; height: 44px; }
-  .jauge { width: 100%; }
-  .podium-item.rang-1 .podium-carte { padding-top: 40px; padding-bottom: 28px; }
+.pile-lien:focus-visible { outline: 2px solid #00e5c4; outline-offset: 2px; }
+.pile-tuile {
+  width: var(--tuile); height: var(--tuile); box-sizing: border-box; padding: calc(var(--tuile) * 0.2); flex: none;
+  display: flex; align-items: center; justify-content: center; border-radius: 22%;
+  background: rgba(255,255,255,0.06); border: 1.5px solid #00e5c4;
+  box-shadow: 0 0 18px rgba(0,229,196,0.16), inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: box-shadow 160ms cubic-bezier(0.23,1,0.32,1);
 }
-.podium-suite { text-align: center; margin: 1.6rem 0 0; }
+.pile-logo { display: block; width: 100%; height: 100%; overflow: visible; }
+/* même poids visuel (encre mesurée à 200 % : 20 / 28 / 30 % avant correction) */
+.pile-logo.logo-bitvavo { transform: scale(1.12); }
+.pile-logo.logo-bitpanda { transform: scale(0.92); }
+.pile-logo.logo-traderepublic { transform: scale(0.8); }
+.pile-nom { font-weight: 600; font-size: clamp(0.82rem, 1.8cqw, 1.05rem); line-height: 1.2; overflow-wrap: normal; }
+.pile-note { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: clamp(1.35rem, 3.3cqw, 2rem); line-height: 1; letter-spacing: 0.03em; color: #00e5c4; }
+.pile-note small { font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 0.75rem; letter-spacing: 0; color: var(--ink-soft); margin-left: 2px; }
+.pile-lien .jauge { display: block; width: min(96px, 72%); height: 5px; border-radius: 100px; background: rgba(255,255,255,0.12); overflow: hidden; }
+.pile-lien .jauge-rempli { display: block; height: 100%; width: calc(var(--n) * 100%); border-radius: inherit; background: #00e5c4; }
+.podium-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.podium-svg text { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; }
+@media (hover: hover) and (pointer: fine) {
+  .pile-lien:hover { transform: translateY(-3px); }
+  .pile-lien:hover .pile-tuile { box-shadow: 0 0 26px rgba(0,229,196,0.32), inset 0 1px 0 rgba(255,255,255,0.08); }
+}
+.pile-lien:active { transform: scale(0.97); transition-duration: 100ms; }
+@media (prefers-reduced-motion: reduce) { .pile-lien, .pile-tuile { transition: none; } .pile-lien:hover, .pile-lien:active { transform: none; } }
+.podium-texte { max-width: 44rem; margin: 2.6rem auto 0; text-align: center; color: var(--ink-strong); font-size: 1.05rem; line-height: 1.7; }
+.podium-detail { text-align: center; margin: 0.8rem 0 0; }
+.podium-detail a { display: inline-flex; align-items: center; min-height: 44px; color: #00e5c4; font-weight: 600; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .podium-detail a:hover { text-decoration: underline; } }
+.podium-detail a:focus-visible { outline: 2px solid #00e5c4; outline-offset: 3px; border-radius: 4px; }
+.podium-suite { text-align: center; margin: 0.2rem 0 0; }
 .podium-tout { display: inline-flex; align-items: center; min-height: 44px; color: #00e5c4; font-weight: 600; text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .podium-tout:hover { text-decoration: underline; } }
 .podium-tout:focus-visible { outline: 2px solid #00e5c4; outline-offset: 3px; border-radius: 4px; }
@@ -2299,14 +2318,20 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 </section>
 
-<!-- ═══ PODIUM (3 plateformes les mieux notées, calculé depuis donnees-comparea.js) ═══ -->
-<section class="section" id="podium" aria-labelledby="titre-podium">
+<!-- ═══ PODIUM (prolonge le hero : même fond, aucune bordure ; les 3 plateformes sont calculées depuis donnees-comparea.js) ═══ -->
+<section class="section bloc-podium" id="podium" aria-labelledby="titre-podium">
   <div class="container">
-    <div class="section-header center">
-      <h2 class="sec-title" id="titre-podium">Les 3 plateformes crypto les mieux notées</h2>
-      <p class="podium-lbl">Note COMPAREA sur 10</p>
+    <h2 class="sec-title podium-titre" id="titre-podium">Classement 2026 : quelle plateforme crypto choisir en France ?</h2>
+    <div class="podium-scene">
+      <ol class="podium-piles" id="podiumListe">
+        <li class="podium-pile rang-1"></li>
+        <li class="podium-pile rang-2"></li>
+        <li class="podium-pile rang-3"></li>
+      </ol>
+      <svg class="podium-svg" viewBox="132 395 982 310" aria-hidden="true" focusable="false"><defs><linearGradient id="pdArete2" gradientUnits="userSpaceOnUse" x1="132" y1="0" x2="441" y2="0"><stop offset="0.18" stop-color="#C0C7D1" stop-opacity="0"/><stop offset="0.5" stop-color="#C0C7D1"/><stop offset="0.82" stop-color="#C0C7D1" stop-opacity="0"/></linearGradient><radialGradient id="pdLueur2"><stop offset="0" stop-color="#C0C7D1" stop-opacity="0.38"/><stop offset="1" stop-color="#C0C7D1" stop-opacity="0"/></radialGradient><radialGradient id="pdReflet2"><stop offset="0" stop-color="#C0C7D1" stop-opacity="0.2"/><stop offset="1" stop-color="#C0C7D1" stop-opacity="0"/></radialGradient><linearGradient id="pdArete1" gradientUnits="userSpaceOnUse" x1="441" y1="0" x2="805" y2="0"><stop offset="0.18" stop-color="#FFC947" stop-opacity="0"/><stop offset="0.5" stop-color="#FFC947"/><stop offset="0.82" stop-color="#FFC947" stop-opacity="0"/></linearGradient><radialGradient id="pdLueur1"><stop offset="0" stop-color="#FFC947" stop-opacity="0.38"/><stop offset="1" stop-color="#FFC947" stop-opacity="0"/></radialGradient><radialGradient id="pdReflet1"><stop offset="0" stop-color="#FFC947" stop-opacity="0.2"/><stop offset="1" stop-color="#FFC947" stop-opacity="0"/></radialGradient><linearGradient id="pdArete3" gradientUnits="userSpaceOnUse" x1="805" y1="0" x2="1114" y2="0"><stop offset="0.18" stop-color="#CD7F32" stop-opacity="0"/><stop offset="0.5" stop-color="#CD7F32"/><stop offset="0.82" stop-color="#CD7F32" stop-opacity="0"/></linearGradient><radialGradient id="pdLueur3"><stop offset="0" stop-color="#CD7F32" stop-opacity="0.38"/><stop offset="1" stop-color="#CD7F32" stop-opacity="0"/></radialGradient><radialGradient id="pdReflet3"><stop offset="0" stop-color="#CD7F32" stop-opacity="0.2"/><stop offset="1" stop-color="#CD7F32" stop-opacity="0"/></radialGradient></defs><ellipse cx="286.5" cy="691" rx="129.78" ry="11" fill="url(#pdReflet2)"/><ellipse cx="623" cy="691" rx="152.88" ry="11" fill="url(#pdReflet1)"/><ellipse cx="959.5" cy="691" rx="129.78" ry="11" fill="url(#pdReflet3)"/><path d="M132 683V502H441V441H805V540H1114V683Z" fill="#0b1426"/><polygon points="132,502 150,466 441,466 441,502" fill="#0b1426"/><polygon points="132,502 150,466 441,466 441,502" fill="#ffffff" fill-opacity="0.05"/><polygon points="805,540 805,504 1096,504 1114,540" fill="#0b1426"/><polygon points="805,540 805,504 1096,504 1114,540" fill="#ffffff" fill-opacity="0.05"/><polygon points="441,441 459,405 787,405 805,441" fill="#0b1426"/><polygon points="441,441 459,405 787,405 805,441" fill="#ffffff" fill-opacity="0.05"/><g fill="none" stroke="#00e5c4" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"><path d="M132 683V502H441V441H805V540H1114V683Z"/><path d="M441 502V683M805 540V683"/><polyline points="441,441 459,405 787,405 805,441"/><polyline points="132,502 150,466 441,466 441,502"/><polyline points="805,540 805,504 1096,504 1114,540"/></g><ellipse cx="286.5" cy="502" rx="92.7" ry="13" fill="url(#pdLueur2)"/><line x1="187.62" y1="502" x2="385.38" y2="502" stroke="url(#pdArete2)" stroke-width="3" stroke-linecap="round"/><text x="286.5" y="633.8" text-anchor="middle" font-size="118" fill="#C0C7D1">2</text><ellipse cx="623" cy="441" rx="109.2" ry="13" fill="url(#pdLueur1)"/><line x1="506.52" y1="441" x2="739.48" y2="441" stroke="url(#pdArete1)" stroke-width="3" stroke-linecap="round"/><text x="623" y="614.5" text-anchor="middle" font-size="150" fill="#FFC947">1</text><ellipse cx="959.5" cy="540" rx="92.7" ry="13" fill="url(#pdLueur3)"/><line x1="860.62" y1="540" x2="1058.38" y2="540" stroke="url(#pdArete3)" stroke-width="3" stroke-linecap="round"/><text x="959.5" y="646.5" text-anchor="middle" font-size="100" fill="#CD7F32">3</text></svg>
     </div>
-    <ol class="podium" id="podiumListe"></ol>
+    <p class="podium-texte">Je note chaque plateforme crypto sur 10 pour que tu puisses les comparer. Trois critères comptent le plus : le statut MiCA en France, la sécurité et les frais. Viennent ensuite la facilité d'utilisation, le support en français, le choix de cryptos, les dépôts et les retraits.</p>
+    <p class="podium-detail"><a href="methodologie.html#notes-detaillees">Vois le détail des notes par plateforme&nbsp;→</a></p>
     <p class="podium-suite"><a class="podium-tout" href="meilleure-plateforme-crypto-france-2026.html">Voir le classement complet&nbsp;→</a></p>
     <p class="podium-notes-maj" id="podiumNotesMaj" hidden></p>
     <p class="mention-parrainage">Certains liens sur ce site sont des liens de parrainage.</p>
@@ -2540,16 +2565,19 @@ function renderPodium() {
   const liste = document.getElementById('podiumListe');
   if (!liste || !DONNEES.classement) return;
   const top = DONNEES.classement().filter(p => p.availableFR).slice(0, 3);
-  liste.innerHTML = top.map((p, i) => {
+  const places = ['1re place', '2e place', '3e place'];
+  top.forEach((p, i) => {
+    const li = liste.querySelector('.rang-' + (i + 1));
+    if (!li) return;
     const note = DONNEES.noteTexte(p.score);
-    return `<li class="podium-item rang-${i + 1}"><a class="podium-carte" href="meilleure-plateforme-crypto-france-2026.html#${p.ancre}">
-      <span class="podium-pos">${i + 1}</span>
-      <span class="podium-logo logo-pf-boite"><svg class="logo-pf" role="img" aria-label="${p.name}" focusable="false"><use href="#logo-${p.id}"/></svg></span>
-      <span class="podium-nom">${p.name}</span>
-      <span class="podium-note">${note}</span>
+    li.innerHTML = `<a class="pile-lien" href="meilleure-plateforme-crypto-france-2026.html#${p.ancre}">
+      <span class="vh">${places[i]} : </span>
+      <span class="pile-tuile"><svg class="pile-logo logo-${p.id}" role="img" aria-label="${p.name}" focusable="false"><use href="#logo-${p.id}"/></svg></span>
+      <span class="pile-nom">${p.name}</span>
+      <span class="pile-note">${note}<small>/10</small></span>
       <span class="jauge" role="img" aria-label="Note ${note} sur 10"><span class="jauge-rempli" style="--n:${(p.score / 10).toFixed(4)}"></span></span>
-    </a></li>`;
-  }).join('');
+    </a>`;
+  });
   const maj = document.getElementById('podiumNotesMaj');
   if (maj && DONNEES.NOTES_MAJ_LE && DONNEES.NOTES_MAJ_LE !== 'à confirmer') { maj.textContent = 'Notes mises à jour le ' + DONNEES.NOTES_MAJ_LE; maj.hidden = false; }
 }
