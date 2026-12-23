@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- APERÇU AUTONOME v4 : v3 + bloc « Comment acheter ton premier Bitcoin en France ? » à la place de « Comparer 2 plateformes ». Scripts intégrés, sans GA. Ne pas téléverser. -->
+<!-- APERÇU AUTONOME v4 : v3 + bloc « Comment acheter ton premier Bitcoin en France ? » (animation v2 : cercles tracés un par un, traits qui les relient) à la place de « Comparer 2 plateformes ». Scripts intégrés, sans GA. Ne pas téléverser. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>COMPAREA — Comparateur Plateformes Crypto #1 en France</title>
@@ -2134,10 +2134,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 @media (min-width: 700px) { .podium-texte, .podium-liens a { font-size: 18px; } .podium-titre { font-size: clamp(2.5rem, 4vw, 3rem); } }
 .podium-notes-maj { text-align: center; font-size: 0.8rem; color: #a8bdd4; margin: 0.6rem 0 0; }
 @media (max-width: 479px) { .bloc-podium { padding-left: 1rem; padding-right: 1rem; } }
-/* Parcours « acheter ton premier Bitcoin » (23/12) : 5 étapes, ligne + cercles animés une fois.
-   Skills : emil-design-eng (ease-out, écart de 200 ms, seuls la ligne et les cercles bougent), fix-layout-shift
-   (animation en transform/opacity uniquement), break-ui (liste verticale sous 900 px, 320 px sans débordement),
-   mobile-native (remplissage vertical au téléphone), ui-ux-pro-max (contraste, mouvement réduit, liste sémantique). */
+/* Parcours « acheter ton premier Bitcoin » (23/12, animation v2) : chaque cercle se trace puis le trait relie le suivant.
+   Skills : emil-design-eng (ease-out, séquence lisible étape par étape, textes jamais animés), fix-layout-shift
+   (stroke-dashoffset, transform et opacity uniquement : rien ne bouge dans la mise en page), break-ui (liste verticale
+   sous 900 px, 320 px sans débordement), mobile-native (chaque étape se forme quand le doigt la fait entrer à l'écran),
+   ui-ux-pro-max (contraste, mouvement réduit, liste sémantique, décor aria-hidden). */
 .acheter-titre { text-align: center; margin: 0 auto 2.4rem; max-width: 22em; scroll-margin-top: calc(var(--entete-h, 120px) + 24px); }
 @media (min-width: 700px) { .acheter-titre { font-size: clamp(2.5rem, 4vw, 3rem); } }
 @media (max-width: 479px) { #acheter { padding-left: 1rem; padding-right: 1rem; } }
@@ -2147,41 +2148,52 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   display: flex; flex-direction: column; gap: var(--ecart);
 }
 .parcours-etape {
+  --d-anneau: 250ms; /* le cercle se trace quand le trait qui vient de l'étape précédente est arrivé */
   position: relative; display: grid; grid-template-columns: var(--cercle) minmax(0, 1fr);
   grid-template-rows: auto 1fr; column-gap: 18px; align-items: start;
 }
-.parcours-cercle {
-  grid-row: 1 / span 2; position: relative; z-index: 1; box-sizing: border-box;
-  width: var(--cercle); height: var(--cercle); border-radius: 50%; display: grid; place-items: center;
-  border: 2px solid #00e5c4; background: var(--navy2);
-}
-.parcours-cercle::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #00e5c4; opacity: 0.12; }
-.parcours-cercle svg { position: relative; width: var(--icone); height: var(--icone); display: block; }
+.parcours-etape:first-child { --d-anneau: 0ms; }
+.parcours-cercle { grid-row: 1 / span 2; position: relative; width: var(--cercle); height: var(--cercle); display: grid; place-items: center; }
+/* Anneau en SVG : 80 unités de côté ; 2,667 unités à 60 px et 2 unités à 80 px donnent toujours un contour de 2 px */
+.parcours-anneau { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.parcours-anneau circle { fill: none; stroke: #00e5c4; stroke-width: 2.667; }
+.parcours-anneau .anneau-pale { opacity: 0.2; }
+.parcours-anneau .anneau-trace { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.parcours-anneau .anneau-fond { fill: #00e5c4; stroke: none; opacity: 0.12; }
+.parcours-icone { position: relative; width: var(--icone); height: var(--icone); display: block; }
 .parcours-num { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 40px; line-height: 1; color: #00e5c4; letter-spacing: 0.02em; padding-top: 4px; }
 .parcours-libelle { font-weight: 700; font-size: 17px; line-height: 1.35; color: #ffffff; margin-top: 4px; }
-/* Ligne : un segment par étape, du centre d'un cercle au centre du suivant, derrière les cercles */
-.parcours-trait { position: absolute; left: calc(var(--cercle) / 2 - 1px); top: calc(var(--cercle) / 2); width: 2px; height: calc(100% + var(--ecart)); background: rgba(0, 229, 196, 0.22); }
-.parcours-trait-rempli { position: absolute; inset: 0; background: #00e5c4; transform-origin: center top; transform: scale(1); }
+/* Trait de liaison : du bord du cercle au bord du cercle suivant (il ne passe pas derrière les cercles) */
+.parcours-trait { position: absolute; left: calc(var(--cercle) / 2 - 1px); top: var(--cercle); width: 2px; height: calc(100% - var(--cercle) + var(--ecart)); background: rgba(0, 229, 196, 0.2); }
+.parcours-trait-rempli { position: absolute; inset: 0; background: #00e5c4; transform-origin: center top; }
 @media (min-width: 900px) {
   .parcours { --cercle: 80px; --icone: 40px; max-width: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
   .parcours-etape { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 12px; }
   .parcours-num { font-size: 48px; margin-top: 18px; padding-top: 0; }
   .parcours-libelle { font-size: 18px; margin-top: 6px; max-width: 15em; }
-  .parcours-trait { left: 50%; top: calc(var(--cercle) / 2 - 1px); width: 100%; height: 2px; }
+  .parcours-anneau circle { stroke-width: 2; }
+  .parcours-trait { left: calc(50% + var(--cercle) / 2); top: calc(var(--cercle) / 2 - 1px); width: calc(100% - var(--cercle)); height: 2px; }
   .parcours-trait-rempli { transform-origin: left center; }
 }
 @media (min-width: 900px) and (max-width: 1099px) { .parcours-etape { padding: 0 6px; } .parcours-libelle { font-size: 18px; } }
-/* Animation : la classe « attente » est posée par le script, « jouée » à l'arrivée dans l'écran */
-.parcours.parcours-attente .parcours-trait-rempli { transform: scaleY(0); }
-.parcours.parcours-attente .parcours-cercle { border-color: rgba(0, 229, 196, 0.3); }
-.parcours.parcours-attente .parcours-cercle::before { opacity: 0.03; }
-@media (min-width: 900px) { .parcours.parcours-attente .parcours-trait-rempli { transform: scaleX(0); } }
-.parcours.parcours-joue .parcours-trait-rempli { transition: transform 200ms linear; transition-delay: calc(var(--i) * 200ms); }
-.parcours.parcours-joue .parcours-etape:nth-child(4) .parcours-trait-rempli { transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
-.parcours.parcours-joue .parcours-cercle { transition: border-color 240ms cubic-bezier(0.23, 1, 0.32, 1); transition-delay: calc(var(--i) * 200ms); }
-.parcours.parcours-joue .parcours-cercle::before { transition: opacity 240ms cubic-bezier(0.23, 1, 0.32, 1); transition-delay: calc(var(--i) * 200ms); }
+/* Animation. « parcours-attente » (posée par le script) = état pâle ; chaque étape reçoit ensuite « est-joue »
+   (séquence animée) ou « est-fini » (état final direct si elle n'a jamais été vue). Le trait qui mène à l'étape i
+   est dans l'étape i-1 : il reçoit « sortie-joue » / « sortie-fini » en même temps que l'étape i. */
+.parcours-attente .parcours-etape .anneau-trace { stroke-dashoffset: 100; }
+.parcours-attente .parcours-etape .anneau-fond { opacity: 0; }
+.parcours-attente .parcours-etape .parcours-icone { opacity: 0; }
+.parcours-attente .parcours-etape .parcours-trait-rempli { transform: scaleY(0); }
+@media (min-width: 900px) { .parcours-attente .parcours-etape .parcours-trait-rempli { transform: scaleX(0); } }
+.parcours-attente .parcours-etape.est-joue .anneau-trace, .parcours-attente .parcours-etape.est-fini .anneau-trace { stroke-dashoffset: 0; }
+.parcours-attente .parcours-etape.est-joue .anneau-fond, .parcours-attente .parcours-etape.est-fini .anneau-fond { opacity: 0.12; }
+.parcours-attente .parcours-etape.est-joue .parcours-icone, .parcours-attente .parcours-etape.est-fini .parcours-icone { opacity: 1; }
+.parcours-attente .parcours-etape.sortie-joue .parcours-trait-rempli, .parcours-attente .parcours-etape.sortie-fini .parcours-trait-rempli { transform: none; }
+.parcours-attente .parcours-etape.est-joue .anneau-trace { transition: stroke-dashoffset 350ms cubic-bezier(0.33, 1, 0.68, 1) var(--d-anneau); }
+.parcours-attente .parcours-etape.est-joue .anneau-fond,
+.parcours-attente .parcours-etape.est-joue .parcours-icone { transition: opacity 250ms cubic-bezier(0.33, 1, 0.68, 1) calc(var(--d-anneau) + 250ms); }
+.parcours-attente .parcours-etape.sortie-joue .parcours-trait-rempli { transition: transform 250ms cubic-bezier(0.33, 1, 0.68, 1); }
 @media (prefers-reduced-motion: reduce) {
-  .parcours .parcours-trait-rempli, .parcours .parcours-cercle, .parcours .parcours-cercle::before { transition: none !important; }
+  .parcours .anneau-trace, .parcours .anneau-fond, .parcours .parcours-icone, .parcours .parcours-trait-rempli { transition: none !important; }
 }
 .parcours-lien { display: flex; justify-content: center; margin: 2.6rem 0 0; text-align: center; }
 .parcours-lien a { display: inline-flex; align-items: center; min-height: 44px; color: #00e5c4; font-weight: 700; font-size: 16px; text-decoration: none; }
@@ -2632,30 +2644,30 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <ol class="parcours" id="parcours" role="list">
       <li class="parcours-etape" style="--i:0">
         <span class="parcours-trait" aria-hidden="true"><span class="parcours-trait-rempli"></span></span>
-        <span class="parcours-cercle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#00e5c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3 19 6v5.5c0 4.5-3 7.7-7 9.5-4-1.8-7-5-7-9.5V6Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></svg></span>
+        <span class="parcours-cercle" aria-hidden="true"><svg class="parcours-anneau" viewBox="0 0 80 80" focusable="false"><circle class="anneau-fond" cx="40" cy="40" r="38.8"/><circle class="anneau-pale" cx="40" cy="40" r="38.8"/><circle class="anneau-trace" cx="40" cy="40" r="38.8" pathLength="100" transform="rotate(-90 40 40)"/></svg><svg class="parcours-icone" viewBox="0 0 24 24" fill="none" stroke="#00e5c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3 19 6v5.5c0 4.5-3 7.7-7 9.5-4-1.8-7-5-7-9.5V6Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></svg></span>
         <span class="parcours-num">1</span>
         <span class="parcours-libelle">Choisir une plateforme agréée MiCA</span>
       </li>
       <li class="parcours-etape" style="--i:1">
         <span class="parcours-trait" aria-hidden="true"><span class="parcours-trait-rempli"></span></span>
-        <span class="parcours-cercle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#00e5c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.4" r="1.9"/><path d="M5.6 16.2c.5-1.8 1.6-2.6 2.9-2.6s2.4.8 2.9 2.6"/><path d="M14 10.2h4.2M14 13.6h3"/></svg></span>
+        <span class="parcours-cercle" aria-hidden="true"><svg class="parcours-anneau" viewBox="0 0 80 80" focusable="false"><circle class="anneau-fond" cx="40" cy="40" r="38.8"/><circle class="anneau-pale" cx="40" cy="40" r="38.8"/><circle class="anneau-trace" cx="40" cy="40" r="38.8" pathLength="100" transform="rotate(-90 40 40)"/></svg><svg class="parcours-icone" viewBox="0 0 24 24" fill="none" stroke="#00e5c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.4" r="1.9"/><path d="M5.6 16.2c.5-1.8 1.6-2.6 2.9-2.6s2.4.8 2.9 2.6"/><path d="M14 10.2h4.2M14 13.6h3"/></svg></span>
         <span class="parcours-num">2</span>
         <span class="parcours-libelle">Créer ton compte et vérifier ton identité</span>
       </li>
       <li class="parcours-etape" style="--i:2">
         <span class="parcours-trait" aria-hidden="true"><span class="parcours-trait-rempli"></span></span>
-        <span class="parcours-cercle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#00e5c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.7a4.5 4.5 0 1 0 0 6.6"/><path d="M7.4 10.8h5.6M7.4 13.2h5.6"/></svg></span>
+        <span class="parcours-cercle" aria-hidden="true"><svg class="parcours-anneau" viewBox="0 0 80 80" focusable="false"><circle class="anneau-fond" cx="40" cy="40" r="38.8"/><circle class="anneau-pale" cx="40" cy="40" r="38.8"/><circle class="anneau-trace" cx="40" cy="40" r="38.8" pathLength="100" transform="rotate(-90 40 40)"/></svg><svg class="parcours-icone" viewBox="0 0 24 24" fill="none" stroke="#00e5c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.7a4.5 4.5 0 1 0 0 6.6"/><path d="M7.4 10.8h5.6M7.4 13.2h5.6"/></svg></span>
         <span class="parcours-num">3</span>
         <span class="parcours-libelle">Déposer des euros par virement</span>
       </li>
       <li class="parcours-etape" style="--i:3">
         <span class="parcours-trait" aria-hidden="true"><span class="parcours-trait-rempli"></span></span>
-        <span class="parcours-cercle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#00e5c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8.6 6.2v11.3"/><path d="M7 6.2h6.4a2.7 2.7 0 0 1 0 5.4H8.6"/><path d="M8.6 11.6H14a2.95 2.95 0 0 1 0 5.9H7"/><path d="M10.4 4v2.2M12.6 4v2.2M10.4 17.5v2.2M12.6 17.5v2.2"/></svg></span>
+        <span class="parcours-cercle" aria-hidden="true"><svg class="parcours-anneau" viewBox="0 0 80 80" focusable="false"><circle class="anneau-fond" cx="40" cy="40" r="38.8"/><circle class="anneau-pale" cx="40" cy="40" r="38.8"/><circle class="anneau-trace" cx="40" cy="40" r="38.8" pathLength="100" transform="rotate(-90 40 40)"/></svg><svg class="parcours-icone" viewBox="0 0 24 24" fill="none" stroke="#00e5c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8.6 6.2v11.3"/><path d="M7 6.2h6.4a2.7 2.7 0 0 1 0 5.4H8.6"/><path d="M8.6 11.6H14a2.95 2.95 0 0 1 0 5.9H7"/><path d="M10.4 4v2.2M12.6 4v2.2M10.4 17.5v2.2M12.6 17.5v2.2"/></svg></span>
         <span class="parcours-num">4</span>
         <span class="parcours-libelle">Passer ton ordre d'achat</span>
       </li>
       <li class="parcours-etape" style="--i:4">
-        <span class="parcours-cercle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#00e5c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3"/><path d="M12 14.3v2.4"/></svg></span>
+        <span class="parcours-cercle" aria-hidden="true"><svg class="parcours-anneau" viewBox="0 0 80 80" focusable="false"><circle class="anneau-fond" cx="40" cy="40" r="38.8"/><circle class="anneau-pale" cx="40" cy="40" r="38.8"/><circle class="anneau-trace" cx="40" cy="40" r="38.8" pathLength="100" transform="rotate(-90 40 40)"/></svg><svg class="parcours-icone" viewBox="0 0 24 24" fill="none" stroke="#00e5c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3"/><path d="M12 14.3v2.4"/></svg></span>
         <span class="parcours-num">5</span>
         <span class="parcours-libelle">Sécuriser et déclarer</span>
       </li>
@@ -3142,20 +3154,51 @@ function animerJauges() {
   io.observe(scene);
 }
 function animerParcours() {
-  // Même schéma que les jauges : « attente » posée ici, « jouée » quand 30 % du parcours est visible, une seule fois.
-  // Si le parcours est plus haut que l'écran, le seuil baisse pour rester atteignable.
+  // Même schéma que les jauges : « parcours-attente » (état pâle) n'est posée que si IntersectionObserver existe et sans
+  // mouvement réduit ; sinon l'état final reste affiché. Chaque étape a son observateur (seuil 0,5), joue une seule fois,
+  // et toujours après la précédente. Une étape jamais vue et déjà dépassée (au-dessus de l'écran) passe à l'état final.
   const p = document.getElementById('parcours');
   if (!p || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const h = p.getBoundingClientRect().height;
-  const seuil = h > 0 ? Math.min(0.3, (window.innerHeight * 0.9) / h) : 0.3;
+  const etapes = [].slice.call(p.querySelectorAll('.parcours-etape'));
+  const TRAIT = 250;      // durée du trait = délai avant le tracé du cercle (--d-anneau)
+  const DEUX_TIERS = 108; // contour de 350 ms en ease-out (0.33, 1, 0.68, 1) : 2/3 tracés à 108 ms, le trait suivant part
+  const vues = new Set();
+  let prochaine = 0, departAnneau = -Infinity, minuterie = 0;
   p.classList.add('parcours-attente');
-  const io = new IntersectionObserver(entrees => {
-    if (!entrees.some(e => e.isIntersecting && e.intersectionRatio >= seuil - 0.01)) return;
-    io.disconnect();
-    p.classList.add('parcours-joue');
-    requestAnimationFrame(() => requestAnimationFrame(() => p.classList.remove('parcours-attente')));
-  }, { threshold: seuil });
-  io.observe(p);
+  function finir(i) {
+    etapes[i].classList.add('est-fini');
+    if (i > 0) etapes[i - 1].classList.add('sortie-fini');
+  }
+  function jouer(i) {
+    void etapes[i].offsetWidth; // l'état pâle est bien calculé avant le départ des transitions
+    etapes[i].classList.add('est-joue');
+    if (i > 0) etapes[i - 1].classList.add('sortie-joue');
+    departAnneau = performance.now() + (i > 0 ? TRAIT : 0);
+  }
+  function avancer() {
+    clearTimeout(minuterie);
+    while (prochaine < etapes.length) {
+      if (!vues.has(prochaine)) {
+        // Jamais vue : si elle est déjà au-dessus de l'écran (arrivée plus bas dans la page, défilement rapide),
+        // elle passe à l'état final ; sinon on attend qu'elle soit vue (sur ordinateur, les 5 étapes sont sur la
+        // même ligne mais n'atteignent pas toutes la moitié de leur hauteur au même instant).
+        if (etapes[prochaine].getBoundingClientRect().bottom <= 0) { finir(prochaine++); continue; }
+        return;
+      }
+      const reste = departAnneau + DEUX_TIERS - performance.now();
+      if (reste > 0) { minuterie = setTimeout(avancer, reste); return; }
+      jouer(prochaine++);
+    }
+  }
+  etapes.forEach((li, i) => {
+    const io = new IntersectionObserver(entrees => {
+      if (!entrees.some(e => e.isIntersecting && e.intersectionRatio >= 0.49)) return;
+      io.disconnect();
+      vues.add(i);
+      avancer();
+    }, { threshold: 0.5 });
+    io.observe(li);
+  });
 }
 renderPodium();
 animerParcours();
