@@ -1,11 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   COMPAREA — infobulles (MiCA, AMF, spot) : un seul composant pour tout le site
+   COMPAREA — infobulles (MiCA, AMF, spot, spread, KYC) : un seul composant pour tout le site
    - Les définitions sont écrites une seule fois, ici.
    - MiCA et AMF : chaque occurrence du mot (casse exacte, mot entier) dans le texte visible
      est balisée au chargement, y compris le texte ajouté ensuite par les scripts des pages.
      Exclus : titres h1 à h6, liens, boutons, summary, option, code, en-tête et pied de page,
      cellules qui ont déjà une infobulle (data-tip), et tout ce qui n'est pas du texte visible.
-   - spot : seulement là où la page le balise elle-même (<span class="infobulle" data-terme="spot">).
+   - spot, spread, KYC : seulement là où la page les balise elle-même (<span class="infobulle" data-terme="spot">,
+     data-terme="spread", data-terme="kyc").
    - Sans script, le mot reste du texte normal : le style n'existe que lorsque ce fichier s'exécute.
    Skills : emil-design-eng (fondu 180 ms ease-out, ouverture instantanée si une autre bulle vient
    de se fermer, rien si mouvement réduit), mobile-native (survol réservé à la souris, toucher = clic,
@@ -20,7 +21,9 @@
   var DEFINITIONS = {
     mica: "MiCA (Markets in Crypto-Assets) : règlement européen visant à protéger les investisseurs crypto. Une plateforme doit avoir son agrément pour proposer ses services en Europe.",
     amf: "AMF (Autorité des marchés financiers) : autorité publique qui veille à protéger les investisseurs. Elle publie sur son site la liste des plateformes crypto autorisées en France.",
-    spot: "Spot : achat ou vente d'une crypto au prix du moment, une fois ton compte approvisionné."
+    spot: "Spot : achat ou vente d'une crypto au prix du moment, une fois ton compte approvisionné.",
+    spread: "Spread : écart entre le prix auquel tu achètes une crypto et le prix auquel tu pourrais la revendre au même moment. Il est déjà compris dans le prix affiché : tu le verras rarement dans la ligne des frais.",
+    kyc: "KYC (Know Your Customer) : vérification de ton identité par la plateforme, demandée avant ton premier achat. Il faut une pièce d'identité, parfois un selfie."
   };
   var TERMES_AUTO = { 'MiCA': 'mica', 'AMF': 'amf' };
   var MOTIF = /(^|[^\p{L}\p{N}_])(MiCA|AMF)(?![\p{L}\p{N}_])/u;
