@@ -118,3 +118,16 @@ Toutes les réponses font 60 mots au plus. Le lien vers #faq du pied de page n'a
   - break-ui : test de 320 à 1440 px avec les textes réels, les plus longs étant Q6 et le titre.
 - **RÈGLE 5** : ui-ux-pro-max utilisé (recherches « accordion faq accessibility » et « touch target focus ring » : contraste ≥ 4,5:1, cibles ≥ 44 px, focus visible). Ses recommandations ne passent pas avant les règles 2 et 3 : aucune couleur ni police nouvelle.
 - Impeccable, prototype et learn-taste : non utilisés.
+
+## 9. Suite : phrases sur les 305 € corrigées (accord d'Eder du 24/12/2026)
+
+Fichier `refonte/comment-acheter-bitcoin-france.html` :
+
+- **Ligne 993 (encadré « Plus-values »)**
+  - Avant : « Flat tax sur les gains lors d'une cession (vente, échange). Exonéré si gains < 305€/an. »
+  - Après : « Flat tax sur tes gains quand tu vends tes cryptos contre des euros. Rien à payer si le total de tes ventes ne dépasse pas 305 € sur l'année. »
+- **Ligne 1034 (FAQ de la page)**
+  - Avant : « … (2) déclarer les plus-values lors de ventes (flat tax 31,4%, exonéré sous 305€/an). »
+  - Après : « … (2) déclarer tes ventes de cryptos contre des euros (flat tax 31,4% sur le gain ; rien à payer si le total de tes ventes ne dépasse pas 305 € sur l'année). »
+
+Chiffres inchangés (31,4% et 305 €). Aucune autre mention de 305 € sur la page, données structurées comprises. Affichage vérifié à 1440 et 390 px : rien ne déborde, aucune erreur.
