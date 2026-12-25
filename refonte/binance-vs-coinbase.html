@@ -49,7 +49,7 @@
     }
     *{box-sizing:border-box;margin:0;padding:0;}
     html{scroll-behavior:smooth;}
-    body{font-family:'Outfit',sans-serif;background:var(--navy);color:var(--white);line-height:1.7;}
+    body{font-family:'Outfit','Outfit Fallback',sans-serif;background:var(--navy);color:var(--white);line-height:1.7;}
 
     /* NAVBAR */
     #navbar{
@@ -141,7 +141,6 @@
     .alert-box{border-radius:var(--r);padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:12px;align-items:flex-start;}
     .alert-info{background:rgba(0,229,196,0.06);border:1px solid rgba(0,229,196,0.2);}
     .alert-warn{background:rgba(255,201,71,0.06);border:1px solid rgba(255,201,71,0.2);}
-    .alert-icon{font-size:1.2rem;flex-shrink:0;margin-top:2px;}
     .alert-text{font-size:0.88rem;color:var(--muted);}
     .alert-text strong{color:var(--white);}
 
@@ -169,6 +168,8 @@
       .vs-separator{display:none;}
       .page{padding:1.5rem 1rem 4rem;}
     }
+    /* Notes en étoiles : typographiques, sans émoji, en or comme .note-stars */
+    .etoiles{color:var(--gold);letter-spacing:0.05em;white-space:nowrap;}
   </style>
 <style id="logos-pf-css">
 /* Logos des plateformes : couleurs d'origine, sans pastille ; la boîte garde sa taille (pas de décalage) */
@@ -475,12 +476,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <!-- HERO -->
   <div class="article-hero">
-    <div class="article-cat">⚖️ Comparatif</div>
+    <div class="article-cat">Comparatif</div>
     <h1><span class="binance">Binance</span> <span class="vs">vs</span> <span class="coinbase">Coinbase</span><br>2026 — Lequel choisir ?</h1>
     <div class="article-meta">
-      <span>📅 Mis à jour : <strong>Décembre 2026</strong></span>
-      <span>⏱️ <strong>6 min</strong> de lecture</span>
-      <span>🔍 <strong>8 critères</strong> comparés</span>
+      <span>Mis à jour : <strong>Décembre 2026</strong></span>
+      <span><strong>6 min</strong> de lecture</span>
+      <span><strong>8 critères</strong> comparés</span>
     </div>
     <p class="article-intro">
       Binance et Coinbase sont deux des plateformes crypto les plus connues au monde. Mais depuis juillet 2026, l'une des deux n'est plus disponible légalement pour les résidents français — un point essentiel avant de comparer quoi que ce soit d'autre.
@@ -488,18 +489,16 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-box alert-warn" style="margin-bottom:2rem;">
-    <div class="alert-icon">⚠️</div>
     <div class="alert-text"><strong>Mise à jour importante (septembre 2026) :</strong> Binance n'est plus enregistrée PSAN en France depuis le 2 juillet 2026 (radiation du registre AMF) et n'a pas obtenu d'agrément MiCA lui permettant d'opérer légalement dans l'Union européenne. Les résidents français ne peuvent plus légalement ouvrir de compte ni acheter de crypto sur Binance. Cet article compare les deux plateformes sur le plan technique, mais pour un investisseur français en 2026, Coinbase est aujourd'hui la seule option légale entre les deux.</div>
   </div>
 
   <div class="alert-box alert-warn" style="margin-bottom:2rem;">
-    <div class="alert-icon">📅</div>
     <div class="alert-text"><strong>Mise à jour du 26/11/2026 :</strong> selon plusieurs médias qui citent un e-mail de Binance France à ses clients, tous les comptes français seront clôturés le <strong>31 décembre 2026</strong>. À partir du <strong>29 novembre 2026</strong>, des frais mensuels de 0,025 % du solde (minimum 10 USDC, le montant le plus élevé étant retenu) s'appliquent aux comptes encore ouverts ; les comptes dont les cryptos ont été entièrement retirées avant cette date ne paient pas ces frais. Je n'ai pas trouvé cette annonce sur une page officielle de Binance : il s'agit d'une information rapportée par la presse, à vérifier dans tes e-mails de Binance France. Sources : <a href="https://cryptoast.fr/binance-annonce-cloture-comptes-utilisateurs-francais-31-decembre/" target="_blank" rel="noopener">Cryptoast</a>, <a href="https://cointelegraph.com/news/binance-france-emails-announce-closure-of-its-users-accounts-on-dec-31" target="_blank" rel="noopener">Cointelegraph</a>.</div>
   </div>
 
   <!-- TABLE DES MATIÈRES -->
   <div class="toc">
-    <div class="toc-title">📋 Sommaire</div>
+    <div class="toc-title">Sommaire</div>
     <ol>
       <li><a href="#verdict">Verdict rapide — qui gagne ?</a></li>
       <li><a href="#frais">Comparatif des frais</a></li>
@@ -520,7 +519,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="verdict-card verdict-binance">
       <div class="verdict-logo logo-pf-boite" style="background:rgba(240,185,11,0.15);color:var(--binance)"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-binance"/></svg></div>
       <div class="verdict-name" style="color:var(--binance)">Binance</div>
-      <div class="verdict-best" style="color:var(--red)">⛔ Non accessible en France</div>
+      <div class="verdict-best" style="color:var(--red)">Non accessible en France</div>
       <ul class="verdict-points" style="--c:var(--binance)">
         <li style="color:var(--muted)"><span style="color:var(--red)">✗</span> Enregistrement PSAN radié le 02/07/2026, pas d'agrément MiCA</li>
         <li style="color:var(--muted)"><span style="color:var(--red)">✗</span> Comptes français : clôture annoncée le 31/12/2026 (selon la presse)</li>
@@ -530,7 +529,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="verdict-card verdict-coinbase">
       <div class="verdict-logo logo-pf-boite" style="background:rgba(0,82,255,0.15);color:#6699ff"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-coinbase"/></svg></div>
       <div class="verdict-name" style="color:#6699ff">Coinbase</div>
-      <div class="verdict-best" style="color:#6699ff">🏆 Meilleur pour</div>
+      <div class="verdict-best" style="color:#6699ff">Meilleur pour</div>
       <ul class="verdict-points">
         <li style="color:var(--muted)"><span style="color:#6699ff">✓</span> Débutants complets</li>
         <li style="color:var(--muted)"><span style="color:#6699ff">✓</span> Simplicité maximale</li>
@@ -541,7 +540,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-info alert-box">
-    <div class="alert-icon">💡</div>
     <div class="alert-text"><strong>Mon conseil :</strong> pour un résident français, Binance n'est plus une option : ses comptes français doivent être clôturés le 31/12/2026 (voir l'encadré ci-dessus). Coinbase est la plus simple à prendre en main, mais ses frais mesurés sont élevés : 8,66 € perdus sur un aller-retour de 100 € payé par carte. Compare-la avec les autres plateformes de <a href="meilleure-plateforme-crypto-france-2026.html" style="color:var(--teal);font-weight:600;">mon classement</a>.</div>
   </div>
 
@@ -549,7 +547,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <h2 id="frais">Comparatif des frais</h2>
   <p>C'est ici que la différence est la plus flagrante sur le papier : sur <strong>10 000€ tradés</strong>, les frais spot affichés sont <strong>5x plus élevés</strong> sur Coinbase que sur Binance (50 € contre 10 €). Rappel : Binance n'est plus accessible légalement en France.</p>
   <div class="alert-box alert-warn">
-    <div class="alert-icon">📏</div>
     <div class="alert-text"><strong>Ce que j'ai mesuré sur Coinbase :</strong> un aller-retour de 100 € (achat puis revente) payé par carte, le 3 septembre 2026, m'a coûté <strong>8,66 € perdus</strong> (91,34 € revenus sur mon compte bancaire). Sur la même série, Bitpanda a coûté 3,48 €. Binance n'a pas fait l'objet d'un test en argent réel. Détail : <a href="methodologie.html#cout-mauvais-choix" style="color:var(--teal)">méthodologie, section 4</a>.</div>
   </div>
 
@@ -629,13 +626,13 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="vs-grid">
     <div class="vs-card binance-card">
       <div class="vs-label" style="color:var(--binance)">Binance</div>
-      <div class="vs-value">⭐⭐⭐</div>
+      <div class="vs-value"><span class="etoiles">★★★</span></div>
       <div class="vs-sub">Complexe mais puissant</div>
     </div>
     <div class="vs-separator">VS</div>
     <div class="vs-card coinbase-card">
       <div class="vs-label" style="color:#6699ff">Coinbase</div>
-      <div class="vs-value">⭐⭐⭐⭐⭐</div>
+      <div class="vs-value"><span class="etoiles">★★★★★</span></div>
       <div class="vs-sub">Le plus simple du marché</div>
     </div>
   </div>
@@ -658,28 +655,28 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <tbody>
         <tr>
           <td>Authentification 2FA</td>
-          <td><span class="ico-yes">✔</span></td>
-          <td><span class="ico-yes">✔</span></td>
+          <td><span class="ico-yes">✓</span></td>
+          <td><span class="ico-yes">✓</span></td>
         </tr>
         <tr>
           <td>Fonds en cold storage</td>
-          <td><span class="ico-yes">✔</span></td>
-          <td><span class="ico-yes">✔</span></td>
+          <td><span class="ico-yes">✓</span></td>
+          <td><span class="ico-yes">✓</span></td>
         </tr>
         <tr>
           <td>Cotée en Bourse</td>
           <td><span class="ico-no">✗</span></td>
-          <td><span class="ico-yes">✔ NASDAQ</span></td>
+          <td><span class="ico-yes">✓ NASDAQ</span></td>
         </tr>
         <tr>
           <td>Assurance des fonds</td>
-          <td><span class="ico-warn">⚠ Partielle</span></td>
-          <td><span class="ico-yes">✔</span></td>
+          <td><span class="ico-warn">Partielle</span></td>
+          <td><span class="ico-yes">✓</span></td>
         </tr>
         <tr>
           <td>Historique réglementaire</td>
           <td><span class="ico-no">✗ PSAN radié (07/2026)</span></td>
-          <td><span class="ico-yes">✔</span></td>
+          <td><span class="ico-yes">✓</span></td>
         </tr>
       </tbody>
     </table>
@@ -698,13 +695,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="vs-separator">VS</div>
     <div class="vs-card coinbase-card">
       <div class="vs-label" style="color:#6699ff">Coinbase</div>
-      <div class="vs-value" style="color:var(--teal)">✔ MiCA</div>
+      <div class="vs-value" style="color:var(--teal)">✓ MiCA</div>
       <div class="vs-sub">Support client en français</div>
     </div>
   </div>
 
   <div class="alert-warn alert-box">
-    <div class="alert-icon">🇫🇷</div>
     <div class="alert-text"><strong>Pour un résident français en 2026 :</strong> Binance n'est plus une option légale. Ce comparatif reste utile pour comprendre les différences techniques et tarifaires entre les deux plateformes, mais seule Coinbase peut être ouverte et utilisée légalement depuis la France aujourd'hui.</div>
   </div>
 
@@ -795,37 +791,37 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <td><strong>Frais spot</strong></td>
           <td class="td-binance">0.10%</td>
           <td class="td-coinbase">0.50%</td>
-          <td><span style="color:var(--binance)">Binance 🏆 (sur le papier)</span></td>
+          <td><span style="color:var(--binance)">Binance (sur le papier)</span></td>
         </tr>
         <tr>
           <td><strong>Facilité d'utilisation</strong></td>
-          <td class="td-binance">⭐⭐⭐</td>
-          <td class="td-coinbase">⭐⭐⭐⭐⭐</td>
-          <td><span style="color:#6699ff">Coinbase 🏆</span></td>
+          <td class="td-binance"><span class="etoiles">★★★</span></td>
+          <td class="td-coinbase"><span class="etoiles">★★★★★</span></td>
+          <td><span style="color:#6699ff">Coinbase</span></td>
         </tr>
         <tr>
           <td><strong>Sécurité</strong></td>
-          <td class="td-binance">⭐⭐⭐⭐</td>
-          <td class="td-coinbase">⭐⭐⭐⭐⭐</td>
-          <td><span style="color:#6699ff">Coinbase 🏆</span></td>
+          <td class="td-binance"><span class="etoiles">★★★★</span></td>
+          <td class="td-coinbase"><span class="etoiles">★★★★★</span></td>
+          <td><span style="color:#6699ff">Coinbase</span></td>
         </tr>
         <tr>
-          <td><strong>Statut France (PSAN / MiCA) 🇫🇷</strong></td>
+          <td><strong>Statut France (PSAN / MiCA)</strong></td>
           <td class="td-binance"><span class="ico-no">✗ Radié 07/2026</span></td>
-          <td class="td-coinbase"><span class="ico-yes">✔</span></td>
-          <td><span style="color:#6699ff">Coinbase 🏆</span></td>
+          <td class="td-coinbase"><span class="ico-yes">✓</span></td>
+          <td><span style="color:#6699ff">Coinbase</span></td>
         </tr>
         <tr>
           <td><strong>Support français</strong></td>
           <td class="td-binance"><span class="ico-no">✗</span></td>
-          <td class="td-coinbase"><span class="ico-yes">✔</span></td>
-          <td><span style="color:#6699ff">Coinbase 🏆</span></td>
+          <td class="td-coinbase"><span class="ico-yes">✓</span></td>
+          <td><span style="color:#6699ff">Coinbase</span></td>
         </tr>
         <tr>
           <td><strong>Nombre de cryptos</strong></td>
           <td class="td-binance">350+</td>
           <td class="td-coinbase">250+</td>
-          <td><span style="color:var(--binance)">Binance 🏆 (sur le papier)</span></td>
+          <td><span style="color:var(--binance)">Binance (sur le papier)</span></td>
         </tr>
         <tr>
           <td><strong>Rapport qualité/prix</strong></td>
@@ -862,7 +858,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-box alert-info" style="margin-top:2rem;">
-    <div class="alert-icon">💡</div>
     <div class="alert-text">
       <strong>Mon conseil final :</strong> Pour un résident français en 2026, Coinbase est la seule des deux à rester légalement accessible — Binance n'entre plus en jeu, quels que soient ses avantages tarifaires. Si les frais sont ta priorité, compare plutôt les plateformes agréées MiCA comme OKX ou Bitvavo.
     </div>
@@ -872,7 +867,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
 
   <div class="alert-box alert-warn">
-    <div class="alert-icon">🔗</div>
     <div class="alert-text"><strong>Pour aller plus loin :</strong> <a href="meilleure-plateforme-crypto-france-2026.html" style="color:var(--teal)">la meilleure plateforme crypto en France</a> · <a href="frais-crypto-guide-2026.html" style="color:var(--teal)">le guide complet des frais</a> · <a href="kraken-avis-2026.html" style="color:var(--teal)">mon avis sur Kraken</a> · <a href="comment-acheter-bitcoin-france.html" style="color:var(--teal)">comment acheter du Bitcoin en France</a> · <a href="methodologie.html" style="color:var(--teal)">ma méthodologie</a>.</div>
   </div>
 
@@ -880,11 +874,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="cta-box">
     <h2>Compare toutes les plateformes</h2>
     <p style="color:var(--muted);margin-bottom:1.5rem;">Binance et Coinbase ne sont pas les seules options. Utilise mon comparateur gratuit pour trouver la plateforme idéale selon ton profil.</p>
-    <a href="index.html" class="btn-lg">Comparer gratuitement → comparea.eu 🇫🇷</a>
+    <a href="index.html" class="btn-lg">Comparer gratuitement → comparea.eu</a>
   </div>
 
   <div class="alert-warn alert-box">
-    <div class="alert-icon">⚖️</div>
     <div class="alert-text"><strong>Avertissement :</strong> Cet article est fourni à titre informatif uniquement. Les frais indiqués sont vérifiés en octobre 2026 mais peuvent évoluer. Le statut réglementaire de Binance a changé le 2 juillet 2026 ; vérifie toujours le statut MiCA actuel avant de t'inscrire sur une plateforme. Investir dans les cryptomonnaies comporte des risques de perte en capital. Ceci n'est pas un conseil en investissement.</div>
   </div>
 

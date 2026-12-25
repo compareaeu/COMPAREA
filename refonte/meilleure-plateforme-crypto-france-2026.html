@@ -49,7 +49,7 @@
     }
     *{box-sizing:border-box;margin:0;padding:0;}
     html{scroll-behavior:smooth;font-size:16px;}
-    body{font-family:'Outfit',sans-serif;background:var(--navy);color:var(--white);line-height:1.7;}
+    body{font-family:'Outfit','Outfit Fallback',sans-serif;background:var(--navy);color:var(--white);line-height:1.7;}
 
     /* NAVBAR */
     #navbar{
@@ -199,7 +199,6 @@
     }
     .alert-info{background:rgba(0,229,196,0.06);border:1px solid rgba(0,229,196,0.2);}
     .alert-warn{background:rgba(255,201,71,0.06);border:1px solid rgba(255,201,71,0.2);}
-    .alert-icon{font-size:1.2rem;flex-shrink:0;margin-top:2px;}
     .alert-text{font-size:0.88rem;color:var(--muted);}
     .alert-text strong{color:var(--white);}
 
@@ -209,7 +208,6 @@
       background:var(--panel);border:1px solid var(--border);
       border-radius:var(--r);padding:1rem;
     }
-    .criteria-icon{font-size:1.4rem;margin-bottom:0.5rem;}
     .criteria-title{font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;}
     .criteria-desc{font-size:0.78rem;color:var(--muted);}
 
@@ -631,12 +629,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <!-- HERO -->
   <div class="article-hero">
-    <div class="article-cat">📊 Guide Comparatif</div>
+    <div class="article-cat">Guide Comparatif</div>
     <h1>Meilleure plateforme crypto<br><span>France 2026</span></h1>
     <div class="article-meta">
-      <span>📅 Mis à jour : <strong>Décembre 2026</strong></span>
-      <span>⏱️ <strong>8 min</strong> de lecture</span>
-      <span>🔍 <strong>6 plateformes</strong> comparées</span>
+      <span>Mis à jour : <strong>Décembre 2026</strong></span>
+      <span><strong>8 min</strong> de lecture</span>
+      <span><strong>6 plateformes</strong> comparées</span>
     </div>
     <p class="article-intro">
       Coinbase, Kraken, Bitpanda, OKX... choisir la bonne plateforme crypto en France en 2026 n'est pas simple. Frais, sécurité, agrément MiCA, support en français — je compare tout pour toi. Mon verdict : la meilleure plateforme dépend de ton profil.
@@ -644,18 +642,16 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-box alert-warn" style="margin-top:-1.5rem;margin-bottom:2rem;">
-    <div class="alert-icon">⚠️</div>
     <div class="alert-text"><strong>Mise à jour importante (septembre 2026) :</strong> Binance n'est plus enregistrée PSAN en France depuis le 2 juillet 2026 (radiation du registre AMF) et n'a pas obtenu d'agrément MiCA. Elle n'est donc plus accessible légalement aux résidents français et ne figure plus dans mon classement des plateformes recommandées — elle est présentée en fin d'article à titre informatif uniquement.</div>
   </div>
 
   <div class="alert-box alert-warn" style="margin-bottom:2rem;">
-    <div class="alert-icon">📅</div>
     <div class="alert-text"><strong>Mise à jour du 26/11/2026 :</strong> selon plusieurs médias qui citent un e-mail de Binance France à ses clients, tous les comptes français seront clôturés le <strong>31 décembre 2026</strong>. À partir du <strong>29 novembre 2026</strong>, des frais mensuels de 0,025 % du solde (minimum 10 USDC, le montant le plus élevé étant retenu) s'appliquent aux comptes encore ouverts ; les comptes dont les cryptos ont été entièrement retirées avant cette date ne paient pas ces frais. Je n'ai pas trouvé cette annonce sur une page officielle de Binance : il s'agit d'une information rapportée par la presse, à vérifier dans tes e-mails de Binance France. Sources : <a href="https://cryptoast.fr/binance-annonce-cloture-comptes-utilisateurs-francais-31-decembre/" target="_blank" rel="noopener">Cryptoast</a>, <a href="https://cointelegraph.com/news/binance-france-emails-announce-closure-of-its-users-accounts-on-dec-31" target="_blank" rel="noopener">Cointelegraph</a>.</div>
   </div>
 
   <!-- TABLE DES MATIÈRES -->
   <div class="toc">
-    <div class="toc-title">📋 Sommaire</div>
+    <div class="toc-title">Sommaire</div>
     <ol>
       <li><a href="#criteres">Les critères essentiels pour choisir</a></li>
       <li><a href="#comparatif">Tableau comparatif complet</a></li>
@@ -670,7 +666,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-box alert-info">
-    <div class="alert-icon">💡</div>
     <div class="alert-text">
       <strong>Ma méthode :</strong> Toutes les plateformes comparées dans cet article sont évaluées sur les critères frais, sécurité, interface, support et réglementation. Les frais sont vérifiés directement sur les sites officiels en octobre 2026. J'ai en outre mesuré en argent réel un aller-retour de 100 € sur Bitpanda (3,48 € perdus) et Coinbase (8,66 €) en paiement par carte, en septembre 2026 ; Kraken n'a fait l'objet que d'une simulation d'achat. Détail : <a href="methodologie.html#cout-mauvais-choix" style="color:var(--teal)">méthodologie</a>.
     </div>
@@ -683,27 +678,22 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <div class="criteria-grid">
     <div class="criteria-card">
-      <div class="criteria-icon">💸</div>
       <div class="criteria-title">Les frais de trading</div>
       <div class="criteria-desc">De 0.10% à 0.80% selon la plateforme. Sur 10 000€ investis, l'écart peut dépasser 500€ par an.</div>
     </div>
     <div class="criteria-card">
-      <div class="criteria-icon">🇫🇷</div>
       <div class="criteria-title">Le statut réglementaire</div>
       <div class="criteria-desc">Depuis juillet 2026, l'agrément MiCA (CASP) remplace l'ancien enregistrement PSAN pour opérer en France. Indispensable.</div>
     </div>
     <div class="criteria-card">
-      <div class="criteria-icon">🔒</div>
       <div class="criteria-title">La sécurité</div>
       <div class="criteria-desc">Historique de hacks, cold storage, assurance des fonds, authentification 2FA.</div>
     </div>
     <div class="criteria-card">
-      <div class="criteria-icon">📱</div>
       <div class="criteria-title">L'interface</div>
       <div class="criteria-desc">Une interface intuitive est cruciale pour les débutants. Certaines plateformes sont réservées aux traders avancés.</div>
     </div>
     <div class="criteria-card">
-      <div class="criteria-icon">🎧</div>
       <div class="criteria-title">Le support français</div>
       <div class="criteria-desc">En cas de problème, avoir un support réactif en français change tout. Rares sont les plateformes à le proposer.</div>
     </div>
@@ -730,39 +720,39 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <tr>
           <td><strong>Bitvavo</strong></td>
           <td><span class="fc-lo">0.25%</span></td>
-          <td><span class="ico-yes">✔</span></td>
-          <td><span class="ico-yes">✔</span></td>
-          <td><span class="ico-yes">✔</span></td>
+          <td><span class="ico-yes">✓</span></td>
+          <td><span class="ico-yes">✓</span></td>
+          <td><span class="ico-yes">✓</span></td>
           <td><strong style="color:var(--teal)">8.71/10</strong></td>
         </tr>
         <tr>
           <td><strong>Bitpanda</strong> <span class="badge-best">Europe</span></td>
           <td><span class="fc-lo">0.15%</span></td>
-          <td><span class="ico-yes">✔</span></td>
-          <td><span class="ico-yes">✔</span></td>
-          <td><span class="ico-yes">✔</span></td>
+          <td><span class="ico-yes">✓</span></td>
+          <td><span class="ico-yes">✓</span></td>
+          <td><span class="ico-yes">✓</span></td>
           <td><strong style="color:var(--teal)">8.41/10</strong></td>
         </tr>
         <tr>
           <td><strong>Kraken</strong> <span class="badge-best">Sécurité</span></td>
           <td><span class="fc-hi">0.80%</span></td>
-          <td><span class="ico-yes">✔</span></td>
-          <td><span class="ico-yes">✔</span></td>
+          <td><span class="ico-yes">✓</span></td>
+          <td><span class="ico-yes">✓</span></td>
           <td><span class="ico-no">✗</span></td>
           <td><strong style="color:var(--gold)">7.45/10</strong></td>
         </tr>
         <tr>
           <td><strong>Coinbase</strong> <span class="badge-best">Débutants</span></td>
           <td><span class="fc-hi">0.50%</span></td>
-          <td><span class="ico-yes">✔</span></td>
-          <td><span class="ico-yes">✔</span></td>
-          <td><span class="ico-yes">✔</span></td>
+          <td><span class="ico-yes">✓</span></td>
+          <td><span class="ico-yes">✓</span></td>
+          <td><span class="ico-yes">✓</span></td>
           <td><strong style="color:var(--teal)">7.32/10</strong></td>
         </tr>
         <tr>
           <td><strong>OKX</strong></td>
           <td><span class="fc-hi">0.35%</span></td>
-          <td><span class="ico-yes">✔</span></td>
+          <td><span class="ico-yes">✓</span></td>
           <td><span class="ico-no">✗</span></td>
           <td><span class="ico-no">✗</span></td>
           <td><strong style="color:var(--gold)">6.24/10</strong></td>
@@ -780,12 +770,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-box alert-info">
-    <div class="alert-icon">ℹ️</div>
     <div class="alert-text"><strong>Bitvavo (n°1 de mon classement, 8.71/10)</strong> : agrément MiCA, frais spot de 0,15 % (maker) à 0,25 % (taker), dépôt SEPA gratuit, support en français. Bitvavo accepte la carte (1,00 % de frais de dépôt, soit environ 1,25 % avec les frais de trading) ; le dépôt par SEPA ou Apple Pay est gratuit. Je n'ai pas testé Bitvavo en argent réel. <a href="https://bitvavo.com/invite?a=2EB3642D10" target="_blank" rel="noopener sponsored" style="color:var(--teal);font-weight:600;">S'inscrire sur Bitvavo →</a> (lien de parrainage)</div>
   </div>
 
   <div class="alert-box alert-warn">
-    <div class="alert-icon">⚠️</div>
     <div class="alert-text">
       <strong>Important :</strong> Les frais indiqués sont les frais spot de base pour un utilisateur standard. Ils peuvent varier selon ton volume de trading et les promotions en cours. Vérifie toujours les frais officiels avant de t'inscrire.
     </div>
@@ -848,7 +836,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <p>Coinbase est <strong>la plateforme la plus simple pour débuter en crypto</strong>. Son interface ultra-intuitive, son support en français et sa cotation en Bourse (NASDAQ) en font l'exchange le plus rassurant pour les nouveaux investisseurs. Ses frais sont élevés : 8,66 € perdus sur un aller-retour de 100 € payé par carte (mesuré en septembre 2026). La simplicité a un coût.</p>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.50%</strong> · MiCA : <strong style="color:var(--teal)">✔</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.50%</strong> · MiCA : <strong style="color:var(--teal)">✓</strong></div>
         <a href="https://coinbase.com/join/99WQY8T?src=referral-link" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(0,82,255,0.15);color:#6699ff;border:1px solid rgba(0,82,255,0.4);">S'inscrire sur Coinbase →</a>
       </div>
     </div>
@@ -871,7 +859,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <p>Bitpanda est une plateforme autrichienne <strong>100% réglementée en Europe (agrément MiCA)</strong>. Elle se distingue par sa capacité à investir dès 1€, son système de DCA automatique et la possibilité d'acheter des actions, ETF et métaux précieux en plus des cryptos.</p>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.15%</strong> · MiCA : <strong style="color:var(--teal)">✔</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.15%</strong> · MiCA : <strong style="color:var(--teal)">✓</strong></div>
         <a href="https://www.bitpanda.com/?ref=354824805571018004" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(0,212,170,0.15);color:#00D4AA;border:1px solid rgba(0,212,170,0.4);">S'inscrire sur Bitpanda →</a>
       </div>
     </div>
@@ -894,7 +882,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <p>Kraken est agréée MiCA par la Banque centrale d'Irlande. En juin 2024, <strong>une faille du système de dépôt a été exploitée</strong> (près de 3 M$ retirés de la trésorerie de Kraken, aucun actif client en danger selon Kraken). Idéale pour les investisseurs qui privilégient la sécurité, avec un virement SEPA gratuit, mais des frais Pro de 0.40% maker / 0.80% taker au palier d'entrée. Mais attention à l'achat par carte bancaire : ma simulation d'achat (devis sans validation, 29/09/2026) affiche <strong>6,68€ de frais sur 100€ investis</strong> — le montant le plus élevé relevé parmi les plateformes comparées sur ce site. Dépose toujours par virement SEPA sur Kraken.</p>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.80%</strong> · Achat carte : <strong style="color:var(--red)">6,68€/100€</strong> · MiCA : <strong style="color:var(--teal)">✔</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.80%</strong> · Achat carte : <strong style="color:var(--red)">6,68€/100€</strong> · MiCA : <strong style="color:var(--teal)">✓</strong></div>
         <a href="https://invite.kraken.com/JDNW/y2v1ml9c" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(87,65,217,0.15);color:#9b8ee8;border:1px solid rgba(87,65,217,0.4);">S'inscrire sur Kraken →</a>
       </div>
     </div>
@@ -931,7 +919,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <p>En France, les plateformes crypto devaient être enregistrées comme <strong>Prestataire de Services sur Actifs Numériques (PSAN)</strong> auprès de l'AMF (Autorité des Marchés Financiers). Ce régime transitoire a pris fin en juillet 2026 : les plateformes doivent désormais détenir un <strong>agrément MiCA (CASP)</strong>. Ce statut garantit que la plateforme respecte les règles anti-blanchiment et protège les utilisateurs.</p>
 
   <div class="alert-box alert-warn">
-    <div class="alert-icon">⚠️</div>
     <div class="alert-text">
       <strong>Attention :</strong> Utiliser une plateforme sans agrément MiCA en France t'expose à des risques réglementaires et juridiques. Vérifie toujours son statut sur le registre de l'AMF / ESMA avant de t'inscrire.
     </div>
@@ -969,12 +956,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="cta-box">
     <h2>Compare toutes les plateformes</h2>
     <p>Utilise mon comparateur gratuit pour trouver la plateforme crypto idéale selon ton profil — frais, sécurité, disponibilité en France.</p>
-    <a href="index.html" class="btn-lg">Comparer gratuitement → comparea.eu 🇫🇷</a>
+    <a href="index.html" class="btn-lg">Comparer gratuitement → comparea.eu</a>
   </div>
 
   <!-- DISCLAIMER -->
   <div class="alert-box alert-warn">
-    <div class="alert-icon">⚖️</div>
     <div class="alert-text">
       <strong>Avertissement :</strong> Cet article est fourni à titre informatif uniquement. Investir dans les cryptomonnaies comporte des risques de perte en capital. Les frais indiqués sont vérifiés en octobre 2026 mais peuvent évoluer. Le statut réglementaire de Binance a changé le 2 juillet 2026 ; vérifie toujours le statut PSAN/MiCA actuel avant de t'inscrire sur une plateforme. Ceci n'est pas un conseil en investissement.
     </div>

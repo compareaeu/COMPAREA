@@ -92,12 +92,6 @@
       transition:border-color 0.2s, transform 0.2s; position:relative; }
     .article-card:hover { border-color:rgba(0,212,200,0.35); transform:translateY(-2px); }
 
-    .card-thumb { height:100px; display:flex; align-items:center; justify-content:center;
-      font-size:42px; background:rgba(0,212,200,0.04); border-bottom:1px solid var(--border);
-      position:relative; overflow:hidden; }
-    .card-thumb::after { content:''; position:absolute; inset:0;
-      background:radial-gradient(circle at center, rgba(0,212,200,0.06) 0%, transparent 70%); }
-
     .card-body { padding:18px 20px; flex:1; display:flex; flex-direction:column; }
 
     .card-badges { display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; }
@@ -439,7 +433,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <!-- HEADER -->
   <div class="blog-header">
-    <div class="blog-tag">&#128221; Blog COMPAREA</div>
+    <div class="blog-tag">Blog COMPAREA</div>
     <h1>Guides &amp; Comparatifs<br>Crypto France 2026</h1>
     <p class="blog-intro">Tout ce que tu dois savoir pour investir en crypto en France &#8212; guides, comparatifs, avis et tutoriels mis &agrave; jour r&eacute;guli&egrave;rement.</p>
   </div>
@@ -447,10 +441,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <!-- FILTERS -->
   <div class="filters">
     <button class="filter-btn active">Tous</button>
-    <button class="filter-btn">&#128218; Guides</button>
-    <button class="filter-btn">&#9878;&#65039; Comparatifs</button>
-    <button class="filter-btn">&#9875; Avis</button>
-    <button class="filter-btn">&#127891; Tutoriels</button>
+    <button class="filter-btn">Guides</button>
+    <button class="filter-btn">Comparatifs</button>
+    <button class="filter-btn">Avis</button>
+    <button class="filter-btn">Tutoriels</button>
   </div>
 
   <!-- FEATURED CTA -->
@@ -467,15 +461,14 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
     <!-- Article 1 &#8212; Publi&eacute; -->
     <a href="https://comparea.eu/meilleure-plateforme-crypto-france-2026.html" class="article-card">
-      <div class="card-thumb">&#127878;</div>
       <div class="card-body">
         <div class="card-badges">
-          <span class="badge badge-type">&#9878;&#65039; Comparatif</span>
+          <span class="badge badge-type">Comparatif</span>
         </div>
         <div class="card-title">Meilleure plateforme crypto France 2026 &#8212; Comparatif complet</div>
         <div class="card-desc">Bitvavo, Bitpanda, Kraken, Coinbase... Je compare frais, s&eacute;curit&eacute;, MiCA et support fran&ccedil;ais.</div>
         <div class="card-footer">
-          <div class="card-meta"><span>&#128197; Avril 2026</span><span>&#9201;&#65039; 8 min</span><span>&#128212; 6 plateformes</span></div>
+          <div class="card-meta"><span>Avril 2026</span><span>8 min</span><span>6 plateformes</span></div>
           <span class="card-cta">Lire &#8658;</span>
         </div>
       </div>
@@ -483,16 +476,15 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
     <!-- Article 2 &#8212; Publi&eacute; -->
     <a href="https://comparea.eu/binance-vs-coinbase.html" class="article-card">
-      <div class="card-thumb">&#9876;&#65039;</div>
       <div class="card-body">
         <div class="card-badges">
-          <span class="badge badge-new">Nouveau &#10024;</span>
-          <span class="badge badge-type">&#9878;&#65039; Comparatif</span>
+          <span class="badge badge-new">Nouveau</span>
+          <span class="badge badge-type">Comparatif</span>
         </div>
         <div class="card-title">Binance vs Coinbase 2026 &#8212; Lequel choisir ?</div>
         <div class="card-desc">Sur le papier, Binance est 5x moins cher que Coinbase, mais elle n'est plus accessible en France. Que choisir &agrave; la place ?</div>
         <div class="card-footer">
-          <div class="card-meta"><span>&#128197; Avril 2026</span><span>&#9201;&#65039; 6 min</span></div>
+          <div class="card-meta"><span>Avril 2026</span><span>6 min</span></div>
           <span class="card-cta">Lire &#8658;</span>
         </div>
       </div>
@@ -500,16 +492,15 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
     <!-- Article 3 &#8212; NOUVEAU PUBLI&Eacute; -->
     <a href="https://comparea.eu/comment-acheter-bitcoin-france.html" class="article-card">
-      <div class="card-thumb">&#8383;</div>
       <div class="card-body">
         <div class="card-badges">
-          <span class="badge badge-new">Nouveau &#10024;</span>
-          <span class="badge badge-type">&#127891; Tutoriel</span>
+          <span class="badge badge-new">Nouveau</span>
+          <span class="badge badge-type">Tutoriel</span>
         </div>
         <div class="card-title">Comment acheter du Bitcoin en France &#8212; Guide d&eacute;butant 2026</div>
         <div class="card-desc">MiCA, frais, KYC, DCA, d&eacute;claration fiscale... Tout ce qu'il faut savoir pour ton premier achat.</div>
         <div class="card-footer">
-          <div class="card-meta"><span>&#128197; Mai 2026</span><span>&#9201;&#65039; 8 min</span></div>
+          <div class="card-meta"><span>Mai 2026</span><span>8 min</span></div>
           <span class="card-cta">Lire &#8658;</span>
         </div>
       </div>
@@ -517,16 +508,15 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
     <!-- Article 4 &#8212; Frais crypto (grille) &#8212; NOUVEAU -->
     <a href="https://comparea.eu/frais-crypto-guide-2026.html" class="article-card">
-      <div class="card-thumb">&#128088;</div>
       <div class="card-body">
         <div class="card-badges">
-          <span class="badge badge-new">Nouveau &#10024;</span>
-          <span class="badge badge-type">&#128218; Guide</span>
+          <span class="badge badge-new">Nouveau</span>
+          <span class="badge badge-type">Guide</span>
         </div>
         <div class="card-title">Frais crypto &#8212; Guide complet 2026</div>
         <div class="card-desc">Frais spot, maker, taker, retrait... Comprendre les frais crypto pour &eacute;viter de payer trop cher.</div>
         <div class="card-footer">
-          <div class="card-meta"><span>&#128197; Mai 2026</span><span>&#9201;&#65039; 7 min</span></div>
+          <div class="card-meta"><span>Mai 2026</span><span>7 min</span></div>
           <span class="card-cta">Lire &#8658;</span>
         </div>
       </div>
@@ -534,16 +524,15 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
     <!-- Article 5 &#8212; Kraken &#8212; NOUVEAU -->
     <a href="https://comparea.eu/kraken-avis-2026.html" class="article-card">
-      <div class="card-thumb">&#9875;</div>
       <div class="card-body">
         <div class="card-badges">
-          <span class="badge badge-new">Nouveau &#10024;</span>
-          <span class="badge badge-type">&#9875; Avis</span>
+          <span class="badge badge-new">Nouveau</span>
+          <span class="badge badge-type">Avis</span>
         </div>
         <div class="card-title">Kraken avis 2026 &#8212; Analyse compl&egrave;te de la plateforme</div>
         <div class="card-desc">Mon avis complet &#8212; frais, interface, support, s&eacute;curit&eacute; et r&eacute;glementation MiCA.</div>
         <div class="card-footer">
-          <div class="card-meta"><span>&#128197; Mai 2026</span><span>&#9201;&#65039; 8 min</span></div>
+          <div class="card-meta"><span>Mai 2026</span><span>8 min</span></div>
           <span class="card-cta">Lire &#8658;</span>
         </div>
       </div>
@@ -551,16 +540,15 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
     <!-- Article 6 &#8212; Fiscalit&eacute; &#8212; NOUVEAU -->
     <a href="https://comparea.eu/fiscalite-crypto-france-2026.html" class="article-card">
-      <div class="card-thumb">&#128103;</div>
       <div class="card-body">
         <div class="card-badges">
-          <span class="badge badge-new">Nouveau &#10024;</span>
-          <span class="badge badge-type">&#128218; Guide</span>
+          <span class="badge badge-new">Nouveau</span>
+          <span class="badge badge-type">Guide</span>
         </div>
         <div class="card-title">Fiscalit&eacute; crypto en France 2026 &#8212; Flat tax, d&eacute;claration, imp&ocirc;ts</div>
         <div class="card-desc">Comment d&eacute;clarer ses cryptos en France ? Flat tax 31,4%, formulaire 3916-bis, seuil d'exon&eacute;ration...</div>
         <div class="card-footer">
-          <div class="card-meta"><span>&#128197; Septembre 2026</span><span>&#9201;&#65039; 9 min</span></div>
+          <div class="card-meta"><span>Septembre 2026</span><span>9 min</span></div>
           <span class="card-cta">Lire &#8658;</span>
         </div>
       </div>

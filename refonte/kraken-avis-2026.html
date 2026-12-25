@@ -48,7 +48,7 @@
 html { scroll-behavior: smooth; font-size: 16px; }
 
 body {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   background: var(--navy);
   color: var(--white);
   overflow-x: hidden;
@@ -300,7 +300,6 @@ table.data-table .bad { color: var(--red); }
 .info-box.warning { border-left-color: var(--gold); }
 .info-box.danger { border-left-color: var(--red); }
 .info-box strong { color: var(--white); }
-.info-box .box-icon { font-size: 1.2rem; margin-bottom: 0.5rem; }
 
 /* STAT CARDS */
 .stat-grid {
@@ -473,6 +472,8 @@ footer a { color: var(--teal); text-decoration: none; }
   h2.section-title { font-size: 1.4rem; }
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
 }
+  /* Notes en étoiles : typographiques, sans émoji, en or comme .note-stars */
+  .etoiles{color:var(--gold);letter-spacing:0.05em;white-space:nowrap;}
 </style>
 <style id="tableaux-css">
 /* Téléphone : la colonne de l'article ne s'élargit plus, chaque tableau défile dans son cadre */
@@ -786,13 +787,13 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <a href="/#avis">Avis plateformes</a> /
       <span>Kraken 2026</span>
     </div>
-    <div class="article-tag">🔒 Avis Complet · Mis à jour Décembre 2026</div>
+    <div class="article-tag">Avis Complet · Mis à jour Décembre 2026</div>
     <h1>Kraken Avis 2026 —<br><span>Analyse Complète, Frais & Verdict</span></h1>
     <div class="article-meta">
       <span>Par <strong>COMPAREA</strong></span>
-      <span>⏱ Lecture : 12 min</span>
-      <span>✅ <strong>Données vérifiées</strong> — Octobre 2026</span>
-      <span>🇫🇷 <strong>Investisseurs français</strong></span>
+      <span>Lecture : 12 min</span>
+      <span><strong>Données vérifiées</strong> — Octobre 2026</span>
+      <span><strong>Investisseurs français</strong></span>
     </div>
     <p class="article-lead">
       Kraken est l'une des plateformes crypto les plus anciennes du monde, fondée en 2011. Jamais hackée, agréée MiCA. Mais est-elle vraiment faite pour <em>toi</em> ? Mon analyse complète répond à toutes les questions que se posent les investisseurs français en 2026.
@@ -823,7 +824,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
       <!-- SOMMAIRE -->
       <div class="sommaire">
-        <h3>📋 Sommaire</h3>
+        <h3>Sommaire</h3>
         <ol>
           <li><a href="#verdict">Mon verdict rapide</a></li>
           <li><a href="#presentation">Qu'est-ce que Kraken ?</a></li>
@@ -850,27 +851,27 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="verdict-grid">
           <div class="verdict-item">
             <div class="verdict-score green">10/10</div>
-            <div class="verdict-label">🔒 Sécurité</div>
+            <div class="verdict-label">Sécurité</div>
           </div>
           <div class="verdict-item">
             <div class="verdict-score green">9/10</div>
-            <div class="verdict-label">🇫🇷 Régulation FR</div>
+            <div class="verdict-label">Régulation FR</div>
           </div>
           <div class="verdict-item">
             <div class="verdict-score orange">3/10</div>
-            <div class="verdict-label">💸 Frais</div>
+            <div class="verdict-label">Frais</div>
           </div>
           <div class="verdict-item">
             <div class="verdict-score gold">6/10</div>
-            <div class="verdict-label">🎯 Facilité</div>
+            <div class="verdict-label">Facilité</div>
           </div>
           <div class="verdict-item">
             <div class="verdict-score green">8/10</div>
-            <div class="verdict-label">📞 Support FR</div>
+            <div class="verdict-label">Support FR</div>
           </div>
           <div class="verdict-item">
             <div class="verdict-score green">8/10</div>
-            <div class="verdict-label">🪙 Cryptos</div>
+            <div class="verdict-label">Cryptos</div>
           </div>
         </div>
         <p style="margin-top:1rem;font-size:0.92rem;">
@@ -880,7 +881,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
       <div class="pros-cons">
         <div class="pros-box">
-          <div class="box-title">✅ Points forts</div>
+          <div class="box-title">Points forts</div>
           <ul>
             <li>Faille de juin 2024 corrigée en quelques heures, aucun actif client en danger (selon Kraken)</li>
             <li>Agrément MiCA ✓</li>
@@ -895,7 +896,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           </ul>
         </div>
         <div class="cons-box">
-          <div class="box-title">❌ Points faibles</div>
+          <div class="box-title">Points faibles</div>
           <ul>
             <li>Carte Krak non disponible en France</li>
             <li>Frais d'achat instantané élevés (1% + spread)</li>
@@ -946,10 +947,9 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <p>Kraken se distingue en proposant <strong>trois applications complémentaires</strong> : Kraken (interface grand public), Kraken Pro (trading avancé) et Krak (carte de paiement Mastercard). L'écosystème s'est enrichi en 2025-2026 avec le lancement des <strong>xStocks</strong>, permettant d'investir dans des actions tokenisées comme Tesla, Apple ou Amazon.</p>
 
       <!-- ═══ SÉCURITÉ ═══ -->
-      <h2 class="section-title" id="securite">🔒 Sécurité</h2>
+      <h2 class="section-title" id="securite">Sécurité</h2>
 
       <div class="info-box">
-        <div class="box-icon">🏆</div>
         <strong>Kraken est toujours debout :</strong> MtGox s'est effondrée en 2014 et FTX en 2022. En juin 2024, une faille du système de dépôt a été exploitée (détail plus bas).
       </div>
 
@@ -997,7 +997,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       
       <div style="background:linear-gradient(135deg,rgba(0,229,196,0.1),rgba(0,229,196,0.04));border:1px solid rgba(0,229,196,0.35);border-radius:16px;padding:1.8rem;margin:1.8rem 0;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.8rem;">
-          <span style="font-size:1.4rem;">🔍</span>
           <span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--teal);font-weight:800;">Ce que personne ne te dit · Avantage unique</span>
         </div>
         <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.04em;color:var(--white);margin-bottom:0.7rem;">Tu peux vérifier en 30 secondes que ton argent est bien là</h3>
@@ -1009,11 +1008,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         </div>
       </div>
 <div class="info-box warning">
-        <strong>⚠️ En juin 2024</strong>, une faille du système de dépôt a été exploitée : près de 3 millions de dollars ont été retirés de la trésorerie de Kraken par trois comptes, dont un lié à une personne se présentant comme chercheur en sécurité (la société CertiK s'est ensuite déclarée). Selon Kraken, aucun actif client n'était en danger et la faille a été corrigée en quelques heures.
+        <strong>En juin 2024</strong>, une faille du système de dépôt a été exploitée : près de 3 millions de dollars ont été retirés de la trésorerie de Kraken par trois comptes, dont un lié à une personne se présentant comme chercheur en sécurité (la société CertiK s'est ensuite déclarée). Selon Kraken, aucun actif client n'était en danger et la faille a été corrigée en quelques heures.
       </div>
 
       <!-- ═══ RÉGULATION ═══ -->
-      <h2 class="section-title" id="regulation">🇫🇷 Régulation France — MiCA (ex-PSAN)</h2>
+      <h2 class="section-title" id="regulation">Régulation France — MiCA (ex-PSAN)</h2>
 
       <p>Pour les investisseurs français, la question de la régulation est <strong>non négociable</strong>. Voici le statut exact de Kraken en France en 2026 :</p>
 
@@ -1052,7 +1051,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <div class="highlight-box">
-        <h3>✅ Kraken est 100% légale en France en 2026</h3>
+        <h3>Kraken est 100% légale en France en 2026</h3>
         <p>Grâce à son agrément MiCA (Banque centrale d'Irlande, passeporté dans l'UE), Kraken peut opérer légalement auprès des investisseurs français.</p>
       </div>
 
@@ -1060,7 +1059,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <p>En tant que compte ouvert à l'étranger, ton compte Kraken doit faire l'objet de déclarations spécifiques (voir section <a href="#fiscalite" style="color:var(--teal)">Fiscalité</a>). Les banques françaises peuvent parfois être réticentes aux virements, mais cette situation s'améliore depuis la conformité MiCA.</p>
 
       <!-- ═══ FRAIS ═══ -->
-      <h2 class="section-title" id="frais">💸 Frais Kraken 2026 — Tableau Complet</h2>
+      <h2 class="section-title" id="frais">Frais Kraken 2026 — Tableau Complet</h2>
 
       <p>Les frais Kraken dépendent fortement de l'interface que tu utilises. Il y a une différence significative entre <strong>Kraken standard</strong> (achat instantané) et <strong>Kraken Pro</strong> (trading avancé).</p>
 
@@ -1178,7 +1177,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <div class="info-box">
-        <strong>💡 Conseil COMPAREA :</strong> Pour minimiser les frais, utilise toujours le virement SEPA pour déposer, et Kraken Pro pour trader. Cette combinaison est la moins chère chez Kraken, mais les frais Pro ne sont plus parmi les plus bas du marché : voir la comparaison ci-dessous.
+        <strong>Conseil COMPAREA :</strong> Pour minimiser les frais, utilise toujours le virement SEPA pour déposer, et Kraken Pro pour trader. Cette combinaison est la moins chère chez Kraken, mais les frais Pro ne sont plus parmi les plus bas du marché : voir la comparaison ci-dessous.
       </div>
 
       <h3 class="sub-title">Comparaison frais trading avec la concurrence</h3>
@@ -1202,7 +1201,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <!-- ═══ CRYPTOS ═══ -->
-      <h2 class="section-title" id="cryptos">🪙 Cryptomonnaies Disponibles</h2>
+      <h2 class="section-title" id="cryptos">Cryptomonnaies Disponibles</h2>
 
       <p>Kraken propose <strong>plus de 500 cryptomonnaies</strong>, un catalogue soigneusement sélectionné après une due diligence approfondie. Contrairement à Binance qui liste parfois des projets douteux, Kraken ne liste que des projets sérieux.</p>
 
@@ -1256,7 +1255,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <!-- ═══ INTERFACE ═══ -->
-      <h2 class="section-title" id="interface">🖥️ Interface : Kraken vs Kraken Pro</h2>
+      <h2 class="section-title" id="interface">Interface : Kraken vs Kraken Pro</h2>
 
       <p>Kraken propose deux interfaces complémentaires pour s'adapter à tous les niveaux d'expérience :</p>
 
@@ -1291,20 +1290,20 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <p>L'application Kraken est disponible sur iOS et Android. Elle permet de gérer son portfolio, acheter/vendre des cryptos, et accéder au staking. Les notes sont <strong>4.7/5 sur l'App Store</strong> et 3.9/5 sur Google Play — ce qui est parmi les meilleures notes du secteur pour iOS.</p>
 
       <!-- ═══ FONCTIONNALITÉS ═══ -->
-      <h2 class="section-title" id="fonctionnalites">⚡ Fonctionnalités Avancées 2026</h2>
+      <h2 class="section-title" id="fonctionnalites">Fonctionnalités Avancées 2026</h2>
 
-      <h3 class="sub-title">🆕 xStocks — La révolution de 2026</h3>
+      <h3 class="sub-title">xStocks — La révolution de 2026</h3>
       <p>Le lancement des <strong>xStocks</strong> est la grande innovation de Kraken en 2026. En partenariat avec le Nasdaq (mars 2026), Kraken permet maintenant d'investir dans <strong>100 actifs financiers tokenisés</strong> directement depuis l'interface crypto :</p>
       <ul style="list-style:none;margin:0.8rem 0;">
-        <li style="color:var(--muted);padding:4px 0;">📈 86 actions des plus grandes entreprises mondiales (Tesla, Apple, Amazon, Nvidia…)</li>
-        <li style="color:var(--muted);padding:4px 0;">📊 14 ETFs thématiques</li>
-        <li style="color:var(--muted);padding:4px 0;">🥇 Métaux précieux tokenisés (or, argent, cuivre, platine, palladium)</li>
+        <li style="color:var(--muted);padding:4px 0;">86 actions des plus grandes entreprises mondiales (Tesla, Apple, Amazon, Nvidia…)</li>
+        <li style="color:var(--muted);padding:4px 0;">14 ETFs thématiques</li>
+        <li style="color:var(--muted);padding:4px 0;">Métaux précieux tokenisés (or, argent, cuivre, platine, palladium)</li>
       </ul>
       <div class="info-box">
         <strong>Important :</strong> Les xStocks ne confèrent pas de droits de vote, mais les dividendes sont bien reflétés dans la valeur du token. C'est une façon innovante de diversifier son portefeuille sans changer de plateforme.
       </div>
 
-      <h3 class="sub-title">📈 Margin Trading & Futures</h3>
+      <h3 class="sub-title">Margin Trading & Futures</h3>
       <div class="tbl-scroll">
         <table class="data-table">
           <thead>
@@ -1328,13 +1327,13 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
       <p><em style="color:var(--dim);font-size:0.85rem;">Les produits à effet de levier sont des instruments complexes. COMPAREA recommande leur utilisation uniquement aux traders expérimentés.</em></p>
 
-      <h3 class="sub-title">💳 Krak Card — Non disponible en France</h3>
+      <h3 class="sub-title">Krak Card — Non disponible en France</h3>
       <div class="info-box warning">
-        <strong>⚠️ Information importante pour les investisseurs français :</strong> La Krak Card (Mastercard avec 1% de cashback en crypto) <strong>n'est pas encore disponible en France</strong> en octobre 2026. Elle est accessible dans d'autres pays européens. Cela reste un point négatif notable pour les utilisateurs français.
+        <strong>Information importante pour les investisseurs français :</strong> La Krak Card (Mastercard avec 1% de cashback en crypto) <strong>n'est pas encore disponible en France</strong> en octobre 2026. Elle est accessible dans d'autres pays européens. Cela reste un point négatif notable pour les utilisateurs français.
       </div>
 
       <!-- ═══ STAKING ═══ -->
-      <h2 class="section-title" id="staking">🌾 Staking — Fais Travailler Tes Cryptos</h2>
+      <h2 class="section-title" id="staking">Staking — Fais Travailler Tes Cryptos</h2>
 
       <p>Le staking Kraken permet de générer des <strong>revenus passifs</strong> sur tes cryptomonnaies en les mettant au travail sur les réseaux blockchain. Les rendements sont parmi les plus compétitifs du marché pour les plateformes régulées.</p>
 
@@ -1387,7 +1386,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       
       <div style="background:linear-gradient(135deg,rgba(255,201,71,0.1),rgba(255,201,71,0.04));border:1px solid rgba(255,201,71,0.35);border-radius:16px;padding:1.8rem;margin:1.8rem 0;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.8rem;">
-          <span style="font-size:1.4rem;">⚠️</span>
           <span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);font-weight:800;">Ce que la majorité découvre trop tard · Piège fiscal</span>
         </div>
         <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.04em;color:var(--white);margin-bottom:0.7rem;">Le staking n'est pas taxé à 31,4% — il peut atteindre 45%</h3>
@@ -1413,11 +1411,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         </div>
       </div>
 <div class="info-box">
-        <strong>📌 Fiscalité staking France :</strong> Les récompenses de staking sont considérées comme des revenus et imposées à la tranche marginale d'imposition (BNC ; interprétation variable, à faire valider par un professionnel), non au PFU de 31,4%. Consulte un expert-comptable pour ta situation personnelle.
+        <strong>Fiscalité staking France :</strong> Les récompenses de staking sont considérées comme des revenus et imposées à la tranche marginale d'imposition (BNC ; interprétation variable, à faire valider par un professionnel), non au PFU de 31,4%. Consulte un expert-comptable pour ta situation personnelle.
       </div>
 
       <!-- ═══ DÉPÔTS / RETRAITS ═══ -->
-      <h2 class="section-title" id="depot-retrait">💶 Dépôts & Retraits</h2>
+      <h2 class="section-title" id="depot-retrait">Dépôts & Retraits</h2>
 
       <h3 class="sub-title">Méthodes de dépôt acceptées en France</h3>
       <div class="tbl-scroll">
@@ -1427,7 +1425,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           </thead>
           <tbody>
             <tr>
-              <td class="highlight">Virement SEPA ⭐</td>
+              <td class="highlight">Virement SEPA</td>
               <td class="good">✓</td>
               <td class="good">Gratuit</td>
               <td>1-3 jours ouvrés</td>
@@ -1479,7 +1477,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <p>Les retraits crypto coûtent uniquement les frais réseau (gas fees). Kraken ne prélève pas de frais supplémentaires. Le délai dépend de la blockchain concernée (BTC : ~30 min, ETH : ~5 min, SOL : instantané).</p>
 
       <!-- ═══ INSCRIPTION ═══ -->
-      <h2 class="section-title" id="inscription">✍️ Inscription Étape par Étape</h2>
+      <h2 class="section-title" id="inscription">Inscription Étape par Étape</h2>
 
       <p>L'inscription sur Kraken est simple et prend environ 10-15 minutes. Voici le processus complet :</p>
 
@@ -1527,10 +1525,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <div style="font-size:0.75rem;color:var(--dim);margin-top:4px">Trade 100€ et reçois 15€ offerts · Lien partenaire COMPAREA</div>
 
       <!-- ═══ FISCALITÉ ═══ -->
-      <h2 class="section-title" id="fiscalite">📋 Fiscalité France — Ce Que Tu Dois Savoir</h2>
+      <h2 class="section-title" id="fiscalite">Fiscalité France — Ce Que Tu Dois Savoir</h2>
 
       <div class="info-box warning">
-        <strong>⚠️ Information importante :</strong> Kraken est une plateforme étrangère. En tant que résident fiscal français, tu as des obligations déclaratives spécifiques. Le non-respect peut entraîner des pénalités de l'administration fiscale.
+        <strong>Information importante :</strong> Kraken est une plateforme étrangère. En tant que résident fiscal français, tu as des obligations déclaratives spécifiques. Le non-respect peut entraîner des pénalités de l'administration fiscale.
       </div>
 
       <h3 class="sub-title">Formulaire 3916-bis — Déclaration annuelle obligatoire</h3>
@@ -1570,11 +1568,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <div class="info-box">
-        <strong>💡 Conseil pratique :</strong> Exporte l'historique de tes transactions Kraken en CSV (disponible dans l'interface). Des outils comme Waltio, Koinly ou CoinTracker peuvent automatiser le calcul de tes plus-values pour la déclaration 2086.
+        <strong>Conseil pratique :</strong> Exporte l'historique de tes transactions Kraken en CSV (disponible dans l'interface). Des outils comme Waltio, Koinly ou CoinTracker peuvent automatiser le calcul de tes plus-values pour la déclaration 2086.
       </div>
 
       <!-- ═══ COMPARATIF ═══ -->
-      <h2 class="section-title" id="comparatif">⚔️ Kraken vs Binance vs Bitvavo</h2>
+      <h2 class="section-title" id="comparatif">Kraken vs Binance vs Bitvavo</h2>
 
       <p>Voici la comparaison entre Kraken et Bitvavo, avec Binance à titre de référence uniquement (Binance n'est plus accessible en France) :</p>
 
@@ -1609,7 +1607,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             </tr>
             <tr>
               <td>Sécurité (0 hack)</td>
-              <td class="good">15 ans ✓ 🏆</td>
+              <td class="good">15 ans ✓</td>
               <td class="good">Bonne</td>
               <td class="warn">Hack 2019 (remboursé via SAFU)</td>
             </tr>
@@ -1633,27 +1631,27 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             </tr>
             <tr>
               <td>Débutants</td>
-              <td class="warn">⭐⭐⭐</td>
-              <td class="good">⭐⭐⭐⭐⭐</td>
-              <td class="warn">⭐⭐⭐</td>
+              <td class="warn"><span class="etoiles">★★★</span></td>
+              <td class="good"><span class="etoiles">★★★★★</span></td>
+              <td class="warn"><span class="etoiles">★★★</span></td>
             </tr>
             <tr>
               <td>Traders avancés</td>
-              <td class="good">⭐⭐⭐⭐⭐</td>
-              <td class="warn">⭐⭐⭐</td>
-              <td class="good">⭐⭐⭐⭐⭐</td>
+              <td class="good"><span class="etoiles">★★★★★</span></td>
+              <td class="warn"><span class="etoiles">★★★</span></td>
+              <td class="good"><span class="etoiles">★★★★★</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="highlight-box">
-        <h3>🏆 Verdict comparatif COMPAREA</h3>
+        <h3>Verdict comparatif COMPAREA</h3>
         <p><strong>Sécurité & fiabilité :</strong> Kraken gagne haut la main. <strong>Frais spot bruts :</strong> Bitvavo (0,15 % / 0,25 %) fait mieux que Kraken (0,40 % / 0,80 %) ; Binance affichait les plus bas mais n'est plus accessible en France. <strong>Facilité pour débutants :</strong> Bitvavo est légèrement plus accessible. <strong>Au classement général :</strong> Kraken est n°5 de mon classement (7.45/10), derrière Bitvavo, Bitpanda, Trade Republic et Coinhouse : excellente pour la sécurité, pénalisée par ses frais.</p>
       </div>
 
       <!-- ═══ POUR QUI ═══ -->
-      <h2 class="section-title" id="pour-qui">👤 Pour Qui Est Kraken ?</h2>
+      <h2 class="section-title" id="pour-qui">Pour Qui Est Kraken ?</h2>
 
       <div class="verdict-card">
         <div class="verdict-grid">
@@ -1677,15 +1675,15 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div style="border-top:1px solid var(--border);margin-top:1rem;padding-top:1rem;">
           <h3 class="sub-title" style="margin-top:0">Kraken est moins adapté si…</h3>
           <ul style="list-style:none;">
-            <li style="color:var(--muted);padding:3px 0;">⚠️ Tu veux les frais les plus bas absolument → Préfère Bitvavo</li>
-            <li style="color:var(--muted);padding:3px 0;">⚠️ Tu veux une carte crypto dès maintenant en France → Kraken (Krak) et Bitvavo ne proposent pas de carte de paiement crypto en France ; voir Crypto.com (carte Visa)</li>
-            <li style="color:var(--muted);padding:3px 0;">⚠️ Tu investis exclusivement dans des memecoins récents → vérifie la liste de cryptos de la plateforme avant de t'inscrire</li>
+            <li style="color:var(--muted);padding:3px 0;">Tu veux les frais les plus bas absolument → Préfère Bitvavo</li>
+            <li style="color:var(--muted);padding:3px 0;">Tu veux une carte crypto dès maintenant en France → Kraken (Krak) et Bitvavo ne proposent pas de carte de paiement crypto en France ; voir Crypto.com (carte Visa)</li>
+            <li style="color:var(--muted);padding:3px 0;">Tu investis exclusivement dans des memecoins récents → vérifie la liste de cryptos de la plateforme avant de t'inscrire</li>
           </ul>
         </div>
       </div>
 
       <!-- ═══ FAQ ═══ -->
-      <h2 class="section-title" id="faq">❓ FAQ — 15 Questions Fréquentes</h2>
+      <h2 class="section-title" id="faq">FAQ — 15 Questions Fréquentes</h2>
 
       <div class="faq-item">
         <div class="faq-q" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('span').textContent=this.nextElementSibling.classList.contains('open')?'−':'+'" >
@@ -1793,7 +1791,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <!-- VERDICT FINAL -->
-      <h2 class="section-title">🏁 Mon Verdict Final</h2>
+      <h2 class="section-title">Mon Verdict Final</h2>
 
       <div class="verdict-card" style="border:1px solid rgba(0,229,196,0.3);">
         <div style="display:flex;align-items:center;gap:1.2rem;margin-bottom:1.2rem;">
@@ -1815,7 +1813,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         </p>
         <div style="margin-top:1.5rem;text-align:center;">
           <a href="https://invite.kraken.com/JDNW/y2v1ml9c" target="_blank" rel="noopener sponsored" class="btn-cta" style="font-size:1rem;padding:14px 36px;">
-            🔒 Ouvrir un compte Kraken → 15€ offerts
+            Ouvrir un compte Kraken → 15€ offerts
           </a>
           <div style="font-size:0.75rem;color:var(--dim);margin-top:8px">Après ton premier trade de 100€ · Lien partenaire COMPAREA · Investir comporte des risques</div>
         </div>
@@ -1823,7 +1821,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
       <!-- DISCLAIMER -->
       <div class="info-box" style="margin-top:2rem;font-size:0.82rem;">
-        <strong>⚠️ Avertissement :</strong> Cet article est fourni à titre informatif uniquement. Investir dans les cryptomonnaies comporte des risques, dont la perte totale du capital investi. COMPAREA ne fournit pas de conseil en investissement. Les performances passées ne préjugent pas des performances futures. Vérifie ta situation fiscale avec un expert-comptable.
+        <strong>Avertissement :</strong> Cet article est fourni à titre informatif uniquement. Investir dans les cryptomonnaies comporte des risques, dont la perte totale du capital investi. COMPAREA ne fournit pas de conseil en investissement. Les performances passées ne préjugent pas des performances futures. Vérifie ta situation fiscale avec un expert-comptable.
       </div>
 
     </main>
@@ -1844,7 +1842,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <div class="sidebar-card">
-        <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.8rem;font-weight:700;">💸 Frais en bref</div>
+        <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.8rem;font-weight:700;">Frais en bref</div>
         <div class="sidebar-fees">
           <div class="sidebar-fee-row">
             <span>Trading spot</span>
@@ -1870,7 +1868,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <div class="sidebar-card">
-        <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.8rem;font-weight:700;">🔑 Chiffres clés</div>
+        <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.8rem;font-weight:700;">Chiffres clés</div>
         <div class="sidebar-fees">
           <div class="sidebar-fee-row">
             <span>Fondée en</span>
@@ -1900,7 +1898,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <div class="sidebar-card">
-        <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.8rem;font-weight:700;">🆚 Comparer</div>
+        <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.8rem;font-weight:700;">Comparer</div>
         <div style="font-size:0.85rem;">
           <div style="margin-bottom:0.6rem;">
             <a href="/comparer-2-plateformes-crypto.html" style="color:var(--teal);text-decoration:none;">→ Kraken vs Bitvavo</a>
