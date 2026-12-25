@@ -677,11 +677,14 @@ footer {
   max-width: 1140px; margin: 0 auto;
 }
 
+/* Encadrés (25/12/2026) : à plat, couleurs du design system ; 1 rem entre les deux, 3 rem avant la grille de liens */
+.footer-encadres { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 3rem; }
 .disclaimer-box {
-  background: rgba(255,78,106,0.04); border: 1px solid rgba(255,78,106,0.15);
-  border-radius: 12px; padding: 1rem 1.5rem; margin-bottom: 3rem;
+  background: transparent; border: 1px solid rgba(0,229,196,0.2);
+  border-radius: 12px; padding: 1rem 1.5rem;
 }
-.disclaimer-box p { font-size: 0.78rem; color: #8aa8c8; line-height: 1.6; }
+.disclaimer-box.disclaimer-risque { border-color: rgba(251,17,16,0.45); background: rgba(251,17,16,0.05); }
+.disclaimer-box p { font-size: 15px; color: #8aa8c8; line-height: 1.6; }
 .disclaimer-box strong { color: var(--muted); }
 
 .footer-grid {
@@ -692,36 +695,30 @@ footer {
 @media (min-width: 1100px) { .footer-grid { grid-template-columns: 1.3fr repeat(4, 1fr); gap: 2.5rem; } }
 
 .footer-brand p {
-  font-size: 0.83rem; color: #8aa8c8;
+  font-size: 15px; color: #8aa8c8;
   margin-top: 1rem; line-height: 1.6; max-width: 260px;
 }
 
-.footer-domain {
-  display: inline-block;
-  margin-top: 0.8rem;
-  font-size: 0.78rem; color: var(--teal);
-  background: rgba(0,229,196,0.08);
-  border: 1px solid rgba(0,229,196,0.2);
-  padding: 4px 12px; border-radius: 6px;
-  font-weight: 600; letter-spacing: 0.04em;
-}
-
 .footer-col h4 {
-  font-size: 0.72rem; font-weight: 700;
+  font-size: 14px; font-weight: 700; line-height: 1.4;
   text-transform: uppercase; letter-spacing: 0.1em;
   color: var(--muted); margin-bottom: 1rem;
 }
+/* Marque + 4 colonnes sur une ligne : titres sur 2 lignes réservées, les 4 listes démarrent à la même hauteur */
+@media (min-width: 1100px) { .footer-col h4 { min-height: 2.8em; } }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
-.footer-col a { color: #8aa8c8; text-decoration: none; font-size: 0.83rem; transition: color 0.15s; }
+.footer-col a { color: #8aa8c8; text-decoration: none; font-size: 15px; transition: color 0.15s; }
+.footer-col a:focus-visible, .disclaimer-box a:focus-visible { outline: 2px solid #00e5c4; outline-offset: 3px; border-radius: 4px; }
 @media (hover: hover) and (pointer: fine) {
 .footer-col a:hover { color: var(--teal); }
 }
 
 .footer-bottom {
   padding-top: 2rem; border-top: 1px solid var(--border);
-  display: flex; justify-content: space-between; align-items: center;
-  font-size: 0.78rem; color: #7a9abc; flex-wrap: wrap; gap: 0.8rem;
+  text-align: center; font-size: 14px; color: #7a9abc;
 }
+.footer-maj { margin-top: 0.6rem; text-align: center; font-size: 14px; color: var(--muted); }
+.footer-maj strong { color: var(--teal); font-weight: 700; }
 
 
 
@@ -904,218 +901,53 @@ footer {
   .hero-kpis { gap: 1rem; }
 }
 
-/* ═══ NEWSLETTER ═══ */
-.newsletter-wrap {
-  max-width: 560px;
-  margin: 0 auto;
-  text-align: center;
-  background: linear-gradient(135deg, rgba(0,229,196,0.06), rgba(0,191,163,0.03));
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 3rem 2rem;
-}
-.newsletter-icon { font-size: 2.5rem; margin-bottom: 1rem; }
-.newsletter-title {
-  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  letter-spacing: 0.04em;
-  color: var(--white);
-  margin-bottom: 0.75rem;
-}
-.newsletter-sub {
-  font-size: 0.9rem;
-  color: var(--muted);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-}
-.newsletter-input-wrap {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 0.75rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.newsletter-input {
-  flex: 1;
-  min-width: 200px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid var(--border);
-  border-radius: 50px;
-  padding: 12px 20px;
-  color: var(--white);
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
-  font-size: 0.9rem;
-  outline: none;
-  transition: border-color 0.2s;
-}
-.newsletter-input:focus { border-color: var(--teal); }
-.newsletter-input::placeholder { color: var(--dim); }
-.newsletter-btn {
-  background: linear-gradient(135deg, var(--teal), var(--teal2));
-  color: var(--navy);
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
-  font-weight: 700;
-  font-size: 0.9rem;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: opacity 0.2s, transform 0.1s;
-  white-space: nowrap;
-}
-@media (hover: hover) and (pointer: fine) {
-.newsletter-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-}
-.newsletter-note {
-  font-size: 0.8rem;
-  color: var(--teal);
-  min-height: 1.2em;
-  margin-top: 0.5rem;
-}
-.newsletter-features {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 1.25rem;
-}
-.nl-feat {
-  font-size: 0.78rem;
-  color: var(--dim);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-
-.newsletter-iframe-wrap {
-  width: 100%;
-  max-width: 560px;
-  margin: 0 auto 1.25rem;
-  overflow: hidden;
-  border-radius: 12px;
-}
-.newsletter-iframe-wrap iframe {
-  filter: invert(0);
-  background: transparent;
-}
-
-/* ═══ NEWSLETTER ═══ */
-.newsletter-wrap {
-  max-width: 580px;
-  margin: 0 auto;
-  text-align: center;
-  background: linear-gradient(135deg, rgba(0,229,196,0.07) 0%, rgba(0,191,163,0.03) 100%);
-  border: 1px solid rgba(0,229,196,0.20);
-  border-radius: 24px;
-  padding: 2.5rem 2rem;
-  position: relative;
-  overflow: hidden;
-}
-.newsletter-wrap::before {
-  content: '';
-  position: absolute;
-  top: -60px; left: 50%;
-  transform: translateX(-50%);
-  width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(0,229,196,0.08) 0%, transparent 70%);
-  pointer-events: none;
-}
-.nl-header { margin-bottom: 1.75rem; }
-.nl-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(0,229,196,0.10);
-  border: 1px solid rgba(0,229,196,0.25);
-  color: var(--teal);
-  font-size: 0.72rem; font-weight: 700;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 5px 14px; border-radius: 30px;
-  margin-bottom: 1rem;
-}
-.newsletter-title {
-  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
-  letter-spacing: 0.04em;
-  color: var(--white);
-  line-height: 1.1;
-  margin-bottom: 0.75rem;
-}
-.newsletter-sub {
-  font-size: 0.88rem;
-  color: var(--muted);
-  line-height: 1.65;
-  max-width: 420px;
-  margin: 0 auto;
-}
-.nl-form { margin-bottom: 1.25rem; }
-.nl-input-row {
-  display: flex; gap: 10px;
-  margin-bottom: 0.6rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.nl-input-wrap {
-  flex: 1; min-width: 220px;
-  position: relative;
-  display: flex; align-items: center;
-}
-.nl-input-icon {
-  position: absolute; left: 16px;
-  font-size: 0.9rem; pointer-events: none;
-}
+/* ═══ NEWSLETTER (25/12/2026) — à plat comme le podium et les 5 étapes : fond navy, sans carte ni halo.
+   Le formulaire garde son HTML et submitBrevo (classes nl-msg, success, error inchangées).
+   Skills : mobile-native (champ 16 px au téléphone, survol réservé à la souris, appui :active),
+   emil-design-eng (aucune nouvelle animation), fix-layout-shift (place du message réservée). ═══ */
+#newsletter { background: var(--navy); }
+.newsletter-wrap { max-width: 640px; margin: 0 auto; text-align: center; }
+.newsletter-sub { font-size: 16px; color: var(--muted); line-height: 1.55; margin: 0 auto 2rem; }
+.nl-input-row { display: flex; gap: 12px; align-items: stretch; }
+.nl-input-wrap { flex: 1; min-width: 0; display: flex; }
 .nl-input {
-  width: 100%;
-  background: rgba(255,255,255,0.06);
-  border: 1.5px solid rgba(0,229,196,0.20);
-  border-radius: 50px;
-  padding: 13px 20px;
-  color: var(--white);
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
-  font-size: 0.9rem;
-  outline: none;
-  transition: border-color 0.2s, background 0.2s;
+  width: 100%; min-height: 52px; box-sizing: border-box;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(0,229,196,0.2); border-radius: 12px;
+  padding: 12px 18px; color: #ffffff;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 16px;
+  outline: none; transition: border-color 0.2s;
 }
-.nl-input:focus {
-  border-color: var(--teal);
-  background: rgba(255,255,255,0.08);
-}
-.nl-input::placeholder { color: var(--dim); }
+.nl-input::placeholder { color: var(--muted); opacity: 1; }
+/* La remise à zéro générale des champs (RESET INPUTS) impose fond, bordure et « outline: none » en !important :
+   on la contredit ici pour ce seul champ, sans la modifier. */
+#newsletter .nl-input { background: rgba(255,255,255,0.06) !important; border: 1px solid rgba(0,229,196,0.2) !important; border-radius: 12px !important; }
+#newsletter .nl-input:focus { border-color: var(--teal) !important; }
+#newsletter .nl-input:focus-visible { outline: 2px solid #00e5c4 !important; outline-offset: 2px; }
+/* Bouton : mêmes valeurs que le bouton principal du hero (#hero .btn-cta) */
 .nl-btn {
-  background: linear-gradient(135deg, #00e5c4, #00bfa3);
-  color: var(--navy);
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
-  font-weight: 700; font-size: 0.88rem;
-  padding: 13px 22px;
-  border: none; border-radius: 50px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; box-sizing: border-box; padding: 14px 18px; line-height: 1.1;
+  background: #00e5c4; color: #0b1426; border: 2px solid #00e5c4; border-radius: 12px; box-shadow: none;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-weight: 700; font-size: 1.05rem;
   cursor: pointer; white-space: nowrap;
-  transition: opacity 0.2s, transform 0.15s;
-  box-shadow: 0 4px 20px rgba(0,229,196,0.25);
 }
 @media (hover: hover) and (pointer: fine) {
 .nl-btn:hover { opacity: 0.9; transform: translateY(-1px); }
 }
+.nl-btn:focus-visible { outline: 2px solid #00e5c4; outline-offset: 4px; }
 .nl-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-.nl-msg-wrap { min-height: 1.4em; }
-.nl-msg {
-  font-size: 0.82rem; font-weight: 600;
-  transition: all 0.3s;
-}
+.nl-msg-wrap { min-height: 1.5em; margin-top: 12px; font-size: 16px; }
+.nl-msg { font-size: 16px; font-weight: 600; line-height: 1.5; }
 .nl-msg.success { color: var(--teal); }
-.nl-msg.error { color: #ff7043; }
-.nl-features {
-  display: flex; gap: 16px;
-  justify-content: center; flex-wrap: wrap;
-  margin-bottom: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(0,229,196,0.10);
+.nl-msg.error { color: #FB1110; }
+@media (min-width: 700px) {
+  .newsletter-sub { font-size: 18px; }
+  .nl-input { font-size: 18px; }
 }
-.nl-feat {
-  font-size: 0.78rem; color: var(--muted);
-  font-weight: 500; display: flex; align-items: center; gap: 5px;
-}
-.nl-check { color: var(--teal); font-weight: 700; }
-.nl-proof {
-  font-size: 0.78rem; color: var(--dim);
-  letter-spacing: 0.03em;
+@media (max-width: 600px) {
+  .nl-input-row { flex-direction: column; }
+  .nl-btn { width: 100%; }
+  .nl-msg-wrap { min-height: 3em; }
 }
 
 /* ═══ MOBILE & TACTILE (F4 / F5) ═══ */
@@ -1124,11 +956,11 @@ a, button, select, input, [onclick] { touch-action: manipulation; }
 button, .btn-cta, .btn-ghost, .nav-btn, .pile-lien { -webkit-user-select: none; user-select: none; }
 
 /* Retour tactile immédiat à l'appui (remplace le survol absent au doigt) */
-.btn-cta, .btn-ghost, .nav-btn, .nl-btn, .newsletter-btn {
+.btn-cta, .btn-ghost, .nav-btn, .nl-btn {
   transition-property: transform, background-color, border-color, color, opacity;
 }
 .btn-cta:active, .btn-ghost:active, .nav-btn:active,
-.nl-btn:active, .newsletter-btn:active { transform: scale(0.97); }
+.nl-btn:active { transform: scale(0.97); }
 
 @media (pointer: coarse) {
   /* iOS zoome sur un champ < 16px : on passe à 16px au doigt seulement */
@@ -2520,18 +2352,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 </section>
 
 <!-- ═══ NEWSLETTER ═══ -->
-<section class="section" id="newsletter">
+<section class="section" id="newsletter" aria-labelledby="titre-newsletter">
   <div class="container">
     <div class="newsletter-wrap">
-
-      <!-- Header -->
-      <div class="nl-header">
-        <div class="nl-badge">Newsletter COMPAREA</div>
-        <h2 class="newsletter-title">Guides & alertes frais<br>chaque semaine</h2>
-        <p class="newsletter-sub">Rejoins les investisseurs qui comparent avant d'acheter.<br>100% gratuit · Sans spam · Désabonnement en 1 clic.</p>
-      </div>
-
-      <!-- Form -->
+      <div class="sec-label">Newsletter COMPAREA</div>
+      <h2 class="sec-title" id="titre-newsletter">Guides & alertes frais</h2>
+      <p class="newsletter-sub">100% gratuit · Sans spam · Désabonnement en 1 clic.</p>
       <form class="nl-form" id="nlForm" onsubmit="submitBrevo(event)">
         <div class="nl-input-row">
           <div class="nl-input-wrap">
@@ -2552,18 +2378,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <p id="nlMsg" class="nl-msg"></p>
         </div>
       </form>
-
-      <!-- Features -->
-      <div class="nl-features">
-        <span class="nl-feat"><span class="nl-check">✓</span> Nouveaux articles</span>
-        <span class="nl-feat"><span class="nl-check">✓</span> Alertes frais</span>
-        <span class="nl-feat"><span class="nl-check">✓</span> Guides débutants</span>
-        <span class="nl-feat"><span class="nl-check">✓</span> Actus régulation crypto FR</span>
-      </div>
-
-      <!-- Social proof -->
-      <p class="nl-proof">Rejoins les lecteurs de comparea.eu</p>
-
     </div>
   </div>
 </section>
@@ -2571,8 +2385,13 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <!-- ═══ FOOTER ═══ -->
 <footer>
   <div class="footer-wrap">
-    <div class="disclaimer-box">
-      <p><strong>Liens partenaires :</strong> Certains liens sur ce site sont des liens de parrainage. COMPAREA peut recevoir une commission si tu t'inscris via ces liens, sans coût supplémentaire pour toi. Cela m'aide à maintenir le site gratuit.</p></div><div class="disclaimer-box"><p><strong>Avertissement risque :</strong> Les cryptomonnaies sont des actifs très volatils. Investir comporte un risque de perte totale de ton capital. Ce comparateur est fourni à titre informatif uniquement et ne constitue pas un conseil en investissement. Les frais indiqués sont indicatifs — vérifie toujours sur les sites officiels. Voir ma <a href="methodologie.html" style="color:var(--teal);">méthodologie</a> pour comprendre mon modèle économique.</p>
+    <div class="footer-encadres">
+      <div class="disclaimer-box">
+        <p><strong>Liens partenaires :</strong> Certains liens sur ce site sont des liens de parrainage. COMPAREA peut recevoir une commission si tu t'inscris via ces liens, sans coût supplémentaire pour toi. Cela m'aide à maintenir le site gratuit.</p>
+      </div>
+      <div class="disclaimer-box disclaimer-risque">
+        <p><strong>Avertissement risque :</strong> Les cryptomonnaies sont des actifs très volatils. Investir comporte un risque de perte totale de ton capital. Ce comparateur est fourni à titre informatif uniquement et ne constitue pas un conseil en investissement. Les frais indiqués sont indicatifs — vérifie toujours sur les sites officiels. Voir ma <a href="methodologie.html" style="color:var(--teal);">méthodologie</a> pour comprendre mon modèle économique.</p>
+      </div>
     </div>
     <div class="footer-grid">
       <div class="footer-brand">
@@ -2583,7 +2402,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           </div>
         </div>
         <p>Le comparateur de plateformes crypto indépendant en France. J'aide les investisseurs à faire des choix éclairés.</p>
-        <div class="footer-domain">comparea.eu</div>
       </div>
       <div class="footer-col">
         <h4>Classement et comparatifs</h4>
@@ -2624,9 +2442,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 COMPAREA (comparea.eu) — Tous droits réservés</span>
-      <span>Données indicatives — Mise à jour continue</span>
+      <span>© 2026 COMPAREA (comparea.eu)</span>
     </div>
+    <!-- Mettre à jour à la main avec la valeur maj du fichier de données -->
+    <p class="footer-maj">Données frais vérifiées en <strong>Octobre 2026</strong></p>
   </div>
 </footer>
 
@@ -2843,199 +2662,6 @@ const s = document.createElement('script');
 s.type='application/ld+json';
 s.textContent = JSON.stringify(ld);
 document.head.appendChild(s);
-
-// ═══════════════════════════════════════
-// SYSTÈME DE VÉRIFICATION TRIMESTRIELLE
-// ═══════════════════════════════════════
-
-const CHECK_INTERVAL_MONTHS = 3; // Vérification tous les 3 mois
-const STORAGE_KEY = 'comparea_last_check';
-const VERSION_KEY = 'comparea_data_version';
-const CURRENT_VERSION = '2026-04';
-
-// URLs officielles pour vérification manuelle
-const EXCHANGE_FEE_URLS = DONNEES.grillesFrais;
-
-function checkUpdateNeeded() {
-  const lastCheck = localStorage.getItem(STORAGE_KEY);
-  if (!lastCheck) {
-    localStorage.setItem(STORAGE_KEY, new Date().toISOString());
-    return false;
-  }
-  const lastDate = new Date(lastCheck);
-  const now = new Date();
-  const monthsDiff = (now.getFullYear() - lastDate.getFullYear()) * 12
-    + (now.getMonth() - lastDate.getMonth());
-  return monthsDiff >= CHECK_INTERVAL_MONTHS;
-}
-
-function getNextCheckDate() {
-  const lastCheck = localStorage.getItem(STORAGE_KEY);
-  if (!lastCheck) return 'Maintenant';
-  const d = new Date(lastCheck);
-  d.setMonth(d.getMonth() + CHECK_INTERVAL_MONTHS);
-  return d.toLocaleDateString('fr-FR', {month:'long', year:'numeric'});
-}
-
-function showUpdateBanner() {
-  if (document.getElementById('update-banner')) return;
-
-  const banner = document.createElement('div');
-  banner.id = 'update-banner';
-  banner.style.cssText = [
-    'position:fixed', 'bottom:0', 'left:0', 'right:0', 'z-index:9999',
-    'background:linear-gradient(135deg,rgba(14,28,52,0.98),rgba(11,20,38,0.98))',
-    'border-top:2px solid var(--gold)', 'padding:1rem 2rem',
-    'display:flex', 'align-items:center', 'gap:1rem', 'flex-wrap:wrap',
-    'backdrop-filter:blur(12px)'
-  ].join(';');
-
-  banner.innerHTML = `
-    <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:200px;">
-      <div>
-        <div style="font-weight:700;color:var(--gold);font-size:0.9rem;">
-          Vérification trimestrielle recommandée
-        </div>
-        <div style="font-size:0.78rem;color:var(--muted);">
-          Les frais des plateformes peuvent avoir changé — dernière vérification il y a plus de 3 mois
-        </div>
-      </div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button onclick="openCheckPanel()" style="background:var(--gold);color:var(--navy);border:none;padding:8px 16px;border-radius:8px;font-weight:700;font-size:0.82rem;cursor:pointer;font-family:'Outfit', 'Outfit Fallback', sans-serif;">
-        ✓ Vérifier les frais
-      </button>
-      <button onclick="dismissBanner()" style="background:rgba(255,255,255,0.08);color:var(--muted);border:1px solid var(--border);padding:8px 14px;border-radius:8px;font-size:0.82rem;cursor:pointer;font-family:'Outfit', 'Outfit Fallback', sans-serif;">
-        Plus tard
-      </button>
-    </div>
-  `;
-  document.body.appendChild(banner);
-}
-
-function dismissBanner() {
-  const b = document.getElementById('update-banner');
-  if(b) b.remove();
-  // Reporter de 30 jours
-  const d = new Date();
-  d.setDate(d.getDate() - 60); // 60 jours avant le prochain rappel
-  localStorage.setItem(STORAGE_KEY, d.toISOString());
-}
-
-function openCheckPanel() {
-  if (document.getElementById('check-panel')) return;
-
-  const panel = document.createElement('div');
-  panel.id = 'check-panel';
-  panel.style.cssText = [
-    'position:fixed', 'inset:0', 'z-index:10000',
-    'background:rgba(0,0,0,0.75)', 'display:flex',
-    'align-items:center', 'justify-content:center', 'padding:1rem'
-  ].join(';');
-
-  const exchangeRows = EX.map(ex => `
-    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
-      <div style="width:36px;height:36px;border-radius:10px;background:${ex.bg};color:${ex.color};display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;font-size:0.9rem;flex-shrink:0;">${ex.letter}</div>
-      <div style="flex:1;">
-        <div style="font-weight:700;font-size:0.9rem;">${ex.name}</div>
-        <div style="font-size:0.75rem;color:var(--muted);">Spot: <strong style="color:var(--teal)">${ex.table.spot}</strong> ${ex.fees.maker != null ? ` · Maker: ${ex.fees.maker}% · Taker: ${ex.fees.taker}%` : ' · frais de vente : coût caché non publié'}</div>
-      </div>
-      <a href="${EXCHANGE_FEE_URLS[ex.id]}" target="_blank" rel="noopener"
-        style="background:rgba(0,229,196,0.1);border:1px solid rgba(0,229,196,0.25);color:var(--teal);padding:6px 12px;border-radius:7px;font-size:0.75rem;font-weight:700;text-decoration:none;white-space:nowrap;">
-        Vérifier →
-      </a>
-    </div>
-  `).join('');
-
-  panel.innerHTML = `
-    <div style="background:var(--navy2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:600px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;">
-
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);">
-        <div>
-          <div style="font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;font-size:1.4rem;letter-spacing:0.06em;color:var(--white);">
-            Vérification des frais
-          </div>
-          <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
-            Clique "Vérifier" pour chaque exchange et contrôle les frais officiels
-          </div>
-        </div>
-        <button onclick="closeCheckPanel()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.4rem;line-height:1;">×</button>
-      </div>
-
-      <div style="padding:0 1.5rem;overflow-y:auto;flex:1;">
-        ${exchangeRows}
-      </div>
-
-      <div style="padding:1.2rem 1.5rem;border-top:1px solid var(--border);background:rgba(0,229,196,0.04);">
-        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
-          Si un frais a changé, contacte-moi pour mettre à jour COMPAREA
-        </div>
-        <div style="display:flex;gap:10px;justify-content:flex-end;">
-          <button onclick="markAsChecked()" style="background:var(--teal);color:var(--navy);border:none;padding:10px 20px;border-radius:8px;font-weight:700;font-size:0.85rem;cursor:pointer;font-family:'Outfit', 'Outfit Fallback', sans-serif;">
-            ✓ Tout vérifié — Marquer comme à jour
-          </button>
-        </div>
-        <div style="font-size:0.72rem;color:var(--dim);text-align:right;margin-top:6px;">
-          Prochain rappel : ${getNextCheckDate()}
-        </div>
-      </div>
-
-    </div>
-  `;
-  document.body.appendChild(panel);
-
-  // Fermer en cliquant dehors
-  panel.addEventListener('click', function(e) {
-    if(e.target === panel) closeCheckPanel();
-  });
-}
-
-function closeCheckPanel() {
-  const p = document.getElementById('check-panel');
-  if(p) p.remove();
-}
-
-function markAsChecked() {
-  localStorage.setItem(STORAGE_KEY, new Date().toISOString());
-  localStorage.setItem(VERSION_KEY, CURRENT_VERSION);
-  closeCheckPanel();
-  const b = document.getElementById('update-banner');
-  if(b) b.remove();
-
-  // Afficher confirmation
-  const toast = document.createElement('div');
-  toast.style.cssText = [
-    'position:fixed','top:calc(var(--entete-h, 65px) + 16px)','right:20px','z-index:10001',
-    'background:var(--panel2)','border:1px solid var(--teal)',
-    'border-radius:10px','padding:12px 20px',
-    'font-size:0.88rem','font-weight:600','color:var(--teal)',
-    'transition:all 0.3s','box-shadow:0 8px 32px rgba(0,0,0,0.4)'
-  ].join(';');
-  toast.textContent = 'Frais marqués comme vérifiés — Prochain rappel dans 3 mois';
-  document.body.appendChild(toast);
-  setTimeout(() => toast.remove(), 4000);
-}
-
-// Ajouter badge "Mis à jour" dans le footer
-function addUpdateBadge() {
-  const footer = document.querySelector('footer');
-  if (!footer || !DONNEES.maj) return;
-  const badge = document.createElement('div');
-  badge.style.cssText = 'text-align:center;margin-top:1rem;font-size:0.75rem;color:var(--dim);';
-  badge.innerHTML = `Données frais vérifiées en <strong style="color:var(--teal)">${DONNEES.maj}</strong> · Prochain contrôle : <strong style="color:var(--muted)">${getNextCheckDate()}</strong>`;
-  footer.appendChild(badge);
-}
-
-// Lancement au chargement
-document.addEventListener('DOMContentLoaded', function() {
-  addUpdateBadge();
-  // Vérifier si une mise à jour est nécessaire (délai 3s pour ne pas gêner)
-  setTimeout(function() {
-    if (checkUpdateNeeded()) {
-      showUpdateBanner();
-    }
-  }, 3000);
-});
 
 // ═══ MOBILE ET TABLETTE : retour visuel au doigt sur tout ce qui est cliquable (zoom + surlignage turquoise) ═══
 (function () {
