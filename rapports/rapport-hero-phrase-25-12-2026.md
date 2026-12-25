@@ -37,3 +37,10 @@ Branche `refonte-motion`. Rien de téléversé. Aperçu : `rapports/apercu-accue
   - mobile-native : 18 px au téléphone.
   - emil-design-eng : animation d'entrée du hero inchangée.
 - **RÈGLE 5** : ui-ux-pro-max (longueur de ligne et interligne inchangés).
+
+## Mise à jour (v12) : « sur leurs frais et leur sécurité »
+
+- **Phrase finale** : « Les plateformes crypto ne te disent pas tout sur leurs frais et leur sécurité. Avec COMPAREA, tu sais ce que tu paies vraiment et tu choisis une plateforme fiable en France. »
+- **Lignes** : 3 de 820 à 1440 px, 4 à 390 px, 6 à 320 px (5 avant). La dernière ligne n'est jamais un mot seul. Défilement horizontal : 0. Aucune erreur.
+- **Ce qui justifie « sécurité »** : des exemples déjà présents dans le fichier de données. Les incidents de Coinbase (mai 2025), Kraken (juin 2024) et SwissBorg (septembre 2025). Les limites de l'assurance de Coinbase. L'entité et le pays de l'agrément MiCA. La radiation de Binance comme PSAN.
+- **Aperçu** : `rapports/apercu-accueil-podium-v12.html`. Captures : `rapports/captures-hero-v12/`.
