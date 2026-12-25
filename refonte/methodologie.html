@@ -743,6 +743,14 @@ footer a { color: var(--muted); }
 .disclaimer-box strong { color: var(--gold); }
 .disclaimer-box p { margin-bottom: 0.5rem; color: inherit; }
 .disclaimer-box p:last-child { margin-bottom: 0; }
+/* Survol à la souris : léger changement de couleur sur les liens qui ne réagissaient plus depuis le retrait du soulignement (rien ne change au doigt) */
+@media (hover: hover) and (pointer: fine) {
+  p a:not([class]) { transition: color 0.15s ease; }
+  p a:not([class]):hover { color: #ffffff; }
+  /* couleur écrite dans la balise elle-même : !important est nécessaire pour la remplacer au survol */
+  p a:not([class])[style*="color"]:hover { color: #ffffff !important; }
+  footer p a:not([class]):hover { color: #00e5c4; }
+}
 </style>
 <style id="tableaux-css">
 /* Téléphone : le tableau des pondérations défile dans son cadre */
@@ -1050,9 +1058,9 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="hero-eyebrow"><span class="dot"></span>Transparence éditoriale</div>
   <h1>Ma <span class="hl">méthodologie</span></h1>
   <p class="hero-sub">
-    La plupart des sites qui comparent les plateformes crypto ne précisent ni comment ils évaluent, ni qui les rémunère. Moi, je fais l'inverse. Cette page détaille ma méthode, mes critères, ce que je fais réellement, ce que je ne fais pas, et comment je gagne de l'argent. Si quelque chose ici n'est pas clair, écris-moi : <a href="mailto:comparea.eu@gmail.com">comparea.eu@gmail.com</a>.
+    La plupart des sites qui comparent les plateformes crypto ne précisent ni comment ils évaluent, ni qui les rémunère. Moi, je fais l'inverse. Cette page détaille ma méthode, mes critères, ce que je fais réellement, ce que je ne fais pas, et comment je gagne de l'argent. Si quelque chose ici n'est pas clair, écris-moi&nbsp;: <a href="mailto:comparea.eu@gmail.com">comparea.eu@gmail.com</a>.
   </p>
-  <span class="update-tag">Mise à jour : décembre 2026 · correction régulation Binance le 28/09/2026 · correction frais carte Kraken le 29/09/2026 · correction régulation OKX le 30/09/2026 · frais Kraken Pro mis à jour le 16/10/2026 · notes « Frais réels » et mesures V2/V3 le 26/11/2026 · frais spot Coinbase le 01/12/2026 · OKX, Bitvavo, Coinhouse, SwissBorg et retrait Kraken le 08/12/2026</span>
+  <span class="update-tag">Mise à jour&nbsp;: décembre 2026 · correction régulation Binance le 28/09/2026 · correction frais carte Kraken le 29/09/2026 · correction régulation OKX le 30/09/2026 · frais Kraken Pro mis à jour le 16/10/2026 · notes «&nbsp;Frais réels&nbsp;» et mesures V2/V3 le 26/11/2026 · frais spot Coinbase le 01/12/2026 · OKX, Bitvavo, Coinhouse, SwissBorg et retrait Kraken le 08/12/2026</span>
 </div>
 
 <!-- ═══ CONTENT ═══ -->
@@ -1079,9 +1087,9 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <!-- 1. Qui nous sommes -->
   <section id="qui-nous-sommes">
     <h2>1. Qui je suis</h2>
-    <p>COMPAREA est mon site, indépendant, et je le tiens seul. Pas d'équipe d'experts, pas de média adossé à un groupe. Je suis un seul rédacteur : je synthétise des sources publiques, je teste des plateformes avec mes propres comptes, et je documente ce que j'observe.</p>
+    <p>COMPAREA est mon site, indépendant, et je le tiens seul. Pas d'équipe d'experts, pas de média adossé à un groupe. Je suis un seul rédacteur&nbsp;: je synthétise des sources publiques, je teste des plateformes avec mes propres comptes, et je documente ce que j'observe.</p>
 
-    <h3>Je ne suis pas :</h3>
+    <h3>Je ne suis pas&nbsp;:</h3>
     <ul class="std-list">
       <li>conseiller en investissement (CIF)</li>
       <li>conseiller fiscal</li>
@@ -1097,13 +1105,13 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <h2>2. Ce que je fais concrètement</h2>
 
     <h3>Pour les plateformes testées en argent réel</h3>
-    <p>J'ai mesuré en argent réel un <strong>aller-retour de 100 €</strong> (achat puis revente, jusqu'à l'argent revenu sur mon compte bancaire) sur cinq plateformes, selon deux protocoles qui ne sont <strong>pas comparables entre eux</strong> :</p>
+    <p>J'ai mesuré en argent réel un <strong>aller-retour de 100 €</strong> (achat puis revente, jusqu'à l'argent revenu sur mon compte bancaire) sur cinq plateformes, selon deux protocoles qui ne sont <strong>pas comparables entre eux</strong>&nbsp;:</p>
     <ul class="std-list">
-      <li><strong>Paiement par carte bancaire (septembre 2026, mêmes conditions, quatre plateformes le même jour)</strong> : Bitpanda 3,48 € perdus, Coinbase 8,66 €, Crypto.com 8,83 €, SwissBorg 9,15 € (offre standard).</li>
-      <li><strong>Paiement par virement bancaire (2 novembre 2026)</strong> : Trade Republic 2,77 € perdus. D'autres plateformes testées par virement seront ajoutées au fil des vidéos.</li>
+      <li><strong>Paiement par carte bancaire (septembre 2026, mêmes conditions, quatre plateformes le même jour)</strong>&nbsp;: Bitpanda 3,48 € perdus, Coinbase 8,66 €, Crypto.com 8,83 €, SwissBorg 9,15 € (offre standard).</li>
+      <li><strong>Paiement par virement bancaire (2 novembre 2026)</strong>&nbsp;: Trade Republic 2,77 € perdus. D'autres plateformes testées par virement seront ajoutées au fil des vidéos.</li>
     </ul>
     <h3>Pour les autres plateformes étudiées</h3>
-    <p>Pour les plateformes que je n'ai pas testées en transaction complète (Bitvavo, Kraken, Coinhouse, OKX, KuCoin, Bybit et Binance à ce jour), je procède par <strong>analyse approfondie</strong> : examen de l'interface depuis mes comptes ouverts quand c'est possible, vérification des grilles tarifaires officielles, simulation de devis d'achat sans validation, contrôle du statut réglementaire auprès du registre AMF.</p>
+    <p>Pour les plateformes que je n'ai pas testées en transaction complète (Bitvavo, Kraken, Coinhouse, OKX, KuCoin, Bybit et Binance à ce jour), je procède par <strong>analyse approfondie</strong>&nbsp;: examen de l'interface depuis mes comptes ouverts quand c'est possible, vérification des grilles tarifaires officielles, simulation de devis d'achat sans validation, contrôle du statut réglementaire auprès du registre AMF.</p>
 
     <div class="anchor-box info">
       <div class="anchor-box-title">Étiquetage</div>
@@ -1166,7 +1174,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <h3>Comment se compose le score global</h3>
     <p>Pour chaque plateforme, j'attribue une note de 0 à 10 sur chacun des 7 critères, puis j'applique les pondérations ci-dessus. Le score global est la somme pondérée des 7 notes, sur 10.</p>
 
-    <p>Exemple : si une plateforme obtient 10/10 en régulation, 9/10 en sécurité, 8/10 en frais, etc., son score global est calculé comme suit : (10 × 0.20) + (9 × 0.18) + (8 × 0.18) + ... = score final sur 10.</p>
+    <p>Exemple&nbsp;: si une plateforme obtient 10/10 en régulation, 9/10 en sécurité, 8/10 en frais, etc., son score global est calculé comme suit&nbsp;: (10 × 0.20) + (9 × 0.18) + (8 × 0.18) + ... = score final sur 10.</p>
 
     <h3 id="bareme">Comment j'attribue les notes de 0 à 10</h3>
     <p>Voici les barèmes utilisés pour chaque critère. Ils te permettent de vérifier que mes notes correspondent bien à des réalités observables.</p>
@@ -1253,8 +1261,8 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </div>
 
     <div class="anchor-box info">
-      <div class="anchor-box-title">Deux bases de calcul pour la note « Frais réels »</div>
-      <p>Pour les plateformes testées en argent réel (Trade Republic, Bitpanda, Coinbase, Crypto.com, SwissBorg), la note « Frais réels » est calculée avec une règle fixe : <strong>10 moins le nombre d'euros perdus sur un aller-retour de 100 €</strong>, arrondi à l'entier, minimum 0. Pour les autres plateformes, la note repose sur les grilles tarifaires officielles (et, pour Kraken, sur une simulation d'achat). Ces deux bases ne sont pas strictement comparables ; elles le deviendront à mesure que je testerai les autres plateformes. Les mesures par carte (septembre 2026) et par virement (novembre 2026) sont, elles aussi, deux séries distinctes.</p>
+      <div class="anchor-box-title">Deux bases de calcul pour la note «&nbsp;Frais réels&nbsp;»</div>
+      <p>Pour les plateformes testées en argent réel (Trade Republic, Bitpanda, Coinbase, Crypto.com, SwissBorg), la note «&nbsp;Frais réels&nbsp;» est calculée avec une règle fixe&nbsp;: <strong>10 moins le nombre d'euros perdus sur un aller-retour de 100 €</strong>, arrondi à l'entier, minimum 0. Pour les autres plateformes, la note repose sur les grilles tarifaires officielles (et, pour Kraken, sur une simulation d'achat). Ces deux bases ne sont pas strictement comparables&nbsp;; elles le deviendront à mesure que je testerai les autres plateformes. Les mesures par carte (septembre 2026) et par virement (novembre 2026) sont, elles aussi, deux séries distinctes.</p>
     </div>
 
     <div class="anchor-box warn">
@@ -1263,11 +1271,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </div>
 
     <h3 id="notes-detaillees">Notes détaillées par plateforme</h3>
-    <p>Voici les notes attribuées à chaque plateforme sur chacun des 7 critères, ainsi que le score global obtenu après pondération. Les plateformes sont classées par score décroissant. <span class="mobile-hint">Sur mobile : fais défiler le tableau horizontalement.</span></p>
+    <p>Voici les notes attribuées à chaque plateforme sur chacun des 7 critères, ainsi que le score global obtenu après pondération. Les plateformes sont classées par score décroissant. <span class="mobile-hint">Sur mobile&nbsp;: fais défiler le tableau horizontalement.</span></p>
 
     <div class="anchor-box warn">
       <div class="anchor-box-title">Correction du 28/09/2026</div>
-      <p>La note régulation de <strong>Binance</strong> a été revue à la baisse : son enregistrement PSAN France (n° E2022-037) a été <strong>radié le 02/07/2026</strong> à l'issue de la période transitoire vers le régime MiCA, et aucun agrément MiCA n'est vérifiable à ce jour (demande déposée en Grèce retirée le 24/06/2026). Sa note régulation passe de 7/10 à 1/10 et son score global de 7.08 à 5.88, ce qui la fait reculer de la 8ᵉ à la 11ᵉ position. Source : liste des DASP radiés de l'AMF. <strong>Mise à jour du 26/11/2026 :</strong> selon plusieurs médias qui citent un e-mail de Binance France à ses clients, les comptes français seront clôturés le 31 décembre 2026 ; je n'ai pas trouvé cette annonce sur une page officielle de Binance (<a href="binance-vs-coinbase.html" style="color:var(--teal)">détails et sources</a>).</p>
+      <p>La note régulation de <strong>Binance</strong> a été revue à la baisse&nbsp;: son enregistrement PSAN France (n° E2022-037) a été <strong>radié le 02/07/2026</strong> à l'issue de la période transitoire vers le régime MiCA, et aucun agrément MiCA n'est vérifiable à ce jour (demande déposée en Grèce retirée le 24/06/2026). Sa note régulation passe de 7/10 à 1/10 et son score global de 7.08 à 5.88, ce qui la fait reculer de la 8ᵉ à la 11ᵉ position. Source&nbsp;: liste des DASP radiés de l'AMF. <strong>Mise à jour du 26/11/2026&nbsp;:</strong> selon plusieurs médias qui citent un e-mail de Binance France à ses clients, les comptes français seront clôturés le 31 décembre 2026&nbsp;; je n'ai pas trouvé cette annonce sur une page officielle de Binance (<a href="binance-vs-coinbase.html" style="color:var(--teal)">détails et sources</a>).</p>
     </div>
 
     <div class="notes-table-wrap">
@@ -1454,7 +1462,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <div class="ic-body">
         <div class="ic-label">Cadre institutionnel</div>
         <p>L'<strong>AMF</strong> (Autorité des marchés financiers) et l'<strong>INC</strong> (Institut national de la consommation) recommandent explicitement de <strong>comparer les frais</strong> avant de choisir une plateforme crypto. Cette section applique cette recommandation à l'aide d'un calcul transparent, à partir des grilles tarifaires officielles publiées par chaque plateforme.</p>
-        <p>Référence : <a href="https://www.inc-conso.fr/content/comment-choisir-une-plateforme-pour-investir-en-crypto-monnaies-avec-lamf" target="_blank" rel="noopener">INC × AMF — Comment choisir une plateforme pour investir en crypto-monnaies&nbsp;?</a></p>
+        <p>Référence&nbsp;: <a href="https://www.inc-conso.fr/content/comment-choisir-une-plateforme-pour-investir-en-crypto-monnaies-avec-lamf" target="_blank" rel="noopener">INC × AMF — Comment choisir une plateforme pour investir en crypto-monnaies&nbsp;?</a></p>
       </div>
     </div>
 
@@ -1463,12 +1471,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="simul-hypotheses">
       <div class="simul-hypotheses-title">Scénario type retenu</div>
       <ul>
-        <li>▸ Profil : investisseur particulier français en stratégie <strong>DCA</strong> (Dollar Cost Averaging — achats réguliers).</li>
-        <li>▸ Montant mensuel : <strong>100 €</strong>.</li>
-        <li>▸ Durée : <strong>5 ans</strong>.</li>
-        <li>▸ Total investi : <strong>6 000 €</strong> sur 60 achats successifs.</li>
-        <li>▸ Méthode de paiement : <strong>carte bancaire</strong> (le mode le plus courant pour un débutant).</li>
-        <li>▸ Source des frais : grilles tarifaires officielles publiées par chaque plateforme, datées d'octobre 2026 — à l'exception de Kraken, dont le chiffre (6,68 %) provient d'une simulation d'achat par carte (devis relevé sans validation de l'achat) effectuée par moi le 29/09/2026 : le taux affiché sur la grille officielle (1,50 %) sous-estimait fortement le coût annoncé au moment du devis. Ce chiffre n'est pas une mesure en argent réel. Pour SwissBorg, le taux de 2,25 % (offre Standard, France, minimum 5 €) provient de sa Pricing Policy, mise à jour du 8 octobre 2026.</li>
+        <li>▸ Profil&nbsp;: investisseur particulier français en stratégie <strong>DCA</strong> (Dollar Cost Averaging — achats réguliers).</li>
+        <li>▸ Montant mensuel&nbsp;: <strong>100 €</strong>.</li>
+        <li>▸ Durée&nbsp;: <strong>5 ans</strong>.</li>
+        <li>▸ Total investi&nbsp;: <strong>6 000 €</strong> sur 60 achats successifs.</li>
+        <li>▸ Méthode de paiement&nbsp;: <strong>carte bancaire</strong> (le mode le plus courant pour un débutant).</li>
+        <li>▸ Source des frais&nbsp;: grilles tarifaires officielles publiées par chaque plateforme, datées d'octobre 2026 — à l'exception de Kraken, dont le chiffre (6,68 %) provient d'une simulation d'achat par carte (devis relevé sans validation de l'achat) effectuée par moi le 29/09/2026&nbsp;: le taux affiché sur la grille officielle (1,50 %) sous-estimait fortement le coût annoncé au moment du devis. Ce chiffre n'est pas une mesure en argent réel. Pour SwissBorg, le taux de 2,25 % (offre Standard, France, minimum 5 €) provient de sa Pricing Policy, mise à jour du 8 octobre 2026.</li>
       </ul>
     </div>
 
@@ -1523,11 +1531,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </table>
     </div>
 
-    <p style="font-size:0.85rem;color:var(--muted);">Note : pour Bitpanda, 0,99 % est le taux de l'achat de Bitcoin ; les autres cryptoactifs sont à 1,49 % et les petites capitalisations à 2,49 % (grille officielle, version du 8 juillet 2026). Pour Bitvavo, 1,25 % = 1,00 % de frais de dépôt par carte + 0,25 % de frais de trading (taker, palier d'entrée), d'après la grille officielle. Le dépôt par SEPA ou Apple Pay est gratuit : le coût tombe alors à 0,25 %.</p>
+    <p style="font-size:0.85rem;color:var(--muted);">Note&nbsp;: pour Bitpanda, 0,99 % est le taux de l'achat de Bitcoin&nbsp;; les autres cryptoactifs sont à 1,49 % et les petites capitalisations à 2,49 % (grille officielle, version du 8 juillet 2026). Pour Bitvavo, 1,25 % = 1,00 % de frais de dépôt par carte + 0,25 % de frais de trading (taker, palier d'entrée), d'après la grille officielle. Le dépôt par SEPA ou Apple Pay est gratuit&nbsp;: le coût tombe alors à 0,25 %.</p>
 
-    <p style="font-size:0.85rem;color:var(--muted);">Grilles officielles consultées le 15/12/2026 : <a href="https://bitvavo.com/fr/fees" target="_blank" rel="noopener">Bitvavo ↗&#xFE0E;</a> · <a href="https://cdn.bitpanda.com/terms-and-conditions/cost-transparency-crypto-bitpanda-fr-latest.pdf" target="_blank" rel="noopener">Bitpanda (transparence des coûts, version du 8 juillet 2026) ↗&#xFE0E;</a> · <a href="https://swissborg.com/legal/pricing-policy" target="_blank" rel="noopener">SwissBorg (Pricing Policy, 8 oct. 2026) ↗&#xFE0E;</a> · <a href="https://cms-www.coinhouse.com/wp-content/uploads/2026/12/CH_-GrilleTarifaire_Web_FR_DEC26.pdf" target="_blank" rel="noopener">Coinhouse (grille du 6 déc. 2026) ↗&#xFE0E;</a>.</p>
+    <p style="font-size:0.85rem;color:var(--muted);">Grilles officielles consultées le 15/12/2026&nbsp;: <a href="https://bitvavo.com/fr/fees" target="_blank" rel="noopener">Bitvavo ↗&#xFE0E;</a> · <a href="https://cdn.bitpanda.com/terms-and-conditions/cost-transparency-crypto-bitpanda-fr-latest.pdf" target="_blank" rel="noopener">Bitpanda (transparence des coûts, version du 8 juillet 2026) ↗&#xFE0E;</a> · <a href="https://swissborg.com/legal/pricing-policy" target="_blank" rel="noopener">SwissBorg (Pricing Policy, 8 oct. 2026) ↗&#xFE0E;</a> · <a href="https://cms-www.coinhouse.com/wp-content/uploads/2026/12/CH_-GrilleTarifaire_Web_FR_DEC26.pdf" target="_blank" rel="noopener">Coinhouse (grille du 6 déc. 2026) ↗&#xFE0E;</a>.</p>
 
-    <p>Écart entre la plateforme la moins chère (Bitpanda, 59 €, achat de Bitcoin) et la plus chère (Kraken, 401 € — simulation d'achat par carte, à ne pas utiliser sur cette plateforme) : <strong>342 € de différence</strong> sur 6 000 € investis. Soit l'équivalent d'environ <strong>3,4 mois d'investissement</strong> (342 € pour 100 € investis par mois). Hors Kraken (dont le virement SEPA reste gratuit et largement préférable), l'écart avec la 2ᵉ plus chère (Coinbase, 239 €) reste de 180 €.</p>
+    <p>Écart entre la plateforme la moins chère (Bitpanda, 59 €, achat de Bitcoin) et la plus chère (Kraken, 401 € — simulation d'achat par carte, à ne pas utiliser sur cette plateforme)&nbsp;: <strong>342 € de différence</strong> sur 6 000 € investis. Soit l'équivalent d'environ <strong>3,4 mois d'investissement</strong> (342 € pour 100 € investis par mois). Hors Kraken (dont le virement SEPA reste gratuit et largement préférable), l'écart avec la 2ᵉ plus chère (Coinbase, 239 €) reste de 180 €.</p>
 
     <h3>Ce que j'ai réellement mesuré (aller-retour de 100 €)</h3>
     <p>Le tableau ci-dessus porte sur les frais d'achat affichés. Voici, en parallèle, ce que j'ai réellement perdu sur un aller-retour de 100 € (achat puis revente, argent revenu sur mon compte bancaire). Les deux séries ne sont pas comparables entre elles.</p>
@@ -1581,11 +1589,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
     </div>
 
-    <p>Voilà pourquoi je chiffre systématiquement les écarts entre plateformes. <strong>Sur 5 000 € investis, le mauvais choix (achat carte sur la plateforme la plus chère de ce tableau) peut te coûter jusqu'à 334 € de frais, contre 49,50 € sur la moins chère (Bitpanda : 0,99 % pour un achat de Bitcoin, d'après sa grille officielle) : environ 285 € d'écart.</strong> Ce n'est pas une promesse — c'est un calcul à partir de chiffres publics, de simulations et de mes propres tests, que tu peux vérifier toi-même via les liens ci-dessus.</p>
+    <p>Voilà pourquoi je chiffre systématiquement les écarts entre plateformes. <strong>Sur 5 000 € investis, le mauvais choix (achat carte sur la plateforme la plus chère de ce tableau) peut te coûter jusqu'à 334 € de frais, contre 49,50 € sur la moins chère (Bitpanda&nbsp;: 0,99 % pour un achat de Bitcoin, d'après sa grille officielle)&nbsp;: environ 285 € d'écart.</strong> Ce n'est pas une promesse — c'est un calcul à partir de chiffres publics, de simulations et de mes propres tests, que tu peux vérifier toi-même via les liens ci-dessus.</p>
 
     <div class="disclaimer-box">
       <p><strong>Ce que cette simulation ne couvre pas</strong></p>
-      <p>▸ Le <strong>spread</strong> (écart entre prix d'achat et prix de revente) n'est pas inclus dans ce calcul. Son montant varie selon les plateformes ; je le mesure sur mes tests en argent réel (voir ci-dessous).</p>
+      <p>▸ Le <strong>spread</strong> (écart entre prix d'achat et prix de revente) n'est pas inclus dans ce calcul. Son montant varie selon les plateformes&nbsp;; je le mesure sur mes tests en argent réel (voir ci-dessous).</p>
       <p>▸ Les <strong>frais de retrait</strong> (envoi vers un wallet externe ou virement en euros) varient selon la plateforme et la crypto retirée. Ils ne sont pas inclus ici.</p>
       <p>▸ Les <strong>frais de change</strong> (si tu utilises une carte non-€) ne sont pas inclus.</p>
       <p>▸ Les frais affichés peuvent <strong>évoluer</strong>. Les chiffres ci-dessus correspondent aux grilles tarifaires publiées en octobre 2026 (à l'exception de Kraken, basé sur une simulation d'achat — voir note ci-dessus) et sont mis à jour à chaque révision majeure.</p>
@@ -1596,15 +1604,15 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <!-- 5. Sources -->
   <section id="sources">
     <h2>5. Sources et références</h2>
-    <p>Les pondérations ci-dessus s'appuient sur les sources publiques suivantes :</p>
+    <p>Les pondérations ci-dessus s'appuient sur les sources publiques suivantes&nbsp;:</p>
 
     <ul class="std-list">
-      <li><strong>Sondage Kraken (2024-2025)</strong> : enquête sur plus de 1 000 utilisateurs d'exchanges crypto. Confiance (trustworthiness) : 26% comme critère #1, frais 16%, sécurité technique 14%. 79% des répondants déclarent préférer payer plus cher sur un exchange de confiance.</li>
-      <li><strong>Étude ADAN × KPMG × IPSOS (édition 2024)</strong> : "Web 3 et crypto en France et en Europe", sondage IPSOS sur 2 001 Français. Les freins à l'investissement (méconnaissance 48%, risque 30%) montrent que la réassurance institutionnelle pèse significativement dans le contexte français.</li>
-      <li><strong>Position officielle AMF</strong> : guide "Investir en crypto-actifs : quel professionnel choisir&nbsp;?" — la régulation PSAN/PSCA est présentée comme critère premier.</li>
-      <li><strong>Bercy (economie.gouv.fr)</strong> : recommandations grand public pour l'investissement crypto. Régulation et sécurité technique comme critères institutionnels.</li>
-      <li><strong>INC (Institut national de la consommation)</strong> et <strong>UFC-Que Choisir</strong> : convergence éditoriale sur la priorité régulation puis sécurité puis frais.</li>
-      <li><strong>Médias spécialisés francophones</strong> : Cryptoast et Journal du Coin, qui hiérarchisent régulièrement régulation / sécurité / frais / liquidité / UX comme socle de leur évaluation.</li>
+      <li><strong>Sondage Kraken (2024-2025)</strong>&nbsp;: enquête sur plus de 1 000 utilisateurs d'exchanges crypto. Confiance (trustworthiness)&nbsp;: 26% comme critère #1, frais 16%, sécurité technique 14%. 79% des répondants déclarent préférer payer plus cher sur un exchange de confiance.</li>
+      <li><strong>Étude ADAN × KPMG × IPSOS (édition 2024)</strong>&nbsp;: "Web 3 et crypto en France et en Europe", sondage IPSOS sur 2 001 Français. Les freins à l'investissement (méconnaissance 48%, risque 30%) montrent que la réassurance institutionnelle pèse significativement dans le contexte français.</li>
+      <li><strong>Position officielle AMF</strong>&nbsp;: guide "Investir en crypto-actifs&nbsp;: quel professionnel choisir&nbsp;?" — la régulation PSAN/PSCA est présentée comme critère premier.</li>
+      <li><strong>Bercy (economie.gouv.fr)</strong>&nbsp;: recommandations grand public pour l'investissement crypto. Régulation et sécurité technique comme critères institutionnels.</li>
+      <li><strong>INC (Institut national de la consommation)</strong> et <strong>UFC-Que Choisir</strong>&nbsp;: convergence éditoriale sur la priorité régulation puis sécurité puis frais.</li>
+      <li><strong>Médias spécialisés francophones</strong>&nbsp;: Cryptoast et Journal du Coin, qui hiérarchisent régulièrement régulation / sécurité / frais / liquidité / UX comme socle de leur évaluation.</li>
     </ul>
 
     <p>Les <strong>grilles tarifaires</strong> sont vérifiées directement sur les pages officielles des plateformes (vérifiées en octobre 2026 lors de ma dernière revue). Le <strong>statut réglementaire</strong> est contrôlé sur les registres de l'AMF et de l'ESMA (le registre PSAN/PSCA de l'AMF correspond à l'ancien régime).</p>
@@ -1618,14 +1626,14 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <li><strong>Pas de conseil en investissement.</strong> Je ne dis jamais "achète ceci" ou "cette crypto va monter". Je compare des plateformes, pas des actifs.</li>
       <li><strong>Pas de prédiction de cours.</strong> Aucun graphique commenté, aucune cible de prix.</li>
       <li><strong>Pas de conseil fiscal personnalisé.</strong> Je publie des synthèses pédagogiques basées sur le BOFIP et les textes officiels, jamais d'optimisation personnalisée. Pour ta déclaration, consulte un fiscaliste.</li>
-      <li><strong>Mon classement est multi-critères, pas universel.</strong> Le meilleur choix dépend de ton profil. Chaque plateforme du classement affiche sa position, sa note sur 10, ses avantages et ses inconvénients : à toi de les lire selon ton profil. Le rang n°1 reflète l'équilibre que je juge pertinent pour un investisseur français en 2026, pas une vérité absolue.</li>
+      <li><strong>Mon classement est multi-critères, pas universel.</strong> Le meilleur choix dépend de ton profil. Chaque plateforme du classement affiche sa position, sa note sur 10, ses avantages et ses inconvénients&nbsp;: à toi de les lire selon ton profil. Le rang n°1 reflète l'équilibre que je juge pertinent pour un investisseur français en 2026, pas une vérité absolue.</li>
     </ul>
   </section>
 
   <!-- 6. Rémunération -->
   <section id="remuneration">
     <h2>7. Comment je gagne de l'argent</h2>
-    <p>Mon site est financé par des <strong>liens de parrainage</strong>. Chaque plateforme crypto propose à ses utilisateurs un programme de parrainage : lorsque tu t'inscris via un de mes liens, je reçois une récompense (généralement en crypto, parfois en euros), versée par la plateforme. Cela ne change rien pour toi : aucun coût supplémentaire, et fréquemment un avantage pour toi aussi (réduction de frais ou bonus de bienvenue selon la plateforme).</p>
+    <p>Mon site est financé par des <strong>liens de parrainage</strong>. Chaque plateforme crypto propose à ses utilisateurs un programme de parrainage&nbsp;: lorsque tu t'inscris via un de mes liens, je reçois une récompense (généralement en crypto, parfois en euros), versée par la plateforme. Cela ne change rien pour toi&nbsp;: aucun coût supplémentaire, et fréquemment un avantage pour toi aussi (réduction de frais ou bonus de bienvenue selon la plateforme).</p>
 
     <div class="anchor-box info">
       <div class="anchor-box-title">Précision importante</div>
@@ -1650,11 +1658,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <h3>Statut administratif</h3>
     <div class="anchor-box warn">
       <div class="anchor-box-title">État au 26/11/2026</div>
-      <p>La structure juridique éditrice du site est en cours de finalisation. Les liens de parrainage sont activés et trackés sur le site ; les récompenses correspondantes seront versées après finalisation administrative. <strong>Aucune récompense n'a encore été perçue à ce jour.</strong></p>
+      <p>La structure juridique éditrice du site est en cours de finalisation. Les liens de parrainage sont activés et trackés sur le site&nbsp;; les récompenses correspondantes seront versées après finalisation administrative. <strong>Aucune récompense n'a encore été perçue à ce jour.</strong></p>
     </div>
 
     <h3>Ce que ça change pour ma méthodologie</h3>
-    <p><strong>Rien dans la mesure des frais ou la description des interfaces</strong>, qui sont des faits vérifiables. Cela influence en revanche le choix des plateformes que je priorise pour les tests vidéo (je teste d'abord celles qui ont du sens pour mon modèle économique). Si je découvre qu'une plateforme partenaire est devenue mauvaise sur mes critères, je le dis : la crédibilité long terme vaut davantage qu'une récompense ponctuelle. Exemple avec Kraken, partenaire actif : ma propre simulation d'achat par carte (6,68 % de frais, le plus élevé de toutes les plateformes) m'a fait baisser sa note "Frais réels" de 8/10 à 3/10 et son score global de 8.35 à 7.45, la faisant reculer de la 2ᵉ à la 5ᵉ position — alors même que ça me coûte en visibilité sur un lien rémunérateur.</p>
+    <p><strong>Rien dans la mesure des frais ou la description des interfaces</strong>, qui sont des faits vérifiables. Cela influence en revanche le choix des plateformes que je priorise pour les tests vidéo (je teste d'abord celles qui ont du sens pour mon modèle économique). Si je découvre qu'une plateforme partenaire est devenue mauvaise sur mes critères, je le dis&nbsp;: la crédibilité long terme vaut davantage qu'une récompense ponctuelle. Exemple avec Kraken, partenaire actif&nbsp;: ma propre simulation d'achat par carte (6,68 % de frais, le plus élevé de toutes les plateformes) m'a fait baisser sa note "Frais réels" de 8/10 à 3/10 et son score global de 8.35 à 7.45, la faisant reculer de la 2ᵉ à la 5ᵉ position — alors même que ça me coûte en visibilité sur un lien rémunérateur.</p>
 
     <p>Concrètement, le classement actuel place Bitvavo en #1, Bitpanda en #2, Trade Republic en #3, Kraken en #5 (rétrogradé depuis la 2ᵉ place), Coinbase en #6, Crypto.com en #7 et SwissBorg en #9 — des plateformes partenaires de parrainage, sauf Coinhouse (lien à venir). Si mon modèle économique influençait mes classements, ces écarts ne ressembleraient pas à ce qu'ils sont. Le 26/11/2026, mes propres mesures en argent réel ont d'ailleurs fait reculer Coinbase (de la 4ᵉ à la 6ᵉ place), Crypto.com et SwissBorg, trois plateformes partenaires.</p>
   </section>
@@ -1664,7 +1672,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <h2>8. Limites assumées</h2>
 
     <ul class="std-list">
-      <li><strong>Je suis seul.</strong> Pas d'audit externe, pas de comité éditorial. Ma meilleure protection contre l'erreur : la documentation systématique (captures, vidéos quand elles existent, sources liées).</li>
+      <li><strong>Je suis seul.</strong> Pas d'audit externe, pas de comité éditorial. Ma meilleure protection contre l'erreur&nbsp;: la documentation systématique (captures, vidéos quand elles existent, sources liées).</li>
       <li><strong>Le marché évolue.</strong> Mes comparatifs reflètent l'état observé à la date de publication, indiquée sur chaque article. Les frais changent, les fonctionnalités évoluent, les agréments aussi. Je mets à jour dès que possible.</li>
       <li><strong>Mon expertise.</strong> Je ne suis pas développeur blockchain, pas auditeur sécurité, pas juriste spécialisé. Sur ces sujets pointus, je renvoie vers des sources spécialisées plutôt que d'improviser.</li>
       <li><strong>Mes tests.</strong> Mes transactions filmées portent typiquement sur un montant de 100 €. Les frais peuvent différer sensiblement sur des montants plus élevés. Je le signale quand c'est pertinent.</li>

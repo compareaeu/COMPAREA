@@ -40,10 +40,10 @@ var plateformes = [
     best:'Traders & gros volumes (hors cadre PSAN France)',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Frais spot de base : 0,10 % (hors France)' },
+      { signe:'+', profil:'Tous profils', texte:'Frais spot de base\u00a0: 0,10 % (hors France)' },
       { signe:'−', profil:'Tous profils', texte:'Enregistrement PSAN radié le 02/07/2026 (fin du régime sans agrément MiCA)' },
-      { signe:'−', profil:'Tous profils', texte:'Pas d\'agrément MiCA : Binance France l\'a indiqué à ses clients' },
-      { signe:'−', profil:'Tous profils', texte:'Comptes français clôturés le 31/12/2026 (annonce de Binance à ses clients, relayée par la presse ; pas de page officielle trouvée)' }
+      { signe:'−', profil:'Tous profils', texte:'Pas d\'agrément MiCA\u00a0: Binance France l\'a indiqué à ses clients' },
+      { signe:'−', profil:'Tous profils', texte:'Comptes français clôturés le 31/12/2026 (annonce de Binance à ses clients, relayée par la presse\u00a0; pas de page officielle trouvée)' }
     ],
     table:{ spot:'0.10%', buy:'1.8%', withdraw:'~1€', kyc:true, france:false, supportFR:false, staking:true, futures:true, beginner:false, note:5.88 }
   },
@@ -57,12 +57,12 @@ var plateformes = [
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Société cotée au Nasdaq (COIN)' },
       { signe:'+', profil:'Tous profils', texte:'Assurance contre le vol qui couvre une partie des cryptos conservées (Coinbase précise que les pertes peuvent dépasser les remboursements)' },
-      { signe:'+', profil:'Trader', texte:'Coinbase Advanced : ordres avancés et frais dégressifs selon le volume' },
+      { signe:'+', profil:'Trader', texte:'Coinbase Advanced\u00a0: ordres avancés et frais dégressifs selon le volume' },
       { signe:'+', profil:'Tous profils', texte:'Site et application disponibles en français' },
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA (Coinbase Luxembourg S.A., CSSF, 20/06/2025)' },
       { signe:'−', profil:'Débutant', texte:'8,66 € perdus sur un aller-retour de 100 € payé par carte (mesuré en septembre 2026)' },
       { signe:'−', profil:'Tous profils', texte:'Frais variables selon la grille, auxquels s\'ajoute un écart de prix (spread)' },
-      { signe:'−', profil:'Tous profils', texte:'Fuite de données clients annoncée en mai 2025 (moins de 1 % des utilisateurs actifs mensuels) ; ni clés privées ni accès direct aux fonds concernés' }
+      { signe:'−', profil:'Tous profils', texte:'Fuite de données clients annoncée en mai 2025 (moins de 1 % des utilisateurs actifs mensuels)\u00a0; ni clés privées ni accès direct aux fonds concernés' }
     ],
     table:{ spot:'0.50%', buy:'3.99%', withdraw:'~1.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.32 }
   },
@@ -77,9 +77,9 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par la Banque centrale d\'Irlande (25/06/2025), autorisé en France en libre prestation de services' },
       { signe:'+', profil:'Débutant', texte:'Dépôt par virement SEPA gratuit' },
       { signe:'+', profil:'Trader', texte:'Futures perpétuels réglementés (MiFID II) accessibles en France via Kraken Pro, levier jusqu\'à 10x (entité chypriote distincte)' },
-      { signe:'−', profil:'Trader', texte:'Frais Pro au palier d\'entrée : 0,40 % (maker) / 0,80 % (taker)' },
-      { signe:'−', profil:'Débutant', texte:'Achat par carte : 6,68 € de frais sur 100 € (simulation d\'achat, sans test en argent réel)' },
-      { signe:'−', profil:'Tous profils', texte:'Juin 2024 : une faille du système de dépôt a été exploitée, environ 3 M$ retirés de la trésorerie de Kraken (faille corrigée)' }
+      { signe:'−', profil:'Trader', texte:'Frais Pro au palier d\'entrée\u00a0: 0,40 % (maker) / 0,80 % (taker)' },
+      { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 6,68 € de frais sur 100 € (simulation d\'achat, sans test en argent réel)' },
+      { signe:'−', profil:'Tous profils', texte:'Juin 2024\u00a0: une faille du système de dépôt a été exploitée, environ 3 M$ retirés de la trésorerie de Kraken (faille corrigée)' }
     ],
     table:{ spot:'0.80%', buy:'6.68%', withdraw:'~0.9€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:7.45 }
   },
@@ -91,11 +91,11 @@ var plateformes = [
     best:'Débutants & investisseurs EU',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Inscrit au registre MiCA de l\'ESMA : Bitpanda GmbH (Autriche, FMA, 09/04/2025)' },
+      { signe:'+', profil:'Tous profils', texte:'Inscrit au registre MiCA de l\'ESMA\u00a0: Bitpanda GmbH (Autriche, FMA, 09/04/2025)' },
       { signe:'+', profil:'Investisseur régulier', texte:'Plans d\'épargne automatiques (DCA) en cryptos, actions, ETF et métaux' },
       { signe:'+', profil:'Tous profils', texte:'Cryptos, actions, ETF et métaux précieux dans la même application' },
       { signe:'+', profil:'Débutant', texte:'Support client 24 h/24, 7 j/7, avec des conseillers francophones (selon Bitpanda)' },
-      { signe:'−', profil:'Débutant', texte:'Achat de Bitcoin à 0,99 % selon la grille ; 3,48 € perdus sur un aller-retour de 100 € par carte (mesuré en septembre 2026)' }
+      { signe:'−', profil:'Débutant', texte:'Achat de Bitcoin à 0,99 % selon la grille\u00a0; 3,48 € perdus sur un aller-retour de 100 € par carte (mesuré en septembre 2026)' }
     ],
     table:{ spot:'0.15%', buy:'0.99%', withdraw:'~1.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.41 }
   },
@@ -107,11 +107,11 @@ var plateformes = [
     best:'Traders avancés & DeFi',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Frais spot : 0,20 % (maker) / 0,35 % (taker) ; 0,08 % / 0,10 % seulement avec un compte dérivés' },
+      { signe:'+', profil:'Tous profils', texte:'Frais spot\u00a0: 0,20 % (maker) / 0,35 % (taker)\u00a0; 0,08 % / 0,10 % seulement avec un compte dérivés' },
       { signe:'+', profil:'Tous profils', texte:'Wallet Web3 en auto-conservation (tu détiens tes clés privées)' },
       { signe:'+', profil:'Trader', texte:'Plus de 300 paires de trading, dont plus de 60 en euros (OKX Europe, juin 2026)' },
       { signe:'+', profil:'Trader', texte:'Dérivés disponibles dans l\'EEE avec un compte dédié (X-Perps)' },
-      { signe:'+', profil:'Tous profils', texte:'Agréé MiCA (OKX Europe Limited, Malte, MFSA, 27/01/2025) ; autorisé à servir la France en libre prestation de services' },
+      { signe:'+', profil:'Tous profils', texte:'Agréé MiCA (OKX Europe Limited, Malte, MFSA, 27/01/2025)\u00a0; autorisé à servir la France en libre prestation de services' },
       { signe:'−', profil:'Tous profils', texte:'Support par assistant IA puis messages, pas de support téléphonique' }
     ],
     table:{ spot:'0.35%', buy:'1.99%', withdraw:'~1€', kyc:true, france:'à confirmer', supportFR:false, staking:true, futures:true, beginner:false, note:6.24 }
@@ -139,11 +139,11 @@ var plateformes = [
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par l\'AFM (Pays-Bas) depuis le 26/06/2025' },
-      { signe:'+', profil:'Tous profils', texte:'Frais de trading : 0,15 % (maker) / 0,25 % (taker) au palier d\'entrée' },
-      { signe:'+', profil:'Tous profils', texte:'Garantie de compte volontaire de Bitvavo : jusqu\'à 100 000 € remboursés en cas d\'accès non autorisé à ton compte (plainte et demande sous 90 jours)' },
+      { signe:'+', profil:'Tous profils', texte:'Frais de trading\u00a0: 0,15 % (maker) / 0,25 % (taker) au palier d\'entrée' },
+      { signe:'+', profil:'Tous profils', texte:'Garantie de compte volontaire de Bitvavo\u00a0: jusqu\'à 100 000 € remboursés en cas d\'accès non autorisé à ton compte (plainte et demande sous 90 jours)' },
       { signe:'+', profil:'Investisseur régulier', texte:'Staking flexible (sans blocage) et à durée fixe proposé sur plusieurs dizaines de cryptos' },
       { signe:'+', profil:'Débutant', texte:'Dépôt par virement SEPA gratuit' },
-      { signe:'−', profil:'Débutant', texte:'Achat par carte : 1,25 % (1 % de frais de dépôt par carte + 0,25 % de trading)' }
+      { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 1,25 % (1 % de frais de dépôt par carte + 0,25 % de trading)' }
     ],
     refLink:'https://bitvavo.com/invite?a=2EB3642D10',
     table:{ spot:'0.25%', buy:'1.25%', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.71 }
@@ -160,7 +160,7 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Société française, basée à Paris' },
       { signe:'+', profil:'Tous profils', texte:'Service client basé en France, joignable par téléphone du lundi au vendredi (9h30-18h)' },
       { signe:'+', profil:'Tous profils', texte:'Premier acteur enregistré PSAN par l\'AMF (n° E2020-001, 17/03/2020)' },
-      { signe:'−', profil:'Débutant', texte:'Frais de trading : 0,99 % à l\'achat (compte euro ou virement SEPA), 1,99 % par carte, 1,29 % à la vente (grille officielle du 6 décembre 2026)' },
+      { signe:'−', profil:'Débutant', texte:'Frais de trading\u00a0: 0,99 % à l\'achat (compte euro ou virement SEPA), 1,99 % par carte, 1,29 % à la vente (grille officielle du 6 décembre 2026)' },
       { signe:'−', profil:'Tous profils', texte:'Une sélection d\'environ 60 cryptos (62 selon la page d\'aide de Coinhouse)' }
     ],
     refLink:'https://coinhouse.com',
@@ -178,7 +178,7 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Banque (Trade Republic Bank GmbH) supervisée par la BaFin, inscrite au registre MiCA de l\'ESMA (28/04/2025)' },
       { signe:'+', profil:'Tous profils', texte:'Envoi et réception d\'environ 50 cryptos vers et depuis des wallets externes (depuis novembre 2025)' },
       { signe:'+', profil:'Tous profils', texte:'Cryptos conservées en cold wallets par BitGo Europe GmbH' },
-      { signe:'−', profil:'Débutant', texte:'2,77 € perdus sur un aller-retour de 100 € par virement (test réel du 02/11/2026 ; frais d\'ordre : 1 € à l\'achat et 1 € à la vente)' }
+      { signe:'−', profil:'Débutant', texte:'2,77 € perdus sur un aller-retour de 100 € par virement (test réel du 02/11/2026\u00a0; frais d\'ordre\u00a0: 1 € à l\'achat et 1 € à la vente)' }
     ],
     refLink:'https://refnocode.trade.re/p1rwrs0z',
     table:{ spot:'1€ fixe', buy:'2.01%', withdraw:'N/A', kyc:true, france:true, supportFR:true, staking:false, futures:false, beginner:true, note:8.29 }
@@ -193,11 +193,11 @@ var plateformes = [
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par l\'AMF (BlockNodes SAS, n° A2026-011, 05/03/2026)' },
-      { signe:'+', profil:'Investisseur régulier', texte:'Auto-Invest : achats récurrents automatiques (DCA), de toutes les 30 minutes à une fois par mois' },
+      { signe:'+', profil:'Investisseur régulier', texte:'Auto-Invest\u00a0: achats récurrents automatiques (DCA), de toutes les 30 minutes à une fois par mois' },
       { signe:'+', profil:'Tous profils', texte:'Cashback en BORG sur les frais de trading si tu verrouilles des BORG (selon ton rang)' },
-      { signe:'−', profil:'Débutant', texte:'Achat par carte : 2,25 % en offre Standard (Pricing Policy du 08/10/2026) ; 9,15 € perdus sur un aller-retour de 100 € (mesuré en septembre 2026)' },
-      { signe:'−', profil:'Tous profils', texte:'Septembre 2025 : faille chez son partenaire de staking Kiln, environ 193 000 SOL (≈ 41 M$) dérobés du programme SOL Earn ; SwissBorg a annoncé utiliser sa trésorerie en SOL pour aider les utilisateurs à récupérer une part importante de leur solde' },
-      { signe:'−', profil:'Tous profils', texte:'Déclaration 3916-bis : dépend de l\'entité qui détient ton compte — à vérifier avant de déclarer' }
+      { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 2,25 % en offre Standard (Pricing Policy du 08/10/2026)\u00a0; 9,15 € perdus sur un aller-retour de 100 € (mesuré en septembre 2026)' },
+      { signe:'−', profil:'Tous profils', texte:'Septembre 2025\u00a0: faille chez son partenaire de staking Kiln, environ 193 000 SOL (≈ 41 M$) dérobés du programme SOL Earn\u00a0; SwissBorg a annoncé utiliser sa trésorerie en SOL pour aider les utilisateurs à récupérer une part importante de leur solde' },
+      { signe:'−', profil:'Tous profils', texte:'Déclaration 3916-bis\u00a0: dépend de l\'entité qui détient ton compte — à vérifier avant de déclarer' }
     ],
     refLink:'https://swissborg.com/fr/r/ederliDL3PJGAZ',
     table:{ spot:'spread (coût caché)', buy:'2,25%', withdraw:'0,10%', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.04 }

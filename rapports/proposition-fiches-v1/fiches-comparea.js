@@ -48,10 +48,10 @@ window.COMPAREA_FICHES = {
     ],
     securite: [
       { champ: 'Garde des cryptos', texte: 'Cryptos des clients séparées des fonds de Bitpanda, la plupart hors ligne' },
-      { signe: '−', texte: '12/12/2026 : Kaspa (KAS) déplacés via une faille Ledger ; soldes des clients intacts' }
+      { signe: '−', texte: '12/12/2026\u00a0: Kaspa (KAS) déplacés via une faille Ledger\u00a0; soldes des clients intacts' }
     ],
     pratique: [
-      { champ: 'Dépôt minimum', texte: '10 € ; achat dès 1 €' },
+      { champ: 'Dépôt minimum', texte: '10 €\u00a0; achat dès 1 €' },
       { champ: 'Paiement', texte: 'Virement SEPA, carte, PayPal' },
       { champ: 'Cryptos', texte: 'Plus de 650' },
       { a: 'Support client 24' },
@@ -117,7 +117,7 @@ window.COMPAREA_FICHES = {
     ]
   },
   kraken: {
-    bref: 'Plateforme complète : achat simple, trading avancé et futures réglementés.',
+    bref: 'Plateforme complète\u00a0: achat simple, trading avancé et futures réglementés.',
     identite: [
       { champ: 'Origine', texte: 'Américaine (San Francisco), créée en 2011' },
       { a: 'Agréé MiCA par' }
@@ -128,11 +128,11 @@ window.COMPAREA_FICHES = {
       { a: 'Frais Pro au' }
     ],
     securite: [
-      { champ: 'Garde des cryptos', texte: 'La grande majorité des cryptos hors ligne ; preuve de réserves publiée' },
-      { a: 'Juin 2024 : une' }
+      { champ: 'Garde des cryptos', texte: 'La grande majorité des cryptos hors ligne\u00a0; preuve de réserves publiée' },
+      { a: 'Juin 2024\u00a0: une' }
     ],
     pratique: [
-      { champ: 'Dépôt minimum', texte: '1 € par virement ; 10 € par Apple Pay ou Google Pay' },
+      { champ: 'Dépôt minimum', texte: '1 € par virement\u00a0; 10 € par Apple Pay ou Google Pay' },
       { champ: 'Paiement', texte: 'Virement SEPA, carte Visa ou Mastercard, Apple Pay, Google Pay' },
       { champ: 'Cryptos', texte: 'Plus de 600 (chiffre mondial)' },
       { champ: 'En français', texte: 'Oui' },
@@ -161,9 +161,9 @@ window.COMPAREA_FICHES = {
       { a: 'Fuite de données' }
     ],
     pratique: [
-      { champ: 'Paiement', texte: 'Virement SEPA, carte ; Apple Pay et Google Pay selon le pays' },
+      { champ: 'Paiement', texte: 'Virement SEPA, carte\u00a0; Apple Pay et Google Pay selon le pays' },
       { a: 'Site et application' },
-      { a: 'Coinbase Advanced : ordres' },
+      { a: 'Coinbase Advanced\u00a0: ordres' },
       { champ: 'Staking', texte: 'Oui, sur 7 cryptos' }
     ],
     pourqui: [
@@ -181,7 +181,7 @@ window.COMPAREA_FICHES = {
       { a: '8,83 € perdus' }
     ],
     securite: [
-      { signe: '−', texte: 'Janvier 2022 : 483 comptes piratés, tous remboursés par Crypto.com' }
+      { signe: '−', texte: 'Janvier 2022\u00a0: 483 comptes piratés, tous remboursés par Crypto.com' }
     ],
     pratique: [
       { champ: 'Dépôt minimum', texte: '10 € par carte' },
@@ -203,14 +203,14 @@ window.COMPAREA_FICHES = {
       { a: 'Agréé MiCA (OKX Europe Limited, Malte, MFSA, 27/01/2025)' }
     ],
     frais: [
-      { a: 'Frais spot : 0,20' }
+      { a: 'Frais spot\u00a0: 0,20' }
     ],
     securite: [
       { champ: 'Garde des cryptos', texte: 'Preuve de réserves publiée chaque mois' },
-      { signe: '−', texte: 'Février 2025 : plus de 504 M$ de pénalités aux États-Unis (anti-blanchiment)' }
+      { signe: '−', texte: 'Février 2025\u00a0: plus de 504 M$ de pénalités aux États-Unis (anti-blanchiment)' }
     ],
     pratique: [
-      { champ: 'Dépôt minimum', texte: '1 € par virement SEPA ; achat dès 10 €' },
+      { champ: 'Dépôt minimum', texte: '1 € par virement SEPA\u00a0; achat dès 10 €' },
       { champ: 'Paiement', texte: 'Virement SEPA gratuit, carte Visa ou Mastercard' },
       { a: 'Plus de 300' },
       { champ: 'En français', texte: 'Non' },
@@ -220,7 +220,7 @@ window.COMPAREA_FICHES = {
       { champ: 'Staking', texte: 'Oui' }
     ],
     pourqui: [
-      { champ: 'Pour qui', texte: 'Trader avancé : dérivés, nombreuses paires, Web3' },
+      { champ: 'Pour qui', texte: 'Trader avancé\u00a0: dérivés, nombreuses paires, Web3' },
       { champ: 'Pas pour qui', texte: 'Débutant qui veut parler à un conseiller' }
     ]
   },
@@ -235,15 +235,15 @@ window.COMPAREA_FICHES = {
       { a: 'Cashback en BORG' }
     ],
     securite: [
-      { champ: 'Garde des cryptos', texte: 'Fonds des clients séparés ; clés gérées avec Fireblocks' },
-      { a: 'Septembre 2025 : faille' }
+      { champ: 'Garde des cryptos', texte: 'Fonds des clients séparés\u00a0; clés gérées avec Fireblocks' },
+      { a: 'Septembre 2025\u00a0: faille' }
     ],
     pratique: [
       { champ: 'Dépôt minimum', texte: '10 € (virement ou carte)' },
       { champ: 'Paiement', texte: 'Virement SEPA Instant, carte, Apple Pay, Google Pay' },
       { champ: 'En français', texte: 'Non' },
-      { a: 'Auto-Invest : achats' },
-      { a: 'Déclaration 3916-bis : dépend' },
+      { a: 'Auto-Invest\u00a0: achats' },
+      { a: 'Déclaration 3916-bis\u00a0: dépend' },
       { champ: 'Staking', texte: 'Oui' }
     ],
     pourqui: [
@@ -262,7 +262,7 @@ window.COMPAREA_FICHES = {
       { a: 'Frais spot de' }
     ],
     securite: [
-      { signe: '−', texte: '29/10/2026 : piratage d\'environ 6,3 Md$, pertes couvertes par Binance' }
+      { signe: '−', texte: '29/10/2026\u00a0: piratage d\'environ 6,3 Md$, pertes couvertes par Binance' }
     ]
   }
 };

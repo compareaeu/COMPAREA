@@ -211,11 +211,11 @@
     .lead-sub{font-size:0.9rem;color:var(--muted);margin-bottom:1.2rem;}
     .lead-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
     .lead-input{
-      flex:1;min-width:220px;padding:13px 16px;font-size:0.88rem;color:#fff;
+      flex:1;min-width:220px;padding:13px 16px;font-size:1rem;color:#fff;font-family:inherit;
       background:var(--navy2);border:1px solid var(--border);border-radius:8px;outline:none;
     }
     .lead-btn{
-      padding:13px 24px;font-size:0.88rem;font-weight:700;color:var(--navy);
+      padding:13px 24px;font-size:0.88rem;font-weight:700;color:var(--navy);font-family:inherit;
       background:var(--teal);border:none;border-radius:8px;cursor:pointer;white-space:nowrap;
     }
     .lead-note{font-size:0.7rem;color:var(--dim);margin-top:0.9rem;}
@@ -246,6 +246,11 @@
     @media(max-width:640px){
       .page{padding:1.5rem 1rem 4rem;}
       .rate-split{gap:1.2rem;}
+    }
+    /* Survol à la souris : léger changement de couleur sur les liens qui ne réagissaient plus depuis le retrait du soulignement (rien ne change au doigt) */
+    @media (hover: hover) and (pointer: fine) {
+      .alert-text a, footer a { transition: color 0.15s ease; }
+      .alert-text a:hover, footer a:hover { color: #ffffff; }
     }
   </style>
 <style id="entete-css">
@@ -552,7 +557,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="article-cat">Guide Fiscal</div>
     <h1>Fiscalité crypto<br>en <span>France 2026</span></h1>
     <div class="article-meta">
-      <span>Mis à jour : <strong>Décembre 2026</strong></span>
+      <span>Mis à jour&nbsp;: <strong>Décembre 2026</strong></span>
       <span><strong>9 min</strong> de lecture</span>
       <span><strong>Flat tax 31,4%</strong></span>
     </div>
@@ -566,20 +571,20 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="toc-title">Sommaire</div>
     <ol>
       <li><a href="#seuil">Suis-je imposable&nbsp;? Le seuil des 305 €</a></li>
-      <li><a href="#taux">Le taux d'imposition : la flat tax à 31,4%</a></li>
+      <li><a href="#taux">Le taux d'imposition&nbsp;: la flat tax à 31,4%</a></li>
       <li><a href="#calcul">Comment calculer sa plus-value</a></li>
       <li><a href="#operations">Quelles opérations sont imposables</a></li>
-      <li><a href="#staking">Staking, minage, airdrops : les cas particuliers</a></li>
+      <li><a href="#staking">Staking, minage, airdrops&nbsp;: les cas particuliers</a></li>
       <li><a href="#pro">Trader occasionnel ou professionnel&nbsp;?</a></li>
-      <li><a href="#declaration">Comment déclarer : formulaires 2086 et 3916-bis</a></li>
-      <li><a href="#dac8">DAC8 : le fisc recevra les données de tes plateformes</a></li>
+      <li><a href="#declaration">Comment déclarer&nbsp;: formulaires 2086 et 3916-bis</a></li>
+      <li><a href="#dac8">DAC8&nbsp;: le fisc recevra les données de tes plateformes</a></li>
       <li><a href="#faq">Questions fréquentes</a></li>
     </ol>
   </div>
 
   <div class="alert-box alert-info">
     <div class="alert-text">
-      <strong>Ma méthode :</strong> Les informations de cet article sont vérifiées à partir des textes en vigueur (Code général des impôts, BOFiP) et de la loi de financement de la Sécurité sociale 2026. Elles reflètent la situation au 26 novembre 2026 et peuvent évoluer avec de futurs textes de loi. Les sources utilisées sont listées en bas de page.
+      <strong>Ma méthode&nbsp;:</strong> Les informations de cet article sont vérifiées à partir des textes en vigueur (Code général des impôts, BOFiP) et de la loi de financement de la Sécurité sociale 2026. Elles reflètent la situation au 26 novembre 2026 et peuvent évoluer avec de futurs textes de loi. Les sources utilisées sont listées en bas de page.
     </div>
   </div>
 
@@ -590,12 +595,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </p>
   <div class="alert-box alert-warn">
     <div class="alert-text">
-      <strong>Attention à la confusion fréquente :</strong> ce seuil de 305 € s'applique au <strong>total des cessions</strong> réalisées dans l'année (le montant que tu as converti ou dépensé), pas au montant de ta plus-value. Si tu convertis 1 000 € de crypto en euros dans l'année, même avec une plus-value de 50 €, tu dépasses le seuil et dois déclarer.
+      <strong>Attention à la confusion fréquente&nbsp;:</strong> ce seuil de 305 € s'applique au <strong>total des cessions</strong> réalisées dans l'année (le montant que tu as converti ou dépensé), pas au montant de ta plus-value. Si tu convertis 1 000 € de crypto en euros dans l'année, même avec une plus-value de 50 €, tu dépasses le seuil et dois déclarer.
     </div>
   </div>
 
   <!-- TAUX -->
-  <h2 id="taux">Le taux d'imposition : la flat tax à 31,4%</h2>
+  <h2 id="taux">Le taux d'imposition&nbsp;: la flat tax à 31,4%</h2>
   <p>
     Les particuliers relèvent par défaut du régime de la <strong>flat tax (PFU — Prélèvement Forfaitaire Unique)</strong>. Pour les cessions réalisées à compter du 1er janvier 2026, ce taux est passé de 30% à <strong>31,4%</strong>, suite à la hausse de la CSG prévue par la loi de financement de la Sécurité sociale 2026 (la CSG sur les revenus du capital est passée de 9,2% à 10,6%). Les cessions de 2026 se déclarent au printemps 2027.
   </p>
@@ -616,7 +621,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <p>
-    Une alternative existe : opter pour le <strong>barème progressif de l'impôt sur le revenu</strong> (0%, 11%, 30%, 41% ou 45% selon ta tranche) auquel s'ajoutent les 18,6% de prélèvements sociaux. Les prélèvements sociaux restant fixes, le barème n'est a priori avantageux que si ta tranche marginale est inférieure à 12,8% (donc 0% ou 11%), en tenant compte de l'effet de la plus-value sur ta tranche. Cette option se coche à la case 3CN ; elle est irrévocable et distincte de l'option pour tes autres revenus du capital (impots.gouv.fr).
+    Une alternative existe&nbsp;: opter pour le <strong>barème progressif de l'impôt sur le revenu</strong> (0%, 11%, 30%, 41% ou 45% selon ta tranche) auquel s'ajoutent les 18,6% de prélèvements sociaux. Les prélèvements sociaux restant fixes, le barème n'est a priori avantageux que si ta tranche marginale est inférieure à 12,8% (donc 0% ou 11%), en tenant compte de l'effet de la plus-value sur ta tranche. Cette option se coche à la case 3CN&nbsp;; elle est irrévocable et distincte de l'option pour tes autres revenus du capital (impots.gouv.fr).
   </p>
 
   <!-- CALCUL -->
@@ -629,11 +634,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <code>Plus-value = Prix de cession − [ Prix total d'acquisition du portefeuille × ( Prix de cession ÷ Valeur globale du portefeuille ) ]</code>
   </div>
 
-  <p><strong>Exemple concret :</strong> tu détiens 2 BTC, achetés au total pour 60 000 €. La valeur totale de ton portefeuille crypto (tous actifs confondus) est aujourd'hui de 100 000 €. Tu vends 0,5 BTC pour 25 000 €.</p>
+  <p><strong>Exemple concret&nbsp;:</strong> tu détiens 2 BTC, achetés au total pour 60 000 €. La valeur totale de ton portefeuille crypto (tous actifs confondus) est aujourd'hui de 100 000 €. Tu vends 0,5 BTC pour 25 000 €.</p>
   <ul class="plain">
-    <li>Quote-part du prix d'acquisition à déduire : 60 000 € × (25 000 € ÷ 100 000 €) = <strong>15 000 €</strong></li>
-    <li>Plus-value imposable : 25 000 € − 15 000 € = <strong>10 000 €</strong></li>
-    <li>Impôt dû (flat tax 31,4%) : <strong>3 140 €</strong></li>
+    <li>Quote-part du prix d'acquisition à déduire&nbsp;: 60 000 € × (25 000 € ÷ 100 000 €) = <strong>15 000 €</strong></li>
+    <li>Plus-value imposable&nbsp;: 25 000 € − 15 000 € = <strong>10 000 €</strong></li>
+    <li>Impôt dû (flat tax 31,4%)&nbsp;: <strong>3 140 €</strong></li>
   </ul>
   <p>
     Ce calcul doit être refait à chaque cession de l'année, en tenant compte de la valeur globale du portefeuille au moment de chaque opération. C'est la raison pour laquelle la plupart des investisseurs actifs utilisent un outil de suivi fiscal (Waltio, Koinly...) plutôt que de calculer manuellement.
@@ -658,7 +663,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <td>Assimilé à une cession — la plus-value latente est imposée au moment du paiement.</td>
         </tr>
         <tr>
-          <td><strong>Crypto → Crypto</strong> (ex : BTC → ETH)</td>
+          <td><strong>Crypto → Crypto</strong> (ex&nbsp;: BTC → ETH)</td>
           <td><span class="ico-no">✗ Non</span></td>
           <td>Opération neutralisée fiscalement — pas de déclaration ni d'imposition à ce stade.</td>
         </tr>
@@ -677,8 +682,8 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <!-- STAKING -->
-  <h2 id="staking">Staking, minage, airdrops : les cas particuliers</h2>
-  <p>Les revenus générés par une activité liée à la crypto (autre que la simple détention/cession) suivent des règles différentes de la plus-value classique :</p>
+  <h2 id="staking">Staking, minage, airdrops&nbsp;: les cas particuliers</h2>
+  <p>Les revenus générés par une activité liée à la crypto (autre que la simple détention/cession) suivent des règles différentes de la plus-value classique&nbsp;:</p>
 
   <div class="criteria-grid">
     <div class="criteria-card">
@@ -687,11 +692,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </div>
     <div class="criteria-card">
       <div class="criteria-title">Staking</div>
-      <div class="criteria-desc">Les bénéfices du staking sont imposés en BNC selon impots.gouv.fr. Le traitement détaillé (récompenses bloquées, activité occasionnelle) fait l'objet d'interprétations variables : à faire valider par un professionnel.</div>
+      <div class="criteria-desc">Les bénéfices du staking sont imposés en BNC selon impots.gouv.fr. Le traitement détaillé (récompenses bloquées, activité occasionnelle) fait l'objet d'interprétations variables&nbsp;: à faire valider par un professionnel.</div>
     </div>
     <div class="criteria-card">
       <div class="criteria-title">Airdrop conditionné</div>
-      <div class="criteria-desc">Si l'obtention dépend d'une action de ta part (ex : interagir avec un protocole), il est assimilé à une rémunération et imposé en BNC.</div>
+      <div class="criteria-desc">Si l'obtention dépend d'une action de ta part (ex&nbsp;: interagir avec un protocole), il est assimilé à une rémunération et imposé en BNC.</div>
     </div>
     <div class="criteria-card">
       <div class="criteria-title">Airdrop non sollicité</div>
@@ -699,43 +704,43 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </div>
     <div class="criteria-card">
       <div class="criteria-title">Lending / yield farming</div>
-      <div class="criteria-desc">Non détaillé par la page officielle consultée (impots.gouv.fr). Certaines sources l'imposent à la réception des revenus : à faire valider par un professionnel.</div>
+      <div class="criteria-desc">Non détaillé par la page officielle consultée (impots.gouv.fr). Certaines sources l'imposent à la réception des revenus&nbsp;: à faire valider par un professionnel.</div>
     </div>
   </div>
 
   <!-- PRO -->
   <h2 id="pro">Trader occasionnel ou professionnel&nbsp;?</h2>
   <p>
-    La loi ne fixe pas de seuil unique de transactions ou de gains au-delà duquel tu bascules automatiquement en trader "professionnel". L'administration fiscale examine un <strong>faisceau d'indices cumulatifs</strong> :
+    La loi ne fixe pas de seuil unique de transactions ou de gains au-delà duquel tu bascules automatiquement en trader "professionnel". L'administration fiscale examine un <strong>faisceau d'indices cumulatifs</strong>&nbsp;:
   </p>
   <ul class="plain">
-    <li><strong>Critères qualitatifs :</strong> usage d'outils ou de bots de trading, diversité des stratégies employées, niveau d'expertise technique</li>
-    <li><strong>Critères quantitatifs :</strong> fréquence des transactions, volumes échangés, montant des gains, durée moyenne de détention</li>
+    <li><strong>Critères qualitatifs&nbsp;:</strong> usage d'outils ou de bots de trading, diversité des stratégies employées, niveau d'expertise technique</li>
+    <li><strong>Critères quantitatifs&nbsp;:</strong> fréquence des transactions, volumes échangés, montant des gains, durée moyenne de détention</li>
   </ul>
   <p>
     Un volume élevé de transactions ou des gains importants ne suffisent pas, à eux seuls, à requalifier une activité en professionnelle — l'administration apprécie chaque situation au cas par cas. Si ton activité d'achat-revente est jugée habituelle, tes gains relèvent du régime des <strong>bénéfices industriels et commerciaux (BIC)</strong> et sont soumis au barème progressif de l'impôt sur le revenu (plus les prélèvements sociaux), sans possibilité d'opter pour la flat tax. Dans des cas que le BOFiP qualifie d'exceptionnels (opérations réalisées dans des conditions analogues à celles d'un professionnel), le régime des BNC peut s'appliquer à la place.
   </p>
 
   <!-- DECLARATION -->
-  <h2 id="declaration">Comment déclarer : formulaires 2086 et 3916-bis</h2>
-  <p>Deux formulaires distincts sont à joindre à ta déclaration de revenus classique :</p>
+  <h2 id="declaration">Comment déclarer&nbsp;: formulaires 2086 et 3916-bis</h2>
+  <p>Deux formulaires distincts sont à joindre à ta déclaration de revenus classique&nbsp;:</p>
   <ul class="plain">
     <li><strong>Formulaire n°2086</strong> — Détaille le calcul de chacune de tes cessions imposables réalisées dans l'année (le résultat est ensuite reporté sur ta déclaration principale n°2042-C).</li>
     <li><strong>Formulaire n°3916-bis</strong> — Déclare l'existence de tout compte d'actifs numériques ouvert, détenu, utilisé ou clos à l'étranger (ce qui concerne la quasi-totalité des plateformes crypto, la majorité étant basées hors de France). Cette obligation existe même si tu n'as réalisé aucune plus-value dans l'année — le simple fait de détenir un compte sur une plateforme étrangère suffit à la déclencher.</li>
   </ul>
   <div class="alert-box alert-warn">
     <div class="alert-text">
-      <strong>Sanction en cas d'omission :</strong> ne pas déclarer un compte d'actifs numériques étranger expose à une amende de 750 € par compte non déclaré, et de 125 € par omission ou erreur (plafonnée à 10 000 € par déclaration). Ces montants sont doublés (1 500 € et 250 €) si la valeur des comptes détenus auprès d'entités étrangères a dépassé 50 000 € à un moment de l'année (art. 1736 X du CGI, notice du formulaire 3916). Une majoration pouvant atteindre 80 % de l'impôt éludé sur les revenus du compte non déclaré peut s'y ajouter (art. 1729-0 A du CGI).
+      <strong>Sanction en cas d'omission&nbsp;:</strong> ne pas déclarer un compte d'actifs numériques étranger expose à une amende de 750 € par compte non déclaré, et de 125 € par omission ou erreur (plafonnée à 10 000 € par déclaration). Ces montants sont doublés (1 500 € et 250 €) si la valeur des comptes détenus auprès d'entités étrangères a dépassé 50 000 € à un moment de l'année (art. 1736 X du CGI, notice du formulaire 3916). Une majoration pouvant atteindre 80 % de l'impôt éludé sur les revenus du compte non déclaré peut s'y ajouter (art. 1729-0 A du CGI).
     </div>
   </div>
 
   <!-- DAC8 -->
-  <h2 id="dac8">DAC8 : le fisc recevra les données de tes plateformes</h2>
+  <h2 id="dac8">DAC8&nbsp;: le fisc recevra les données de tes plateformes</h2>
   <p>
     Depuis le 1er janvier 2026, la directive européenne <strong>DAC8</strong> (Directive on Administrative Cooperation) oblige les prestataires de services sur crypto-actifs (PSCA) — agréés MiCA ou, sous conditions, non agréés mais rattachés à la France ou à l'UE — à collecter l'identité fiscale de leurs utilisateurs et le détail de leurs transactions, puis à le déclarer à l'administration fiscale. Le régime PSAN a pris fin en juillet 2026.
   </p>
   <p>
-    Ces données ne remontent pas instantanément : le <strong>premier échange automatique</strong> entre administrations fiscales européennes doit intervenir au plus tard le <strong>30 septembre 2027</strong>, et portera sur l'ensemble des transactions effectuées durant l'année 2026. Concrètement, tout ce que tu fais sur une plateforme européenne dès maintenant est déjà collecté et sera transmis à l'administration fiscale, puis échangé entre États européens — une déclaration incomplète ou erronée sur tes opérations 2026 deviendra donc vérifiable a posteriori. C'est un argument de plus pour ne pas improviser sa déclaration.
+    Ces données ne remontent pas instantanément&nbsp;: le <strong>premier échange automatique</strong> entre administrations fiscales européennes doit intervenir au plus tard le <strong>30 septembre 2027</strong>, et portera sur l'ensemble des transactions effectuées durant l'année 2026. Concrètement, tout ce que tu fais sur une plateforme européenne dès maintenant est déjà collecté et sera transmis à l'administration fiscale, puis échangé entre États européens — une déclaration incomplète ou erronée sur tes opérations 2026 deviendra donc vérifiable a posteriori. C'est un argument de plus pour ne pas improviser sa déclaration.
   </p>
 
   <!-- FAQ -->
@@ -755,11 +760,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </div>
     <div class="faq-item">
       <div class="faq-q">Les stablecoins sont-ils imposés comme les autres cryptos&nbsp;?</div>
-      <div class="faq-a">Oui. Convertir du BTC en USDC est une opération crypto-to-crypto non imposable ; convertir de l'USDC en euros est en revanche une cession imposable, exactement comme pour toute autre cryptomonnaie.</div>
+      <div class="faq-a">Oui. Convertir du BTC en USDC est une opération crypto-to-crypto non imposable&nbsp;; convertir de l'USDC en euros est en revanche une cession imposable, exactement comme pour toute autre cryptomonnaie.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">Que se passe-t-il si je ne déclare pas mes plus-values crypto&nbsp;?</div>
-      <div class="faq-a">Tu t'exposes à un redressement fiscal avec majoration : 10% en cas de simple retard, 40% en cas de manquement délibéré, 80% en cas de manœuvres frauduleuses ou d'activité occulte (articles 1728 et 1729 du CGI), en plus des intérêts de retard. Avec DAC8, ces situations seront plus facilement détectées par l'administration à partir de 2027.</div>
+      <div class="faq-a">Tu t'exposes à un redressement fiscal avec majoration&nbsp;: 10% en cas de simple retard, 40% en cas de manquement délibéré, 80% en cas de manœuvres frauduleuses ou d'activité occulte (articles 1728 et 1729 du CGI), en plus des intérêts de retard. Avec DAC8, ces situations seront plus facilement détectées par l'administration à partir de 2027.</div>
     </div>
   </div>
 
@@ -786,14 +791,14 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <div class="alert-box alert-info">
     <div class="alert-text">
-      <strong>Sources :</strong> <a href="https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques" target="_blank" rel="noopener">impots.gouv.fr — déclarer les plus ou moins-values sur actifs numériques</a> (seuil de 305 €, taux de 31,4 %, case 3CN, pertes non reportables, BNC pour minage et staking) · <a href="https://static.impots.gouv.fr/tdir/static/2026-03-30T16:36:08Z/aide/notices/notices2023/3916/notice3916.pdf" target="_blank" rel="noopener">notice du formulaire 3916</a> (amendes) · <a href="https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/directive-administrative-cooperation-dac/dac8_en" target="_blank" rel="noopener">Commission européenne — DAC8</a> (application au 1er janvier 2026, premier échange au plus tard le 30 septembre 2027).
+      <strong>Sources&nbsp;:</strong> <a href="https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques" target="_blank" rel="noopener">impots.gouv.fr — déclarer les plus ou moins-values sur actifs numériques</a> (seuil de 305 €, taux de 31,4 %, case 3CN, pertes non reportables, BNC pour minage et staking) · <a href="https://static.impots.gouv.fr/tdir/static/2026-03-30T16:36:08Z/aide/notices/notices2023/3916/notice3916.pdf" target="_blank" rel="noopener">notice du formulaire 3916</a> (amendes) · <a href="https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/directive-administrative-cooperation-dac/dac8_en" target="_blank" rel="noopener">Commission européenne — DAC8</a> (application au 1er janvier 2026, premier échange au plus tard le 30 septembre 2027).
     </div>
   </div>
 
   <!-- DISCLAIMER -->
   <div class="alert-box alert-warn">
     <div class="alert-text">
-      <strong>Avertissement :</strong> Cet article est fourni à titre informatif et ne constitue pas un conseil fiscal personnalisé. La fiscalité crypto dépend de ta situation individuelle (régime matrimonial, autres revenus, pays de résidence fiscale...). Pour toute décision engageante, consulte un expert-comptable ou un conseiller fiscal. Les taux et seuils indiqués sont ceux en vigueur au 26 novembre 2026 et peuvent évoluer.
+      <strong>Avertissement&nbsp;:</strong> Cet article est fourni à titre informatif et ne constitue pas un conseil fiscal personnalisé. La fiscalité crypto dépend de ta situation individuelle (régime matrimonial, autres revenus, pays de résidence fiscale...). Pour toute décision engageante, consulte un expert-comptable ou un conseiller fiscal. Les taux et seuils indiqués sont ceux en vigueur au 26 novembre 2026 et peuvent évoluer.
     </div>
   </div>
 

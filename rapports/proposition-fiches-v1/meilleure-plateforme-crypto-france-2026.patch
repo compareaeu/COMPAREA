@@ -44,9 +44,9 @@
 +      #classement-7-criteres .cl-sommaire a:active{transform:none;}
 +      html{scroll-behavior:auto;}   /* liens du sommaire et de la table des matières : saut direct, sans défilement animé */
      }
-   </style>
- <style id="logos-pf-css">
-@@ -974,6 +1006,7 @@
+     /* Survol à la souris : léger changement de couleur sur les liens qui ne réagissaient plus depuis le retrait du soulignement (rien ne change au doigt) */
+     @media (hover: hover) and (pointer: fine) {
+@@ -981,6 +1013,7 @@
  </footer>
  
  <script src="donnees-comparea.js?v=2026-12-22"></script>
@@ -54,17 +54,17 @@
  <script>
  // Classement sur 7 critères : mêmes données et même rendu que l'accueil (fichier partagé donnees-comparea.js).
  // Si le fichier manquait, la liste resterait vide, sans erreur.
-@@ -989,12 +1022,58 @@
+@@ -996,12 +1029,59 @@
    const liste = document.getElementById('classementListe');
    if (!liste || !DONNEES.classement) return;
    const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
--  const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${esc(a.texte)}<span class="cl-profil">Profil : ${esc(a.profil)}</span></span></li>`;
+-  const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${esc(a.texte)}<span class="cl-profil">Profil\u00a0: ${esc(a.profil)}</span></span></li>`;
 +  // Espaces insécables à l'affichage (texte et chiffres inchangés) : « 100 000 € », « 0,25 % » ou « 3 M$ » ne sont jamais coupés
 +  // en fin de ligne, « n° A2026-013 » reste d'un bloc, aucune ligne ne commence par « : » ou « ; », et les deux derniers mots
 +  // restent ensemble (jamais un mot seul sur la dernière ligne)
 +  const typo = t => t.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:%|€|M\$|Md\$|\$))/g, '$1\u00a0').replace(/n° /g, 'n°\u00a0')
 +    .replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/ ([^ ]+)$/, '\u00a0$1').replace(/\b([A-Z]?\d+-\d+)\b/g, '<span class="cl-insecable">$1</span>');
-+  const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${typo(esc(a.texte))}<span class="cl-profil">Profil : ${esc(a.profil)}</span></span></li>`;
++  const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${typo(esc(a.texte))}<span class="cl-profil">Profil\u00a0: ${esc(a.profil)}</span></span></li>`;
    const colonnes = (plus, moins) => `<div class="cl-cols">
        ${plus.length ? `<ul class="cl-args cl-plus" aria-label="Avantages">${plus.map(li).join('')}</ul>` : '<span></span>'}
        ${moins.length ? `<ul class="cl-args cl-moins" aria-label="Inconvénients">${moins.map(li).join('')}</ul>` : ''}
@@ -82,11 +82,12 @@
 +  ];
 +  const signeLi = (signe, texte, profil) => {
 +    const plus = signe === '+';
-+    return `<li class="${plus ? 'cl-plus' : 'cl-moins'}"><span class="cl-signe" aria-hidden="true">${signe}</span><span class="cl-texte"><span class="cl-sr">${plus ? 'Avantage' : 'Inconvénient'} : </span>${typo(esc(texte))}${profil ? `<span class="cl-profil">Profil : ${esc(profil)}</span>` : ''}</span></li>`;
++    return `<li class="${plus ? 'cl-plus' : 'cl-moins'}"><span class="cl-signe" aria-hidden="true">${signe}</span><span class="cl-texte"><span class="cl-sr">${plus ? 'Avantage' : 'Inconvénient'}\u00a0: </span>${typo(esc(texte))}${profil ? `<span class="cl-profil">Profil\u00a0: ${esc(profil)}</span>` : ''}</span></li>`;
 +  };
 +  const faitLi = (champ, texte) => `<li class="cl-fait"><span class="cl-signe" aria-hidden="true"></span><span class="cl-texte"><span class="cl-champ">${esc(champ)}\u00a0:</span> ${typo(esc(texte))}</span></li>`;
 +  function ficheHtml(p, f) {
-+    const trouve = debut => p.arguments.find(a => a.texte.indexOf(debut) === 0);
++    const sp = t => t.replace(/\u00a0/g, ' ');   // espace insécable ou normale : même clé, quelle que soit la version du fichier de données en cache
++    const trouve = debut => p.arguments.find(a => sp(a.texte).indexOf(sp(debut)) === 0);
 +    const places = new Set(), rubs = {};
 +    RUBRIQUES.forEach(r => {
 +      rubs[r.cle] = (f[r.cle] || []).map(x => {
@@ -114,7 +115,7 @@
    liste.innerHTML = DONNEES.classement().map((p, i) => {
      const plus = p.arguments.filter(a => a.signe === '+'), moins = p.arguments.filter(a => a.signe !== '+');
      const total = plus.length + moins.length;
-@@ -1004,7 +1083,10 @@
+@@ -1011,7 +1091,10 @@
      const noteHtml = p.availableFR
        ? `<span class="cl-note"><span class="cl-chiffre">${note}<span class="cl-sur">/10</span></span><span class="cl-jauge" role="img" aria-label="Note ${note} sur 10"><span class="cl-jauge-rempli" style="--n:${(p.score / 10).toFixed(4)}"></span></span></span>`
        : `<span class="cl-note"><span class="cl-indispo">Non disponible en France</span></span>`;
@@ -126,8 +127,8 @@
        ? `<button type="button" class="cl-voir${resteOrdi > 0 ? '' : ' sans-ordi'}${resteTel > 0 ? '' : ' sans-tel'}" aria-expanded="false" aria-controls="detail-${p.ancre}">`
          + (resteOrdi > 0 ? `<span class="lib-ordi">Tout voir (${autres(resteOrdi)})</span>` : '')
          + (resteTel > 0 ? `<span class="lib-tel">Voir tout (${autres(resteTel)})</span>` : '') + `</button>`
-@@ -1019,8 +1101,8 @@
-       <p class="cl-frais">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>${esc(DONNEES.fraisSpot(p))}</strong></p>
+@@ -1026,8 +1109,8 @@
+       <p class="cl-frais">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)\u00a0: <strong>${esc(DONNEES.fraisSpot(p))}</strong></p>
        <div class="cl-apercu">${colonnes(plus.slice(0, 3), moins.slice(0, 3))}${bouton}</div>
        <div class="cl-detail" id="detail-${p.ancre}" hidden="until-found">
 -        <h3 tabindex="-1">Avantages et inconvénients de ${esc(p.name)}</h3>
@@ -137,7 +138,7 @@
        </div>
      </li>`;
    }).join('');
-@@ -1043,14 +1125,18 @@
+@@ -1050,14 +1133,18 @@
    });
    // Recherche dans la page (Ctrl+F) : le navigateur ouvre la liste complète qui contient le mot
    liste.addEventListener('beforematch', e => { const l = e.target.closest('.cl-ligne'); if (l) ouvrir(l, false); }, true);

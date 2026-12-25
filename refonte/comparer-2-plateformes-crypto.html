@@ -712,6 +712,8 @@ tbody td {
 }
 
 .h2h-content { padding: 0; }
+/* Place réservée du comparatif : barres neutres aux dimensions des valeurs, remplacées par le script au chargement */
+.h2h-attente { display: inline-block; height: 0.75em; vertical-align: middle; border-radius: 4px; background: rgba(255,255,255,0.08); }
 
 .h2h-row {
   display: grid; grid-template-columns: 1fr 200px 1fr;
@@ -940,7 +942,7 @@ footer {
   width: 44px; height: 44px;
   background: var(--teal); color: var(--navy);
   border: none; border-radius: 10px; cursor: pointer;
-  font-size: 1.1rem; font-weight: 700;
+  font-size: 1.1rem; font-weight: 700; font-family: inherit;
   display: flex; align-items: center; justify-content: center;
   z-index: 300; opacity: 0; transition: opacity 0.3s;
   pointer-events: none; box-shadow: 0 4px 20px rgba(0,229,196,0.35);
@@ -1702,7 +1704,6 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 html.nav-clavier #navbar .logo:focus-visible .logo-text, #mainNav a:not(.nav-btn):focus-visible {
   text-decoration: underline 2px #00e5c4; text-underline-offset: 6px;
 }
-#mainNav a.nav-btn:focus-visible { text-decoration: underline 2px #0b1426; text-underline-offset: 4px; }
 
 /* Tablette et mobile : le logo en haut, les rubriques sur une rangée dessous qui défile au doigt */
 @media (max-width: 1180px) {
@@ -2373,7 +2374,19 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="vs-badge">VS</div>
         <select class="h2h-sel" id="h2hRight" onchange="renderH2H()"></select>
       </div>
-      <div class="h2h-content" id="h2hContent"></div>
+      <div class="h2h-content" id="h2hContent">
+        <!-- Place réservée : les mêmes 10 lignes que le comparatif rempli par le script, pour que la page ne saute pas au chargement -->
+        <div class="h2h-row" style="background:var(--panel2)"><div class="h2h-cell"><span class="h2h-attente" style="width:3.36em"></span></div><div class="h2h-label">CRITÈRE</div><div class="h2h-cell"><span class="h2h-attente" style="width:4.28em"></span></div></div>
+        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:2.13em"></span></div><div class="h2h-label">Frais Trading Spot</div><div class="h2h-cell"><span class="h2h-attente" style="width:2.19em"></span></div></div>
+        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:2.6em"></span></div><div class="h2h-label">Frais Achat Carte</div><div class="h2h-cell"><span class="h2h-attente" style="width:2.7em"></span></div></div>
+        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:2.19em"></span> <span class="h2h-attente" style="width:1.9em"></span></div><div class="h2h-label">Retrait vers Banque</div><div class="h2h-cell"><span class="h2h-attente" style="width:1.91em"></span> <span class="h2h-attente" style="width:1.84em"></span></div></div>
+        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:1.38em"></span></div><div class="h2h-label">Dépôt Virement</div><div class="h2h-cell"><span class="h2h-attente" style="width:1.38em"></span></div></div>
+        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div><div class="h2h-label">Régulé France (MiCA)</div><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div></div>
+        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div><div class="h2h-label">Support en Français</div><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div></div>
+        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div><div class="h2h-label">Staking disponible</div><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div></div>
+        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:0.89em"></span> <span class="h2h-attente" style="width:1.83em"></span></div><div class="h2h-label">Adapté Débutants</div><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div></div>
+        <div class="h2h-row" style="background:var(--panel2)"><div class="h2h-cell" style="font-size:1.2rem"><span class="h2h-attente" style="width:3.33em"></span></div><div class="h2h-label">NOTE COMPAREA</div><div class="h2h-cell" style="font-size:1.2rem"><span class="h2h-attente" style="width:3.24em"></span></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -2383,7 +2396,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <footer>
   <div class="footer-wrap">
     <div class="disclaimer-box">
-      <p><strong>Liens partenaires :</strong> Certains liens sur ce site sont des liens de parrainage. COMPAREA peut recevoir une commission si tu t'inscris via ces liens, sans coût supplémentaire pour toi. Cela m'aide à maintenir le site gratuit.</p></div><div class="disclaimer-box"><p><strong>Avertissement risque :</strong> Les cryptomonnaies sont des actifs très volatils. Investir comporte un risque de perte totale de ton capital. Ce comparateur est fourni à titre informatif uniquement et ne constitue pas un conseil en investissement. Les frais indiqués sont indicatifs — vérifie toujours sur les sites officiels. Voir ma <a href="methodologie.html" style="color:var(--teal);">méthodologie</a> pour comprendre mon modèle économique.</p>
+      <p><strong>Liens partenaires&nbsp;:</strong> Certains liens sur ce site sont des liens de parrainage. COMPAREA peut recevoir une commission si tu t'inscris via ces liens, sans coût supplémentaire pour toi. Cela m'aide à maintenir le site gratuit.</p></div><div class="disclaimer-box"><p><strong>Avertissement risque&nbsp;:</strong> Les cryptomonnaies sont des actifs très volatils. Investir comporte un risque de perte totale de ton capital. Ce comparateur est fourni à titre informatif uniquement et ne constitue pas un conseil en investissement. Les frais indiqués sont indicatifs — vérifie toujours sur les sites officiels. Voir ma <a href="methodologie.html" style="color:var(--teal);">méthodologie</a> pour comprendre mon modèle économique.</p>
     </div>
     <div class="footer-grid">
       <div class="footer-brand">
@@ -2401,7 +2414,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <ul>
           <li><a href="meilleure-plateforme-crypto-france-2026.html">Meilleure plateforme crypto en France</a></li>
           <li><a href="comparer-2-plateformes-crypto.html">Comparer 2 plateformes crypto</a></li>
-          <li><a href="binance-vs-coinbase.html">Binance vs Coinbase : le comparatif</a></li>
+          <li><a href="binance-vs-coinbase.html">Binance vs Coinbase&nbsp;: le comparatif</a></li>
           <li><a href="kraken-avis-2026.html">Kraken avis</a></li>
         </ul>
       </div>
@@ -2410,7 +2423,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <ul>
           <li><a href="calculateur-frais-crypto.html">Calculateur et comparatif des frais crypto</a></li>
           <li><a href="frais-achat-crypto.html">Frais d'achat crypto par carte bancaire</a></li>
-          <li><a href="frais-crypto-guide-2026.html">Frais crypto : le guide complet</a></li>
+          <li><a href="frais-crypto-guide-2026.html">Frais crypto&nbsp;: le guide complet</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -2419,7 +2432,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <li><a href="comment-acheter-bitcoin-france.html">Comment acheter du Bitcoin en France</a></li>
           <li><a href="fiscalite-crypto-france-2026.html">Fiscalité crypto en France</a></li>
           <li><a href="index.html#faq">Crypto sans KYC en France</a></li>
-          <li><a href="glossaire.html">Décryptage crypto : définitions simples</a></li>
+          <li><a href="glossaire.html">Décryptage crypto&nbsp;: définitions simples</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -2644,7 +2657,7 @@ function openCheckPanel() {
       <div style="width:36px;height:36px;border-radius:10px;background:${ex.bg};color:${ex.color};display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;font-size:0.9rem;flex-shrink:0;">${ex.letter}</div>
       <div style="flex:1;">
         <div style="font-weight:700;font-size:0.9rem;">${ex.name}</div>
-        <div style="font-size:0.75rem;color:var(--muted);">Spot: <strong style="color:var(--teal)">${ex.table.spot}</strong> ${ex.fees.maker != null ? ` · Maker: ${ex.fees.maker}% · Taker: ${ex.fees.taker}%` : ' · frais de vente : coût caché non publié'}</div>
+        <div style="font-size:0.75rem;color:var(--muted);">Spot: <strong style="color:var(--teal)">${ex.table.spot}</strong> ${ex.fees.maker != null ? ` · Maker: ${ex.fees.maker}% · Taker: ${ex.fees.taker}%` : ' · frais de vente\u00a0: coût caché non publié'}</div>
       </div>
       <a href="${EXCHANGE_FEE_URLS[ex.id]}" target="_blank" rel="noopener"
         style="background:rgba(0,229,196,0.1);border:1px solid rgba(0,229,196,0.25);color:var(--teal);padding:6px 12px;border-radius:7px;font-size:0.75rem;font-weight:700;text-decoration:none;white-space:nowrap;">
@@ -2682,7 +2695,7 @@ function openCheckPanel() {
           </button>
         </div>
         <div style="font-size:0.72rem;color:var(--dim);text-align:right;margin-top:6px;">
-          Prochain rappel : ${getNextCheckDate()}
+          Prochain rappel\u00a0: ${getNextCheckDate()}
         </div>
       </div>
 
@@ -2728,7 +2741,7 @@ function addUpdateBadge() {
   if (!footer || !DONNEES.maj) return;
   const badge = document.createElement('div');
   badge.style.cssText = 'text-align:center;margin-top:1rem;font-size:0.75rem;color:var(--dim);';
-  badge.innerHTML = `Données frais vérifiées en <strong style="color:var(--teal)">${DONNEES.maj}</strong> · Prochain contrôle : <strong style="color:var(--muted)">${getNextCheckDate()}</strong>`;
+  badge.innerHTML = `Données frais vérifiées en <strong style="color:var(--teal)">${DONNEES.maj}</strong> · Prochain contrôle\u00a0: <strong style="color:var(--muted)">${getNextCheckDate()}</strong>`;
   footer.appendChild(badge);
 }
 

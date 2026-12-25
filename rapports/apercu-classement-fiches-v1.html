@@ -358,6 +358,13 @@
       #classement-7-criteres .cl-sommaire a:active{transform:none;}
       html{scroll-behavior:auto;}   /* liens du sommaire et de la table des matières : saut direct, sans défilement animé */
     }
+    /* Survol à la souris : léger changement de couleur sur les liens qui ne réagissaient plus depuis le retrait du soulignement (rien ne change au doigt) */
+    @media (hover: hover) and (pointer: fine) {
+      .alert-text a, .page > p > a, footer a, #classement-7-criteres .cl-notes a { transition: color 0.15s ease; }
+      footer a:hover, #classement-7-criteres .cl-notes a:hover, #classement-7-criteres .cl-voir:hover { color: #ffffff; }
+      /* couleur écrite dans la balise elle-même : !important est nécessaire pour la remplacer au survol */
+      .alert-text a:hover, .page > p > a:hover, .btn-ex:hover { color: #ffffff !important; }
+    }
   </style>
 <style id="logos-pf-css">
 /* Logos des plateformes : couleurs d'origine, sans pastille ; la boîte garde sa taille (pas de décalage) */
@@ -537,11 +544,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   if (!document.querySelector || !window.addEventListener) return;
 
   var DEFINITIONS = {
-    mica: "MiCA (Markets in Crypto-Assets) : règlement européen visant à protéger les investisseurs crypto. Une plateforme doit avoir son agrément pour proposer ses services en Europe.",
-    amf: "AMF (Autorité des marchés financiers) : autorité publique qui veille à protéger les investisseurs. Elle publie sur son site la liste des plateformes crypto autorisées en France.",
-    spot: "Spot : achat ou vente d'une crypto au prix du moment, une fois ton compte approvisionné.",
-    spread: "Spread : écart entre le prix auquel tu achètes une crypto et le prix auquel tu pourrais la revendre au même moment. Il est déjà compris dans le prix affiché : tu le verras rarement dans la ligne des frais.",
-    kyc: "KYC (Know Your Customer) : vérification de ton identité par la plateforme, demandée avant ton premier achat. Il faut une pièce d'identité, parfois un selfie."
+    mica: "MiCA (Markets in Crypto-Assets)\u00a0: règlement européen visant à protéger les investisseurs crypto. Une plateforme doit avoir son agrément pour proposer ses services en Europe.",
+    amf: "AMF (Autorité des marchés financiers)\u00a0: autorité publique qui veille à protéger les investisseurs. Elle publie sur son site la liste des plateformes crypto autorisées en France.",
+    spot: "Spot\u00a0: achat ou vente d'une crypto au prix du moment, une fois ton compte approvisionné.",
+    spread: "Spread\u00a0: écart entre le prix auquel tu achètes une crypto et le prix auquel tu pourrais la revendre au même moment. Il est déjà compris dans le prix affiché\u00a0: tu le verras rarement dans la ligne des frais.",
+    kyc: "KYC (Know Your Customer)\u00a0: vérification de ton identité par la plateforme, demandée avant ton premier achat. Il faut une pièce d'identité, parfois un selfie."
   };
   var TERMES_AUTO = { 'MiCA': 'mica', 'AMF': 'amf' };
   var MOTIF = /(^|[^\p{L}\p{N}_])(MiCA|AMF)(?![\p{L}\p{N}_])/u;
@@ -897,21 +904,21 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="article-cat">Guide Comparatif</div>
     <h1>Meilleure plateforme crypto<br><span>France 2026</span></h1>
     <div class="article-meta">
-      <span>Mis à jour : <strong>Décembre 2026</strong></span>
+      <span>Mis à jour&nbsp;: <strong>Décembre 2026</strong></span>
       <span><strong>8 min</strong> de lecture</span>
       <span><strong>6 plateformes</strong> comparées</span>
     </div>
     <p class="article-intro">
-      Coinbase, Kraken, Bitpanda, OKX... choisir la bonne plateforme crypto en France en 2026 n'est pas simple. Frais, sécurité, agrément MiCA, support en français — je compare tout pour toi. Mon verdict : la meilleure plateforme dépend de ton profil.
+      Coinbase, Kraken, Bitpanda, OKX... choisir la bonne plateforme crypto en France en 2026 n'est pas simple. Frais, sécurité, agrément MiCA, support en français — je compare tout pour toi. Mon verdict&nbsp;: la meilleure plateforme dépend de ton profil.
     </p>
   </div>
 
   <div class="alert-box alert-warn" style="margin-top:-1.5rem;margin-bottom:2rem;">
-    <div class="alert-text"><strong>Mise à jour importante (septembre 2026) :</strong> Binance n'est plus enregistrée PSAN en France depuis le 2 juillet 2026 (radiation du registre AMF) et n'a pas obtenu d'agrément MiCA. Elle n'est donc plus accessible légalement aux résidents français et ne figure plus dans mon classement des plateformes recommandées — elle est présentée en fin d'article à titre informatif uniquement.</div>
+    <div class="alert-text"><strong>Mise à jour importante (septembre 2026)&nbsp;:</strong> Binance n'est plus enregistrée PSAN en France depuis le 2 juillet 2026 (radiation du registre AMF) et n'a pas obtenu d'agrément MiCA. Elle n'est donc plus accessible légalement aux résidents français et ne figure plus dans mon classement des plateformes recommandées — elle est présentée en fin d'article à titre informatif uniquement.</div>
   </div>
 
   <div class="alert-box alert-warn" style="margin-bottom:2rem;">
-    <div class="alert-text"><strong>Mise à jour du 26/11/2026 :</strong> selon plusieurs médias qui citent un e-mail de Binance France à ses clients, tous les comptes français seront clôturés le <strong>31 décembre 2026</strong>. À partir du <strong>29 novembre 2026</strong>, des frais mensuels de 0,025 % du solde (minimum 10 USDC, le montant le plus élevé étant retenu) s'appliquent aux comptes encore ouverts ; les comptes dont les cryptos ont été entièrement retirées avant cette date ne paient pas ces frais. Je n'ai pas trouvé cette annonce sur une page officielle de Binance : il s'agit d'une information rapportée par la presse, à vérifier dans tes e-mails de Binance France. Sources : <a href="https://cryptoast.fr/binance-annonce-cloture-comptes-utilisateurs-francais-31-decembre/" target="_blank" rel="noopener">Cryptoast</a>, <a href="https://cointelegraph.com/news/binance-france-emails-announce-closure-of-its-users-accounts-on-dec-31" target="_blank" rel="noopener">Cointelegraph</a>.</div>
+    <div class="alert-text"><strong>Mise à jour du 26/11/2026&nbsp;:</strong> selon plusieurs médias qui citent un e-mail de Binance France à ses clients, tous les comptes français seront clôturés le <strong>31 décembre 2026</strong>. À partir du <strong>29 novembre 2026</strong>, des frais mensuels de 0,025 % du solde (minimum 10 USDC, le montant le plus élevé étant retenu) s'appliquent aux comptes encore ouverts&nbsp;; les comptes dont les cryptos ont été entièrement retirées avant cette date ne paient pas ces frais. Je n'ai pas trouvé cette annonce sur une page officielle de Binance&nbsp;: il s'agit d'une information rapportée par la presse, à vérifier dans tes e-mails de Binance France. Sources&nbsp;: <a href="https://cryptoast.fr/binance-annonce-cloture-comptes-utilisateurs-francais-31-decembre/" target="_blank" rel="noopener">Cryptoast</a>, <a href="https://cointelegraph.com/news/binance-france-emails-announce-closure-of-its-users-accounts-on-dec-31" target="_blank" rel="noopener">Cointelegraph</a>.</div>
   </div>
 
   <!-- TABLE DES MATIÈRES -->
@@ -932,14 +939,14 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <div class="alert-box alert-info">
     <div class="alert-text">
-      <strong>Ma méthode :</strong> Toutes les plateformes comparées dans cet article sont évaluées sur les critères frais, sécurité, interface, support et réglementation. Les frais sont vérifiés directement sur les sites officiels en octobre 2026. J'ai en outre mesuré en argent réel un aller-retour de 100 € sur Bitpanda (3,48 € perdus) et Coinbase (8,66 €) en paiement par carte, en septembre 2026 ; Kraken n'a fait l'objet que d'une simulation d'achat. Détail : <a href="methodologie.html#cout-mauvais-choix" style="color:var(--teal)">méthodologie</a>.
+      <strong>Ma méthode&nbsp;:</strong> Toutes les plateformes comparées dans cet article sont évaluées sur les critères frais, sécurité, interface, support et réglementation. Les frais sont vérifiés directement sur les sites officiels en octobre 2026. J'ai en outre mesuré en argent réel un aller-retour de 100 € sur Bitpanda (3,48 € perdus) et Coinbase (8,66 €) en paiement par carte, en septembre 2026&nbsp;; Kraken n'a fait l'objet que d'une simulation d'achat. Détail&nbsp;: <a href="methodologie.html#cout-mauvais-choix" style="color:var(--teal)">méthodologie</a>.
     </div>
   </div>
 
   <!-- CRITÈRES -->
   <h2 id="criteres">Les critères essentiels pour choisir</h2>
 
-  <p>Avant de te recommander une plateforme, voici les 5 critères qui font vraiment la différence pour un investisseur français en 2026 :</p>
+  <p>Avant de te recommander une plateforme, voici les 5 critères qui font vraiment la différence pour un investisseur français en 2026&nbsp;:</p>
 
   <div class="criteria-grid">
     <div class="criteria-card">
@@ -967,7 +974,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <!-- TABLEAU COMPARATIF -->
   <h2 id="comparatif">Tableau comparatif complet</h2>
 
-  <p>Voici le comparatif des plateformes crypto accessibles en France en 2026, classées par note, basé sur mes mesures et mes vérifications de frais (octobre 2026). Le classement complet (12 plateformes) est sur la page d'accueil et dans ma méthodologie :</p>
+  <p>Voici le comparatif des plateformes crypto accessibles en France en 2026, classées par note, basé sur mes mesures et mes vérifications de frais (octobre 2026). Le classement complet (12 plateformes) est sur la page d'accueil et dans ma méthodologie&nbsp;:</p>
 
   <div class="table-wrap">
     <table>
@@ -1035,12 +1042,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-box alert-info">
-    <div class="alert-text"><strong>Bitvavo (n°1 de mon classement, 8.71/10)</strong> : agrément MiCA, frais spot de 0,15 % (maker) à 0,25 % (taker), dépôt SEPA gratuit, support en français. Bitvavo accepte la carte (1,00 % de frais de dépôt, soit environ 1,25 % avec les frais de trading) ; le dépôt par SEPA ou Apple Pay est gratuit. Je n'ai pas testé Bitvavo en argent réel. <a href="https://bitvavo.com/invite?a=2EB3642D10" target="_blank" rel="noopener sponsored" style="color:var(--teal);font-weight:600;">S'inscrire sur Bitvavo →</a> (lien de parrainage)</div>
+    <div class="alert-text"><strong>Bitvavo (n°1 de mon classement, 8.71/10)</strong>&nbsp;: agrément MiCA, frais spot de 0,15 % (maker) à 0,25 % (taker), dépôt SEPA gratuit, support en français. Bitvavo accepte la carte (1,00 % de frais de dépôt, soit environ 1,25 % avec les frais de trading)&nbsp;; le dépôt par SEPA ou Apple Pay est gratuit. Je n'ai pas testé Bitvavo en argent réel. <a href="https://bitvavo.com/invite?a=2EB3642D10" target="_blank" rel="noopener sponsored" style="color:var(--teal);font-weight:600;">S'inscrire sur Bitvavo →</a> (lien de parrainage)</div>
   </div>
 
   <div class="alert-box alert-warn">
     <div class="alert-text">
-      <strong>Important :</strong> Les frais indiqués sont les frais spot de base pour un utilisateur standard. Ils peuvent varier selon ton volume de trading et les promotions en cours. Vérifie toujours les frais officiels avant de t'inscrire.
+      <strong>Important&nbsp;:</strong> Les frais indiqués sont les frais spot de base pour un utilisateur standard. Ils peuvent varier selon ton volume de trading et les promotions en cours. Vérifie toujours les frais officiels avant de t'inscrire.
     </div>
   </div>
 
@@ -1049,7 +1056,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="section-header">
       <div class="sec-label">Classement 2026</div>
       <h2 id="titre-classement-7-criteres">Classement des meilleures plateformes crypto en France</h2>
-      <p class="sec-sub cl-intro">Je note chaque plateforme crypto sur 10 pour que tu puisses les comparer. Trois critères comptent le plus : le statut MiCA en France, la sécurité et les frais. Viennent ensuite la facilité d'utilisation, le support en français, le choix de cryptos, les dépôts et les retraits.</p>
+      <p class="sec-sub cl-intro">Je note chaque plateforme crypto sur 10 pour que tu puisses les comparer. Trois critères comptent le plus&nbsp;: le statut MiCA en France, la sécurité et les frais. Viennent ensuite la facilité d'utilisation, le support en français, le choix de cryptos, les dépôts et les retraits.</p>
       <p class="sec-sub cl-notes"><a href="methodologie.html#notes-detaillees">Vois le détail des notes par plateforme&nbsp;→</a></p>
     </div>
     <!-- Bandeau Bitvavo -->
@@ -1082,7 +1089,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <!-- CLASSEMENT -->
   <h2 id="classement">Mon classement 2026</h2>
-  <p>Voici mon verdict après analyse complète de chaque plateforme disponible en France en 2026 :</p>
+  <p>Voici mon verdict après analyse complète de chaque plateforme disponible en France en 2026&nbsp;:</p>
 
   <!-- COINBASE -->
   <h2 id="coinbase">Coinbase — Meilleure pour les débutants</h2>
@@ -1098,10 +1105,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="ex-score">7,32/10</div>
       </div>
       <div class="ex-card-body">
-        <p>Coinbase est <strong>la plateforme la plus simple pour débuter en crypto</strong>. Son interface ultra-intuitive, son support en français et sa cotation en Bourse (NASDAQ) en font l'exchange le plus rassurant pour les nouveaux investisseurs. Ses frais sont élevés : 8,66 € perdus sur un aller-retour de 100 € payé par carte (mesuré en septembre 2026). La simplicité a un coût.</p>
+        <p>Coinbase est <strong>la plateforme la plus simple pour débuter en crypto</strong>. Son interface ultra-intuitive, son support en français et sa cotation en Bourse (NASDAQ) en font l'exchange le plus rassurant pour les nouveaux investisseurs. Ses frais sont élevés&nbsp;: 8,66 € perdus sur un aller-retour de 100 € payé par carte (mesuré en septembre 2026). La simplicité a un coût.</p>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.50%</strong> · MiCA : <strong style="color:var(--teal)">✓</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.50%</strong> · MiCA&nbsp;: <strong style="color:var(--teal)">✓</strong></div>
         <a href="https://coinbase.com/join/99WQY8T?src=referral-link" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(0,82,255,0.15);color:#6699ff;border:1px solid rgba(0,82,255,0.4);">S'inscrire sur Coinbase →</a>
       </div>
     </div>
@@ -1124,7 +1131,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <p>Bitpanda est une plateforme autrichienne <strong>100% réglementée en Europe (agrément MiCA)</strong>. Elle se distingue par sa capacité à investir dès 1€, son système de DCA automatique et la possibilité d'acheter des actions, ETF et métaux précieux en plus des cryptos.</p>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.15%</strong> · MiCA : <strong style="color:var(--teal)">✓</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.15%</strong> · MiCA&nbsp;: <strong style="color:var(--teal)">✓</strong></div>
         <a href="https://www.bitpanda.com/?ref=354824805571018004" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(0,212,170,0.15);color:#00D4AA;border:1px solid rgba(0,212,170,0.4);">S'inscrire sur Bitpanda →</a>
       </div>
     </div>
@@ -1144,10 +1151,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="ex-score" style="color:var(--gold)">7,45/10</div>
       </div>
       <div class="ex-card-body">
-        <p>Kraken est agréée MiCA par la Banque centrale d'Irlande. En juin 2024, <strong>une faille du système de dépôt a été exploitée</strong> (près de 3 M$ retirés de la trésorerie de Kraken, aucun actif client en danger selon Kraken). Idéale pour les investisseurs qui privilégient la sécurité, avec un virement SEPA gratuit, mais des frais Pro de 0.40% maker / 0.80% taker au palier d'entrée. Mais attention à l'achat par carte bancaire : ma simulation d'achat (devis sans validation, 29/09/2026) affiche <strong>6,68€ de frais sur 100€ investis</strong> — le montant le plus élevé relevé parmi les plateformes comparées sur ce site. Dépose toujours par virement SEPA sur Kraken.</p>
+        <p>Kraken est agréée MiCA par la Banque centrale d'Irlande. En juin 2024, <strong>une faille du système de dépôt a été exploitée</strong> (près de 3 M$ retirés de la trésorerie de Kraken, aucun actif client en danger selon Kraken). Idéale pour les investisseurs qui privilégient la sécurité, avec un virement SEPA gratuit, mais des frais Pro de 0.40% maker / 0.80% taker au palier d'entrée. Mais attention à l'achat par carte bancaire&nbsp;: ma simulation d'achat (devis sans validation, 29/09/2026) affiche <strong>6,68€ de frais sur 100€ investis</strong> — le montant le plus élevé relevé parmi les plateformes comparées sur ce site. Dépose toujours par virement SEPA sur Kraken.</p>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.80%</strong> · Achat carte : <strong style="color:var(--red)">6,68€/100€</strong> · MiCA : <strong style="color:var(--teal)">✓</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.80%</strong> · Achat carte&nbsp;: <strong style="color:var(--red)">6,68€/100€</strong> · MiCA&nbsp;: <strong style="color:var(--teal)">✓</strong></div>
         <a href="https://invite.kraken.com/JDNW/y2v1ml9c" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(87,65,217,0.15);color:#9b8ee8;border:1px solid rgba(87,65,217,0.4);">S'inscrire sur Kraken →</a>
       </div>
     </div>
@@ -1156,7 +1163,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <!-- BINANCE -->
   <h2 id="binance">Binance — non accessible en France</h2>
 
-  <p>Binance reste le plus grand exchange mondial en volume, mais depuis le <strong>2 juillet 2026</strong>, son enregistrement PSAN en France a été radié par l'AMF et elle n'a pas obtenu d'agrément MiCA. Elle est donc <strong>exclue de mon classement</strong> ci-dessus — elle ne peut plus être ouverte par un résident français ; les comptes existants ne servent plus qu'à retirer ses fonds avant leur clôture annoncée au 31 décembre 2026. Je la mentionne ici à titre informatif uniquement. Pour comparer Binance et Coinbase en détail, voir mon <a href="binance-vs-coinbase.html" style="color:var(--teal)">comparatif Binance vs Coinbase 2026</a>.</p>
+  <p>Binance reste le plus grand exchange mondial en volume, mais depuis le <strong>2 juillet 2026</strong>, son enregistrement PSAN en France a été radié par l'AMF et elle n'a pas obtenu d'agrément MiCA. Elle est donc <strong>exclue de mon classement</strong> ci-dessus — elle ne peut plus être ouverte par un résident français&nbsp;; les comptes existants ne servent plus qu'à retirer ses fonds avant leur clôture annoncée au 31 décembre 2026. Je la mentionne ici à titre informatif uniquement. Pour comparer Binance et Coinbase en détail, voir mon <a href="binance-vs-coinbase.html" style="color:var(--teal)">comparatif Binance vs Coinbase 2026</a>.</p>
 
   <div class="ex-cards">
     <div class="ex-card" style="opacity:0.75;">
@@ -1172,24 +1179,24 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <p>Binance affiche des frais spot parmi les plus bas du marché (<strong>0.10%</strong>) et reste l'exchange le plus liquide au monde. Mais depuis la radiation de son enregistrement PSAN (02/07/2026) et faute d'agrément MiCA, elle n'est plus une option légale pour un résident français en 2026 — quels que soient ses avantages tarifaires par ailleurs.</p>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>0.10%</strong> · PSAN radié (07/2026) · MiCA : <strong style="color:var(--red)">✗</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.10%</strong> · PSAN radié (07/2026) · MiCA&nbsp;: <strong style="color:var(--red)">✗</strong></div>
       </div>
-      <p style="font-size:0.78rem;color:var(--dim);padding:0 1.5rem 1.2rem;">Pas de lien d'inscription : la plateforme n'est plus accessible légalement aux résidents français.</p>
+      <p style="font-size:0.78rem;color:var(--dim);padding:0 1.5rem 1.2rem;">Pas de lien d'inscription&nbsp;: la plateforme n'est plus accessible légalement aux résidents français.</p>
     </div>
   </div>
 
   <!-- PSAN -->
-  <h2 id="psan">La réglementation en France : de PSAN à MiCA</h2>
+  <h2 id="psan">La réglementation en France&nbsp;: de PSAN à MiCA</h2>
 
-  <p>En France, les plateformes crypto devaient être enregistrées comme <strong>Prestataire de Services sur Actifs Numériques (PSAN)</strong> auprès de l'AMF (Autorité des Marchés Financiers). Ce régime transitoire a pris fin en juillet 2026 : les plateformes doivent désormais détenir un <strong>agrément MiCA (CASP)</strong>. Ce statut garantit que la plateforme respecte les règles anti-blanchiment et protège les utilisateurs.</p>
+  <p>En France, les plateformes crypto devaient être enregistrées comme <strong>Prestataire de Services sur Actifs Numériques (PSAN)</strong> auprès de l'AMF (Autorité des Marchés Financiers). Ce régime transitoire a pris fin en juillet 2026&nbsp;: les plateformes doivent désormais détenir un <strong>agrément MiCA (CASP)</strong>. Ce statut garantit que la plateforme respecte les règles anti-blanchiment et protège les utilisateurs.</p>
 
   <div class="alert-box alert-warn">
     <div class="alert-text">
-      <strong>Attention :</strong> Utiliser une plateforme sans agrément MiCA en France t'expose à des risques réglementaires et juridiques. Vérifie toujours son statut sur le registre de l'AMF / ESMA avant de t'inscrire.
+      <strong>Attention&nbsp;:</strong> Utiliser une plateforme sans agrément MiCA en France t'expose à des risques réglementaires et juridiques. Vérifie toujours son statut sur le registre de l'AMF / ESMA avant de t'inscrire.
     </div>
   </div>
 
-  <p>Les plateformes présentées dans cet article comme accessibles en France sont : <strong>Bitvavo, Bitpanda, Kraken, Coinbase et OKX</strong> (agrément MiCA, voir ma <a href="methodologie.html#notes-detaillees" style="color:var(--teal);font-weight:600;">méthodologie</a>). Binance, qui figurait auparavant sur cette liste, a perdu son enregistrement PSAN le 2 juillet 2026 et n'y figure donc plus.</p>
+  <p>Les plateformes présentées dans cet article comme accessibles en France sont&nbsp;: <strong>Bitvavo, Bitpanda, Kraken, Coinbase et OKX</strong> (agrément MiCA, voir ma <a href="methodologie.html#notes-detaillees" style="color:var(--teal);font-weight:600;">méthodologie</a>). Binance, qui figurait auparavant sur cette liste, a perdu son enregistrement PSAN le 2 juillet 2026 et n'y figure donc plus.</p>
 
   <!-- FAQ -->
   <h2>Questions fréquentes</h2>
@@ -1197,11 +1204,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="faq" id="faq">
     <div class="faq-item">
       <div class="faq-q">Quelle est la meilleure plateforme crypto pour débuter en France&nbsp;?</div>
-      <div class="faq-a">Pour les débutants, je recommande <strong>Coinbase</strong> pour sa simplicité ou <strong>Bitpanda</strong> pour ses frais plus bas. Les deux détiennent un agrément MiCA et proposent un support en français. Attention : mes mesures en argent réel placent Bitpanda (3,48 € perdus sur un aller-retour de 100 € par carte) bien devant Coinbase (8,66 €).</div>
+      <div class="faq-a">Pour les débutants, je recommande <strong>Coinbase</strong> pour sa simplicité ou <strong>Bitpanda</strong> pour ses frais plus bas. Les deux détiennent un agrément MiCA et proposent un support en français. Attention&nbsp;: mes mesures en argent réel placent Bitpanda (3,48 € perdus sur un aller-retour de 100 € par carte) bien devant Coinbase (8,66 €).</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">Quelle plateforme a les frais les plus bas en France&nbsp;?</div>
-      <div class="faq-a">Sur le papier, <strong>Binance</strong> proposait des frais spot parmi les plus bas (0.10%), mais elle n'est plus accessible légalement en France depuis juillet 2026. Pour le trading spot, <strong>Bitpanda</strong> (0.15%) offre le meilleur tarif parmi les plateformes agréées MiCA que j'ai mesurées en argent réel ; <strong>Kraken</strong> est passée à 0.40% maker / 0.80% taker au palier d'entrée. Attention toutefois à l'achat par carte sur Kraken : 6,68€ de frais sur 100€ investis (simulation d'achat, sans test en argent réel) — le plus élevé du comparatif. Préfère le virement SEPA.</div>
+      <div class="faq-a">Sur le papier, <strong>Binance</strong> proposait des frais spot parmi les plus bas (0.10%), mais elle n'est plus accessible légalement en France depuis juillet 2026. Pour le trading spot, <strong>Bitpanda</strong> (0.15%) offre le meilleur tarif parmi les plateformes agréées MiCA que j'ai mesurées en argent réel&nbsp;; <strong>Kraken</strong> est passée à 0.40% maker / 0.80% taker au palier d'entrée. Attention toutefois à l'achat par carte sur Kraken&nbsp;: 6,68€ de frais sur 100€ investis (simulation d'achat, sans test en argent réel) — le plus élevé du comparatif. Préfère le virement SEPA.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">Est-ce que Binance est légal en France&nbsp;?</div>
@@ -1213,7 +1220,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </div>
     <div class="faq-item">
       <div class="faq-q">Quelle plateforme est la plus sécurisée&nbsp;?</div>
-      <div class="faq-a">Aucune plateforme n'est à l'abri d'un incident. <strong>Kraken</strong> est agréée MiCA, mais une faille du système de dépôt a été exploitée en juin 2024 (près de 3 M$ retirés de sa trésorerie, aucun actif client en danger selon Kraken). <strong>Coinbase</strong> est cotée au Nasdaq et a une assurance contre le vol qui couvre une partie des cryptos conservées ; elle a subi une fuite de données clients en mai 2025, sans accès aux fonds.</div>
+      <div class="faq-a">Aucune plateforme n'est à l'abri d'un incident. <strong>Kraken</strong> est agréée MiCA, mais une faille du système de dépôt a été exploitée en juin 2024 (près de 3 M$ retirés de sa trésorerie, aucun actif client en danger selon Kraken). <strong>Coinbase</strong> est cotée au Nasdaq et a une assurance contre le vol qui couvre une partie des cryptos conservées&nbsp;; elle a subi une fuite de données clients en mai 2025, sans accès aux fonds.</div>
     </div>
   </div>
 
@@ -1227,7 +1234,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <!-- DISCLAIMER -->
   <div class="alert-box alert-warn">
     <div class="alert-text">
-      <strong>Avertissement :</strong> Cet article est fourni à titre informatif uniquement. Investir dans les cryptomonnaies comporte des risques de perte en capital. Les frais indiqués sont vérifiés en octobre 2026 mais peuvent évoluer. Le statut réglementaire de Binance a changé le 2 juillet 2026 ; vérifie toujours le statut PSAN/MiCA actuel avant de t'inscrire sur une plateforme. Ceci n'est pas un conseil en investissement.
+      <strong>Avertissement&nbsp;:</strong> Cet article est fourni à titre informatif uniquement. Investir dans les cryptomonnaies comporte des risques de perte en capital. Les frais indiqués sont vérifiés en octobre 2026 mais peuvent évoluer. Le statut réglementaire de Binance a changé le 2 juillet 2026&nbsp;; vérifie toujours le statut PSAN/MiCA actuel avant de t'inscrire sur une plateforme. Ceci n'est pas un conseil en investissement.
     </div>
   </div>
 
@@ -1282,10 +1289,10 @@ var plateformes = [
     best:'Traders & gros volumes (hors cadre PSAN France)',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Frais spot de base : 0,10 % (hors France)' },
+      { signe:'+', profil:'Tous profils', texte:'Frais spot de base\u00a0: 0,10 % (hors France)' },
       { signe:'−', profil:'Tous profils', texte:'Enregistrement PSAN radié le 02/07/2026 (fin du régime sans agrément MiCA)' },
-      { signe:'−', profil:'Tous profils', texte:'Pas d\'agrément MiCA : Binance France l\'a indiqué à ses clients' },
-      { signe:'−', profil:'Tous profils', texte:'Comptes français clôturés le 31/12/2026 (annonce de Binance à ses clients, relayée par la presse ; pas de page officielle trouvée)' }
+      { signe:'−', profil:'Tous profils', texte:'Pas d\'agrément MiCA\u00a0: Binance France l\'a indiqué à ses clients' },
+      { signe:'−', profil:'Tous profils', texte:'Comptes français clôturés le 31/12/2026 (annonce de Binance à ses clients, relayée par la presse\u00a0; pas de page officielle trouvée)' }
     ],
     table:{ spot:'0.10%', buy:'1.8%', withdraw:'~1€', kyc:true, france:false, supportFR:false, staking:true, futures:true, beginner:false, note:5.88 }
   },
@@ -1299,12 +1306,12 @@ var plateformes = [
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Société cotée au Nasdaq (COIN)' },
       { signe:'+', profil:'Tous profils', texte:'Assurance contre le vol qui couvre une partie des cryptos conservées (Coinbase précise que les pertes peuvent dépasser les remboursements)' },
-      { signe:'+', profil:'Trader', texte:'Coinbase Advanced : ordres avancés et frais dégressifs selon le volume' },
+      { signe:'+', profil:'Trader', texte:'Coinbase Advanced\u00a0: ordres avancés et frais dégressifs selon le volume' },
       { signe:'+', profil:'Tous profils', texte:'Site et application disponibles en français' },
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA (Coinbase Luxembourg S.A., CSSF, 20/06/2025)' },
       { signe:'−', profil:'Débutant', texte:'8,66 € perdus sur un aller-retour de 100 € payé par carte (mesuré en septembre 2026)' },
       { signe:'−', profil:'Tous profils', texte:'Frais variables selon la grille, auxquels s\'ajoute un écart de prix (spread)' },
-      { signe:'−', profil:'Tous profils', texte:'Fuite de données clients annoncée en mai 2025 (moins de 1 % des utilisateurs actifs mensuels) ; ni clés privées ni accès direct aux fonds concernés' }
+      { signe:'−', profil:'Tous profils', texte:'Fuite de données clients annoncée en mai 2025 (moins de 1 % des utilisateurs actifs mensuels)\u00a0; ni clés privées ni accès direct aux fonds concernés' }
     ],
     table:{ spot:'0.50%', buy:'3.99%', withdraw:'~1.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.32 }
   },
@@ -1319,9 +1326,9 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par la Banque centrale d\'Irlande (25/06/2025), autorisé en France en libre prestation de services' },
       { signe:'+', profil:'Débutant', texte:'Dépôt par virement SEPA gratuit' },
       { signe:'+', profil:'Trader', texte:'Futures perpétuels réglementés (MiFID II) accessibles en France via Kraken Pro, levier jusqu\'à 10x (entité chypriote distincte)' },
-      { signe:'−', profil:'Trader', texte:'Frais Pro au palier d\'entrée : 0,40 % (maker) / 0,80 % (taker)' },
-      { signe:'−', profil:'Débutant', texte:'Achat par carte : 6,68 € de frais sur 100 € (simulation d\'achat, sans test en argent réel)' },
-      { signe:'−', profil:'Tous profils', texte:'Juin 2024 : une faille du système de dépôt a été exploitée, environ 3 M$ retirés de la trésorerie de Kraken (faille corrigée)' }
+      { signe:'−', profil:'Trader', texte:'Frais Pro au palier d\'entrée\u00a0: 0,40 % (maker) / 0,80 % (taker)' },
+      { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 6,68 € de frais sur 100 € (simulation d\'achat, sans test en argent réel)' },
+      { signe:'−', profil:'Tous profils', texte:'Juin 2024\u00a0: une faille du système de dépôt a été exploitée, environ 3 M$ retirés de la trésorerie de Kraken (faille corrigée)' }
     ],
     table:{ spot:'0.80%', buy:'6.68%', withdraw:'~0.9€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:7.45 }
   },
@@ -1333,11 +1340,11 @@ var plateformes = [
     best:'Débutants & investisseurs EU',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Inscrit au registre MiCA de l\'ESMA : Bitpanda GmbH (Autriche, FMA, 09/04/2025)' },
+      { signe:'+', profil:'Tous profils', texte:'Inscrit au registre MiCA de l\'ESMA\u00a0: Bitpanda GmbH (Autriche, FMA, 09/04/2025)' },
       { signe:'+', profil:'Investisseur régulier', texte:'Plans d\'épargne automatiques (DCA) en cryptos, actions, ETF et métaux' },
       { signe:'+', profil:'Tous profils', texte:'Cryptos, actions, ETF et métaux précieux dans la même application' },
       { signe:'+', profil:'Débutant', texte:'Support client 24 h/24, 7 j/7, avec des conseillers francophones (selon Bitpanda)' },
-      { signe:'−', profil:'Débutant', texte:'Achat de Bitcoin à 0,99 % selon la grille ; 3,48 € perdus sur un aller-retour de 100 € par carte (mesuré en septembre 2026)' }
+      { signe:'−', profil:'Débutant', texte:'Achat de Bitcoin à 0,99 % selon la grille\u00a0; 3,48 € perdus sur un aller-retour de 100 € par carte (mesuré en septembre 2026)' }
     ],
     table:{ spot:'0.15%', buy:'0.99%', withdraw:'~1.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.41 }
   },
@@ -1349,11 +1356,11 @@ var plateformes = [
     best:'Traders avancés & DeFi',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Frais spot : 0,20 % (maker) / 0,35 % (taker) ; 0,08 % / 0,10 % seulement avec un compte dérivés' },
+      { signe:'+', profil:'Tous profils', texte:'Frais spot\u00a0: 0,20 % (maker) / 0,35 % (taker)\u00a0; 0,08 % / 0,10 % seulement avec un compte dérivés' },
       { signe:'+', profil:'Tous profils', texte:'Wallet Web3 en auto-conservation (tu détiens tes clés privées)' },
       { signe:'+', profil:'Trader', texte:'Plus de 300 paires de trading, dont plus de 60 en euros (OKX Europe, juin 2026)' },
       { signe:'+', profil:'Trader', texte:'Dérivés disponibles dans l\'EEE avec un compte dédié (X-Perps)' },
-      { signe:'+', profil:'Tous profils', texte:'Agréé MiCA (OKX Europe Limited, Malte, MFSA, 27/01/2025) ; autorisé à servir la France en libre prestation de services' },
+      { signe:'+', profil:'Tous profils', texte:'Agréé MiCA (OKX Europe Limited, Malte, MFSA, 27/01/2025)\u00a0; autorisé à servir la France en libre prestation de services' },
       { signe:'−', profil:'Tous profils', texte:'Support par assistant IA puis messages, pas de support téléphonique' }
     ],
     table:{ spot:'0.35%', buy:'1.99%', withdraw:'~1€', kyc:true, france:'à confirmer', supportFR:false, staking:true, futures:true, beginner:false, note:6.24 }
@@ -1381,11 +1388,11 @@ var plateformes = [
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par l\'AFM (Pays-Bas) depuis le 26/06/2025' },
-      { signe:'+', profil:'Tous profils', texte:'Frais de trading : 0,15 % (maker) / 0,25 % (taker) au palier d\'entrée' },
-      { signe:'+', profil:'Tous profils', texte:'Garantie de compte volontaire de Bitvavo : jusqu\'à 100 000 € remboursés en cas d\'accès non autorisé à ton compte (plainte et demande sous 90 jours)' },
+      { signe:'+', profil:'Tous profils', texte:'Frais de trading\u00a0: 0,15 % (maker) / 0,25 % (taker) au palier d\'entrée' },
+      { signe:'+', profil:'Tous profils', texte:'Garantie de compte volontaire de Bitvavo\u00a0: jusqu\'à 100 000 € remboursés en cas d\'accès non autorisé à ton compte (plainte et demande sous 90 jours)' },
       { signe:'+', profil:'Investisseur régulier', texte:'Staking flexible (sans blocage) et à durée fixe proposé sur plusieurs dizaines de cryptos' },
       { signe:'+', profil:'Débutant', texte:'Dépôt par virement SEPA gratuit' },
-      { signe:'−', profil:'Débutant', texte:'Achat par carte : 1,25 % (1 % de frais de dépôt par carte + 0,25 % de trading)' }
+      { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 1,25 % (1 % de frais de dépôt par carte + 0,25 % de trading)' }
     ],
     refLink:'https://bitvavo.com/invite?a=2EB3642D10',
     table:{ spot:'0.25%', buy:'1.25%', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.71 }
@@ -1402,7 +1409,7 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Société française, basée à Paris' },
       { signe:'+', profil:'Tous profils', texte:'Service client basé en France, joignable par téléphone du lundi au vendredi (9h30-18h)' },
       { signe:'+', profil:'Tous profils', texte:'Premier acteur enregistré PSAN par l\'AMF (n° E2020-001, 17/03/2020)' },
-      { signe:'−', profil:'Débutant', texte:'Frais de trading : 0,99 % à l\'achat (compte euro ou virement SEPA), 1,99 % par carte, 1,29 % à la vente (grille officielle du 6 décembre 2026)' },
+      { signe:'−', profil:'Débutant', texte:'Frais de trading\u00a0: 0,99 % à l\'achat (compte euro ou virement SEPA), 1,99 % par carte, 1,29 % à la vente (grille officielle du 6 décembre 2026)' },
       { signe:'−', profil:'Tous profils', texte:'Une sélection d\'environ 60 cryptos (62 selon la page d\'aide de Coinhouse)' }
     ],
     refLink:'https://coinhouse.com',
@@ -1420,7 +1427,7 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Banque (Trade Republic Bank GmbH) supervisée par la BaFin, inscrite au registre MiCA de l\'ESMA (28/04/2025)' },
       { signe:'+', profil:'Tous profils', texte:'Envoi et réception d\'environ 50 cryptos vers et depuis des wallets externes (depuis novembre 2025)' },
       { signe:'+', profil:'Tous profils', texte:'Cryptos conservées en cold wallets par BitGo Europe GmbH' },
-      { signe:'−', profil:'Débutant', texte:'2,77 € perdus sur un aller-retour de 100 € par virement (test réel du 02/11/2026 ; frais d\'ordre : 1 € à l\'achat et 1 € à la vente)' }
+      { signe:'−', profil:'Débutant', texte:'2,77 € perdus sur un aller-retour de 100 € par virement (test réel du 02/11/2026\u00a0; frais d\'ordre\u00a0: 1 € à l\'achat et 1 € à la vente)' }
     ],
     refLink:'https://refnocode.trade.re/p1rwrs0z',
     table:{ spot:'1€ fixe', buy:'2.01%', withdraw:'N/A', kyc:true, france:true, supportFR:true, staking:false, futures:false, beginner:true, note:8.29 }
@@ -1435,11 +1442,11 @@ var plateformes = [
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par l\'AMF (BlockNodes SAS, n° A2026-011, 05/03/2026)' },
-      { signe:'+', profil:'Investisseur régulier', texte:'Auto-Invest : achats récurrents automatiques (DCA), de toutes les 30 minutes à une fois par mois' },
+      { signe:'+', profil:'Investisseur régulier', texte:'Auto-Invest\u00a0: achats récurrents automatiques (DCA), de toutes les 30 minutes à une fois par mois' },
       { signe:'+', profil:'Tous profils', texte:'Cashback en BORG sur les frais de trading si tu verrouilles des BORG (selon ton rang)' },
-      { signe:'−', profil:'Débutant', texte:'Achat par carte : 2,25 % en offre Standard (Pricing Policy du 08/10/2026) ; 9,15 € perdus sur un aller-retour de 100 € (mesuré en septembre 2026)' },
-      { signe:'−', profil:'Tous profils', texte:'Septembre 2025 : faille chez son partenaire de staking Kiln, environ 193 000 SOL (≈ 41 M$) dérobés du programme SOL Earn ; SwissBorg a annoncé utiliser sa trésorerie en SOL pour aider les utilisateurs à récupérer une part importante de leur solde' },
-      { signe:'−', profil:'Tous profils', texte:'Déclaration 3916-bis : dépend de l\'entité qui détient ton compte — à vérifier avant de déclarer' }
+      { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 2,25 % en offre Standard (Pricing Policy du 08/10/2026)\u00a0; 9,15 € perdus sur un aller-retour de 100 € (mesuré en septembre 2026)' },
+      { signe:'−', profil:'Tous profils', texte:'Septembre 2025\u00a0: faille chez son partenaire de staking Kiln, environ 193 000 SOL (≈ 41 M$) dérobés du programme SOL Earn\u00a0; SwissBorg a annoncé utiliser sa trésorerie en SOL pour aider les utilisateurs à récupérer une part importante de leur solde' },
+      { signe:'−', profil:'Tous profils', texte:'Déclaration 3916-bis\u00a0: dépend de l\'entité qui détient ton compte — à vérifier avant de déclarer' }
     ],
     refLink:'https://swissborg.com/fr/r/ederliDL3PJGAZ',
     table:{ spot:'spread (coût caché)', buy:'2,25%', withdraw:'0,10%', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.04 }
@@ -1522,10 +1529,10 @@ window.COMPAREA_FICHES = {
     ],
     securite: [
       { champ: 'Garde des cryptos', texte: 'Cryptos des clients séparées des fonds de Bitpanda, la plupart hors ligne' },
-      { signe: '−', texte: '12/12/2026 : Kaspa (KAS) déplacés via une faille Ledger ; soldes des clients intacts' }
+      { signe: '−', texte: '12/12/2026\u00a0: Kaspa (KAS) déplacés via une faille Ledger\u00a0; soldes des clients intacts' }
     ],
     pratique: [
-      { champ: 'Dépôt minimum', texte: '10 € ; achat dès 1 €' },
+      { champ: 'Dépôt minimum', texte: '10 €\u00a0; achat dès 1 €' },
       { champ: 'Paiement', texte: 'Virement SEPA, carte, PayPal' },
       { champ: 'Cryptos', texte: 'Plus de 650' },
       { a: 'Support client 24' },
@@ -1591,7 +1598,7 @@ window.COMPAREA_FICHES = {
     ]
   },
   kraken: {
-    bref: 'Plateforme complète : achat simple, trading avancé et futures réglementés.',
+    bref: 'Plateforme complète\u00a0: achat simple, trading avancé et futures réglementés.',
     identite: [
       { champ: 'Origine', texte: 'Américaine (San Francisco), créée en 2011' },
       { a: 'Agréé MiCA par' }
@@ -1602,11 +1609,11 @@ window.COMPAREA_FICHES = {
       { a: 'Frais Pro au' }
     ],
     securite: [
-      { champ: 'Garde des cryptos', texte: 'La grande majorité des cryptos hors ligne ; preuve de réserves publiée' },
-      { a: 'Juin 2024 : une' }
+      { champ: 'Garde des cryptos', texte: 'La grande majorité des cryptos hors ligne\u00a0; preuve de réserves publiée' },
+      { a: 'Juin 2024\u00a0: une' }
     ],
     pratique: [
-      { champ: 'Dépôt minimum', texte: '1 € par virement ; 10 € par Apple Pay ou Google Pay' },
+      { champ: 'Dépôt minimum', texte: '1 € par virement\u00a0; 10 € par Apple Pay ou Google Pay' },
       { champ: 'Paiement', texte: 'Virement SEPA, carte Visa ou Mastercard, Apple Pay, Google Pay' },
       { champ: 'Cryptos', texte: 'Plus de 600 (chiffre mondial)' },
       { champ: 'En français', texte: 'Oui' },
@@ -1635,9 +1642,9 @@ window.COMPAREA_FICHES = {
       { a: 'Fuite de données' }
     ],
     pratique: [
-      { champ: 'Paiement', texte: 'Virement SEPA, carte ; Apple Pay et Google Pay selon le pays' },
+      { champ: 'Paiement', texte: 'Virement SEPA, carte\u00a0; Apple Pay et Google Pay selon le pays' },
       { a: 'Site et application' },
-      { a: 'Coinbase Advanced : ordres' },
+      { a: 'Coinbase Advanced\u00a0: ordres' },
       { champ: 'Staking', texte: 'Oui, sur 7 cryptos' }
     ],
     pourqui: [
@@ -1655,7 +1662,7 @@ window.COMPAREA_FICHES = {
       { a: '8,83 € perdus' }
     ],
     securite: [
-      { signe: '−', texte: 'Janvier 2022 : 483 comptes piratés, tous remboursés par Crypto.com' }
+      { signe: '−', texte: 'Janvier 2022\u00a0: 483 comptes piratés, tous remboursés par Crypto.com' }
     ],
     pratique: [
       { champ: 'Dépôt minimum', texte: '10 € par carte' },
@@ -1677,14 +1684,14 @@ window.COMPAREA_FICHES = {
       { a: 'Agréé MiCA (OKX Europe Limited, Malte, MFSA, 27/01/2025)' }
     ],
     frais: [
-      { a: 'Frais spot : 0,20' }
+      { a: 'Frais spot\u00a0: 0,20' }
     ],
     securite: [
       { champ: 'Garde des cryptos', texte: 'Preuve de réserves publiée chaque mois' },
-      { signe: '−', texte: 'Février 2025 : plus de 504 M$ de pénalités aux États-Unis (anti-blanchiment)' }
+      { signe: '−', texte: 'Février 2025\u00a0: plus de 504 M$ de pénalités aux États-Unis (anti-blanchiment)' }
     ],
     pratique: [
-      { champ: 'Dépôt minimum', texte: '1 € par virement SEPA ; achat dès 10 €' },
+      { champ: 'Dépôt minimum', texte: '1 € par virement SEPA\u00a0; achat dès 10 €' },
       { champ: 'Paiement', texte: 'Virement SEPA gratuit, carte Visa ou Mastercard' },
       { a: 'Plus de 300' },
       { champ: 'En français', texte: 'Non' },
@@ -1694,7 +1701,7 @@ window.COMPAREA_FICHES = {
       { champ: 'Staking', texte: 'Oui' }
     ],
     pourqui: [
-      { champ: 'Pour qui', texte: 'Trader avancé : dérivés, nombreuses paires, Web3' },
+      { champ: 'Pour qui', texte: 'Trader avancé\u00a0: dérivés, nombreuses paires, Web3' },
       { champ: 'Pas pour qui', texte: 'Débutant qui veut parler à un conseiller' }
     ]
   },
@@ -1709,15 +1716,15 @@ window.COMPAREA_FICHES = {
       { a: 'Cashback en BORG' }
     ],
     securite: [
-      { champ: 'Garde des cryptos', texte: 'Fonds des clients séparés ; clés gérées avec Fireblocks' },
-      { a: 'Septembre 2025 : faille' }
+      { champ: 'Garde des cryptos', texte: 'Fonds des clients séparés\u00a0; clés gérées avec Fireblocks' },
+      { a: 'Septembre 2025\u00a0: faille' }
     ],
     pratique: [
       { champ: 'Dépôt minimum', texte: '10 € (virement ou carte)' },
       { champ: 'Paiement', texte: 'Virement SEPA Instant, carte, Apple Pay, Google Pay' },
       { champ: 'En français', texte: 'Non' },
-      { a: 'Auto-Invest : achats' },
-      { a: 'Déclaration 3916-bis : dépend' },
+      { a: 'Auto-Invest\u00a0: achats' },
+      { a: 'Déclaration 3916-bis\u00a0: dépend' },
       { champ: 'Staking', texte: 'Oui' }
     ],
     pourqui: [
@@ -1736,7 +1743,7 @@ window.COMPAREA_FICHES = {
       { a: 'Frais spot de' }
     ],
     securite: [
-      { signe: '−', texte: '29/10/2026 : piratage d\'environ 6,3 Md$, pertes couvertes par Binance' }
+      { signe: '−', texte: '29/10/2026\u00a0: piratage d\'environ 6,3 Md$, pertes couvertes par Binance' }
     ]
   }
 };
@@ -1763,7 +1770,7 @@ const EX = DONNEES.plateformes;
   // restent ensemble (jamais un mot seul sur la dernière ligne)
   const typo = t => t.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:%|€|M\$|Md\$|\$))/g, '$1\u00a0').replace(/n° /g, 'n°\u00a0')
     .replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/ ([^ ]+)$/, '\u00a0$1').replace(/\b([A-Z]?\d+-\d+)\b/g, '<span class="cl-insecable">$1</span>');
-  const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${typo(esc(a.texte))}<span class="cl-profil">Profil : ${esc(a.profil)}</span></span></li>`;
+  const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${typo(esc(a.texte))}<span class="cl-profil">Profil\u00a0: ${esc(a.profil)}</span></span></li>`;
   const colonnes = (plus, moins) => `<div class="cl-cols">
       ${plus.length ? `<ul class="cl-args cl-plus" aria-label="Avantages">${plus.map(li).join('')}</ul>` : '<span></span>'}
       ${moins.length ? `<ul class="cl-args cl-moins" aria-label="Inconvénients">${moins.map(li).join('')}</ul>` : ''}
@@ -1781,11 +1788,12 @@ const EX = DONNEES.plateformes;
   ];
   const signeLi = (signe, texte, profil) => {
     const plus = signe === '+';
-    return `<li class="${plus ? 'cl-plus' : 'cl-moins'}"><span class="cl-signe" aria-hidden="true">${signe}</span><span class="cl-texte"><span class="cl-sr">${plus ? 'Avantage' : 'Inconvénient'} : </span>${typo(esc(texte))}${profil ? `<span class="cl-profil">Profil : ${esc(profil)}</span>` : ''}</span></li>`;
+    return `<li class="${plus ? 'cl-plus' : 'cl-moins'}"><span class="cl-signe" aria-hidden="true">${signe}</span><span class="cl-texte"><span class="cl-sr">${plus ? 'Avantage' : 'Inconvénient'}\u00a0: </span>${typo(esc(texte))}${profil ? `<span class="cl-profil">Profil\u00a0: ${esc(profil)}</span>` : ''}</span></li>`;
   };
   const faitLi = (champ, texte) => `<li class="cl-fait"><span class="cl-signe" aria-hidden="true"></span><span class="cl-texte"><span class="cl-champ">${esc(champ)}\u00a0:</span> ${typo(esc(texte))}</span></li>`;
   function ficheHtml(p, f) {
-    const trouve = debut => p.arguments.find(a => a.texte.indexOf(debut) === 0);
+    const sp = t => t.replace(/\u00a0/g, ' ');   // espace insécable ou normale : même clé, quelle que soit la version du fichier de données en cache
+    const trouve = debut => p.arguments.find(a => sp(a.texte).indexOf(sp(debut)) === 0);
     const places = new Set(), rubs = {};
     RUBRIQUES.forEach(r => {
       rubs[r.cle] = (f[r.cle] || []).map(x => {
@@ -1834,7 +1842,7 @@ const EX = DONNEES.plateformes;
         <span class="cl-nom">${esc(p.name)}</span>
         ${noteHtml}
       </div>
-      <p class="cl-frais">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>${esc(DONNEES.fraisSpot(p))}</strong></p>
+      <p class="cl-frais">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)\u00a0: <strong>${esc(DONNEES.fraisSpot(p))}</strong></p>
       <div class="cl-apercu">${colonnes(plus.slice(0, 3), moins.slice(0, 3))}${bouton}</div>
       <div class="cl-detail" id="detail-${p.ancre}" hidden="until-found">
         ${f ? ficheHtml(p, f) : `<h3 tabindex="-1">Avantages et inconvénients de ${esc(p.name)}</h3>

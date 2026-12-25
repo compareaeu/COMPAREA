@@ -169,6 +169,13 @@
     }
     /* Notes en étoiles : typographiques, sans émoji, en or comme .note-stars */
     .etoiles{color:var(--gold);letter-spacing:0.05em;white-space:nowrap;}
+    /* Survol à la souris : léger changement de couleur sur les liens qui ne réagissaient plus depuis le retrait du soulignement (rien ne change au doigt) */
+    @media (hover: hover) and (pointer: fine) {
+      .alert-text a, footer a { transition: color 0.15s ease; }
+      footer a:hover { color: #ffffff; }
+      /* couleur écrite dans la balise elle-même : !important est nécessaire pour la remplacer au survol */
+      .alert-text a:hover, .btn-ex:hover { color: #ffffff !important; }
+    }
   </style>
 <style id="logos-pf-css">
 /* Logos des plateformes : couleurs d'origine, sans pastille ; la boîte garde sa taille (pas de décalage) */
@@ -479,7 +486,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="article-cat">Comparatif</div>
     <h1><span class="binance">Binance</span> <span class="vs">vs</span> <span class="coinbase">Coinbase</span><br>2026 — Lequel choisir&nbsp;?</h1>
     <div class="article-meta">
-      <span>Mis à jour : <strong>Décembre 2026</strong></span>
+      <span>Mis à jour&nbsp;: <strong>Décembre 2026</strong></span>
       <span><strong>6 min</strong> de lecture</span>
       <span><strong>8 critères</strong> comparés</span>
     </div>
@@ -489,11 +496,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-box alert-warn" style="margin-bottom:2rem;">
-    <div class="alert-text"><strong>Mise à jour importante (septembre 2026) :</strong> Binance n'est plus enregistrée PSAN en France depuis le 2 juillet 2026 (radiation du registre AMF) et n'a pas obtenu d'agrément MiCA lui permettant d'opérer légalement dans l'Union européenne. Les résidents français ne peuvent plus légalement ouvrir de compte ni acheter de crypto sur Binance. Cet article compare les deux plateformes sur le plan technique, mais pour un investisseur français en 2026, Coinbase est aujourd'hui la seule option légale entre les deux.</div>
+    <div class="alert-text"><strong>Mise à jour importante (septembre 2026)&nbsp;:</strong> Binance n'est plus enregistrée PSAN en France depuis le 2 juillet 2026 (radiation du registre AMF) et n'a pas obtenu d'agrément MiCA lui permettant d'opérer légalement dans l'Union européenne. Les résidents français ne peuvent plus légalement ouvrir de compte ni acheter de crypto sur Binance. Cet article compare les deux plateformes sur le plan technique, mais pour un investisseur français en 2026, Coinbase est aujourd'hui la seule option légale entre les deux.</div>
   </div>
 
   <div class="alert-box alert-warn" style="margin-bottom:2rem;">
-    <div class="alert-text"><strong>Mise à jour du 26/11/2026 :</strong> selon plusieurs médias qui citent un e-mail de Binance France à ses clients, tous les comptes français seront clôturés le <strong>31 décembre 2026</strong>. À partir du <strong>29 novembre 2026</strong>, des frais mensuels de 0,025 % du solde (minimum 10 USDC, le montant le plus élevé étant retenu) s'appliquent aux comptes encore ouverts ; les comptes dont les cryptos ont été entièrement retirées avant cette date ne paient pas ces frais. Je n'ai pas trouvé cette annonce sur une page officielle de Binance : il s'agit d'une information rapportée par la presse, à vérifier dans tes e-mails de Binance France. Sources : <a href="https://cryptoast.fr/binance-annonce-cloture-comptes-utilisateurs-francais-31-decembre/" target="_blank" rel="noopener">Cryptoast</a>, <a href="https://cointelegraph.com/news/binance-france-emails-announce-closure-of-its-users-accounts-on-dec-31" target="_blank" rel="noopener">Cointelegraph</a>.</div>
+    <div class="alert-text"><strong>Mise à jour du 26/11/2026&nbsp;:</strong> selon plusieurs médias qui citent un e-mail de Binance France à ses clients, tous les comptes français seront clôturés le <strong>31 décembre 2026</strong>. À partir du <strong>29 novembre 2026</strong>, des frais mensuels de 0,025 % du solde (minimum 10 USDC, le montant le plus élevé étant retenu) s'appliquent aux comptes encore ouverts&nbsp;; les comptes dont les cryptos ont été entièrement retirées avant cette date ne paient pas ces frais. Je n'ai pas trouvé cette annonce sur une page officielle de Binance&nbsp;: il s'agit d'une information rapportée par la presse, à vérifier dans tes e-mails de Binance France. Sources&nbsp;: <a href="https://cryptoast.fr/binance-annonce-cloture-comptes-utilisateurs-francais-31-decembre/" target="_blank" rel="noopener">Cryptoast</a>, <a href="https://cointelegraph.com/news/binance-france-emails-announce-closure-of-its-users-accounts-on-dec-31" target="_blank" rel="noopener">Cointelegraph</a>.</div>
   </div>
 
   <!-- TABLE DES MATIÈRES -->
@@ -513,7 +520,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <!-- VERDICT RAPIDE -->
   <h2 id="verdict">Verdict rapide — qui gagne&nbsp;?</h2>
-  <p>En résumé, il n'y a pas de gagnant universel — tout dépend de ton profil :</p>
+  <p>En résumé, il n'y a pas de gagnant universel — tout dépend de ton profil&nbsp;:</p>
 
   <div class="verdict-grid">
     <div class="verdict-card verdict-binance">
@@ -522,8 +529,8 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <div class="verdict-best" style="color:var(--red)">Non accessible en France</div>
       <ul class="verdict-points" style="--c:var(--binance)">
         <li style="color:var(--muted)"><span style="color:var(--red)">✗</span> Enregistrement PSAN radié le 02/07/2026, pas d'agrément MiCA</li>
-        <li style="color:var(--muted)"><span style="color:var(--red)">✗</span> Comptes français : clôture annoncée le 31/12/2026 (selon la presse)</li>
-        <li style="color:var(--muted)">Sur le papier : frais spot 0,10 %, 350+ cryptos</li>
+        <li style="color:var(--muted)"><span style="color:var(--red)">✗</span> Comptes français&nbsp;: clôture annoncée le 31/12/2026 (selon la presse)</li>
+        <li style="color:var(--muted)">Sur le papier&nbsp;: frais spot 0,10 %, 350+ cryptos</li>
       </ul>
     </div>
     <div class="verdict-card verdict-coinbase">
@@ -540,14 +547,14 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-info alert-box">
-    <div class="alert-text"><strong>Mon conseil :</strong> pour un résident français, Binance n'est plus une option : ses comptes français doivent être clôturés le 31/12/2026 (voir l'encadré ci-dessus). Coinbase est la plus simple à prendre en main, mais ses frais mesurés sont élevés : 8,66 € perdus sur un aller-retour de 100 € payé par carte. Compare-la avec les autres plateformes de <a href="meilleure-plateforme-crypto-france-2026.html" style="color:var(--teal);font-weight:600;">mon classement</a>.</div>
+    <div class="alert-text"><strong>Mon conseil&nbsp;:</strong> pour un résident français, Binance n'est plus une option&nbsp;: ses comptes français doivent être clôturés le 31/12/2026 (voir l'encadré ci-dessus). Coinbase est la plus simple à prendre en main, mais ses frais mesurés sont élevés&nbsp;: 8,66 € perdus sur un aller-retour de 100 € payé par carte. Compare-la avec les autres plateformes de <a href="meilleure-plateforme-crypto-france-2026.html" style="color:var(--teal);font-weight:600;">mon classement</a>.</div>
   </div>
 
   <!-- FRAIS -->
   <h2 id="frais">Comparatif des frais</h2>
-  <p>C'est ici que la différence est la plus flagrante sur le papier : sur <strong>10 000€ tradés</strong>, les frais spot affichés sont <strong>5x plus élevés</strong> sur Coinbase que sur Binance (50 € contre 10 €). Rappel : Binance n'est plus accessible légalement en France.</p>
+  <p>C'est ici que la différence est la plus flagrante sur le papier&nbsp;: sur <strong>10 000€ tradés</strong>, les frais spot affichés sont <strong>5x plus élevés</strong> sur Coinbase que sur Binance (50 € contre 10 €). Rappel&nbsp;: Binance n'est plus accessible légalement en France.</p>
   <div class="alert-box alert-warn">
-    <div class="alert-text"><strong>Ce que j'ai mesuré sur Coinbase :</strong> un aller-retour de 100 € (achat puis revente) payé par carte, le 3 septembre 2026, m'a coûté <strong>8,66 € perdus</strong> (91,34 € revenus sur mon compte bancaire). Sur la même série, Bitpanda a coûté 3,48 €. Binance n'a pas fait l'objet d'un test en argent réel. Détail : <a href="methodologie.html#cout-mauvais-choix" style="color:var(--teal)">méthodologie, section 4</a>.</div>
+    <div class="alert-text"><strong>Ce que j'ai mesuré sur Coinbase&nbsp;:</strong> un aller-retour de 100 € (achat puis revente) payé par carte, le 3 septembre 2026, m'a coûté <strong>8,66 € perdus</strong> (91,34 € revenus sur mon compte bancaire). Sur la même série, Bitpanda a coûté 3,48 €. Binance n'a pas fait l'objet d'un test en argent réel. Détail&nbsp;: <a href="methodologie.html#cout-mauvais-choix" style="color:var(--teal)">méthodologie, section 4</a>.</div>
   </div>
 
   <div class="table-wrap">
@@ -684,7 +691,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <!-- FRANCE PSAN -->
   <h2 id="france">Disponibilité en France (PSAN / MiCA)</h2>
-  <p>Le régime PSAN a pris fin avec la période transitoire de juillet 2026 : le cadre applicable est désormais MiCA. Seule <strong>Coinbase détient un agrément MiCA (licence CASP, Luxembourg)</strong> et peut légalement opérer en France. Binance a vu son enregistrement PSAN radié le 2 juillet 2026 et n'a pas d'agrément MiCA. C'est un critère essentiel — et disqualifiant — pour les investisseurs français.</p>
+  <p>Le régime PSAN a pris fin avec la période transitoire de juillet 2026&nbsp;: le cadre applicable est désormais MiCA. Seule <strong>Coinbase détient un agrément MiCA (licence CASP, Luxembourg)</strong> et peut légalement opérer en France. Binance a vu son enregistrement PSAN radié le 2 juillet 2026 et n'a pas d'agrément MiCA. C'est un critère essentiel — et disqualifiant — pour les investisseurs français.</p>
 
   <div class="vs-grid">
     <div class="vs-card binance-card">
@@ -701,7 +708,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-warn alert-box">
-    <div class="alert-text"><strong>Pour un résident français en 2026 :</strong> Binance n'est plus une option légale. Ce comparatif reste utile pour comprendre les différences techniques et tarifaires entre les deux plateformes, mais seule Coinbase peut être ouverte et utilisée légalement depuis la France aujourd'hui.</div>
+    <div class="alert-text"><strong>Pour un résident français en 2026&nbsp;:</strong> Binance n'est plus une option légale. Ce comparatif reste utile pour comprendre les différences techniques et tarifaires entre les deux plateformes, mais seule Coinbase peut être ouverte et utilisée légalement depuis la France aujourd'hui.</div>
   </div>
 
   <!-- CRYPTOS -->
@@ -723,11 +730,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <!-- CHOISIR -->
   <h2 id="choisir">Comment choisir entre Binance et Coinbase&nbsp;?</h2>
-  <p>Pour un résident français, la question ne se pose plus vraiment : Binance n'est pas accessible légalement. Les critères ci-dessous restent utiles si tu compares les deux plateformes dans l'absolu ou si tu résides hors de France.</p>
+  <p>Pour un résident français, la question ne se pose plus vraiment&nbsp;: Binance n'est pas accessible légalement. Les critères ci-dessous restent utiles si tu compares les deux plateformes dans l'absolu ou si tu résides hors de France.</p>
 
-  <p>Binance ne figure plus parmi les choix possibles pour un résident français : son enregistrement PSAN est radié et ses comptes français doivent être clôturés le 31/12/2026.</p>
+  <p>Binance ne figure plus parmi les choix possibles pour un résident français&nbsp;: son enregistrement PSAN est radié et ses comptes français doivent être clôturés le 31/12/2026.</p>
 
-  <h3>Choisis Coinbase si :</h3>
+  <h3>Choisis Coinbase si&nbsp;:</h3>
   <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem;">
     <li style="color:var(--muted);display:flex;gap:8px;"><span style="color:#6699ff">→</span> Tu débutes complètement en crypto</li>
     <li style="color:var(--muted);display:flex;gap:8px;"><span style="color:#6699ff">→</span> La simplicité et la sécurité sont tes priorités</li>
@@ -743,7 +750,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       S'inscrire sur Coinbase →
     </a>
   </div>
-  <p style="font-size:0.82rem;color:var(--dim);">Pas de lien d'inscription Binance : la plateforme n'est plus accessible légalement aux résidents français.</p>
+  <p style="font-size:0.82rem;color:var(--dim);">Pas de lien d'inscription Binance&nbsp;: la plateforme n'est plus accessible légalement aux résidents français.</p>
 
   <!-- FAQ -->
   <h2>Questions fréquentes</h2>
@@ -762,18 +769,18 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </div>
     <div class="faq-item">
       <div class="faq-q">Quelle est la meilleure pour les débutants&nbsp;?</div>
-      <div class="faq-a"><strong>Coinbase</strong> est la plus simple à prendre en main grâce à son interface intuitive et son support en français. Ses frais mesurés sont toutefois élevés : 8,66 € perdus sur un aller-retour de 100 € payé par carte (septembre 2026), contre 3,48 € pour Bitpanda dans les mêmes conditions.</div>
+      <div class="faq-a"><strong>Coinbase</strong> est la plus simple à prendre en main grâce à son interface intuitive et son support en français. Ses frais mesurés sont toutefois élevés&nbsp;: 8,66 € perdus sur un aller-retour de 100 € payé par carte (septembre 2026), contre 3,48 € pour Bitpanda dans les mêmes conditions.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">Peut-on avoir les deux comptes en même temps&nbsp;?</div>
-      <div class="faq-a">Pas pour un résident français aujourd'hui : Binance n'étant plus accessible légalement depuis juillet 2026, ouvrir un compte y est désormais hors du cadre réglementaire français. Pour comparer les frais à moindre coût, tourne-toi vers une plateforme agréée MiCA comme OKX ou Bitvavo plutôt que Binance.</div>
+      <div class="faq-a">Pas pour un résident français aujourd'hui&nbsp;: Binance n'étant plus accessible légalement depuis juillet 2026, ouvrir un compte y est désormais hors du cadre réglementaire français. Pour comparer les frais à moindre coût, tourne-toi vers une plateforme agréée MiCA comme OKX ou Bitvavo plutôt que Binance.</div>
     </div>
   </div>
 
   <!-- CONCLUSION -->
   <h2 id="conclusion">Ma conclusion</h2>
 
-  <p>Après avoir comparé Binance et Coinbase sur 8 critères essentiels, une chose est claire : <strong>il n'existe pas de meilleure plateforme universelle</strong> — tout dépend de ton profil d'investisseur.</p>
+  <p>Après avoir comparé Binance et Coinbase sur 8 critères essentiels, une chose est claire&nbsp;: <strong>il n'existe pas de meilleure plateforme universelle</strong> — tout dépend de ton profil d'investisseur.</p>
 
   <!-- Tableau récapitulatif -->
   <div class="table-wrap">
@@ -859,7 +866,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <div class="alert-box alert-info" style="margin-top:2rem;">
     <div class="alert-text">
-      <strong>Mon conseil final :</strong> Pour un résident français en 2026, Coinbase est la seule des deux à rester légalement accessible — Binance n'entre plus en jeu, quels que soient ses avantages tarifaires. Si les frais sont ta priorité, compare plutôt les plateformes agréées MiCA comme OKX ou Bitvavo.
+      <strong>Mon conseil final&nbsp;:</strong> Pour un résident français en 2026, Coinbase est la seule des deux à rester légalement accessible — Binance n'entre plus en jeu, quels que soient ses avantages tarifaires. Si les frais sont ta priorité, compare plutôt les plateformes agréées MiCA comme OKX ou Bitvavo.
     </div>
   </div>
 
@@ -867,7 +874,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
 
   <div class="alert-box alert-warn">
-    <div class="alert-text"><strong>Pour aller plus loin :</strong> <a href="meilleure-plateforme-crypto-france-2026.html" style="color:var(--teal)">la meilleure plateforme crypto en France</a> · <a href="frais-crypto-guide-2026.html" style="color:var(--teal)">le guide complet des frais</a> · <a href="kraken-avis-2026.html" style="color:var(--teal)">mon avis sur Kraken</a> · <a href="comment-acheter-bitcoin-france.html" style="color:var(--teal)">comment acheter du Bitcoin en France</a> · <a href="methodologie.html" style="color:var(--teal)">ma méthodologie</a>.</div>
+    <div class="alert-text"><strong>Pour aller plus loin&nbsp;:</strong> <a href="meilleure-plateforme-crypto-france-2026.html" style="color:var(--teal)">la meilleure plateforme crypto en France</a> · <a href="frais-crypto-guide-2026.html" style="color:var(--teal)">le guide complet des frais</a> · <a href="kraken-avis-2026.html" style="color:var(--teal)">mon avis sur Kraken</a> · <a href="comment-acheter-bitcoin-france.html" style="color:var(--teal)">comment acheter du Bitcoin en France</a> · <a href="methodologie.html" style="color:var(--teal)">ma méthodologie</a>.</div>
   </div>
 
   <!-- CTA FINAL -->
@@ -878,7 +885,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-warn alert-box">
-    <div class="alert-text"><strong>Avertissement :</strong> Cet article est fourni à titre informatif uniquement. Les frais indiqués sont vérifiés en octobre 2026 mais peuvent évoluer. Le statut réglementaire de Binance a changé le 2 juillet 2026 ; vérifie toujours le statut MiCA actuel avant de t'inscrire sur une plateforme. Investir dans les cryptomonnaies comporte des risques de perte en capital. Ceci n'est pas un conseil en investissement.</div>
+    <div class="alert-text"><strong>Avertissement&nbsp;:</strong> Cet article est fourni à titre informatif uniquement. Les frais indiqués sont vérifiés en octobre 2026 mais peuvent évoluer. Le statut réglementaire de Binance a changé le 2 juillet 2026&nbsp;; vérifie toujours le statut MiCA actuel avant de t'inscrire sur une plateforme. Investir dans les cryptomonnaies comporte des risques de perte en capital. Ceci n'est pas un conseil en investissement.</div>
   </div>
 
 </div>
