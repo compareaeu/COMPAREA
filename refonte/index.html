@@ -908,6 +908,9 @@ footer {
 #newsletter { background: var(--navy); }
 .newsletter-wrap { max-width: 640px; margin: 0 auto; text-align: center; }
 .newsletter-sub { font-size: 16px; color: var(--muted); line-height: 1.55; margin: 0 auto 2rem; }
+/* Phrase d'explication (25/12/2026) : même taille et même couleur que la ligne « 100% gratuit… », 12 px au-dessus d'elle */
+.newsletter-intro { max-width: 640px; font-size: 16px; color: var(--muted); line-height: 1.55; margin: 0 auto 12px; }
+@media (min-width: 700px) { .newsletter-intro { font-size: 18px; } }
 .nl-input-row { display: flex; gap: 12px; align-items: stretch; }
 .nl-input-wrap { flex: 1; min-width: 0; display: flex; }
 .nl-input {
@@ -2357,6 +2360,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="newsletter-wrap">
       <div class="sec-label">Newsletter COMPAREA</div>
       <h2 class="sec-title" id="titre-newsletter">Guides & alertes frais</h2>
+      <p class="newsletter-intro">Je t'envoie mes guides pour débuter en crypto et je te préviens quand une plateforme change ses frais.</p>
       <p class="newsletter-sub">100% gratuit · Sans spam · Désabonnement en 1 clic.</p>
       <form class="nl-form" id="nlForm" onsubmit="submitBrevo(event)">
         <div class="nl-input-row">
