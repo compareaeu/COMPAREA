@@ -243,7 +243,6 @@ p {
 
 strong { color: var(--white); }
 a { color: var(--teal); text-decoration: none; }
-a:hover { text-decoration: underline; }
 
 ul.std-list, ol.std-list {
   margin: 0.5rem 0 1.2rem;
@@ -829,7 +828,7 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   background: #0b1426; border: 1px solid rgba(255,255,255,0.18); border-top: 1px solid rgba(255,255,255,0.08);
   border-radius: 0 0 16px 16px; animation: entete-deroule 180ms cubic-bezier(0.23, 1, 0.32, 1); }
 #entete .entete-panneau a { display: inline-block; padding: 8px 0; font-size: 16px; font-weight: 500; line-height: 1.5; color: #ffffff;
-  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(0,229,196,0.7); text-underline-offset: 6px;
+  text-decoration: none;
   overflow-wrap: anywhere; }
 #entete .entete-rubrique.sans-anim > .entete-panneau { animation: none; }
 #entete .entete-rubrique.sans-anim .entete-chevron { transition: none; }
@@ -881,16 +880,17 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
 @media (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover, #entete .entete-pages a:hover, #entete .entete-rubrique > summary:hover { transform: scale(1.08); transition-duration: 200ms; }
   #entete a.entete-cta:hover { background: #00bfa3; }
-  #entete .entete-panneau a:hover { color: #00e5c4; text-decoration-color: #00e5c4; }
+  #entete .entete-panneau a:hover { color: #00e5c4; }
 }
 
 /* Clavier : même zoom, et un soulignement visible seulement en navigation au clavier */
 #entete .entete-logo:focus-visible, #entete .entete-pages a:focus-visible, #entete .entete-rubrique > summary:focus-visible { transform: scale(1.08); }
 html.nav-clavier #entete .entete-logo:focus-visible .entete-nom,
 html.nav-clavier #entete .entete-pages a:not(.entete-cta):focus-visible,
+html.nav-clavier #entete .entete-panneau a:focus-visible,
 html.nav-clavier #entete summary:focus-visible .entete-libelle { text-decoration: underline 2px #00e5c4; text-underline-offset: 6px; }
 html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline 2px #0b1426; text-underline-offset: 4px; }
-#entete .entete-panneau a:focus-visible { color: #00e5c4; text-decoration-color: #00e5c4; text-decoration-thickness: 2px; }
+#entete .entete-panneau a:focus-visible { color: #00e5c4; }
 
 /* Animations réduites : aucun mouvement ; les panneaux apparaissent en fondu, le survol passe par la couleur */
 @media (prefers-reduced-motion: reduce) {
@@ -1072,7 +1072,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <li><a href="#ce-que-nous-ne-faisons-pas">Ce que je ne fais pas</a></li>
       <li><a href="#remuneration">Comment je gagne de l'argent</a></li>
       <li><a href="#limites">Limites assumées</a></li>
-      <li><a href="#contact">Tu as détecté une erreur ?</a></li>
+      <li><a href="#contact">Tu as détecté une erreur&nbsp;?</a></li>
     </ol>
   </div>
 
@@ -1454,7 +1454,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <div class="ic-body">
         <div class="ic-label">Cadre institutionnel</div>
         <p>L'<strong>AMF</strong> (Autorité des marchés financiers) et l'<strong>INC</strong> (Institut national de la consommation) recommandent explicitement de <strong>comparer les frais</strong> avant de choisir une plateforme crypto. Cette section applique cette recommandation à l'aide d'un calcul transparent, à partir des grilles tarifaires officielles publiées par chaque plateforme.</p>
-        <p>Référence : <a href="https://www.inc-conso.fr/content/comment-choisir-une-plateforme-pour-investir-en-crypto-monnaies-avec-lamf" target="_blank" rel="noopener">INC × AMF — Comment choisir une plateforme pour investir en crypto-monnaies ?</a></p>
+        <p>Référence : <a href="https://www.inc-conso.fr/content/comment-choisir-une-plateforme-pour-investir-en-crypto-monnaies-avec-lamf" target="_blank" rel="noopener">INC × AMF — Comment choisir une plateforme pour investir en crypto-monnaies&nbsp;?</a></p>
       </div>
     </div>
 
@@ -1601,7 +1601,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <ul class="std-list">
       <li><strong>Sondage Kraken (2024-2025)</strong> : enquête sur plus de 1 000 utilisateurs d'exchanges crypto. Confiance (trustworthiness) : 26% comme critère #1, frais 16%, sécurité technique 14%. 79% des répondants déclarent préférer payer plus cher sur un exchange de confiance.</li>
       <li><strong>Étude ADAN × KPMG × IPSOS (édition 2024)</strong> : "Web 3 et crypto en France et en Europe", sondage IPSOS sur 2 001 Français. Les freins à l'investissement (méconnaissance 48%, risque 30%) montrent que la réassurance institutionnelle pèse significativement dans le contexte français.</li>
-      <li><strong>Position officielle AMF</strong> : guide "Investir en crypto-actifs : quel professionnel choisir ?" — la régulation PSAN/PSCA est présentée comme critère premier.</li>
+      <li><strong>Position officielle AMF</strong> : guide "Investir en crypto-actifs : quel professionnel choisir&nbsp;?" — la régulation PSAN/PSCA est présentée comme critère premier.</li>
       <li><strong>Bercy (economie.gouv.fr)</strong> : recommandations grand public pour l'investissement crypto. Régulation et sécurité technique comme critères institutionnels.</li>
       <li><strong>INC (Institut national de la consommation)</strong> et <strong>UFC-Que Choisir</strong> : convergence éditoriale sur la priorité régulation puis sécurité puis frais.</li>
       <li><strong>Médias spécialisés francophones</strong> : Cryptoast et Journal du Coin, qui hiérarchisent régulièrement régulation / sécurité / frais / liquidité / UX comme socle de leur évaluation.</li>
@@ -1674,7 +1674,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <!-- 8. Contact / erreur -->
   <section id="contact">
-    <h2>9. Tu as détecté une erreur ?</h2>
+    <h2>9. Tu as détecté une erreur&nbsp;?</h2>
     <p>Écris à <a href="mailto:comparea.eu@gmail.com">comparea.eu@gmail.com</a>. Toute correction factuelle documentée sera intégrée et créditée si tu le souhaites. Je publierai un journal des corrections en bas de chaque article concerné.</p>
   </section>
 

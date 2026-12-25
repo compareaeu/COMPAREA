@@ -6,6 +6,7 @@ Branche `refonte-motion`. **Ce n'est qu'une proposition.** La vraie page (`refon
 - **Captures** : `rapports/captures-fiches-v1/` (9 captures).
 - **Prêt à intégrer après ton accord** : `rapports/proposition-fiches-v1/`, qui contient le fichier de données des fiches et le correctif de la page.
 - **Mise à jour du 25/12/2026, après le retrait des émojis** : la proposition a été recalée sur la page sans émojis. Le correctif s'applique à la page actuelle et redonne exactement la copie de travail. 142 contrôles réussis, 0 échec. L'aperçu a été refait. Les 9 captures datent d'avant le retrait des émojis : seuls les émojis de la page les différencient.
+- **Mise à jour du 25/12/2026, après le retrait des soulignements au clic** : la proposition a été recalée sur la page corrigée (soulignements retirés, espace insécable avant « ? »). Le correctif s'applique à la page actuelle et redonne exactement la copie de travail ; ses lignes ajoutées et retirées n'ont pas changé, seul le contexte autour a bougé. 142 contrôles réussis, 0 échec. Fiches ouvertes, aucun soulignement n'apparaît au survol, au clic ou au toucher (332 éléments testés, ordinateur et téléphone). Décalages au chargement inchangés : 0,029 au téléphone, 0,001 sur ordinateur. L'aperçu a été refait.
 
 ## Ce que voit le visiteur
 

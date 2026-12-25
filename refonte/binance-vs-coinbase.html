@@ -95,7 +95,6 @@
     p{color:var(--muted);margin-bottom:1rem;font-size:0.95rem;}
     strong{color:var(--white);}
     a{color:var(--teal);text-decoration:none;}
-    a:hover{text-decoration:underline;}
 
     /* VERDICT RAPIDE */
     .verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.5rem 0;}
@@ -256,7 +255,7 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   background: #0b1426; border: 1px solid rgba(255,255,255,0.18); border-top: 1px solid rgba(255,255,255,0.08);
   border-radius: 0 0 16px 16px; animation: entete-deroule 180ms cubic-bezier(0.23, 1, 0.32, 1); }
 #entete .entete-panneau a { display: inline-block; padding: 8px 0; font-size: 16px; font-weight: 500; line-height: 1.5; color: #ffffff;
-  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(0,229,196,0.7); text-underline-offset: 6px;
+  text-decoration: none;
   overflow-wrap: anywhere; }
 #entete .entete-rubrique.sans-anim > .entete-panneau { animation: none; }
 #entete .entete-rubrique.sans-anim .entete-chevron { transition: none; }
@@ -308,16 +307,17 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
 @media (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover, #entete .entete-pages a:hover, #entete .entete-rubrique > summary:hover { transform: scale(1.08); transition-duration: 200ms; }
   #entete a.entete-cta:hover { background: #00bfa3; }
-  #entete .entete-panneau a:hover { color: #00e5c4; text-decoration-color: #00e5c4; }
+  #entete .entete-panneau a:hover { color: #00e5c4; }
 }
 
 /* Clavier : même zoom, et un soulignement visible seulement en navigation au clavier */
 #entete .entete-logo:focus-visible, #entete .entete-pages a:focus-visible, #entete .entete-rubrique > summary:focus-visible { transform: scale(1.08); }
 html.nav-clavier #entete .entete-logo:focus-visible .entete-nom,
 html.nav-clavier #entete .entete-pages a:not(.entete-cta):focus-visible,
+html.nav-clavier #entete .entete-panneau a:focus-visible,
 html.nav-clavier #entete summary:focus-visible .entete-libelle { text-decoration: underline 2px #00e5c4; text-underline-offset: 6px; }
 html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline 2px #0b1426; text-underline-offset: 4px; }
-#entete .entete-panneau a:focus-visible { color: #00e5c4; text-decoration-color: #00e5c4; text-decoration-thickness: 2px; }
+#entete .entete-panneau a:focus-visible { color: #00e5c4; }
 
 /* Animations réduites : aucun mouvement ; les panneaux apparaissent en fondu, le survol passe par la couleur */
 @media (prefers-reduced-motion: reduce) {
@@ -477,7 +477,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <!-- HERO -->
   <div class="article-hero">
     <div class="article-cat">Comparatif</div>
-    <h1><span class="binance">Binance</span> <span class="vs">vs</span> <span class="coinbase">Coinbase</span><br>2026 — Lequel choisir ?</h1>
+    <h1><span class="binance">Binance</span> <span class="vs">vs</span> <span class="coinbase">Coinbase</span><br>2026 — Lequel choisir&nbsp;?</h1>
     <div class="article-meta">
       <span>Mis à jour : <strong>Décembre 2026</strong></span>
       <span><strong>6 min</strong> de lecture</span>
@@ -500,19 +500,19 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="toc">
     <div class="toc-title">Sommaire</div>
     <ol>
-      <li><a href="#verdict">Verdict rapide — qui gagne ?</a></li>
+      <li><a href="#verdict">Verdict rapide — qui gagne&nbsp;?</a></li>
       <li><a href="#frais">Comparatif des frais</a></li>
       <li><a href="#interface">Interface & facilité d'utilisation</a></li>
       <li><a href="#securite">Sécurité & fiabilité</a></li>
       <li><a href="#france">Disponibilité en France (PSAN / MiCA)</a></li>
       <li><a href="#cryptos">Nombre de cryptomonnaies</a></li>
-      <li><a href="#choisir">Comment choisir ?</a></li>
+      <li><a href="#choisir">Comment choisir&nbsp;?</a></li>
       <li><a href="#faq">Questions fréquentes</a></li>
     </ol>
   </div>
 
   <!-- VERDICT RAPIDE -->
-  <h2 id="verdict">Verdict rapide — qui gagne ?</h2>
+  <h2 id="verdict">Verdict rapide — qui gagne&nbsp;?</h2>
   <p>En résumé, il n'y a pas de gagnant universel — tout dépend de ton profil :</p>
 
   <div class="verdict-grid">
@@ -722,7 +722,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <p style="margin-top:1rem;">Pour la majorité des investisseurs qui tradent BTC, ETH et quelques altcoins majeurs, les deux plateformes proposent amplement assez. La différence compte surtout pour les traders qui cherchent des tokens plus obscurs.</p>
 
   <!-- CHOISIR -->
-  <h2 id="choisir">Comment choisir entre Binance et Coinbase ?</h2>
+  <h2 id="choisir">Comment choisir entre Binance et Coinbase&nbsp;?</h2>
   <p>Pour un résident français, la question ne se pose plus vraiment : Binance n'est pas accessible légalement. Les critères ci-dessous restent utiles si tu compares les deux plateformes dans l'absolu ou si tu résides hors de France.</p>
 
   <p>Binance ne figure plus parmi les choix possibles pour un résident français : son enregistrement PSAN est radié et ses comptes français doivent être clôturés le 31/12/2026.</p>
@@ -749,23 +749,23 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <h2>Questions fréquentes</h2>
   <div id="faq">
     <div class="faq-item">
-      <div class="faq-q">Binance est-il plus sûr que Coinbase ?</div>
+      <div class="faq-q">Binance est-il plus sûr que Coinbase&nbsp;?</div>
       <div class="faq-a">Coinbase est considérée comme légèrement plus sûre grâce à sa cotation en Bourse, et son assurance des fonds. Binance a eu des problèmes réglementaires par le passé (amende de 4,3 milliards de dollars aux États-Unis en 2023).</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Quelle plateforme a les frais les plus bas ?</div>
+      <div class="faq-q">Quelle plateforme a les frais les plus bas&nbsp;?</div>
       <div class="faq-a">Sur le papier, <strong>Binance est 5x moins chère que Coinbase</strong> sur les frais spot (0.10% vs 0.50%) — mais Binance n'est plus accessible légalement en France depuis juillet 2026. Pour un résident français cherchant des frais bas, des plateformes agréées MiCA comme OKX (0,08 % / 0,10 %) offrent un niveau de frais comparable.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Peut-on utiliser Binance et Coinbase en France ?</div>
+      <div class="faq-q">Peut-on utiliser Binance et Coinbase en France&nbsp;?</div>
       <div class="faq-a">Coinbase oui, Binance non. Depuis le 2 juillet 2026, Binance n'est plus enregistrée PSAN en France (radiation AMF) et n'a pas d'agrément MiCA — elle n'est donc plus accessible légalement aux résidents français, et ses comptes français doivent être clôturés le 31/12/2026 (selon la presse). Coinbase détient un agrément MiCA et peut légalement opérer en France en 2026.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Quelle est la meilleure pour les débutants ?</div>
+      <div class="faq-q">Quelle est la meilleure pour les débutants&nbsp;?</div>
       <div class="faq-a"><strong>Coinbase</strong> est la plus simple à prendre en main grâce à son interface intuitive et son support en français. Ses frais mesurés sont toutefois élevés : 8,66 € perdus sur un aller-retour de 100 € payé par carte (septembre 2026), contre 3,48 € pour Bitpanda dans les mêmes conditions.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Peut-on avoir les deux comptes en même temps ?</div>
+      <div class="faq-q">Peut-on avoir les deux comptes en même temps&nbsp;?</div>
       <div class="faq-a">Pas pour un résident français aujourd'hui : Binance n'étant plus accessible légalement depuis juillet 2026, ouvrir un compte y est désormais hors du cadre réglementaire français. Pour comparer les frais à moindre coût, tourne-toi vers une plateforme agréée MiCA comme OKX ou Bitvavo plutôt que Binance.</div>
     </div>
   </div>

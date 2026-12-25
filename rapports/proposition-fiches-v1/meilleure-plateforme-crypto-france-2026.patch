@@ -1,6 +1,6 @@
 --- a/refonte/meilleure-plateforme-crypto-france-2026.html
 +++ b/refonte/meilleure-plateforme-crypto-france-2026.html
-@@ -309,6 +309,35 @@
+@@ -308,6 +308,35 @@
      #classement-7-criteres .cl-detail h3{font-size:1rem;margin:14px 0 0;color:#ffffff;outline:none;}
      #classement-7-criteres .cl-detail.est-ouvert{animation:cl-fondu 160ms cubic-bezier(0.23,1,0.32,1);}
      @keyframes cl-fondu{from{opacity:0}to{opacity:1}}
@@ -34,9 +34,9 @@
 +      #classement-7-criteres .cl-rub h4{margin:0;}
 +    }
      #classement-7-criteres .cl-parrainage,#classement-7-criteres .cl-maj{font-size:0.8rem;color:#a8bdd4;margin:1rem 0 0;}
-     @media (hover:hover) and (pointer:fine){ #classement-7-criteres .cl-voir:hover{text-decoration:underline;} }
      @media (max-width:640px){
-@@ -327,6 +356,9 @@
+       #classement-7-criteres .cl-ligne{padding:14px;}
+@@ -325,6 +354,9 @@
      @media (prefers-reduced-motion:reduce){
        #classement-7-criteres .cl-detail.est-ouvert{animation:none;}
        #classement-7-criteres .cl-voir:active{transform:none;}
@@ -46,7 +46,7 @@
      }
    </style>
  <style id="logos-pf-css">
-@@ -975,6 +1007,7 @@
+@@ -974,6 +1006,7 @@
  </footer>
  
  <script src="donnees-comparea.js?v=2026-12-22"></script>
@@ -54,7 +54,7 @@
  <script>
  // Classement sur 7 critères : mêmes données et même rendu que l'accueil (fichier partagé donnees-comparea.js).
  // Si le fichier manquait, la liste resterait vide, sans erreur.
-@@ -990,12 +1023,58 @@
+@@ -989,12 +1022,58 @@
    const liste = document.getElementById('classementListe');
    if (!liste || !DONNEES.classement) return;
    const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -114,7 +114,7 @@
    liste.innerHTML = DONNEES.classement().map((p, i) => {
      const plus = p.arguments.filter(a => a.signe === '+'), moins = p.arguments.filter(a => a.signe !== '+');
      const total = plus.length + moins.length;
-@@ -1005,7 +1084,10 @@
+@@ -1004,7 +1083,10 @@
      const noteHtml = p.availableFR
        ? `<span class="cl-note"><span class="cl-chiffre">${note}<span class="cl-sur">/10</span></span><span class="cl-jauge" role="img" aria-label="Note ${note} sur 10"><span class="cl-jauge-rempli" style="--n:${(p.score / 10).toFixed(4)}"></span></span></span>`
        : `<span class="cl-note"><span class="cl-indispo">Non disponible en France</span></span>`;
@@ -126,7 +126,7 @@
        ? `<button type="button" class="cl-voir${resteOrdi > 0 ? '' : ' sans-ordi'}${resteTel > 0 ? '' : ' sans-tel'}" aria-expanded="false" aria-controls="detail-${p.ancre}">`
          + (resteOrdi > 0 ? `<span class="lib-ordi">Tout voir (${autres(resteOrdi)})</span>` : '')
          + (resteTel > 0 ? `<span class="lib-tel">Voir tout (${autres(resteTel)})</span>` : '') + `</button>`
-@@ -1020,8 +1102,8 @@
+@@ -1019,8 +1101,8 @@
        <p class="cl-frais">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>${esc(DONNEES.fraisSpot(p))}</strong></p>
        <div class="cl-apercu">${colonnes(plus.slice(0, 3), moins.slice(0, 3))}${bouton}</div>
        <div class="cl-detail" id="detail-${p.ancre}" hidden="until-found">
@@ -137,7 +137,7 @@
        </div>
      </li>`;
    }).join('');
-@@ -1044,14 +1126,18 @@
+@@ -1043,14 +1125,18 @@
    });
    // Recherche dans la page (Ctrl+F) : le navigateur ouvre la liste complète qui contient le mot
    liste.addEventListener('beforematch', e => { const l = e.target.closest('.cl-ligne'); if (l) ouvrir(l, false); }, true);

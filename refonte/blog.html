@@ -32,7 +32,7 @@
       --grid: rgba(0,212,200,0.03);
     }
     * { margin:0; padding:0; box-sizing:border-box; }
-    body { background:var(--navy); color:var(--white); font-family:'Montserrat',sans-serif; font-size:16px; line-height:1.7; }
+    body { background:var(--navy); color:var(--white); font-family:'Outfit','Outfit Fallback',sans-serif; font-size:16px; line-height:1.7; }
     body::before { content:''; position:fixed; inset:0;
       background-image: linear-gradient(var(--grid) 1px,transparent 1px), linear-gradient(90deg,var(--grid) 1px,transparent 1px);
       background-size:40px 40px; pointer-events:none; z-index:0; }
@@ -66,7 +66,7 @@
 
     /* FILTERS */
     .filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px; }
-    .filter-btn { background:var(--card); border:1px solid var(--border); color:var(--gray);
+    .filter-btn { background:var(--card); border:1px solid var(--border); color:var(--gray); font-family:inherit;
       font-size:11px; font-weight:700; letter-spacing:1px; padding:7px 16px;
       border-radius:30px; cursor:pointer; text-transform:uppercase; transition:all 0.2s; }
     .filter-btn.active, .filter-btn:hover { background:rgba(0,212,200,0.10);
@@ -120,9 +120,9 @@
     .newsletter-form { display:flex; gap:10px; max-width:400px; margin:0 auto; flex-wrap:wrap; justify-content:center; }
     .newsletter-input { flex:1; min-width:200px; background:rgba(255,255,255,0.05);
       border:1px solid var(--border); border-radius:30px; padding:10px 18px;
-      color:#fff; font-size:13px; font-family:'Montserrat',sans-serif; outline:none; }
+      color:#fff; font-size:13px; font-family:'Outfit','Outfit Fallback',sans-serif; outline:none; }
     .newsletter-input::placeholder { color:rgba(255,255,255,0.25); }
-    .newsletter-btn { background:linear-gradient(135deg,var(--tq2),var(--tq)); color:#fff;
+    .newsletter-btn { background:linear-gradient(135deg,var(--tq2),var(--tq)); color:#fff; font-family:inherit;
       font-size:11px; font-weight:700; letter-spacing:1px; padding:10px 22px;
       border-radius:30px; border:none; cursor:pointer; text-transform:uppercase; }
     .newsletter-note { font-size:10px; color:rgba(255,255,255,0.20); margin-top:10px; }
@@ -213,7 +213,7 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   background: #0b1426; border: 1px solid rgba(255,255,255,0.18); border-top: 1px solid rgba(255,255,255,0.08);
   border-radius: 0 0 16px 16px; animation: entete-deroule 180ms cubic-bezier(0.23, 1, 0.32, 1); }
 #entete .entete-panneau a { display: inline-block; padding: 8px 0; font-size: 16px; font-weight: 500; line-height: 1.5; color: #ffffff;
-  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(0,229,196,0.7); text-underline-offset: 6px;
+  text-decoration: none;
   overflow-wrap: anywhere; }
 #entete .entete-rubrique.sans-anim > .entete-panneau { animation: none; }
 #entete .entete-rubrique.sans-anim .entete-chevron { transition: none; }
@@ -265,16 +265,17 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
 @media (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover, #entete .entete-pages a:hover, #entete .entete-rubrique > summary:hover { transform: scale(1.08); transition-duration: 200ms; }
   #entete a.entete-cta:hover { background: #00bfa3; }
-  #entete .entete-panneau a:hover { color: #00e5c4; text-decoration-color: #00e5c4; }
+  #entete .entete-panneau a:hover { color: #00e5c4; }
 }
 
 /* Clavier : même zoom, et un soulignement visible seulement en navigation au clavier */
 #entete .entete-logo:focus-visible, #entete .entete-pages a:focus-visible, #entete .entete-rubrique > summary:focus-visible { transform: scale(1.08); }
 html.nav-clavier #entete .entete-logo:focus-visible .entete-nom,
 html.nav-clavier #entete .entete-pages a:not(.entete-cta):focus-visible,
+html.nav-clavier #entete .entete-panneau a:focus-visible,
 html.nav-clavier #entete summary:focus-visible .entete-libelle { text-decoration: underline 2px #00e5c4; text-underline-offset: 6px; }
 html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline 2px #0b1426; text-underline-offset: 4px; }
-#entete .entete-panneau a:focus-visible { color: #00e5c4; text-decoration-color: #00e5c4; text-decoration-thickness: 2px; }
+#entete .entete-panneau a:focus-visible { color: #00e5c4; }
 
 /* Animations réduites : aucun mouvement ; les panneaux apparaissent en fondu, le survol passe par la couleur */
 @media (prefers-reduced-motion: reduce) {
@@ -481,8 +482,8 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <span class="badge badge-new">Nouveau</span>
           <span class="badge badge-type">Comparatif</span>
         </div>
-        <div class="card-title">Binance vs Coinbase 2026 &#8212; Lequel choisir ?</div>
-        <div class="card-desc">Sur le papier, Binance est 5x moins cher que Coinbase, mais elle n'est plus accessible en France. Que choisir &agrave; la place ?</div>
+        <div class="card-title">Binance vs Coinbase 2026 &#8212; Lequel choisir&nbsp;?</div>
+        <div class="card-desc">Sur le papier, Binance est 5x moins cher que Coinbase, mais elle n'est plus accessible en France. Que choisir &agrave; la place&nbsp;?</div>
         <div class="card-footer">
           <div class="card-meta"><span>Avril 2026</span><span>6 min</span></div>
           <span class="card-cta">Lire &#8658;</span>
@@ -546,7 +547,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <span class="badge badge-type">Guide</span>
         </div>
         <div class="card-title">Fiscalit&eacute; crypto en France 2026 &#8212; Flat tax, d&eacute;claration, imp&ocirc;ts</div>
-        <div class="card-desc">Comment d&eacute;clarer ses cryptos en France ? Flat tax 31,4%, formulaire 3916-bis, seuil d'exon&eacute;ration...</div>
+        <div class="card-desc">Comment d&eacute;clarer ses cryptos en France&nbsp;? Flat tax 31,4%, formulaire 3916-bis, seuil d'exon&eacute;ration...</div>
         <div class="card-footer">
           <div class="card-meta"><span>Septembre 2026</span><span>9 min</span></div>
           <span class="card-cta">Lire &#8658;</span>

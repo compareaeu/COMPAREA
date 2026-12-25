@@ -1749,8 +1749,8 @@ html.nav-clavier #navbar .logo:focus-visible .logo-text, #mainNav a:not(.nav-btn
   transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out), color 100ms ease, text-decoration-color 100ms ease !important;
   box-shadow: 0 0 0 3px rgba(0,229,196,0.35), 0 10px 32px rgba(0,229,196,0.28) !important;
 }
-.tap-fx.tap-fx-text { box-shadow: none !important; color: #00e5c4 !important; text-decoration: underline 2px #00e5c4 !important; text-underline-offset: 5px; }
-.tap-fx.tap-fx-inline { transform: none !important; box-shadow: none !important; color: #00e5c4 !important; text-decoration: underline 2px #00e5c4 !important; text-underline-offset: 3px; }
+.tap-fx.tap-fx-text { box-shadow: none !important; color: #00e5c4 !important; }
+.tap-fx.tap-fx-inline { transform: none !important; box-shadow: none !important; color: #00e5c4 !important; }
 /* Logo COMPAREA de l'en-tête : le petit zoom bref seulement, sans surlignage ni halo */
 #navbar a.logo.tap-fx { box-shadow: none !important; color: inherit !important; text-decoration: none !important; }
 @media (prefers-reduced-motion: reduce) { .tap-fx { transform: none !important; } }
@@ -2139,7 +2139,7 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   background: #0b1426; border: 1px solid rgba(255,255,255,0.18); border-top: 1px solid rgba(255,255,255,0.08);
   border-radius: 0 0 16px 16px; animation: entete-deroule 180ms cubic-bezier(0.23, 1, 0.32, 1); }
 #entete .entete-panneau a { display: inline-block; padding: 8px 0; font-size: 16px; font-weight: 500; line-height: 1.5; color: #ffffff;
-  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(0,229,196,0.7); text-underline-offset: 6px;
+  text-decoration: none;
   overflow-wrap: anywhere; }
 #entete .entete-rubrique.sans-anim > .entete-panneau { animation: none; }
 #entete .entete-rubrique.sans-anim .entete-chevron { transition: none; }
@@ -2191,16 +2191,17 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
 @media (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover, #entete .entete-pages a:hover, #entete .entete-rubrique > summary:hover { transform: scale(1.08); transition-duration: 200ms; }
   #entete a.entete-cta:hover { background: #00bfa3; }
-  #entete .entete-panneau a:hover { color: #00e5c4; text-decoration-color: #00e5c4; }
+  #entete .entete-panneau a:hover { color: #00e5c4; }
 }
 
 /* Clavier : même zoom, et un soulignement visible seulement en navigation au clavier */
 #entete .entete-logo:focus-visible, #entete .entete-pages a:focus-visible, #entete .entete-rubrique > summary:focus-visible { transform: scale(1.08); }
 html.nav-clavier #entete .entete-logo:focus-visible .entete-nom,
 html.nav-clavier #entete .entete-pages a:not(.entete-cta):focus-visible,
+html.nav-clavier #entete .entete-panneau a:focus-visible,
 html.nav-clavier #entete summary:focus-visible .entete-libelle { text-decoration: underline 2px #00e5c4; text-underline-offset: 6px; }
 html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline 2px #0b1426; text-underline-offset: 4px; }
-#entete .entete-panneau a:focus-visible { color: #00e5c4; text-decoration-color: #00e5c4; text-decoration-thickness: 2px; }
+#entete .entete-panneau a:focus-visible { color: #00e5c4; }
 
 /* Animations réduites : aucun mouvement ; les panneaux apparaissent en fondu, le survol passe par la couleur */
 @media (prefers-reduced-motion: reduce) {

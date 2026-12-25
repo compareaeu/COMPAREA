@@ -22,7 +22,7 @@
 <style>
 :root{--navy:#050d1a;--tq:#00d4c8;--tq2:#0099b4;--white:#fff;--gray:rgba(255,255,255,0.55);--border:rgba(0,212,200,0.15);--card:rgba(255,255,255,0.03);--grid:rgba(0,212,200,0.03);}
 *{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--navy);color:var(--white);font-family:'Montserrat',sans-serif;font-size:16px;line-height:1.7;}
+body{background:var(--navy);color:var(--white);font-family:'Outfit','Outfit Fallback',sans-serif;font-size:16px;line-height:1.7;}
 body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
 nav{position:sticky;top:0;background:rgba(5,13,26,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;z-index:100;}
 .nav-logo{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:900;letter-spacing:2px;color:var(--gray);text-decoration:none;text-transform:uppercase;}
@@ -197,7 +197,7 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   background: #0b1426; border: 1px solid rgba(255,255,255,0.18); border-top: 1px solid rgba(255,255,255,0.08);
   border-radius: 0 0 16px 16px; animation: entete-deroule 180ms cubic-bezier(0.23, 1, 0.32, 1); }
 #entete .entete-panneau a { display: inline-block; padding: 8px 0; font-size: 16px; font-weight: 500; line-height: 1.5; color: #ffffff;
-  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(0,229,196,0.7); text-underline-offset: 6px;
+  text-decoration: none;
   overflow-wrap: anywhere; }
 #entete .entete-rubrique.sans-anim > .entete-panneau { animation: none; }
 #entete .entete-rubrique.sans-anim .entete-chevron { transition: none; }
@@ -249,16 +249,17 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
 @media (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover, #entete .entete-pages a:hover, #entete .entete-rubrique > summary:hover { transform: scale(1.08); transition-duration: 200ms; }
   #entete a.entete-cta:hover { background: #00bfa3; }
-  #entete .entete-panneau a:hover { color: #00e5c4; text-decoration-color: #00e5c4; }
+  #entete .entete-panneau a:hover { color: #00e5c4; }
 }
 
 /* Clavier : même zoom, et un soulignement visible seulement en navigation au clavier */
 #entete .entete-logo:focus-visible, #entete .entete-pages a:focus-visible, #entete .entete-rubrique > summary:focus-visible { transform: scale(1.08); }
 html.nav-clavier #entete .entete-logo:focus-visible .entete-nom,
 html.nav-clavier #entete .entete-pages a:not(.entete-cta):focus-visible,
+html.nav-clavier #entete .entete-panneau a:focus-visible,
 html.nav-clavier #entete summary:focus-visible .entete-libelle { text-decoration: underline 2px #00e5c4; text-underline-offset: 6px; }
 html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline 2px #0b1426; text-underline-offset: 4px; }
-#entete .entete-panneau a:focus-visible { color: #00e5c4; text-decoration-color: #00e5c4; text-decoration-thickness: 2px; }
+#entete .entete-panneau a:focus-visible { color: #00e5c4; }
 
 /* Animations réduites : aucun mouvement ; les panneaux apparaissent en fondu, le survol passe par la couleur */
 @media (prefers-reduced-motion: reduce) {
@@ -500,7 +501,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="highlight-big">10€</div>
     <div class="highlight-text">de frais évités avec un virement SEPA gratuit (cas le plus courant) face à une carte facturée 2% (2% de 500€ = 10€)<br>Sur 12 dépôts par an → <strong>120€ économisés</strong> avec le virement</div>
   </div>
-  <h3>Quand utiliser la carte bancaire ?</h3>
+  <h3>Quand utiliser la carte bancaire&nbsp;?</h3>
   <p>La carte se justifie uniquement pour des <strong>achats d'urgence</strong> ou de très petits montants (moins de 50€) où la rapidité prime. Pour tout investissement régulier, le virement SEPA est la solution recommandée.</p>
   <div class="infobox">
     <div class="infobox-body"><strong>Délai virement SEPA :</strong> 1 à 3 jours ouvrés pour un virement classique. Quelques minutes pour un virement SEPA instantané. La plupart des plateformes proposent les deux options.</div>
@@ -574,12 +575,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <section class="section" id="faq">
   <h2>Questions fréquentes</h2>
   <div class="faq">
-    <div class="faq-item"><div class="faq-q">Quelle est la plateforme avec les frais les plus bas en France ?</div><div class="faq-a">Pour le trading spot par virement SEPA, <strong>Binance</strong> affichait des frais parmi les plus bas (2€ pour 1 000€) mais n'est plus accessible légalement en France depuis juillet 2026 ; parmi les plateformes accessibles, l'ordre est : Kraken (4€ en ordre limit au palier d'entrée), Coinbase (5€) et Bitpanda (9,90€). Utilise mon calculateur pour ton montant précis.</div></div>
-    <div class="faq-item"><div class="faq-q">Les frais de Bitpanda sont-ils vraiment de 0,99% ?</div><div class="faq-a">Oui, pour l'achat de Bitcoin d'après la grille officielle (<strong>0,99%</strong> ; 1,49% pour les autres cryptos). Ma mesure en argent réel, plus complète, est de 3,48 € perdus sur un aller-retour de 100 € payé par carte. Bitpanda reste excellent pour les débutants grâce à son interface simple et ses dépôts gratuits.</div></div>
-    <div class="faq-item"><div class="faq-q">Puis-je acheter par carte sur Kraken ?</div><div class="faq-a">Oui, mais c'est cher : ma simulation d'achat (devis relevé sans validation, 29/09/2026) affiche <strong>6,68 € de frais pour 100 €</strong>. Pour déposer des euros, le <strong>virement SEPA</strong> reste gratuit et largement préférable.</div></div>
-    <div class="faq-item"><div class="faq-q">Qu'est-ce que la différence entre frais maker et taker ?</div><div class="faq-a">Un <strong>maker</strong> place un ordre "limit" qui n'est pas exécuté immédiatement — il ajoute de la liquidité et paie moins. Un <strong>taker</strong> place un ordre "market" exécuté instantanément — il retire de la liquidité et paie plus. Sur Kraken (palier d'entrée) : taker 0,80%, maker 0,40%.</div></div>
-    <div class="faq-item"><div class="faq-q">Les frais réseau sont-ils importants ?</div><div class="faq-a">Oui, notamment sur Ethereum. Pour les minimiser, <strong>choisis toujours le réseau le moins cher</strong> compatible avec ton wallet. Solana ou BEP20 coûtent une fraction d'Ethereum natif.</div></div>
-    <div class="faq-item"><div class="faq-q">Comment voir les frais exacts avant de valider un achat ?</div><div class="faq-a">Toutes les plateformes affichent un <strong>récapitulatif des frais avant confirmation</strong>. Lis-le systématiquement. Compare aussi le prix affiché avec le cours sur CoinGecko pour détecter un éventuel spread caché.</div></div>
+    <div class="faq-item"><div class="faq-q">Quelle est la plateforme avec les frais les plus bas en France&nbsp;?</div><div class="faq-a">Pour le trading spot par virement SEPA, <strong>Binance</strong> affichait des frais parmi les plus bas (2€ pour 1 000€) mais n'est plus accessible légalement en France depuis juillet 2026 ; parmi les plateformes accessibles, l'ordre est : Kraken (4€ en ordre limit au palier d'entrée), Coinbase (5€) et Bitpanda (9,90€). Utilise mon calculateur pour ton montant précis.</div></div>
+    <div class="faq-item"><div class="faq-q">Les frais de Bitpanda sont-ils vraiment de 0,99%&nbsp;?</div><div class="faq-a">Oui, pour l'achat de Bitcoin d'après la grille officielle (<strong>0,99%</strong> ; 1,49% pour les autres cryptos). Ma mesure en argent réel, plus complète, est de 3,48 € perdus sur un aller-retour de 100 € payé par carte. Bitpanda reste excellent pour les débutants grâce à son interface simple et ses dépôts gratuits.</div></div>
+    <div class="faq-item"><div class="faq-q">Puis-je acheter par carte sur Kraken&nbsp;?</div><div class="faq-a">Oui, mais c'est cher : ma simulation d'achat (devis relevé sans validation, 29/09/2026) affiche <strong>6,68 € de frais pour 100 €</strong>. Pour déposer des euros, le <strong>virement SEPA</strong> reste gratuit et largement préférable.</div></div>
+    <div class="faq-item"><div class="faq-q">Qu'est-ce que la différence entre frais maker et taker&nbsp;?</div><div class="faq-a">Un <strong>maker</strong> place un ordre "limit" qui n'est pas exécuté immédiatement — il ajoute de la liquidité et paie moins. Un <strong>taker</strong> place un ordre "market" exécuté instantanément — il retire de la liquidité et paie plus. Sur Kraken (palier d'entrée) : taker 0,80%, maker 0,40%.</div></div>
+    <div class="faq-item"><div class="faq-q">Les frais réseau sont-ils importants&nbsp;?</div><div class="faq-a">Oui, notamment sur Ethereum. Pour les minimiser, <strong>choisis toujours le réseau le moins cher</strong> compatible avec ton wallet. Solana ou BEP20 coûtent une fraction d'Ethereum natif.</div></div>
+    <div class="faq-item"><div class="faq-q">Comment voir les frais exacts avant de valider un achat&nbsp;?</div><div class="faq-a">Toutes les plateformes affichent un <strong>récapitulatif des frais avant confirmation</strong>. Lis-le systématiquement. Compare aussi le prix affiché avec le cours sur CoinGecko pour détecter un éventuel spread caché.</div></div>
   </div>
 </section>
 
@@ -601,7 +602,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="sommaire-title">Articles liés</div>
   <ul style="padding-left:18px;display:flex;flex-direction:column;gap:7px;list-style:disc;">
     <li><a href="https://comparea.eu/meilleure-plateforme-crypto-france-2026.html">Meilleure plateforme crypto France 2026 →</a></li>
-    <li><a href="https://comparea.eu/binance-vs-coinbase.html">Binance vs Coinbase — lequel est moins cher ? →</a></li>
+    <li><a href="https://comparea.eu/binance-vs-coinbase.html">Binance vs Coinbase — lequel est moins cher&nbsp;? →</a></li>
     <li><a href="https://comparea.eu/comment-acheter-bitcoin-france.html">Comment acheter du Bitcoin en France →</a></li>
   </ul>
 </div>

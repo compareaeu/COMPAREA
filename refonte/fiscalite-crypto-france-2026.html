@@ -130,7 +130,6 @@
     p{color:var(--muted);margin-bottom:1rem;font-size:0.95rem;}
     strong{color:var(--white);}
     a{color:var(--teal);text-decoration:none;}
-    a:hover{text-decoration:underline;}
     ul.plain, ol.plain{padding-left:1.3rem;margin-bottom:1rem;}
     ul.plain li, ol.plain li{color:var(--muted);font-size:0.95rem;margin-bottom:0.5rem;line-height:1.6;}
     ul.plain li strong, ol.plain li strong{color:var(--white);}
@@ -329,7 +328,7 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   background: #0b1426; border: 1px solid rgba(255,255,255,0.18); border-top: 1px solid rgba(255,255,255,0.08);
   border-radius: 0 0 16px 16px; animation: entete-deroule 180ms cubic-bezier(0.23, 1, 0.32, 1); }
 #entete .entete-panneau a { display: inline-block; padding: 8px 0; font-size: 16px; font-weight: 500; line-height: 1.5; color: #ffffff;
-  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(0,229,196,0.7); text-underline-offset: 6px;
+  text-decoration: none;
   overflow-wrap: anywhere; }
 #entete .entete-rubrique.sans-anim > .entete-panneau { animation: none; }
 #entete .entete-rubrique.sans-anim .entete-chevron { transition: none; }
@@ -381,16 +380,17 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
 @media (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover, #entete .entete-pages a:hover, #entete .entete-rubrique > summary:hover { transform: scale(1.08); transition-duration: 200ms; }
   #entete a.entete-cta:hover { background: #00bfa3; }
-  #entete .entete-panneau a:hover { color: #00e5c4; text-decoration-color: #00e5c4; }
+  #entete .entete-panneau a:hover { color: #00e5c4; }
 }
 
 /* Clavier : même zoom, et un soulignement visible seulement en navigation au clavier */
 #entete .entete-logo:focus-visible, #entete .entete-pages a:focus-visible, #entete .entete-rubrique > summary:focus-visible { transform: scale(1.08); }
 html.nav-clavier #entete .entete-logo:focus-visible .entete-nom,
 html.nav-clavier #entete .entete-pages a:not(.entete-cta):focus-visible,
+html.nav-clavier #entete .entete-panneau a:focus-visible,
 html.nav-clavier #entete summary:focus-visible .entete-libelle { text-decoration: underline 2px #00e5c4; text-underline-offset: 6px; }
 html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline 2px #0b1426; text-underline-offset: 4px; }
-#entete .entete-panneau a:focus-visible { color: #00e5c4; text-decoration-color: #00e5c4; text-decoration-thickness: 2px; }
+#entete .entete-panneau a:focus-visible { color: #00e5c4; }
 
 /* Animations réduites : aucun mouvement ; les panneaux apparaissent en fondu, le survol passe par la couleur */
 @media (prefers-reduced-motion: reduce) {
@@ -565,12 +565,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="toc">
     <div class="toc-title">Sommaire</div>
     <ol>
-      <li><a href="#seuil">Suis-je imposable ? Le seuil des 305 €</a></li>
+      <li><a href="#seuil">Suis-je imposable&nbsp;? Le seuil des 305 €</a></li>
       <li><a href="#taux">Le taux d'imposition : la flat tax à 31,4%</a></li>
       <li><a href="#calcul">Comment calculer sa plus-value</a></li>
       <li><a href="#operations">Quelles opérations sont imposables</a></li>
       <li><a href="#staking">Staking, minage, airdrops : les cas particuliers</a></li>
-      <li><a href="#pro">Trader occasionnel ou professionnel ?</a></li>
+      <li><a href="#pro">Trader occasionnel ou professionnel&nbsp;?</a></li>
       <li><a href="#declaration">Comment déclarer : formulaires 2086 et 3916-bis</a></li>
       <li><a href="#dac8">DAC8 : le fisc recevra les données de tes plateformes</a></li>
       <li><a href="#faq">Questions fréquentes</a></li>
@@ -584,7 +584,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <!-- SEUIL -->
-  <h2 id="seuil">Suis-je imposable ? Le seuil des 305 €</h2>
+  <h2 id="seuil">Suis-je imposable&nbsp;? Le seuil des 305 €</h2>
   <p>
     En France, les plus-values réalisées lors de la cession d'actifs numériques (conversion en euros, ou paiement d'un bien ou service en crypto) ne sont imposées que si <strong>le total des cessions de l'année dépasse 305 €</strong>. En dessous de ce seuil, la cession est exonérée d'impôt (impots.gouv.fr).
   </p>
@@ -644,7 +644,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Opération</th><th>Imposable ?</th><th>Détail</th></tr>
+        <tr><th>Opération</th><th>Imposable&nbsp;?</th><th>Détail</th></tr>
       </thead>
       <tbody>
         <tr>
@@ -704,7 +704,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <!-- PRO -->
-  <h2 id="pro">Trader occasionnel ou professionnel ?</h2>
+  <h2 id="pro">Trader occasionnel ou professionnel&nbsp;?</h2>
   <p>
     La loi ne fixe pas de seuil unique de transactions ou de gains au-delà duquel tu bascules automatiquement en trader "professionnel". L'administration fiscale examine un <strong>faisceau d'indices cumulatifs</strong> :
   </p>
@@ -742,23 +742,23 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <h2 id="faq">Questions fréquentes</h2>
   <div class="faq" id="faq-list">
     <div class="faq-item">
-      <div class="faq-q">Dois-je déclarer mes cryptos si je n'ai rien vendu cette année ?</div>
+      <div class="faq-q">Dois-je déclarer mes cryptos si je n'ai rien vendu cette année&nbsp;?</div>
       <div class="faq-a">Si tu n'as réalisé aucune cession (aucune conversion en euros, aucun paiement en crypto), tu n'as pas de plus-value à déclarer via le formulaire 2086. En revanche, si tu détiens un compte sur une plateforme étrangère (Binance, Kraken, Coinbase...), tu dois tout de même le déclarer via le formulaire 3916-bis, même sans mouvement.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Le seuil de 305 € s'applique-t-il par plateforme ou au total ?</div>
+      <div class="faq-q">Le seuil de 305 € s'applique-t-il par plateforme ou au total&nbsp;?</div>
       <div class="faq-a">Il s'applique au total de toutes tes cessions, toutes plateformes confondues, sur l'ensemble de l'année civile.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Puis-je déduire mes pertes crypto de mes gains ?</div>
+      <div class="faq-q">Puis-je déduire mes pertes crypto de mes gains&nbsp;?</div>
       <div class="faq-a">Oui, les moins-values de l'année viennent en déduction des plus-values de la même année. En revanche, contrairement aux actions, les moins-values crypto ne sont pas reportables sur les années suivantes en France.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Les stablecoins sont-ils imposés comme les autres cryptos ?</div>
+      <div class="faq-q">Les stablecoins sont-ils imposés comme les autres cryptos&nbsp;?</div>
       <div class="faq-a">Oui. Convertir du BTC en USDC est une opération crypto-to-crypto non imposable ; convertir de l'USDC en euros est en revanche une cession imposable, exactement comme pour toute autre cryptomonnaie.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Que se passe-t-il si je ne déclare pas mes plus-values crypto ?</div>
+      <div class="faq-q">Que se passe-t-il si je ne déclare pas mes plus-values crypto&nbsp;?</div>
       <div class="faq-a">Tu t'exposes à un redressement fiscal avec majoration : 10% en cas de simple retard, 40% en cas de manquement délibéré, 80% en cas de manœuvres frauduleuses ou d'activité occulte (articles 1728 et 1729 du CGI), en plus des intérêts de retard. Avec DAC8, ces situations seront plus facilement détectées par l'administration à partir de 2027.</div>
     </div>
   </div>

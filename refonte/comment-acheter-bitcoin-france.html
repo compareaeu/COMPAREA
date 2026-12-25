@@ -38,7 +38,7 @@
   body {
     background: var(--navy);
     color: var(--white);
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Outfit', 'Outfit Fallback', sans-serif;
     font-size: 16px;
     line-height: 1.7;
   }
@@ -484,7 +484,7 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   background: #0b1426; border: 1px solid rgba(255,255,255,0.18); border-top: 1px solid rgba(255,255,255,0.08);
   border-radius: 0 0 16px 16px; animation: entete-deroule 180ms cubic-bezier(0.23, 1, 0.32, 1); }
 #entete .entete-panneau a { display: inline-block; padding: 8px 0; font-size: 16px; font-weight: 500; line-height: 1.5; color: #ffffff;
-  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(0,229,196,0.7); text-underline-offset: 6px;
+  text-decoration: none;
   overflow-wrap: anywhere; }
 #entete .entete-rubrique.sans-anim > .entete-panneau { animation: none; }
 #entete .entete-rubrique.sans-anim .entete-chevron { transition: none; }
@@ -536,16 +536,17 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
 @media (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover, #entete .entete-pages a:hover, #entete .entete-rubrique > summary:hover { transform: scale(1.08); transition-duration: 200ms; }
   #entete a.entete-cta:hover { background: #00bfa3; }
-  #entete .entete-panneau a:hover { color: #00e5c4; text-decoration-color: #00e5c4; }
+  #entete .entete-panneau a:hover { color: #00e5c4; }
 }
 
 /* Clavier : même zoom, et un soulignement visible seulement en navigation au clavier */
 #entete .entete-logo:focus-visible, #entete .entete-pages a:focus-visible, #entete .entete-rubrique > summary:focus-visible { transform: scale(1.08); }
 html.nav-clavier #entete .entete-logo:focus-visible .entete-nom,
 html.nav-clavier #entete .entete-pages a:not(.entete-cta):focus-visible,
+html.nav-clavier #entete .entete-panneau a:focus-visible,
 html.nav-clavier #entete summary:focus-visible .entete-libelle { text-decoration: underline 2px #00e5c4; text-underline-offset: 6px; }
 html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline 2px #0b1426; text-underline-offset: 4px; }
-#entete .entete-panneau a:focus-visible { color: #00e5c4; text-decoration-color: #00e5c4; text-decoration-thickness: 2px; }
+#entete .entete-panneau a:focus-visible { color: #00e5c4; }
 
 /* Animations réduites : aucun mouvement ; les panneaux apparaissent en fondu, le survol passe par la couleur */
 @media (prefers-reduced-motion: reduce) {
@@ -721,9 +722,9 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="sommaire">
     <div class="sommaire-title">Sommaire</div>
     <ol>
-      <li><a href="#legal">Est-ce légal d'acheter du Bitcoin en France ?</a></li>
-      <li><a href="#montant">Combien faut-il pour commencer ?</a></li>
-      <li><a href="#plateforme">Quelle plateforme choisir ?</a></li>
+      <li><a href="#legal">Est-ce légal d'acheter du Bitcoin en France&nbsp;?</a></li>
+      <li><a href="#montant">Combien faut-il pour commencer&nbsp;?</a></li>
+      <li><a href="#plateforme">Quelle plateforme choisir&nbsp;?</a></li>
       <li><a href="#etapes">Les 5 étapes pour acheter son premier Bitcoin</a></li>
       <li><a href="#dca">La stratégie DCA — investir sans se tromper de timing</a></li>
       <li><a href="#securite">Sécuriser ses Bitcoin</a></li>
@@ -734,20 +735,20 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <!-- SECTION 1 — LEGAL -->
   <section class="section" id="legal">
-    <h2>Est-ce légal d'acheter du Bitcoin en France ?</h2>
+    <h2>Est-ce légal d'acheter du Bitcoin en France&nbsp;?</h2>
     <p>Oui, <strong>l'achat et la détention de Bitcoin sont parfaitement légaux en France</strong>. Il n'existe aucune restriction pour les particuliers souhaitant investir dans les cryptomonnaies.</p>
     <p>En revanche, la loi française imposait aux plateformes de s'enregistrer comme <strong>PSAN (Prestataire de Services sur Actifs Numériques)</strong> auprès de l'AMF (Autorité des Marchés Financiers). Ce régime transitoire a pris fin en juillet 2026 : les plateformes doivent désormais détenir un agrément <strong>MiCA</strong> (règlement européen sur les crypto-actifs).</p>
 
     <div class="infobox">
       <div class="infobox-body">
-        <strong>Pourquoi le statut réglementaire est important ?</strong> Une plateforme sans agrément opère dans un vide juridique. En cas de hack, faillite ou gel de fonds, tu n'as aucun recours. L'effondrement de FTX en 2022 a rappelé douloureusement cette réalité. Vérifie toujours le statut MiCA de la plateforme sur le registre de l'AMF / ESMA avant de t'inscrire.
+        <strong>Pourquoi le statut réglementaire est important&nbsp;?</strong> Une plateforme sans agrément opère dans un vide juridique. En cas de hack, faillite ou gel de fonds, tu n'as aucun recours. L'effondrement de FTX en 2022 a rappelé douloureusement cette réalité. Vérifie toujours le statut MiCA de la plateforme sur le registre de l'AMF / ESMA avant de t'inscrire.
       </div>
     </div>
   </section>
 
   <!-- SECTION 2 — MONTANT -->
   <section class="section" id="montant">
-    <h2>Combien faut-il pour commencer ?</h2>
+    <h2>Combien faut-il pour commencer&nbsp;?</h2>
     <p>C'est l'idée reçue la plus répandue : <strong>il n'est pas nécessaire d'acheter un Bitcoin entier</strong>. Le Bitcoin est divisible jusqu'à 8 décimales. La plus petite unité s'appelle un <strong>satoshi</strong>, et vaut une fraction de centime.</p>
 
     <div class="highlight-box">
@@ -759,14 +760,14 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
     </div>
 
-    <p>La vraie question n'est donc pas "combien coûte un Bitcoin ?" mais <strong>"combien suis-je prêt à investir ?"</strong>. N'investis jamais plus que ce que tu peux te permettre de perdre.</p>
+    <p>La vraie question n'est donc pas "combien coûte un Bitcoin&nbsp;?" mais <strong>"combien suis-je prêt à investir&nbsp;?"</strong>. N'investis jamais plus que ce que tu peux te permettre de perdre.</p>
   </section>
 
   <div class="divider"></div>
 
   <!-- SECTION 3 — PLATEFORME -->
   <section class="section" id="plateforme">
-    <h2>Quelle plateforme choisir ?</h2>
+    <h2>Quelle plateforme choisir&nbsp;?</h2>
     <p>En France en 2026, plusieurs plateformes agréées MiCA permettent d'acheter du Bitcoin simplement. Voici ma sélection basée sur les frais, la sécurité et la facilité d'utilisation :</p>
 
     <div class="infobox warning">
@@ -842,7 +843,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
     </div>
 
-    <p>→ <strong>Tu hésites entre plusieurs plateformes ?</strong> Consulte mon <a href="https://comparea.eu/meilleure-plateforme-crypto-france-2026.html" style="color:var(--tq)">comparatif complet des meilleures plateformes crypto France 2026</a>.</p>
+    <p>→ <strong>Tu hésites entre plusieurs plateformes&nbsp;?</strong> Consulte mon <a href="https://comparea.eu/meilleure-plateforme-crypto-france-2026.html" style="color:var(--tq)">comparatif complet des meilleures plateformes crypto France 2026</a>.</p>
   </section>
 
   <!-- SECTION 4 — ETAPES -->
@@ -1007,35 +1008,35 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
     <div class="faq">
       <div class="faq-item">
-        <div class="faq-q">Peut-on acheter du Bitcoin avec une carte bancaire ?</div>
+        <div class="faq-q">Peut-on acheter du Bitcoin avec une carte bancaire&nbsp;?</div>
         <div class="faq-a">Oui, mais les frais sont élevés — de 0,99 % à 3,99 % selon la grille de la plateforme, et jusqu'à 6,68 % sur ma simulation d'achat chez Kraken. Privilégie le virement SEPA (gratuit) pour les montants importants. La carte bancaire est pratique pour des achats rapides de petits montants uniquement.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Doit-on acheter un Bitcoin entier ?</div>
+        <div class="faq-q">Doit-on acheter un Bitcoin entier&nbsp;?</div>
         <div class="faq-a">Non. Le Bitcoin est divisible jusqu'à 8 décimales. Tu peux acheter pour <strong>10€, 50€ ou 100€</strong> de Bitcoin. La plus petite unité s'appelle un satoshi.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Quelle est la meilleure plateforme pour débuter ?</div>
+        <div class="faq-q">Quelle est la meilleure plateforme pour débuter&nbsp;?</div>
         <div class="faq-a"><strong>Coinbase</strong> pour la simplicité et le support en français. <strong>Bitpanda</strong> pour des frais plus bas avec une interface accessible. Les deux détiennent un agrément MiCA. Mes mesures en argent réel placent toutefois Bitpanda (3,48 € perdus sur un aller-retour de 100 € par carte) devant Coinbase (8,66 €).</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Faut-il déclarer son Bitcoin aux impôts ?</div>
+        <div class="faq-q">Faut-il déclarer son Bitcoin aux impôts&nbsp;?</div>
         <div class="faq-a">Oui — deux obligations distinctes : (1) déclarer les comptes étrangers via le <strong>formulaire 3916-bis</strong> même sans plus-value ; (2) déclarer tes ventes de cryptos contre des euros (flat tax 31,4% sur le gain ; rien à payer si le total de tes ventes ne dépasse pas 305&nbsp;€ sur l'année).</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Le Bitcoin est-il légal en France ?</div>
+        <div class="faq-q">Le Bitcoin est-il légal en France&nbsp;?</div>
         <div class="faq-a">Oui, totalement légal. L'achat, la détention et la vente de Bitcoin sont autorisés pour les particuliers. Les plateformes doivent simplement détenir un agrément MiCA (l'ancien régime PSAN a pris fin en juillet 2026).</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Qu'est-ce que le DCA et pourquoi est-ce recommandé ?</div>
+        <div class="faq-q">Qu'est-ce que le DCA et pourquoi est-ce recommandé&nbsp;?</div>
         <div class="faq-a">Le <strong>DCA (Dollar Cost Averaging)</strong> consiste à investir un montant fixe à intervalles réguliers (ex: 100€/mois). Cette stratégie lisse le prix d'entrée et évite le risque d'investir tout au mauvais moment. Idéale pour les débutants et les investisseurs long terme.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Comment sécuriser ses Bitcoin ?</div>
+        <div class="faq-q">Comment sécuriser ses Bitcoin&nbsp;?</div>
         <div class="faq-a">Pour de petits montants, rester sur une plateforme agréée MiCA est acceptable. Au-delà de 1 000€, un <strong>hardware wallet Ledger</strong> est recommandé. Conserve ta phrase de récupération sur papier, en lieu sûr, jamais en format numérique.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Peut-on perdre plus que son investissement en Bitcoin ?</div>
+        <div class="faq-q">Peut-on perdre plus que son investissement en Bitcoin&nbsp;?</div>
         <div class="faq-a">Non. En achetant du Bitcoin au comptant (spot), tu ne peux perdre que le montant investi. En revanche, <strong>évite absolument le trading avec levier</strong> — tu peux y perdre plus que ta mise de départ.</div>
       </div>
     </div>
