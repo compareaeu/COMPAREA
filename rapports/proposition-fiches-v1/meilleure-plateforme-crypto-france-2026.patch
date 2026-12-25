@@ -1,0 +1,162 @@
+--- a/refonte/meilleure-plateforme-crypto-france-2026.html
++++ b/refonte/meilleure-plateforme-crypto-france-2026.html
+@@ -311,6 +311,35 @@
+     #classement-7-criteres .cl-detail h3{font-size:1rem;margin:14px 0 0;color:#ffffff;outline:none;}
+     #classement-7-criteres .cl-detail.est-ouvert{animation:cl-fondu 160ms cubic-bezier(0.23,1,0.32,1);}
+     @keyframes cl-fondu{from{opacity:0}to{opacity:1}}
++    /* Fiche ouverte : une phrase « en bref », un sommaire de liens, puis les rubriques.
++       Skills : fix-layout-shift (aucune taille ne change au survol ni au toucher), break-ui (320 px, zoom 200 %, fiche à 3 rubriques),
++       emil-design-eng (160 ms ease-out, scale 0,97 au toucher), mobile-native (cibles de 44 px au doigt, survol réservé à la souris),
++       ui-ux-pro-max (titre jamais caché sous l'en-tête : scroll-padding-top de la page, liens natifs, ordre de tabulation = ordre visuel). */
++    #classement-7-criteres .cl-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
++    #classement-7-criteres .cl-bref{margin:6px 0 0;font-size:0.95rem;line-height:1.5;color:#ffffff;}
++    #classement-7-criteres .cl-sommaire{margin-top:14px;}
++    #classement-7-criteres .cl-sommaire-titre{margin:0 0 8px;font-size:0.75rem;font-weight:700;line-height:1.2;letter-spacing:0.08em;text-transform:uppercase;color:#a8bdd4;}
++    #classement-7-criteres .cl-sommaire ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;}
++    #classement-7-criteres .cl-sommaire a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:100px;
++      border:1px solid rgba(0,229,196,0.35);background:rgba(0,229,196,0.08);color:#00e5c4;
++      font:600 0.88rem/1.2 'Outfit','Outfit Fallback',sans-serif;white-space:nowrap;text-decoration:none;
++      touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
++      transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 160ms ease,border-color 160ms ease;}
++    #classement-7-criteres .cl-sommaire a:hover{text-decoration:none;}
++    #classement-7-criteres .cl-sommaire a:active{transform:scale(0.97);background:rgba(0,229,196,0.16);}
++    #classement-7-criteres .cl-sommaire a:focus-visible{outline:2px solid #00e5c4;outline-offset:3px;}
++    #classement-7-criteres .cl-rub{margin-top:14px;padding-top:12px;border-top:1px solid rgba(42,74,122,0.6);}
++    #classement-7-criteres .cl-rub h4{margin:0 0 8px;font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-weight:400;font-size:1.2rem;line-height:1.15;letter-spacing:0.05em;color:#ffffff;}
++    #classement-7-criteres .cl-champ{font-weight:600;color:#ffffff;}
++    #classement-7-criteres .cl-insecable{white-space:nowrap;}
++    #classement-7-criteres .cl-detail .cl-texte,#classement-7-criteres .cl-bref{text-wrap:pretty;}   /* pas de mot seul sur la dernière ligne */
++    #classement-7-criteres .cl-detail h3,#classement-7-criteres .cl-rub h4{text-wrap:balance;}
++    @media (pointer:coarse){ #classement-7-criteres .cl-sommaire a{min-height:44px;} }
++    @media (hover:hover) and (pointer:fine){ #classement-7-criteres .cl-sommaire a:hover{background:rgba(0,229,196,0.16);border-color:rgba(0,229,196,0.6);} }
++    @media (min-width:720px){
++      #classement-7-criteres .cl-rub{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:20px;align-items:start;}
++      #classement-7-criteres .cl-rub h4{margin:0;}
++    }
+     #classement-7-criteres .cl-parrainage,#classement-7-criteres .cl-maj{font-size:0.8rem;color:#a8bdd4;margin:1rem 0 0;}
+     @media (hover:hover) and (pointer:fine){ #classement-7-criteres .cl-voir:hover{text-decoration:underline;} }
+     @media (max-width:640px){
+@@ -329,6 +358,9 @@
+     @media (prefers-reduced-motion:reduce){
+       #classement-7-criteres .cl-detail.est-ouvert{animation:none;}
+       #classement-7-criteres .cl-voir:active{transform:none;}
++      #classement-7-criteres .cl-sommaire a{transition:background-color 160ms ease,border-color 160ms ease;}
++      #classement-7-criteres .cl-sommaire a:active{transform:none;}
++      html{scroll-behavior:auto;}   /* liens du sommaire et de la table des matières : saut direct, sans défilement animé */
+     }
+   </style>
+ <style id="logos-pf-css">
+@@ -989,6 +1021,7 @@
+ </footer>
+ 
+ <script src="donnees-comparea.js?v=2026-12-22"></script>
++<script src="fiches-comparea.js?v=2026-12-25"></script>
+ <script>
+ // Classement sur 7 critères : mêmes données et même rendu que l'accueil (fichier partagé donnees-comparea.js).
+ // Si le fichier manquait, la liste resterait vide, sans erreur.
+@@ -1004,12 +1037,58 @@
+   const liste = document.getElementById('classementListe');
+   if (!liste || !DONNEES.classement) return;
+   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+-  const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${esc(a.texte)}<span class="cl-profil">Profil : ${esc(a.profil)}</span></span></li>`;
++  // Espaces insécables à l'affichage (texte et chiffres inchangés) : « 100 000 € », « 0,25 % » ou « 3 M$ » ne sont jamais coupés
++  // en fin de ligne, « n° A2026-013 » reste d'un bloc, aucune ligne ne commence par « : » ou « ; », et les deux derniers mots
++  // restent ensemble (jamais un mot seul sur la dernière ligne)
++  const typo = t => t.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:%|€|M\$|Md\$|\$))/g, '$1\u00a0').replace(/n° /g, 'n°\u00a0')
++    .replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/ ([^ ]+)$/, '\u00a0$1').replace(/\b([A-Z]?\d+-\d+)\b/g, '<span class="cl-insecable">$1</span>');
++  const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${typo(esc(a.texte))}<span class="cl-profil">Profil : ${esc(a.profil)}</span></span></li>`;
+   const colonnes = (plus, moins) => `<div class="cl-cols">
+       ${plus.length ? `<ul class="cl-args cl-plus" aria-label="Avantages">${plus.map(li).join('')}</ul>` : '<span></span>'}
+       ${moins.length ? `<ul class="cl-args cl-moins" aria-label="Inconvénients">${moins.map(li).join('')}</ul>` : ''}
+     </div>`;
+   const autres = n => n + (n > 1 ? ' autres' : ' autre');
++  // Fiche ouverte rangée par rubrique (fichier fiches-comparea.js). Sans ce fichier, l'ancienne liste s'affiche.
++  const FICHES = window.COMPAREA_FICHES || null;
++  const RUBRIQUES = [
++    { cle: 'identite', titre: 'Carte d\'identité', lien: 'Identité' },
++    { cle: 'frais', titre: 'Frais\u00a0: ce que tu paies vraiment', lien: 'Frais' },
++    { cle: 'securite', titre: 'Sécurité', lien: 'Sécurité' },
++    { cle: 'pratique', titre: 'Côté pratique', lien: 'Pratique' },
++    { cle: 'pourqui', titre: 'Pour qui, pas pour qui', lien: 'Pour qui' },
++    { cle: 'autres', titre: 'Autres points', lien: 'Autres' }
++  ];
++  const signeLi = (signe, texte, profil) => {
++    const plus = signe === '+';
++    return `<li class="${plus ? 'cl-plus' : 'cl-moins'}"><span class="cl-signe" aria-hidden="true">${signe}</span><span class="cl-texte"><span class="cl-sr">${plus ? 'Avantage' : 'Inconvénient'} : </span>${typo(esc(texte))}${profil ? `<span class="cl-profil">Profil : ${esc(profil)}</span>` : ''}</span></li>`;
++  };
++  const faitLi = (champ, texte) => `<li class="cl-fait"><span class="cl-signe" aria-hidden="true"></span><span class="cl-texte"><span class="cl-champ">${esc(champ)}\u00a0:</span> ${typo(esc(texte))}</span></li>`;
++  function ficheHtml(p, f) {
++    const trouve = debut => p.arguments.find(a => a.texte.indexOf(debut) === 0);
++    const places = new Set(), rubs = {};
++    RUBRIQUES.forEach(r => {
++      rubs[r.cle] = (f[r.cle] || []).map(x => {
++        const a = x.a ? trouve(x.a) : null, rempl = x.remplace ? trouve(x.remplace) : null;
++        if (a) places.add(a);
++        if (rempl) places.add(rempl);
++        if (x.a) return a ? signeLi(a.signe, x.texte || a.texte, a.profil) : '';
++        return x.champ ? faitLi(x.champ, x.texte) : signeLi(x.signe, x.texte, '');
++      }).filter(Boolean);
++    });
++    // un argument que la fiche ne range nulle part reste visible, en dernier
++    rubs.autres = p.arguments.filter(a => !places.has(a)).map(a => signeLi(a.signe, a.texte, a.profil));
++    const presentes = RUBRIQUES.filter(r => rubs[r.cle].length);
++    return `<h3 tabindex="-1">Fiche complète de ${esc(p.name)}</h3>
++        ${f.bref ? `<p class="cl-bref">${typo(esc(f.bref))}</p>` : ''}
++        <nav class="cl-sommaire" aria-label="Sommaire de la fiche ${esc(p.name)}">
++          <p class="cl-sommaire-titre" aria-hidden="true">Sommaire</p>
++          <ul>${presentes.map(r => `<li><a href="#${p.ancre}-${r.cle}">${r.lien}</a></li>`).join('')}</ul>
++        </nav>
++        ${presentes.map(r => `<section class="cl-rub" id="${p.ancre}-${r.cle}" aria-labelledby="titre-${p.ancre}-${r.cle}" data-rub="${r.cle}">
++          <h4 id="titre-${p.ancre}-${r.cle}">${r.titre}</h4>
++          <ul class="cl-args">${rubs[r.cle].join('')}</ul>
++        </section>`).join('')}`;
++  }
+   liste.innerHTML = DONNEES.classement().map((p, i) => {
+     const plus = p.arguments.filter(a => a.signe === '+'), moins = p.arguments.filter(a => a.signe !== '+');
+     const total = plus.length + moins.length;
+@@ -1019,7 +1098,10 @@
+     const noteHtml = p.availableFR
+       ? `<span class="cl-note"><span class="cl-chiffre">${note}<span class="cl-sur">/10</span></span><span class="cl-jauge" role="img" aria-label="Note ${note} sur 10"><span class="cl-jauge-rempli" style="--n:${(p.score / 10).toFixed(4)}"></span></span></span>`
+       : `<span class="cl-note"><span class="cl-indispo">Non disponible en France</span></span>`;
+-    const bouton = (resteOrdi > 0 || resteTel > 0)
++    const f = FICHES && FICHES[p.id];
++    const bouton = f
++      ? `<button type="button" class="cl-voir" aria-expanded="false" aria-controls="detail-${p.ancre}">Voir la fiche complète<span class="cl-sr"> de ${esc(p.name)}</span></button>`
++      : (resteOrdi > 0 || resteTel > 0)
+       ? `<button type="button" class="cl-voir${resteOrdi > 0 ? '' : ' sans-ordi'}${resteTel > 0 ? '' : ' sans-tel'}" aria-expanded="false" aria-controls="detail-${p.ancre}">`
+         + (resteOrdi > 0 ? `<span class="lib-ordi">Tout voir (${autres(resteOrdi)})</span>` : '')
+         + (resteTel > 0 ? `<span class="lib-tel">Voir tout (${autres(resteTel)})</span>` : '') + `</button>`
+@@ -1034,8 +1116,8 @@
+       <p class="cl-frais">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>) : <strong>${esc(DONNEES.fraisSpot(p))}</strong></p>
+       <div class="cl-apercu">${colonnes(plus.slice(0, 3), moins.slice(0, 3))}${bouton}</div>
+       <div class="cl-detail" id="detail-${p.ancre}" hidden="until-found">
+-        <h3 tabindex="-1">Avantages et inconvénients de ${esc(p.name)}</h3>
+-        ${colonnes(plus, moins)}
++        ${f ? ficheHtml(p, f) : `<h3 tabindex="-1">Avantages et inconvénients de ${esc(p.name)}</h3>
++        ${colonnes(plus, moins)}`}
+       </div>
+     </li>`;
+   }).join('');
+@@ -1058,14 +1140,18 @@
+   });
+   // Recherche dans la page (Ctrl+F) : le navigateur ouvre la liste complète qui contient le mot
+   liste.addEventListener('beforematch', e => { const l = e.target.closest('.cl-ligne'); if (l) ouvrir(l, false); }, true);
+-  // Arrivée avec une ancre #classement-… : la fiche s'ouvre et vient à l'écran
++  // Arrivée avec une ancre #classement-… (une fiche ou une de ses rubriques) : la fiche s'ouvre et la cible vient à l'écran.
++  // Dans une fiche déjà ouverte, un lien du sommaire est laissé au navigateur (défilement doux, saut direct en mouvement réduit).
+   function ancre() {
+     const id = decodeURIComponent(location.hash.slice(1));
+     if (id.indexOf('classement-') !== 0) return;
+-    const l = document.getElementById(id);
+-    if (!l || !l.classList.contains('cl-ligne')) return;
++    const cible = document.getElementById(id);
++    const l = cible && cible.closest('.cl-ligne');
++    if (!l) return;
++    const detail = l.querySelector('.cl-detail');
++    if (cible !== l && detail && !detail.hidden) return;
+     ouvrir(l, false);
+-    l.scrollIntoView({ block: 'start', behavior: 'instant' });   // directement, sans long défilement animé
++    cible.scrollIntoView({ block: 'start', behavior: 'instant' });   // directement, sans long défilement animé
+   }
+   ancre();
+   window.addEventListener('hashchange', ancre);
