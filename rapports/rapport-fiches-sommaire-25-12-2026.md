@@ -5,6 +5,7 @@ Branche `refonte-motion`. **Ce n'est qu'une proposition.** La vraie page (`refon
 - **Aperçu** : `rapports/apercu-classement-fiches-v1.html`. Il s'ouvre d'un double-clic, sans le site. La barre du bas propose deux vues : « Vue du site » et « Relecture (N° du CSV) ».
 - **Captures** : `rapports/captures-fiches-v1/` (9 captures).
 - **Prêt à intégrer après ton accord** : `rapports/proposition-fiches-v1/`, qui contient le fichier de données des fiches et le correctif de la page.
+- **Mise à jour du 25/12/2026, après le retrait des émojis** : la proposition a été recalée sur la page sans émojis. Le correctif s'applique à la page actuelle et redonne exactement la copie de travail. 142 contrôles réussis, 0 échec. L'aperçu a été refait. Les 9 captures datent d'avant le retrait des émojis : seuls les émojis de la page les différencient.
 
 ## Ce que voit le visiteur
 
@@ -52,7 +53,7 @@ Résultat : 142 contrôles réussis, 0 échec, aucune erreur JavaScript. Tests f
 | Ctrl+F (lien `#:~:text=Plus de 400`) | La fiche Bitvavo s'ouvre. |
 | Sans le fichier des fiches | L'ancienne liste revient. |
 | Typographie | À toutes les largeurs : 0 nombre coupé, 0 mot seul, 0 ligne qui commence par une ponctuation. Les seules coupures sont des coupures normales au tiret, à 320 px : « aller-retour » et « (anti-blanchiment) ». |
-| Décalages au chargement (connexion lente, cache vidé, processeur ralenti au téléphone) | Mêmes valeurs avant et après : 0,045 au téléphone, 0,008 sur ordinateur (le seuil de Google est 0,1). Ces petits décalages existent déjà sur la page actuelle, à l'arrivée de la police. La proposition n'en ajoute aucun. Clic sur le sommaire et survol : 0 décalage. |
+| Décalages au chargement (connexion lente, cache vidé, processeur ralenti au téléphone) | Mêmes valeurs avant et après : 0,029 au téléphone, 0,001 sur ordinateur (le seuil de Google est 0,1), mesurées sur la page sans émojis. Avant le retrait des émojis, c'était 0,045 et 0,008, là aussi identiques avant et après. Ces petits décalages existent déjà sur la page actuelle, à l'arrivée de la police. La proposition n'en ajoute aucun. Clic sur le sommaire et survol : 0 décalage. |
 | Aperçu ouvert comme fichier local | Le sommaire et la vue relecture fonctionnent (10 fiches ouvertes, 139 lignes numérotées). |
 
 ## Limites
