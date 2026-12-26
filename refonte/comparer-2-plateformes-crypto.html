@@ -806,19 +806,10 @@ tbody td {
   letter-spacing: 0; white-space: normal;
 }
 .h2h-v.h2h-remarque { font-size: 15px; font-weight: 500; color: var(--muted); }
-.h2h-ico { width: 0.5em; height: 0.5em; flex: none; }
-.h2h-val.est-mieux { color: var(--teal); }
-.h2h-val.est-moins .h2h-ico { color: var(--red); }
-.h2h-badge {
-  display: inline-block; margin-left: 10px; padding: 3px 9px; vertical-align: middle;
-  border-radius: 999px; background: rgba(0,229,196,0.12); color: var(--teal);
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 12px; font-weight: 700; line-height: 1.4;
-  letter-spacing: 0.06em; text-transform: uppercase;
-}
+.h2h-val.est-mieux { color: var(--teal); }   /* flèches et badge « Meilleur » retirés le 26/12/2026 ; la couleur de la meilleure valeur reste */
 .h2h-attente { display: inline-block; height: 0.75em; vertical-align: middle; border-radius: 4px; background: rgba(255,255,255,0.08); }
 @media (max-width: 820px) {
   .h2h-table .h2h-val { padding: 0 0.6rem; }
-  .h2h-badge { margin-left: 8px; }
 }
 
 /* Téléphone : chaque ligne devient un bloc, l'en-tête des deux plateformes reste collé */
@@ -847,8 +838,6 @@ tbody td {
     min-height: 54px; padding: 6px 8px 14px;
   }
   .h2h-label + .h2h-val { border-left: 1px solid rgba(42,74,122,0.55); }
-  .h2h-table tr.h2h-chiffre .h2h-val { min-height: 80px; }   /* place réservée pour « Meilleur » : même hauteur quelle que soit la paire */
-  .h2h-badge { margin-left: 0; }
 }
 /* Très petits écrans : la carte gagne 16 px de chaque côté, pour que le nom le plus long (Crypto.com, logo compris) tienne dans sa case */
 @media (max-width: 360px) {
@@ -2632,8 +2621,6 @@ const H2H_CRITERIA = [
   { key:'deposit', unit:'€', low:true },
 ];
 const H2H_BOOL = ['france', 'supportFR', 'staking', 'beginner'];
-const H2H_ICO_MIEUX = '<svg class="h2h-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 2.5 10.5 9.5H1.5Z" fill="currentColor"/></svg>';
-const H2H_ICO_MOINS = '<svg class="h2h-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 9.5 1.5 2.5H10.5Z" fill="currentColor"/></svg>';
 // Logo de l'en-tête : en blanc quand sa couleur fait moins de 3:1 sur le navy de l'en-tête (Kraken, 2,8:1)
 const H2H_LOGO_BLANC = { kraken:1 };
 const h2hLogo = id => `<svg class="logo-nom logo-${id}${H2H_LOGO_BLANC[id] ? ' logo-blanc' : ''}" aria-hidden="true" focusable="false"><use href="#logo-${id}"/></svg>`;
@@ -2661,8 +2648,8 @@ function h2hFondu(el) {
   if (el && el.animate && !h2hReduit()) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
 }
 function h2hCellule(contenu, etat, texte) {
-  const v = `<span class="h2h-v${texte ? ' ' + texte : ''}">${etat === 'mieux' ? H2H_ICO_MIEUX : etat === 'moins' ? H2H_ICO_MOINS : ''}<span>${contenu}</span></span>`;
-  return { html: v + (etat === 'mieux' ? '<span class="h2h-badge">Meilleur</span>' : ''), cls: 'h2h-val' + (etat ? ' est-' + etat : '') };
+  // Ni flèche ni badge « Meilleur » (retirés le 26/12/2026) : la meilleure valeur garde seulement sa couleur (classe est-mieux)
+  return { html: `<span class="h2h-v${texte ? ' ' + texte : ''}"><span>${contenu}</span></span>`, cls: 'h2h-val' + (etat ? ' est-' + etat : '') };
 }
 // Lecture stricte d'une valeur de la grille : des chiffres, au plus un séparateur décimal « . » ou « , » suivi de chiffres,
 // puis « % », et rien d'autre (ni espace, ni signe, ni ≈, ni texte). « 1.8% » → 1.8 ; « 2,25% » → 2.25 ; sinon null.
