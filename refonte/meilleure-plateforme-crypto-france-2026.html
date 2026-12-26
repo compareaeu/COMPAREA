@@ -274,8 +274,16 @@
     #classement-7-criteres .cl-intro{margin:0 0 0.6rem;}
     #classement-7-criteres .cl-notes{margin:0 0 1.4rem;}
     #classement-7-criteres .cl-notes a{color:var(--teal);font-weight:600;}
-    #classement-7-criteres .cl-liste{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:12px;min-height:1200px;}
-    #classement-7-criteres .cl-liste.est-pret{min-height:0;}
+    #classement-7-criteres .cl-liste{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:12px;}
+    /* Place gardée pendant le chargement de donnees-comparea.js, à la hauteur mesurée de la liste des 10 fiches fermées
+       (4102 px à 1440, 4142 à 820, 5414 à 390, 6039 à 320) : l'arrivée par une ancre #classement-… ne fait plus sauter la page.
+       À remesurer si une plateforme s'ajoute ou si les textes changent beaucoup. Sans JavaScript, rien n'est réservé. */
+    @media (scripting:enabled){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4100px;}}
+    @media (scripting:enabled) and (max-width:899px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4300px;}}
+    @media (scripting:enabled) and (max-width:640px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4580px;}}
+    @media (scripting:enabled) and (max-width:480px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5100px;}}
+    @media (scripting:enabled) and (max-width:400px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5440px;}}
+    @media (scripting:enabled) and (max-width:360px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5750px;}}
     #classement-7-criteres .cl-ligne{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}
     #classement-7-criteres .cl-tete{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,auto);align-items:center;column-gap:12px;}
     #classement-7-criteres .cl-pos{font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:1.9rem;line-height:1;color:#b8cfe6;min-width:1.4ch;text-align:center;}
@@ -288,8 +296,17 @@
     #classement-7-criteres .cl-jauge{display:block;width:110px;height:6px;border-radius:100px;background:var(--navy3);overflow:hidden;}
     #classement-7-criteres .cl-jauge-rempli{display:block;height:100%;width:calc(var(--n) * 100%);background:#00e5c4;border-radius:inherit;}
     #classement-7-criteres .cl-indispo{font-size:0.82rem;font-weight:700;color:#FB1110;text-align:right;}
-    #classement-7-criteres .cl-frais{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(42,74,122,0.6);font-size:0.88rem;color:#b8cfe6;}
-    #classement-7-criteres .cl-frais strong{color:#ffffff;}
+    /* Fiche courte (partie 6, 26/12/2026) : tagline, « Idéal pour », 3 chiffres ; skills : emil-design-eng (appui 0,97, chevron 160 ms),
+       mobile-native (cibles de 44 px, survol à la souris seulement), break-ui (valeurs en texte, 320 px), fix-layout-shift (rien ne bouge au chargement) */
+    #classement-7-criteres .cl-tagline{margin:8px 0 0;font-size:0.88rem;line-height:1.45;color:#dbe7f3;}
+    #classement-7-criteres .cl-ideal{margin:2px 0 0;font-size:0.84rem;line-height:1.45;color:#a8bdd4;}
+    #classement-7-criteres .cl-ideal strong{color:#ffffff;font-weight:600;}
+    #classement-7-criteres .cl-chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:0 10px;margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(42,74,122,0.6);}
+    #classement-7-criteres .cl-chiffres > div{min-width:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;}   /* libellés alignés en haut, valeurs sur une même ligne */
+    #classement-7-criteres .cl-chiffres dt{font-size:0.74rem;line-height:1.3;color:#a8bdd4;}
+    #classement-7-criteres .cl-chiffres dd{margin:3px 0 0;font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:1.35rem;line-height:1.1;letter-spacing:0.02em;color:#ffffff;overflow-wrap:anywhere;}
+    #classement-7-criteres .cl-chiffres dd{align-self:baseline;}   /* valeur en texte (ex. « 1€ fixe ») sur la même ligne de base que les chiffres */
+    #classement-7-criteres .cl-chiffres dd.cl-val-texte{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:0.84rem;font-weight:600;line-height:1.35;letter-spacing:0;}
     #classement-7-criteres .cl-cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin-top:12px;}
     #classement-7-criteres .cl-args{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
     #classement-7-criteres .cl-args li{display:grid;grid-template-columns:1.1em minmax(0,1fr);column-gap:6px;font-size:0.88rem;line-height:1.45;color:#dbe7f3;}
@@ -298,15 +315,33 @@
     #classement-7-criteres .cl-moins .cl-signe{color:#FB1110;}
     #classement-7-criteres .cl-texte{overflow-wrap:anywhere;}
     #classement-7-criteres .cl-profil{display:block;font-size:0.74rem;color:#8aa8c8;margin-top:2px;}
-    #classement-7-criteres .cl-apercu .cl-args li:nth-child(n+4){display:none;}
-    #classement-7-criteres .cl-voir{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 2px;background:none;border:0;
+    #classement-7-criteres .cl-apercu .cl-profil{display:none;}
+    #classement-7-criteres .cl-bas{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 16px;margin-top:6px;}
+    #classement-7-criteres .cl-voir{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:0 2px;background:none;border:0;
       color:#00e5c4;font:600 0.88rem 'Outfit','Outfit Fallback',sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
       transition:transform 160ms cubic-bezier(0.23,1,0.32,1);}
     #classement-7-criteres .cl-voir:active{transform:scale(0.97);}
+    #classement-7-criteres .cl-voir[hidden]{display:none;}   /* détail ouvert : « Voir les N autres » disparaît (sinon display:inline-flex l'emporte sur hidden) */
     #classement-7-criteres .cl-voir:focus-visible,#classement-7-criteres .cl-detail h3:focus-visible{outline:2px solid #00e5c4;outline-offset:3px;border-radius:4px;}
-    #classement-7-criteres .lib-tel,#classement-7-criteres .cl-voir.sans-ordi{display:none;}
-    #classement-7-criteres .cl-detail h3{font-size:1rem;margin:14px 0 0;color:#ffffff;outline:none;}
-    #classement-7-criteres .cl-detail.est-ouvert{animation:cl-fondu 160ms cubic-bezier(0.23,1,0.32,1);}
+    #classement-7-criteres .cl-partenaire{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;margin-left:auto;border-radius:10px;
+      background:#00e5c4;color:#0b1426;font:700 0.88rem 'Outfit','Outfit Fallback',sans-serif;text-decoration:none;white-space:nowrap;
+      touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),opacity 150ms ease;}
+    #classement-7-criteres .cl-partenaire:active{transform:scale(0.97);}
+    #classement-7-criteres .cl-partenaire:focus-visible{outline:2px solid #00e5c4;outline-offset:3px;}
+    #classement-7-criteres .cl-detail{flex:0 1 auto;min-width:0;}
+    #classement-7-criteres .cl-detail[open]{flex-basis:100%;}   /* ouvert : le détail prend toute la largeur, le bouton partenaire passe dessous */
+    #classement-7-criteres .cl-detail > summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 2px;list-style:none;cursor:pointer;
+      color:#00e5c4;font:600 0.88rem 'Outfit','Outfit Fallback',sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+      user-select:none;-webkit-user-select:none;transition:transform 160ms cubic-bezier(0.23,1,0.32,1);}
+    #classement-7-criteres .cl-detail > summary::-webkit-details-marker{display:none;}
+    #classement-7-criteres .cl-detail > summary::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+      transform:translateY(-2px) rotate(45deg);transition:transform 160ms cubic-bezier(0.23,1,0.32,1);}
+    #classement-7-criteres .cl-detail[open] > summary::after{transform:translateY(2px) rotate(-135deg);}
+    #classement-7-criteres .cl-detail > summary:active{transform:scale(0.97);}
+    #classement-7-criteres .cl-detail > summary:focus-visible{outline:2px solid #00e5c4;outline-offset:3px;border-radius:4px;}
+    #classement-7-criteres .cl-detail[open] .lib-ferme,#classement-7-criteres .cl-detail:not([open]) .lib-ouvert{display:none;}
+    #classement-7-criteres .cl-detail h3{font-size:1rem;margin:6px 0 0;color:#ffffff;outline:none;}
+    #classement-7-criteres .cl-detail[open] > :not(summary){animation:cl-fondu 160ms cubic-bezier(0.23,1,0.32,1);}
     @keyframes cl-fondu{from{opacity:0}to{opacity:1}}
     #classement-7-criteres .cl-parrainage,#classement-7-criteres .cl-maj{font-size:0.8rem;color:#a8bdd4;margin:1rem 0 0;}
     @media (max-width:640px){
@@ -315,21 +350,24 @@
       #classement-7-criteres .cl-note{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-width:0;}
       #classement-7-criteres .cl-jauge{flex:1 1 auto;width:auto;}
       #classement-7-criteres .cl-indispo{text-align:left;}
-      #classement-7-criteres .cl-cols{grid-template-columns:1fr;}
-      #classement-7-criteres .cl-apercu .cl-args li:nth-child(n+2){display:none;}
-      #classement-7-criteres .lib-ordi{display:none;}
-      #classement-7-criteres .lib-tel{display:inline;}
-      #classement-7-criteres .cl-voir.sans-ordi{display:inline-flex;}
-      #classement-7-criteres .cl-voir.sans-tel{display:none;}
+      #classement-7-criteres .cl-cols{grid-template-columns:1fr;gap:6px;}
+      #classement-7-criteres .cl-tagline{margin-top:6px;}
+      #classement-7-criteres .cl-chiffres{column-gap:8px;margin-top:6px;padding-top:6px;}
+      #classement-7-criteres .cl-partenaire{flex:1 0 auto;}
+      #classement-7-criteres .cl-apercu .cl-args{gap:6px;}
+      /* Fiche fermée au téléphone : 3 lignes au plus par argument ; le texte entier est dans « Voir le détail » */
+      #classement-7-criteres .cl-apercu .cl-texte{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;}
     }
     @media (prefers-reduced-motion:reduce){
-      #classement-7-criteres .cl-detail.est-ouvert{animation:none;}
-      #classement-7-criteres .cl-voir:active{transform:none;}
+      #classement-7-criteres .cl-detail[open] > :not(summary){animation:none;}
+      #classement-7-criteres .cl-voir:active,#classement-7-criteres .cl-partenaire:active,#classement-7-criteres .cl-detail > summary:active{transform:none;}
+      #classement-7-criteres .cl-detail > summary::after{transition:none;}
     }
     /* Survol à la souris : léger changement de couleur sur les liens qui ne réagissaient plus depuis le retrait du soulignement (rien ne change au doigt) */
     @media (hover: hover) and (pointer: fine) {
       .alert-text a, .page > p > a, footer a, #classement-7-criteres .cl-notes a { transition: color 0.15s ease; }
-      footer a:hover, #classement-7-criteres .cl-notes a:hover, #classement-7-criteres .cl-voir:hover { color: #ffffff; }
+      footer a:hover, #classement-7-criteres .cl-notes a:hover, #classement-7-criteres .cl-voir:hover, #classement-7-criteres .cl-detail > summary:hover { color: #ffffff; }
+      #classement-7-criteres .cl-partenaire:hover { opacity: 0.88; }
       /* couleur écrite dans la balise elle-même : !important est nécessaire pour la remplacer au survol */
       .alert-text a:hover, .page > p > a:hover, .btn-ex:hover { color: #ffffff !important; }
     }
@@ -999,28 +1037,33 @@ const EX = DONNEES.plateformes;
 // note à virgule, frais spot, arguments sourcés et profils. Binance (availableFR:false) est placée en dernier.
 (function () {
   const liste = document.getElementById('classementListe');
-  if (!liste || !DONNEES.classement) return;
+  if (!liste) return;
+  if (!DONNEES.classement) { liste.classList.add('est-pret'); return; }   // données absentes : la place gardée est rendue
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${esc(a.texte)}<span class="cl-profil">Profil\u00a0: ${esc(a.profil)}</span></span></li>`;
   const colonnes = (plus, moins) => `<div class="cl-cols">
       ${plus.length ? `<ul class="cl-args cl-plus" aria-label="Avantages">${plus.map(li).join('')}</ul>` : '<span></span>'}
       ${moins.length ? `<ul class="cl-args cl-moins" aria-label="Inconvénients">${moins.map(li).join('')}</ul>` : ''}
     </div>`;
-  const autres = n => n + (n > 1 ? ' autres' : ' autre');
+  // Bouton partenaire : seulement les liens de parrainage déjà affichés sur cette page (bandeaux Bitvavo et SwissBorg,
+  // fiches détaillées Coinbase, Bitpanda et Kraken). Les autres plateformes n'ont pas de bouton (voir le rapport de la partie 6).
+  const LP = DONNEES.liensPartenaires || {};
+  const LIEN_PARTENAIRE = { bitvavo: LP.bitvavo, swissborg: LP.swissborg, coinbase: LP.coinbase, bitpanda: LP.bitpanda,
+    kraken: 'https://invite.kraken.com/JDNW/y2v1ml9c' };
+  // Chiffres : mêmes valeurs et mêmes intitulés que le comparatif de la page Comparer (sauf les frais spot, déjà dans la fiche)
+  const chiffre = (lib, val) => `<div><dt>${lib}</dt><dd${/[a-zà-ÿ]{3}/i.test(val) ? ' class="cl-val-texte"' : ''}>${esc(val)}</dd></div>`;
   liste.innerHTML = DONNEES.classement().map((p, i) => {
     const plus = p.arguments.filter(a => a.signe === '+'), moins = p.arguments.filter(a => a.signe !== '+');
-    const total = plus.length + moins.length;
-    const vusOrdi = Math.min(plus.length, 3) + Math.min(moins.length, 3), vusTel = Math.min(plus.length, 1) + Math.min(moins.length, 1);
-    const resteOrdi = total - vusOrdi, resteTel = total - vusTel;
+    const reste = p.arguments.length - Math.min(plus.length, 3) - Math.min(moins.length, 3);
     const note = DONNEES.noteTexte(p.score);
     const noteHtml = p.availableFR
       ? `<span class="cl-note"><span class="cl-chiffre">${note}<span class="cl-sur">/10</span></span><span class="cl-jauge" role="img" aria-label="Note ${note} sur 10"><span class="cl-jauge-rempli" style="--n:${(p.score / 10).toFixed(4)}"></span></span></span>`
       : `<span class="cl-note"><span class="cl-indispo">Non disponible en France</span></span>`;
-    const bouton = (resteOrdi > 0 || resteTel > 0)
-      ? `<button type="button" class="cl-voir${resteOrdi > 0 ? '' : ' sans-ordi'}${resteTel > 0 ? '' : ' sans-tel'}" aria-expanded="false" aria-controls="detail-${p.ancre}">`
-        + (resteOrdi > 0 ? `<span class="lib-ordi">Tout voir (${autres(resteOrdi)})</span>` : '')
-        + (resteTel > 0 ? `<span class="lib-tel">Voir tout (${autres(resteTel)})</span>` : '') + `</button>`
-      : '';
+    // « Voir les N autres » à partir de 2 (pour un seul argument restant, « Voir le détail » suffit)
+    const voir = reste >= 2 ? `<button type="button" class="cl-voir" aria-expanded="false" aria-controls="detail-${p.ancre}">Voir les ${reste} autres</button>` : '';
+    const lien = p.availableFR && LIEN_PARTENAIRE[p.id];
+    const partenaire = lien ? `<a class="cl-partenaire" href="${esc(lien)}" target="_blank" rel="noopener sponsored">Ouvrir un compte →</a>` : '';
+    const f = p.fees || {};
     return `<li class="cl-ligne" id="${p.ancre}">
       <div class="cl-tete">
         <span class="cl-pos">${i + 1}</span>
@@ -1028,11 +1071,22 @@ const EX = DONNEES.plateformes;
         <span class="cl-nom">${esc(p.name)}</span>
         ${noteHtml}
       </div>
-      <p class="cl-frais">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)\u00a0: <strong>${esc(DONNEES.fraisSpot(p))}</strong></p>
-      <div class="cl-apercu">${colonnes(plus.slice(0, 3), moins.slice(0, 3))}${bouton}</div>
-      <div class="cl-detail" id="detail-${p.ancre}" hidden="until-found">
-        <h3 tabindex="-1">Avantages et inconvénients de ${esc(p.name)}</h3>
-        ${colonnes(plus, moins)}
+      ${p.tagline ? `<p class="cl-tagline">${esc(p.tagline)}</p>` : ''}
+      ${p.best ? `<p class="cl-ideal">Idéal pour\u00a0: <strong>${esc(p.best)}</strong></p>` : ''}
+      <dl class="cl-chiffres">
+        ${chiffre('Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)', DONNEES.fraisSpot(p))}
+        ${chiffre('Frais Achat Carte', f.buy == null ? (p.buyNote || '—') : f.buy + '%')}
+        ${chiffre('Dépôt Virement', f.deposit == null ? '—' : f.deposit + '€')}
+      </dl>
+      <div class="cl-apercu">${colonnes(plus.slice(0, 3), moins.slice(0, 3))}</div>
+      ${voir}
+      <div class="cl-bas">
+        <details class="cl-detail" id="detail-${p.ancre}">
+          <summary><span class="lib-ferme">Voir le détail</span><span class="lib-ouvert">Masquer le détail</span></summary>
+          <h3 tabindex="-1">Avantages et inconvénients de ${esc(p.name)}</h3>
+          ${colonnes(plus, moins)}
+        </details>
+        ${partenaire}
       </div>
     </li>`;
   }).join('');
@@ -1040,28 +1094,38 @@ const EX = DONNEES.plateformes;
   const maj = document.getElementById('classementNotesMaj');
   if (maj && DONNEES.NOTES_MAJ_LE && DONNEES.NOTES_MAJ_LE !== 'à confirmer') { maj.textContent = 'Notes mises à jour le ' + DONNEES.NOTES_MAJ_LE; maj.hidden = false; }
 
-  // Ouvrir sur place : l'aperçu laisse la place à la liste complète (déjà présente dans la page, masquée)
+  // Ouvert : la liste complète (avec les profils) remplace les 3 + 3 arguments de la fiche courte, sans doublon.
+  function synchro(ligne) {
+    const d = ligne.querySelector('.cl-detail'), apercu = ligne.querySelector('.cl-apercu'), voir = ligne.querySelector('.cl-voir');
+    if (apercu) apercu.hidden = d.open;
+    if (voir) { voir.hidden = d.open; voir.setAttribute('aria-expanded', String(d.open)); }
+  }
+  // repere : élément gardé à la même hauteur à l'écran (le bouton touché ne part pas sous le doigt)
+  function basculer(ligne, ouvert, repere) {
+    const d = ligne.querySelector('.cl-detail');
+    if (!d || d.open === ouvert) return;
+    const y0 = repere ? repere.getBoundingClientRect().top : 0;
+    d.open = ouvert; synchro(ligne);
+    if (repere) { const dy = repere.getBoundingClientRect().top - y0; if (dy) window.scrollBy({ top: dy, behavior: 'instant' }); }
+  }
   function ouvrir(ligne, focus) {
-    const detail = ligne.querySelector('.cl-detail'), apercu = ligne.querySelector('.cl-apercu');
-    if (!detail || !detail.hidden) return;
-    detail.hidden = false; detail.classList.add('est-ouvert');
-    if (apercu) apercu.hidden = true;
-    const b = ligne.querySelector('.cl-voir'); if (b) b.setAttribute('aria-expanded', 'true');
-    if (focus) detail.querySelector('h3').focus({ preventScroll: true });
+    basculer(ligne, true, null);
+    if (focus) { const h = ligne.querySelector('.cl-detail h3'); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'nearest', behavior: 'instant' }); }
   }
   liste.addEventListener('click', e => {
+    const s = e.target.closest('.cl-detail > summary');
+    if (s) { e.preventDefault(); const l = s.closest('.cl-ligne'); basculer(l, !s.parentElement.open, s); return; }
     const b = e.target.closest('.cl-voir');
     if (b) ouvrir(b.closest('.cl-ligne'), true);
   });
-  // Recherche dans la page (Ctrl+F) : le navigateur ouvre la liste complète qui contient le mot
-  liste.addEventListener('beforematch', e => { const l = e.target.closest('.cl-ligne'); if (l) ouvrir(l, false); }, true);
-  // Arrivée avec une ancre #classement-… : la fiche s'ouvre et vient à l'écran
+  // Recherche dans la page (Ctrl+F) : le navigateur ouvre le détail qui contient le mot
+  liste.addEventListener('toggle', e => { const l = e.target.closest && e.target.closest('.cl-ligne'); if (l) synchro(l); }, true);
+  // Arrivée avec une ancre #classement-… : la fiche courte (fermée) vient à l'écran ; le détail reste replié
   function ancre() {
     const id = decodeURIComponent(location.hash.slice(1));
     if (id.indexOf('classement-') !== 0) return;
     const l = document.getElementById(id);
     if (!l || !l.classList.contains('cl-ligne')) return;
-    ouvrir(l, false);
     l.scrollIntoView({ block: 'start', behavior: 'instant' });   // directement, sans long défilement animé
   }
   ancre();
