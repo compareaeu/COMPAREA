@@ -737,6 +737,23 @@ tbody td {
   border-left: 1px solid var(--border);
   border-right: 1px solid var(--border);
 }
+/* Comparatif au téléphone : rien de coupé, colonnes alignées d'une ligne à l'autre.
+   De 481 à 600 px : les mêmes trois colonnes, marges des valeurs réduites pour que la plus longue tienne.
+   Jusqu'à 480 px : l'intitulé passe au-dessus des deux valeurs, sur toute la largeur,
+   et les deux menus se placent l'un sous l'autre pour afficher les noms en entier. */
+@media (max-width: 600px) {
+  .h2h-row { grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1fr); }
+  .h2h-cell { padding-left: 0.5rem; padding-right: 0.5rem; overflow-wrap: anywhere; }   /* dernier recours : un mot trop long passe à la ligne au lieu d'être coupé */
+}
+@media (max-width: 480px) {
+  .h2h-controls { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.25rem 1rem; }
+  .vs-badge { line-height: 1; }
+  .h2h-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .h2h-label { grid-column: 1 / -1; grid-row: 1; padding: 0.45rem 0.75rem; border-left: 0; border-right: 0; }
+  .h2h-row:first-child > .h2h-label { display: none; }   /* « Critère » ne nomme plus aucune colonne */
+  .h2h-cell { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .h2h-label + .h2h-cell { border-left: 1px solid var(--border); }   /* trait central entre les deux plateformes */
+}
 
 /* ═══ TUTORIAL ═══ */
 .tut-grid {
