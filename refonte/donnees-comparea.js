@@ -131,7 +131,7 @@ var plateformes = [
     table:{ spot:'0.50%', buy:'2.99%', withdraw:'≈\u00a01.5€', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.36 }
   },
   {
-    id:'bitvavo', ancre:'classement-bitvavo', availableFR:true, name:'Bitvavo', letter:'BV', tagline:'Agréé MiCA par l\'AFM (Pays-Bas)\u00a0; frais de trading de 0,15 % à 0,25 % au palier d\'entrée',
+    id:'bitvavo', ancre:'classement-bitvavo', availableFR:true, name:'Bitvavo', letter:'BV', tagline:'Agréé MiCA par l\'AFM (Pays-Bas)\u00a0; frais de trading de 0,15\u00a0% à 0,25\u00a0% au palier d\'entrée',
     color:'#1A53F0', bg:'rgba(26,83,240,0.12)',
     score:8.71, tags:['debutant','france','lowfee'],
     fees:{ spot:0.25, buy:1.25, withdraw:0, deposit:0, maker:0.15, taker:0.25 },
