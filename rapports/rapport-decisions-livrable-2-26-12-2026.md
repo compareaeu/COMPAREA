@@ -44,7 +44,13 @@
 | Binance | vide (note : « Non dispo ») | « 1.8% » | **oui** |
 
 - **Ta lecture de l'aperçu v8 est juste** : ce sont les 5 mêmes différences.
-- **Les textes écrits en dur sur le site** (Méthodologie, Comment acheter, guide des frais, Binance vs Coinbase) donnent déjà les taux de la grille : 0,99 %, 2,99 %, 3,99 %, 1,8 %. Aucun ne donne 4,86, 5,31, 2,63 ou 1,86.
+- **Les textes écrits en dur sur le site donnent déjà les taux de la grille** :
+  - Méthodologie, tableau « Frais d'achat (carte) » : Bitpanda 0,99 % (Bitcoin), Binance 1,80 %, Crypto.com 2,99 %, Coinbase 3,99 % ;
+  - guide des frais : Binance 1,80 %, Coinbase 3,99 %, Bitpanda 0,99 % ;
+  - Binance vs Coinbase : 1.8 % et 3.99 % ;
+  - Comment acheter : « de 0,99 % à 3,99 % selon la grille » ; À propos : 0,99 % pour Bitpanda.
+
+  Aucune page n'écrit 4,86, 5,31, 2,63 ou 1,86.
 - **Kraken** : `table.buy` (6,68 %) ne vient pas de la grille, mais d'une simulation d'achat. Selon la page Méthodologie, la grille officielle indique 1,50 % et « sous-estimait fortement le coût annoncé au moment du devis ».
 
 ### b) Tous les endroits du dépôt qui lisent `fees.buy` ou `table.buy`
