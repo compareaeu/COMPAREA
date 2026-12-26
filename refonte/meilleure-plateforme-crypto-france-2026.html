@@ -276,17 +276,17 @@
     #classement-7-criteres .cl-notes a{color:var(--teal);font-weight:600;}
     #classement-7-criteres .cl-liste{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:12px;}
     /* Place gardée pendant le chargement de donnees-comparea.js, à la hauteur mesurée de la liste des 10 fiches fermées,
-       arguments en entier (4102 px à 1440, 4142 à 820, 5394 à 412, 5516 à 390, 5679 à 360, 6406 à 320) : l'arrivée par
+       arguments en entier, accroche dans le détail (3850 px à 1440, 3891 à 820, 5242 à 412, 5383 à 390, 5525 à 360, 6213 à 320) : l'arrivée par
        une ancre #classement-… ne fait plus sauter la page. Un palier par groupe de largeurs, calé sur les téléphones courants.
        À remesurer si une plateforme s'ajoute ou si les textes changent beaucoup. Sans JavaScript, rien n'est réservé. */
-    @media (scripting:enabled){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4100px;}}
-    @media (scripting:enabled) and (max-width:899px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4300px;}}
-    @media (scripting:enabled) and (max-width:640px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4580px;}}
-    @media (scripting:enabled) and (max-width:480px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5180px;}}
-    @media (scripting:enabled) and (max-width:420px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5400px;}}
-    @media (scripting:enabled) and (max-width:400px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5540px;}}
-    @media (scripting:enabled) and (max-width:360px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5680px;}}
-    @media (scripting:enabled) and (max-width:340px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:6400px;}}
+    @media (scripting:enabled){#classement-7-criteres .cl-liste:not(.est-pret){min-height:3850px;}}
+    @media (scripting:enabled) and (max-width:899px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:3940px;}}
+    @media (scripting:enabled) and (max-width:640px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4320px;}}
+    @media (scripting:enabled) and (max-width:480px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5020px;}}
+    @media (scripting:enabled) and (max-width:420px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5230px;}}
+    @media (scripting:enabled) and (max-width:400px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5380px;}}
+    @media (scripting:enabled) and (max-width:360px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5530px;}}
+    @media (scripting:enabled) and (max-width:340px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:6210px;}}
     #classement-7-criteres .cl-ligne{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}
     #classement-7-criteres .cl-tete{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,auto);align-items:center;column-gap:12px;}
     #classement-7-criteres .cl-pos{font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:1.9rem;line-height:1;color:#b8cfe6;min-width:1.4ch;text-align:center;}
@@ -299,10 +299,11 @@
     #classement-7-criteres .cl-jauge{display:block;width:110px;height:6px;border-radius:100px;background:var(--navy3);overflow:hidden;}
     #classement-7-criteres .cl-jauge-rempli{display:block;height:100%;width:calc(var(--n) * 100%);background:#00e5c4;border-radius:inherit;}
     #classement-7-criteres .cl-indispo{font-size:0.82rem;font-weight:700;color:#FB1110;text-align:right;}
-    /* Fiche courte (partie 6, 26/12/2026) : tagline, « Idéal pour », 3 chiffres ; skills : emil-design-eng (appui 0,97, chevron 160 ms),
-       mobile-native (cibles de 44 px, survol à la souris seulement), break-ui (valeurs en texte, 320 px), fix-layout-shift (rien ne bouge au chargement) */
+    /* Fiche courte (partie 6, 26/12/2026) : « Idéal pour », 3 chiffres ; l'accroche (tagline) est la première ligne du détail replié (commande du 26/12/2026) ;
+       skills : emil-design-eng (appui 0,97, chevron 160 ms), mobile-native (cibles de 44 px, survol à la souris seulement), break-ui (valeurs en texte, 320 px),
+       fix-layout-shift (rien ne bouge au chargement) */
     #classement-7-criteres .cl-tagline{margin:8px 0 0;font-size:0.88rem;line-height:1.45;color:#dbe7f3;}
-    #classement-7-criteres .cl-ideal{margin:2px 0 0;font-size:0.84rem;line-height:1.45;color:#a8bdd4;}
+    #classement-7-criteres .cl-ideal{margin:8px 0 0;font-size:0.84rem;line-height:1.45;color:#a8bdd4;}   /* juste sous l'en-tête : le même écart que l'accroche avant elle */
     #classement-7-criteres .cl-ideal strong{color:#ffffff;font-weight:600;}
     #classement-7-criteres .cl-chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:0 10px;margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(42,74,122,0.6);}
     #classement-7-criteres .cl-chiffres > div{min-width:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;}   /* libellés alignés en haut, valeurs sur une même ligne */
@@ -354,7 +355,7 @@
       #classement-7-criteres .cl-jauge{flex:1 1 auto;width:auto;}
       #classement-7-criteres .cl-indispo{text-align:left;}
       #classement-7-criteres .cl-cols{grid-template-columns:1fr;gap:6px;}
-      #classement-7-criteres .cl-tagline{margin-top:6px;}
+      #classement-7-criteres .cl-tagline,#classement-7-criteres .cl-ideal{margin-top:6px;}
       #classement-7-criteres .cl-chiffres{column-gap:8px;margin-top:6px;padding-top:6px;}
       #classement-7-criteres .cl-partenaire{flex:1 0 auto;}
       #classement-7-criteres .cl-apercu .cl-args{gap:6px;}
@@ -878,7 +879,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="ex-logo logo-pf-boite" style="background:rgba(0,82,255,0.15);color:#0052FF"><svg class="logo-pf" role="img" aria-label="Coinbase" focusable="false"><use href="#logo-coinbase"/></svg></div>
         <div>
           <h3>Coinbase</h3>
-          <div class="ex-tagline">L'interface la plus simple et intuitive</div>
+          <div class="ex-tagline">Agréé MiCA au Luxembourg&nbsp;; site et application en français</div>
         </div>
         <div class="ex-score">7,32/10</div>
       </div>
@@ -901,7 +902,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="ex-logo logo-pf-boite" style="background:rgba(0,212,170,0.15);color:#00D4AA"><svg class="logo-pf" role="img" aria-label="Bitpanda" focusable="false"><use href="#logo-bitpanda"/></svg></div>
         <div>
           <h3>Bitpanda</h3>
-          <div class="ex-tagline">La plateforme européenne la plus complète</div>
+          <div class="ex-tagline">Cryptos, actions, ETF et métaux dans une seule application</div>
         </div>
         <div class="ex-score">8,41/10</div>
       </div>
@@ -924,7 +925,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="ex-logo logo-pf-boite" style="background:rgba(87,65,217,0.15);color:#5741D9"><svg class="logo-pf" role="img" aria-label="Kraken" focusable="false"><use href="#logo-kraken"/></svg></div>
         <div>
           <h3>Kraken</h3>
-          <div class="ex-tagline">Agréée MiCA, virement SEPA gratuit — mais achat carte à éviter</div>
+          <div class="ex-tagline">Agréé MiCA en Irlande, autorisé en France</div>
         </div>
         <div class="ex-score" style="color:var(--gold)">7,45/10</div>
       </div>
@@ -949,7 +950,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="ex-logo logo-pf-boite" style="background:rgba(240,185,11,0.15);color:#F0B90B"><svg class="logo-pf" role="img" aria-label="Binance" focusable="false"><use href="#logo-binance"/></svg></div>
         <div>
           <h3>Binance</h3>
-          <div class="ex-tagline">Plus grand exchange mondial — non accessible légalement en France</div>
+          <div class="ex-tagline">Non agréée MiCA — PSAN radié (07/2026)</div>
         </div>
         <div class="ex-score" style="background:rgba(255,78,106,0.1);border-color:rgba(255,78,106,0.25);color:var(--red);">✗ Non éligible</div>
       </div>
@@ -1074,7 +1075,6 @@ const EX = DONNEES.plateformes;
         <span class="cl-nom">${esc(p.name)}</span>
         ${noteHtml}
       </div>
-      ${p.tagline ? `<p class="cl-tagline">${esc(p.tagline)}</p>` : ''}
       ${p.best ? `<p class="cl-ideal">Idéal pour\u00a0: <strong>${esc(p.best)}</strong></p>` : ''}
       <dl class="cl-chiffres">
         ${chiffre('Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)', DONNEES.fraisSpot(p))}
@@ -1086,6 +1086,7 @@ const EX = DONNEES.plateformes;
       <div class="cl-bas">
         <details class="cl-detail" id="detail-${p.ancre}">
           <summary><span class="lib-ferme">Voir le détail</span><span class="lib-ouvert">Masquer le détail</span></summary>
+          ${p.tagline ? `<p class="cl-tagline">${esc(p.tagline)}</p>` : ''}
           <h3 tabindex="-1">Avantages et inconvénients de ${esc(p.name)}</h3>
           ${colonnes(plus, moins)}
         </details>

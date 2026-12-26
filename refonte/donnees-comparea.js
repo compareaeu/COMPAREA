@@ -37,7 +37,7 @@ var plateformes = [
     score:5.88, tags:['pro','lowfee'],
     fees:{ spot:0.10, buy:null, withdraw:1.0, deposit:0, maker:0.075, taker:0.10 },
     buyNote:'Non dispo',
-    best:'Traders & gros volumes (hors cadre PSAN France)',
+    best:'',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Frais spot de base\u00a0: 0,10 % (hors France)' },
@@ -48,11 +48,11 @@ var plateformes = [
     table:{ spot:'0.10%', buy:'1.8%', withdraw:'≈\u00a01€', kyc:true, france:false, supportFR:false, staking:true, futures:true, beginner:false, note:5.88 }
   },
   {
-    id:'coinbase', ancre:'classement-coinbase', availableFR:true, name:'Coinbase', letter:'C', tagline:'L\'exchange le plus simple',
+    id:'coinbase', ancre:'classement-coinbase', availableFR:true, name:'Coinbase', letter:'C', tagline:'Agréé MiCA au Luxembourg\u00a0; site et application en français',
     color:'#0052FF', bg:'rgba(0,82,255,0.12)',
     score:7.32, tags:['debutant','france'],
     fees:{ spot:0.50, buy:4.86, withdraw:1.5, deposit:0, maker:0.25, taker:0.50 },
-    best:'Débutants & sécurité max',
+    best:'Débuter, puis passer à la version avancée (Coinbase Advanced)',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Société cotée au Nasdaq (COIN)' },
@@ -67,11 +67,11 @@ var plateformes = [
     table:{ spot:'0.50%', buy:'3.99%', withdraw:'≈\u00a01.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.32 }
   },
   {
-    id:'kraken', ancre:'classement-kraken', availableFR:true, name:'Kraken', letter:'K', tagline:'La référence sécurité absolue',
+    id:'kraken', ancre:'classement-kraken', availableFR:true, name:'Kraken', letter:'K', tagline:'Agréé MiCA en Irlande, autorisé en France',
     color:'#5741D9', bg:'rgba(87,65,217,0.12)',
     score:7.45, tags:['pro','france'],
     fees:{ spot:0.80, buy:6.68, withdraw:0.9, deposit:0, maker:0.40, taker:0.80 },
-    best:'Sécurité & investisseurs sérieux',
+    best:'Utilisateurs avancés : Kraken Pro et futures réglementés',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par la Banque centrale d\'Irlande (25/06/2025), autorisé en France en libre prestation de services' },
@@ -84,11 +84,11 @@ var plateformes = [
     table:{ spot:'0.80%', buy:'6.68%', withdraw:'≈\u00a00.9€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:7.45 }
   },
   {
-    id:'bitpanda', ancre:'classement-bitpanda', availableFR:true, name:'Bitpanda', letter:'P', tagline:'Le meilleur exchange européen',
+    id:'bitpanda', ancre:'classement-bitpanda', availableFR:true, name:'Bitpanda', letter:'P', tagline:'Cryptos, actions, ETF et métaux dans une seule application',
     color:'#00D4AA', bg:'rgba(0,212,170,0.12)',
     score:8.41, tags:['debutant','france'],
     fees:{ spot:0.15, buy:1.86, withdraw:1.5, deposit:0, maker:0.10, taker:0.15 },
-    best:'Débutants & investisseurs EU',
+    best:'Débuter, avec un plan d\'épargne automatique',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Inscrit au registre MiCA de l\'ESMA\u00a0: Bitpanda GmbH (Autriche, FMA, 09/04/2025)' },
@@ -100,11 +100,11 @@ var plateformes = [
     table:{ spot:'0.15%', buy:'0.99%', withdraw:'≈\u00a01.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.41 }
   },
   {
-    id:'okx', ancre:'classement-okx', availableFR:true, name:'OKX', letter:'O', tagline:'L\'alternative puissante & DeFi avancé',
+    id:'okx', ancre:'classement-okx', availableFR:true, name:'OKX', letter:'O', tagline:'Agréé MiCA à Malte\u00a0; plus de 300 paires de trading',
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:6.24, tags:['pro'],
  fees:{ spot:0.35, buy:1.99, withdraw:1.0, deposit:0, maker:0.20, taker:0.35 },
-    best:'Traders avancés & DeFi',
+    best:'Utilisateurs avancés : wallet pour la finance sans intermédiaire',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Frais spot\u00a0: 0,20 % (maker) / 0,35 % (taker)\u00a0; 0,08 % / 0,10 % seulement avec un compte dérivés' },
@@ -117,11 +117,11 @@ var plateformes = [
     table:{ spot:'0.35%', buy:'1.99%', withdraw:'≈\u00a01€', kyc:true, france:'à confirmer', supportFR:false, staking:true, futures:true, beginner:false, note:6.24 }
   },
   {
-    id:'crypto', ancre:'classement-crypto-com', availableFR:true, name:'Crypto.com', letter:'C', tagline:'Les cartes crypto & cashback',
+    id:'crypto', ancre:'classement-crypto-com', availableFR:true, name:'Crypto.com', letter:'C', tagline:'Carte Visa avec cashback en crypto',
     color:'#1199FA', bg:'rgba(17,153,250,0.12)',
     score:6.36, tags:['debutant','france'],
     fees:{ spot:0.50, buy:5.31, withdraw:1.5, deposit:0, maker:0.25, taker:0.50 },
-    best:'Carte crypto & cashback',
+    best:'Ceux qui veulent surtout la carte Visa à cashback',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Carte Visa avec cashback en crypto' },
@@ -131,11 +131,11 @@ var plateformes = [
     table:{ spot:'0.50%', buy:'2.99%', withdraw:'≈\u00a01.5€', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.36 }
   },
   {
-    id:'bitvavo', ancre:'classement-bitvavo', availableFR:true, name:'Bitvavo', letter:'BV', tagline:'Licence MiCA européenne, frais bas',
+    id:'bitvavo', ancre:'classement-bitvavo', availableFR:true, name:'Bitvavo', letter:'BV', tagline:'Agréé MiCA par l\'AFM (Pays-Bas)\u00a0; frais de trading de 0,15 % à 0,25 % au palier d\'entrée',
     color:'#1A53F0', bg:'rgba(26,83,240,0.12)',
     score:8.71, tags:['debutant','france','lowfee'],
     fees:{ spot:0.25, buy:1.25, withdraw:0, deposit:0, maker:0.15, taker:0.25 },
-    best:'Rapport qualité/prix/sécurité',
+    best:'Débuter avec un dépôt par virement SEPA gratuit',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par l\'AFM (Pays-Bas) depuis le 26/06/2025' },
@@ -149,11 +149,11 @@ var plateformes = [
     table:{ spot:'0.25%', buy:'1.25%', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.71 }
   },
   {
-    id:'coinhouse', ancre:'classement-coinhouse', availableFR:true, name:'Coinhouse', letter:'CH', tagline:'Pionnier français (1er PSAN, 2020) — 100% français',
+    id:'coinhouse', ancre:'classement-coinhouse', availableFR:true, name:'Coinhouse', letter:'CH', tagline:'Société française, agréée MiCA par l\'AMF',
     color:'#FF6B35', bg:'rgba(255,107,53,0.12)',
     score:7.85, tags:['debutant','france'],
     fees:{ spot:0.99, buy:2.63, withdraw:0.29, deposit:0, maker:0.99, taker:0.99 },
-    best:'Sécurité & accompagnement',
+    best:'Débuter avec un service client en France, joignable par téléphone',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par l\'AMF (n° A2026-013, 07/05/2026)' },
@@ -167,11 +167,11 @@ var plateformes = [
     table:{ spot:'0.99% achat / 1.29% vente', buy:'1.99%', withdraw:'0,29% (min 1,49€, max 150€)', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.85 }
   },
   {
-    id:'traderepublic', ancre:'classement-trade-republic', availableFR:true, name:'Trade Republic', letter:'TR', tagline:'La néo-banque qui démocratise l\'investissement',
+    id:'traderepublic', ancre:'classement-trade-republic', availableFR:true, name:'Trade Republic', letter:'TR', tagline:'Banque supervisée par la BaFin\u00a0; actions, ETF et cryptos dans une seule application',
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:8.29, tags:['debutant','france'],
     fees:{ spot:0, buy:2.01, withdraw:0, deposit:0, maker:0, taker:0 },
-    best:'Débutants & investisseurs long terme',
+    best:'Ajouter des cryptos à tes actions et ETF',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Actions, ETF et cryptos dans une seule application' },
@@ -184,12 +184,12 @@ var plateformes = [
     table:{ spot:'1€ fixe', buy:'2.01%', withdraw:'N/A', kyc:true, france:true, supportFR:true, staking:false, futures:false, beginner:true, note:8.29 }
   },
   {
-    id:'swissborg', ancre:'classement-swissborg', availableFR:true, name:'SwissBorg', letter:'SB', tagline:'Gestion de patrimoine crypto intelligente',
+    id:'swissborg', ancre:'classement-swissborg', availableFR:true, name:'SwissBorg', letter:'SB', tagline:'Agréé MiCA par l\'AMF\u00a0; achats récurrents automatiques (Auto-Invest)',
     color:'#01C38D', bg:'rgba(1,195,141,0.12)',
     score:6.04, tags:['debutant','france'],
     fees:{ spot:null, buy:2.25, withdraw:0.10, deposit:0, maker:null, taker:null },
     buyNote:'Coût caché non publié',
-    best:'Investisseurs long terme & staking',
+    best:'Investir régulièrement, sans y penser',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par l\'AMF (BlockNodes SAS, n° A2026-011, 05/03/2026)' },

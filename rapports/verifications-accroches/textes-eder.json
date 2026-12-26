@@ -1,0 +1,49 @@
+{
+ "source": "message d'Eder du 26/12/2026 (\u00ab \u00c0 faire apr\u00e8s la commande en cours \u00bb), section 1",
+ "notes": [
+  "binance.tagline : annotation \u00ab (inchang\u00e9e) \u00bb retir\u00e9e",
+  "binance.best : \u00ab vide \u00bb = cha\u00eene vide"
+ ],
+ "textes": {
+  "binance": {
+   "tagline": "Non agr\u00e9\u00e9e MiCA \u2014 PSAN radi\u00e9 (07/2026)",
+   "best": ""
+  },
+  "coinbase": {
+   "tagline": "Agr\u00e9\u00e9 MiCA au Luxembourg ; site et application en fran\u00e7ais",
+   "best": "D\u00e9buter, puis passer \u00e0 la version avanc\u00e9e (Coinbase Advanced)"
+  },
+  "kraken": {
+   "tagline": "Agr\u00e9\u00e9 MiCA en Irlande, autoris\u00e9 en France",
+   "best": "Utilisateurs avanc\u00e9s : Kraken Pro et futures r\u00e9glement\u00e9s"
+  },
+  "bitpanda": {
+   "tagline": "Cryptos, actions, ETF et m\u00e9taux dans une seule application",
+   "best": "D\u00e9buter, avec un plan d'\u00e9pargne automatique"
+  },
+  "okx": {
+   "tagline": "Agr\u00e9\u00e9 MiCA \u00e0 Malte ; plus de 300 paires de trading",
+   "best": "Utilisateurs avanc\u00e9s : wallet pour la finance sans interm\u00e9diaire"
+  },
+  "crypto": {
+   "tagline": "Carte Visa avec cashback en crypto",
+   "best": "Ceux qui veulent surtout la carte Visa \u00e0 cashback"
+  },
+  "bitvavo": {
+   "tagline": "Agr\u00e9\u00e9 MiCA par l'AFM (Pays-Bas) ; frais de trading de 0,15 % \u00e0 0,25 % au palier d'entr\u00e9e",
+   "best": "D\u00e9buter avec un d\u00e9p\u00f4t par virement SEPA gratuit"
+  },
+  "coinhouse": {
+   "tagline": "Soci\u00e9t\u00e9 fran\u00e7aise, agr\u00e9\u00e9e MiCA par l'AMF",
+   "best": "D\u00e9buter avec un service client en France, joignable par t\u00e9l\u00e9phone"
+  },
+  "traderepublic": {
+   "tagline": "Banque supervis\u00e9e par la BaFin ; actions, ETF et cryptos dans une seule application",
+   "best": "Ajouter des cryptos \u00e0 tes actions et ETF"
+  },
+  "swissborg": {
+   "tagline": "Agr\u00e9\u00e9 MiCA par l'AMF ; achats r\u00e9currents automatiques (Auto-Invest)",
+   "best": "Investir r\u00e9guli\u00e8rement, sans y penser"
+  }
+ }
+}
