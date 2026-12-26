@@ -102,7 +102,7 @@ var plateformes = [
   {
     id:'okx', ancre:'classement-okx', availableFR:true, name:'OKX', letter:'O', tagline:'Agréé MiCA à Malte\u00a0; plus de 300 paires de trading',
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
-    score:6.24, tags:['pro'],
+    score:6.44, tags:['pro'],
  fees:{ spot:0.35, buy:1.99, withdraw:1.0, deposit:0, maker:0.20, taker:0.35 },
     best:'Utilisateurs avancés : wallet pour la finance sans intermédiaire',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
@@ -114,7 +114,7 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA (OKX Europe Limited, Malte, MFSA, 27/01/2025)\u00a0; autorisé à servir la France en libre prestation de services' },
       { signe:'−', profil:'Tous profils', texte:'Support par assistant IA puis messages, pas de support téléphonique' }
     ],
-    table:{ spot:'0.35%', buy:'1.99%', withdraw:'≈\u00a01€', kyc:true, france:'à confirmer', supportFR:false, staking:true, futures:true, beginner:false, note:6.24 }
+    table:{ spot:'0.35%', buy:'1.99%', withdraw:'≈\u00a01€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:6.44 }
   },
   {
     id:'crypto', ancre:'classement-crypto-com', availableFR:true, name:'Crypto.com', letter:'C', tagline:'Carte Visa avec cashback en crypto',
