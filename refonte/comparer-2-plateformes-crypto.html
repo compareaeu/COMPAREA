@@ -2623,9 +2623,11 @@ const couleurPf = p => COULEUR_PAGE[p.id] || p;
 // en-têtes et les valeurs, lues dans donnees-comparea.js. Changer de plateforme ne refait pas la table : seules les valeurs
 // changent, en fondu. Repères : seulement sur les lignes chiffrées comparables (frais : le plus bas ; note : la plus haute),
 // jamais en cas d'égalité, de valeur manquante ou de valeur approximative (≈), jamais sur les lignes oui / non.
+// Achat par carte (décision du 26/12/2026) : la valeur affichée est celle de la grille, table.buy, écrite telle quelle
+// (fees.buy n'est plus lu ici) ; le repère se calcule sur sa lecture stricte (h2hTauxGrille), et disparaît si elle échoue.
 const H2H_CRITERIA = [
   { key:'spot', unit:'%', low:true },
-  { key:'buy', unit:'%', low:true },
+  { key:'buy', unit:'%', low:true, grille:true },
   { key:'withdraw', unit:'€', low:true, approx:true },   // montants approximatifs : affichés avec ≈, sans repère
   { key:'deposit', unit:'€', low:true },
 ];
@@ -2662,18 +2664,35 @@ function h2hCellule(contenu, etat, texte) {
   const v = `<span class="h2h-v${texte ? ' ' + texte : ''}">${etat === 'mieux' ? H2H_ICO_MIEUX : etat === 'moins' ? H2H_ICO_MOINS : ''}<span>${contenu}</span></span>`;
   return { html: v + (etat === 'mieux' ? '<span class="h2h-badge">Meilleur</span>' : ''), cls: 'h2h-val' + (etat ? ' est-' + etat : '') };
 }
+// Lecture stricte d'une valeur de la grille : des chiffres, au plus un séparateur décimal « . » ou « , » suivi de chiffres,
+// puis « % », et rien d'autre (ni espace, ni signe, ni ≈, ni texte). « 1.8% » → 1.8 ; « 2,25% » → 2.25 ; sinon null.
+function h2hTauxGrille(t) {
+  const m = typeof t === 'string' ? /^(\d+)(?:[.,](\d+))?%$/.exec(t) : null;
+  return m ? Number(m[1] + '.' + (m[2] || '0')) : null;
+}
+const h2hEchappe = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function h2hLignes(L, R) {
   const lignes = {};
   H2H_CRITERIA.forEach(c => {
-    const lv = L.fees[c.key], rv = R.fees[c.key];
+    // Ligne de la grille : valeurs comparées = lecture stricte de table[clé] ; autres lignes : fees[clé]
+    const lv = c.grille ? h2hTauxGrille(L.table[c.key]) : L.fees[c.key];
+    const rv = c.grille ? h2hTauxGrille(R.table[c.key]) : R.fees[c.key];
     let ea = '', eb = '';
     if (lv != null && rv != null && !c.approx && lv !== rv) {
       const gaucheMieux = c.low ? lv < rv : lv > rv;
       ea = gaucheMieux ? 'mieux' : 'moins';
       eb = gaucheMieux ? 'moins' : 'mieux';
     }
-    const cel = (p, v, e) => v == null ? h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque')
-                                       : h2hCellule((c.approx ? '<span class="approx">≈</span>&nbsp;' : '') + v + c.unit, e);
+    const cel = (p, v, e) => {
+      if (c.grille) {
+        // Le texte de la grille, tel qu'il est écrit ; s'il ne se lit pas comme un taux, il s'affiche en texte, sans repère
+        const t = p.table[c.key];
+        if (t == null || String(t).trim() === '') return h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque');
+        return v == null ? h2hCellule(h2hEchappe(t), '', 'h2h-texte') : h2hCellule(h2hEchappe(t), e);
+      }
+      return v == null ? h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque')
+                       : h2hCellule((c.approx ? '<span class="approx">≈</span>&nbsp;' : '') + v + c.unit, e);
+    };
     lignes[c.key] = { a: cel(L, lv, ea), b: cel(R, rv, eb) };
   });
   H2H_BOOL.forEach(k => {

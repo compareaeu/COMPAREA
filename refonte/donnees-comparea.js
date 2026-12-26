@@ -100,7 +100,7 @@ var plateformes = [
     table:{ spot:'0.15%', buy:'0.99%', withdraw:'≈\u00a01.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.41 }
   },
   {
-    id:'okx', ancre:'classement-okx', availableFR:true, name:'OKX', letter:'O', tagline:'L\'alternative puissante & DeFi.Avancé',
+    id:'okx', ancre:'classement-okx', availableFR:true, name:'OKX', letter:'O', tagline:'L\'alternative puissante & DeFi avancé',
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:6.24, tags:['pro'],
  fees:{ spot:0.35, buy:1.99, withdraw:1.0, deposit:0, maker:0.20, taker:0.35 },

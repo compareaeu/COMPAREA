@@ -275,15 +275,18 @@
     #classement-7-criteres .cl-notes{margin:0 0 1.4rem;}
     #classement-7-criteres .cl-notes a{color:var(--teal);font-weight:600;}
     #classement-7-criteres .cl-liste{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:12px;}
-    /* Place gardée pendant le chargement de donnees-comparea.js, à la hauteur mesurée de la liste des 10 fiches fermées
-       (4102 px à 1440, 4142 à 820, 5414 à 390, 6039 à 320) : l'arrivée par une ancre #classement-… ne fait plus sauter la page.
+    /* Place gardée pendant le chargement de donnees-comparea.js, à la hauteur mesurée de la liste des 10 fiches fermées,
+       arguments en entier (4102 px à 1440, 4142 à 820, 5394 à 412, 5516 à 390, 5679 à 360, 6406 à 320) : l'arrivée par
+       une ancre #classement-… ne fait plus sauter la page. Un palier par groupe de largeurs, calé sur les téléphones courants.
        À remesurer si une plateforme s'ajoute ou si les textes changent beaucoup. Sans JavaScript, rien n'est réservé. */
     @media (scripting:enabled){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4100px;}}
     @media (scripting:enabled) and (max-width:899px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4300px;}}
     @media (scripting:enabled) and (max-width:640px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4580px;}}
-    @media (scripting:enabled) and (max-width:480px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5100px;}}
-    @media (scripting:enabled) and (max-width:400px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5440px;}}
-    @media (scripting:enabled) and (max-width:360px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5750px;}}
+    @media (scripting:enabled) and (max-width:480px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5180px;}}
+    @media (scripting:enabled) and (max-width:420px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5400px;}}
+    @media (scripting:enabled) and (max-width:400px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5540px;}}
+    @media (scripting:enabled) and (max-width:360px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5680px;}}
+    @media (scripting:enabled) and (max-width:340px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:6400px;}}
     #classement-7-criteres .cl-ligne{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}
     #classement-7-criteres .cl-tete{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,auto);align-items:center;column-gap:12px;}
     #classement-7-criteres .cl-pos{font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:1.9rem;line-height:1;color:#b8cfe6;min-width:1.4ch;text-align:center;}
@@ -355,8 +358,6 @@
       #classement-7-criteres .cl-chiffres{column-gap:8px;margin-top:6px;padding-top:6px;}
       #classement-7-criteres .cl-partenaire{flex:1 0 auto;}
       #classement-7-criteres .cl-apercu .cl-args{gap:6px;}
-      /* Fiche fermée au téléphone : 3 lignes au plus par argument ; le texte entier est dans « Voir le détail » */
-      #classement-7-criteres .cl-apercu .cl-texte{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;}
     }
     @media (prefers-reduced-motion:reduce){
       #classement-7-criteres .cl-detail[open] > :not(summary){animation:none;}
@@ -1052,6 +1053,8 @@ const EX = DONNEES.plateformes;
     kraken: 'https://invite.kraken.com/JDNW/y2v1ml9c' };
   // Chiffres : mêmes valeurs et mêmes intitulés que le comparatif de la page Comparer (sauf les frais spot, déjà dans la fiche)
   const chiffre = (lib, val) => `<div><dt>${lib}</dt><dd${/[a-zà-ÿ]{3}/i.test(val) ? ' class="cl-val-texte"' : ''}>${esc(val)}</dd></div>`;
+  // « Frais Achat Carte » : la valeur de la grille, table.buy, telle qu'elle est écrite (décision du 26/12/2026 : fees.buy n'est plus lu ici)
+  const grilleCarte = p => { const t = p.table && p.table.buy; return t == null || String(t).trim() === '' ? (p.buyNote || '—') : String(t); };
   liste.innerHTML = DONNEES.classement().map((p, i) => {
     const plus = p.arguments.filter(a => a.signe === '+'), moins = p.arguments.filter(a => a.signe !== '+');
     const reste = p.arguments.length - Math.min(plus.length, 3) - Math.min(moins.length, 3);
@@ -1075,7 +1078,7 @@ const EX = DONNEES.plateformes;
       ${p.best ? `<p class="cl-ideal">Idéal pour\u00a0: <strong>${esc(p.best)}</strong></p>` : ''}
       <dl class="cl-chiffres">
         ${chiffre('Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)', DONNEES.fraisSpot(p))}
-        ${chiffre('Frais Achat Carte', f.buy == null ? (p.buyNote || '—') : f.buy + '%')}
+        ${chiffre('Frais Achat Carte', grilleCarte(p))}
         ${chiffre('Dépôt Virement', f.deposit == null ? '—' : f.deposit + '€')}
       </dl>
       <div class="cl-apercu">${colonnes(plus.slice(0, 3), moins.slice(0, 3))}</div>
