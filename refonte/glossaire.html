@@ -453,8 +453,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 @media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover .entete-nom, #entete .entete-pages a:not(.entete-cta):hover, #entete .entete-rubrique > summary:hover { color: #00e5c4; }
 }
+
+/* Signe « environ » (26/12/2026) : ≈ dans une pile de polices système qui possède ce glyphe (les fichiers Bebas Neue et Outfit
+   chargés n'en ont pas), même taille, graisse et couleur que le chiffre voisin ; hauteur de ligne nulle pour ne rien décaler. */
+.approx { font-family: system-ui, "Segoe UI", Arial, sans-serif; font-size: inherit; font-weight: inherit; color: inherit; line-height: 0; }
 </style>
-<script src="infobulles.js?v=2026-12-22" defer></script>
+<script src="infobulles.js?v=2026-12-26" defer></script>
 </head>
 <body>
 
@@ -700,7 +704,7 @@ const TERMS = [
   {
     id:"staking", name:"Staking", cat:"strategie",
     def:"Le staking consiste à 'bloquer' tes cryptomonnaies sur une plateforme ou un réseau pendant une durée définie pour recevoir des récompenses, comme des intérêts. C'est l'équivalent d'un livret épargne mais en crypto.",
-    example:"<strong>Exemple\u00a0:</strong> Tu bloques 1 ETH sur Kraken pendant 30 jours et reçois des récompenses de ~5%/an.",
+    example:"<strong>Exemple\u00a0:</strong> Tu bloques 1 ETH sur Kraken pendant 30 jours et reçois des récompenses de <span class=\"approx\">≈</span>\u00a05%/an.",
     tag:"Stratégies"
   },
   // ── STRATEGIES ──
@@ -824,7 +828,7 @@ const TERMS = [
   {
     id:"marketcap", name:"Capitalisation boursière", cat:"base",
     def:"La capitalisation boursière (market cap) d'une cryptomonnaie est sa valeur totale sur le marché. Elle se calcule en multipliant le prix unitaire par le nombre total de tokens en circulation.",
-    example:"<strong>Exemple\u00a0:</strong> BTC à 70 000€ × 19,7M de BTC en circulation = ~1 380 milliards de capitalisation.",
+    example:"<strong>Exemple\u00a0:</strong> BTC à 70 000€ × 19,7M de BTC en circulation = <span class=\"approx\">≈</span>\u00a01 380 milliards de capitalisation.",
     tag:"Les bases"
   },
   {

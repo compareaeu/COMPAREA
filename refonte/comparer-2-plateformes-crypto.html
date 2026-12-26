@@ -679,81 +679,199 @@ tbody td {
 }
 .pc-best { margin-left: auto; font-size: 0.75rem; color: var(--muted); font-style: italic; }
 
-/* ═══ HEAD-TO-HEAD ═══ */
+/* ═══ COMPARATIF DE 2 PLATEFORMES (refonte du 26/12/2026) ═══
+   À plat comme l'accueil : fond navy uni, une carte à bordure turquoise 20 %, coins de 12 px, ni dégradé, ni halo, ni verre.
+   Chiffres en Bebas Neue, textes en Outfit. Vraie table sur ordinateur (th scope) ; au téléphone (600 px et moins),
+   chaque ligne devient un bloc : libellé au-dessus, valeurs A et B côte à côte, rôles ARIA de table conservés.
+   L'en-tête des deux plateformes reste collé juste sous l'en-tête fixe du site (--entete-h : 107 px, 103 px sous 1180 px,
+   hauteurs mesurées). Hauteurs de lignes fixes, réservées dès le HTML : rien ne saute quand le script remplit la table.
+   Seuls opacity et transform sont animés ; rien ne bouge si « réduire les animations » est activé.
+   Skills : emil-design-eng, fix-layout-shift, break-ui, mobile-native, ui-ux-pro-max. */
+#h2h { background: var(--navy); }
 .h2h-box {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 20px; overflow: hidden;
   max-width: 900px; margin: 0 auto;
+  background: var(--navy);
+  border: 1px solid rgba(0,229,196,0.2); border-radius: 12px;
+  overflow: clip;   /* coins arrondis sans créer de zone de défilement : l'en-tête collant reste collant */
 }
 
+/* Les deux menus et le VS */
 .h2h-controls {
-  display: grid; grid-template-columns: 1fr auto 1fr;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center; gap: 1rem;
-  padding: 1.5rem 2rem;
-  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 1.5rem 1rem;
 }
-
+.h2h-choix { position: relative; min-width: 0; }
+.h2h-choix::after {   /* chevron du menu, dessiné en CSS */
+  content: ''; position: absolute; right: 19px; top: 50%;
+  width: 8px; height: 8px; margin-top: -6px;
+  border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal);
+  transform: rotate(45deg); pointer-events: none;
+}
 .h2h-sel {
-  background: var(--navy3); border: 1px solid var(--border);
-  border-radius: var(--r); padding: 12px 14px;
-  color: var(--white); font-size: 1rem; font-weight: 600;
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
-  outline: none; cursor: pointer; -webkit-appearance: none;
-  width: 100%;
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; height: 48px; padding: 0 46px 0 16px;
+  background: var(--navy2); color: var(--white);
+  border: 1px solid rgba(0,229,196,0.2); border-radius: 12px;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 1rem; font-weight: 600;
+  cursor: pointer; outline: none; text-overflow: ellipsis;
 }
-.h2h-sel:focus { border-color: var(--teal); }
-.h2h-sel option { background: var(--navy3); }
-
+.h2h-sel:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.h2h-sel option { background: var(--navy2); color: var(--white); }
 .vs-badge {
   font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
-  font-size: 1.4rem; color: var(--muted);
+  font-size: 1.4rem; line-height: 1; color: var(--muted);
   letter-spacing: 0.1em; text-align: center;
 }
 
-.h2h-content { padding: 0; }
-/* Place réservée du comparatif : barres neutres aux dimensions des valeurs, remplacées par le script au chargement */
-.h2h-attente { display: inline-block; height: 0.75em; vertical-align: middle; border-radius: 4px; background: rgba(255,255,255,0.08); }
-
-.h2h-row {
-  display: grid; grid-template-columns: 1fr 200px 1fr;
-  align-items: center; gap: 0;
-  border-bottom: 1px solid rgba(30,58,95,0.4);
+/* Inverser et « Voir seulement les différences » */
+.h2h-outils { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; padding: 0 1.5rem 1.5rem; }
+.h2h-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 44px; padding: 0 18px;
+  background: transparent; color: var(--white);
+  border: 1px solid rgba(0,229,196,0.35); border-radius: 12px;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 0.95rem; font-weight: 600; line-height: 1.2;
+  cursor: pointer; touch-action: manipulation;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.h2h-row:last-child { border-bottom: none; }
-
-.h2h-cell {
-  padding: 0.9rem 1.5rem;
-  text-align: center; font-size: 0.88rem; font-weight: 500;
+.h2h-btn::before {   /* survol : voile turquoise en fondu */
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: rgba(0,229,196,0.08); opacity: 0; transition: opacity 150ms ease; pointer-events: none;
 }
-.h2h-cell.win { color: var(--teal); font-weight: 700; }
-.h2h-cell.lose { color: var(--dim); }
+@media (hover: hover) and (pointer: fine) { .h2h-btn:hover::before { opacity: 1; } }
+.h2h-btn:active { transform: scale(0.97); }
+.h2h-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.h2h-btn-ico { width: 18px; height: 18px; flex: none; color: var(--teal); }
+/* Largeurs fixes (en rem) un peu plus grandes que le texte en Outfit : quand la police arrive, aucun des deux boutons ne glisse */
+@media (min-width: 601px) {
+  .h2h-outils .h2h-btn { justify-content: flex-start; min-width: max-content; }
+  #h2hInverser { width: 8rem; }
+  #h2hDiff { width: 18.375rem; }
+}
+.h2h-piste { position: relative; flex: none; width: 36px; height: 20px; border-radius: 999px; border: 1.5px solid var(--muted); }
+.h2h-piste::before {
+  content: ''; position: absolute; inset: -1.5px; border-radius: inherit;
+  background: var(--teal); opacity: 0; transition: opacity 180ms ease;
+}
+.h2h-pastille {
+  position: absolute; top: 2.5px; left: 2.5px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--muted); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.h2h-bascule[aria-pressed="true"] .h2h-piste { border-color: var(--teal); }
+.h2h-bascule[aria-pressed="true"] .h2h-piste::before { opacity: 1; }
+.h2h-bascule[aria-pressed="true"] .h2h-pastille { transform: translateX(16px); background: var(--navy); }
+
+/* La table */
+.h2h-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: none; }
+.h2h-table tbody { background: none; }
+.h2h-table thead th {
+  position: sticky; top: var(--entete-h); z-index: 2;
+  height: 64px; padding: 0 1rem; vertical-align: middle; text-align: center;
+  background: var(--navy);
+  border-top: 1px solid rgba(0,229,196,0.2); border-bottom: 1px solid rgba(0,229,196,0.2);
+  text-transform: none; letter-spacing: 0; white-space: normal;
+}
+.h2h-table .h2h-tete { width: 36%; }
+.h2h-table .h2h-tete-critere {
+  width: 28%; font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted);
+}
+.h2h-tete-nom {
+  display: inline-flex; align-items: center; justify-content: center; max-width: 100%;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.2;
+}
+.h2h-tete-nom .logo-nom { width: 24px; height: 24px; }
+.h2h-table tbody tr { background: none; transition: none; border: 0; }
+.h2h-table tbody th, .h2h-table tbody td {
+  position: relative; z-index: 0;
+  height: 60px; vertical-align: middle; text-align: center;
+  border-bottom: 1px solid rgba(42,74,122,0.55);
+}
+.h2h-table tbody tr:last-child > * { border-bottom: 0; }
+/* Surlignage de la ligne au survol de la souris et au focus clavier : un voile turquoise 6 % qui apparaît en fondu */
+.h2h-table tbody th::before, .h2h-table tbody td::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: rgba(0,229,196,0.06); opacity: 0; transition: opacity 150ms ease; pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .h2h-table tbody tr:hover { background: none; }
+  .h2h-table tbody tr:hover > *::before { opacity: 1; }
+}
+.h2h-table tbody tr:focus-within > *::before { opacity: 1; }
 .h2h-label {
-  padding: 0.9rem 1rem;
-  text-align: center;
-  font-size: 0.72rem; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase; color: #c5d8ee;
-  background: var(--navy3);
-  border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
+  padding: 0 0.75rem;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 15px; font-weight: 500; line-height: 1.35;
+  color: var(--muted);
 }
-/* Comparatif au téléphone : rien de coupé, colonnes alignées d'une ligne à l'autre.
-   De 481 à 600 px : les mêmes trois colonnes, marges des valeurs réduites pour que la plus longue tienne.
-   Jusqu'à 480 px : l'intitulé passe au-dessus des deux valeurs, sur toute la largeur,
-   et les deux menus se placent l'un sous l'autre pour afficher les noms en entier. */
+.h2h-table .h2h-val { padding: 0 1rem; font-size: 1rem; color: var(--white); }
+.h2h-v {
+  display: inline-flex; align-items: center; gap: 8px; vertical-align: middle;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 26px; line-height: 1;
+  letter-spacing: 0.03em; white-space: nowrap;
+}
+.h2h-v.h2h-texte {   /* oui / non, et les remarques des données (« Coût caché non publié ») : du texte, donc en Outfit */
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.3;
+  letter-spacing: 0; white-space: normal;
+}
+.h2h-v.h2h-remarque { font-size: 15px; font-weight: 500; color: var(--muted); }
+.h2h-ico { width: 0.5em; height: 0.5em; flex: none; }
+.h2h-val.est-mieux { color: var(--teal); }
+.h2h-val.est-moins .h2h-ico { color: var(--red); }
+.h2h-badge {
+  display: inline-block; margin-left: 10px; padding: 3px 9px; vertical-align: middle;
+  border-radius: 999px; background: rgba(0,229,196,0.12); color: var(--teal);
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 12px; font-weight: 700; line-height: 1.4;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.h2h-attente { display: inline-block; height: 0.75em; vertical-align: middle; border-radius: 4px; background: rgba(255,255,255,0.08); }
+.h2h-table tr.h2h-sort { pointer-events: none; }
+@media (max-width: 820px) {
+  .h2h-table .h2h-val { padding: 0 0.6rem; }
+  .h2h-badge { margin-left: 8px; }
+}
+
+/* Téléphone : chaque ligne devient un bloc, l'en-tête des deux plateformes reste collé */
 @media (max-width: 600px) {
-  .h2h-row { grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1fr); }
-  .h2h-cell { padding-left: 0.5rem; padding-right: 0.5rem; overflow-wrap: anywhere; }   /* dernier recours : un mot trop long passe à la ligne au lieu d'être coupé */
+  .h2h-controls { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 1.25rem 1rem 0.75rem; }
+  .h2h-outils { padding: 0 1rem 1.25rem; gap: 0.5rem; }
+  .h2h-outils .h2h-btn { flex: 1 1 auto; }
+  .h2h-table, .h2h-table thead, .h2h-table tbody { display: block; }
+  .h2h-table thead { position: sticky; top: var(--entete-h); z-index: 2; background: var(--navy); }
+  .h2h-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .h2h-table thead th {
+    position: static; display: flex; align-items: center; justify-content: center;
+    height: auto; min-height: 72px; padding: 8px 10px;
+  }
+  .h2h-table .h2h-tete { width: auto; }
+  .h2h-table thead th + th { border-left: 1px solid rgba(42,74,122,0.55); }
+  .h2h-table .h2h-tete-critere { display: none; }
+  .h2h-tete-nom { flex-wrap: nowrap; text-align: left; }
+  .h2h-table tbody tr { border-bottom: 1px solid rgba(42,74,122,0.55); }
+  .h2h-table tbody tr:last-child { border-bottom: 0; }
+  .h2h-table tbody th, .h2h-table tbody td { height: auto; border-bottom: 0; }
+  .h2h-table tbody th { grid-column: 1 / -1; grid-row: 1; padding: 14px 1rem 2px; }
+  .h2h-table .h2h-val {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    min-height: 54px; padding: 6px 8px 14px;
+  }
+  .h2h-label + .h2h-val { border-left: 1px solid rgba(42,74,122,0.55); }
+  .h2h-table tr.h2h-chiffre .h2h-val { min-height: 80px; }   /* place réservée pour « Meilleur » : même hauteur quelle que soit la paire */
+  .h2h-badge { margin-left: 0; }
 }
-@media (max-width: 480px) {
-  .h2h-controls { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.25rem 1rem; }
-  .vs-badge { line-height: 1; }
-  .h2h-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .h2h-label { grid-column: 1 / -1; grid-row: 1; padding: 0.45rem 0.75rem; border-left: 0; border-right: 0; }
-  .h2h-row:first-child > .h2h-label { display: none; }   /* « Critère » ne nomme plus aucune colonne */
-  .h2h-cell { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-  .h2h-label + .h2h-cell { border-left: 1px solid var(--border); }   /* trait central entre les deux plateformes */
+/* Très petits écrans : la carte gagne 16 px de chaque côté, pour que le nom le plus long (Crypto.com, logo compris) tienne dans sa case */
+@media (max-width: 360px) {
+  .h2h-box { margin-left: -16px; margin-right: -16px; }
+  .h2h-table thead th { padding: 8px 6px; }
 }
+.vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .h2h-btn, .h2h-btn::before, .h2h-piste::before, .h2h-pastille,
+  .h2h-table tbody th::before, .h2h-table tbody td::before { transition: none; }
+}
+/* Au doigt, l'effet commun du site (léger zoom) reste, mais sans halo : le comparatif n'a ni halo ni ombre forte */
+.h2h-btn.tap-fx { box-shadow: none !important; }
 
 /* ═══ TUTORIAL ═══ */
 .tut-grid {
@@ -1054,7 +1172,6 @@ footer {
   .rank-row { grid-template-columns: 48px 44px 1fr auto; }
   .rbar-wrap { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
-  .h2h-content .h2h-row { font-size: 0.8rem; }
   .pc-body { grid-template-columns: 1fr; }
   .pc-cons { border-left: none; border-top: 1px solid var(--border); }
 }
@@ -2233,10 +2350,22 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 @media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover .entete-nom, #entete .entete-pages a:not(.entete-cta):hover, #entete .entete-rubrique > summary:hover { color: #00e5c4; }
 }
+
+/* Logos devant les noms de plateformes isolés (26/12/2026) : symboles SVG repris de l'accueil, décoratifs (aria-hidden),
+   taille fixe, 8 px avant le nom, aucune animation. Un logo sous 3:1 sur son fond passe en blanc (.logo-blanc). */
+.logo-nom { display: inline-block; width: 22px; height: 22px; margin-right: 8px; vertical-align: middle; flex: none; overflow: visible; }
+.logo-blanc { filter: brightness(0) invert(1); }
+
+/* Signe « environ » (26/12/2026) : ≈ dans une pile de polices système qui possède ce glyphe (les fichiers Bebas Neue et Outfit
+   chargés n'en ont pas), même taille, graisse et couleur que le chiffre voisin ; hauteur de ligne nulle pour ne rien décaler. */
+.approx { font-family: system-ui, "Segoe UI", Arial, sans-serif; font-size: inherit; font-weight: inherit; color: inherit; line-height: 0; }
 </style>
-<script src="infobulles.js?v=2026-12-22" defer></script>
+<script src="infobulles.js?v=2026-12-26" defer></script>
+<noscript><style>.h2h-outils { display: none; }</style></noscript>
 </head>
 <body>
+<!-- Logos des plateformes : tracés SVG en ligne, repris des symboles de l'accueil (aucune image externe). Sources : Simple Icons (CC0), Web3 Icons (MIT), theSVG (MIT), 2FA Directory (MIT), Ledger Live (MIT), dépôt officiel Bitvavo (ISC). Ils restent des marques de leurs propriétaires. -->
+<svg class="logos-pf-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><symbol id="logo-binance" viewBox="3.003 3 17.994 18"><path fill="#F0B90B" d="m7.068 12-2.03 2.03L3.003 12l2.03-2.03zm4.935-4.935 3.482 3.483 2.03-2.03L12.003 3 6.485 8.518l2.03 2.03zm6.964 2.905L16.937 12l2.03 2.03 2.03-2.03zm-6.964 6.965L8.52 13.452l-2.03 2.03L12.003 21l5.512-5.518-2.03-2.03zm0-2.905 2.03-2.03-2.03-2.03L9.967 12z"></path></symbol><symbol id="logo-bitpanda" viewBox="15 0 60 90"><g fill="#FFFFFF"><path d="M53.17 7.92c11.91-3.75 19.35 6.71 19.35 13.15v4.14c0 9.78-5.03 14.33-5.03 14.33S75 43.35 75 51.52v5.2c0 13.5-8.23 19.85-15.67 22.21L24.11 90l-7.94-5.8 39.1-12.28c7.2-2.26 11.8-9.6 11.8-14.79v-5.08a6.67 6.67 0 0 0-8.72-6.37l-25.5 8v12.84l-7.93 2.5V16.8ZM15 10.78l7.93 5.8V71.7l28.67-9a7.88 7.88 0 0 0 5.55-7.54v-7.04l1.8-.57a4.7 4.7 0 0 1 6.13 4.5v5.07c0 4.65-4.18 10.94-10.4 12.9L15 82.5V10.78Zm49.59 10.88c0-3.9-4.3-7.68-9.03-6.2l-22.7 7.14v22.8l22.71-7.14c5.45-1.7 9.02-6.39 9.02-12.88Zm-8.43-4.31c3.54-1.12 6.45 1.78 6.45 4.32v3.7c0 5.4-2.85 9.52-7.63 11L34.84 42.7v-8.29l15.32-4.81a6.52 6.52 0 0 0 4.51-6.19v-5.6l1.49-.46ZM43.23.68c6.18-1.96 11.2.82 12.85 2l3.57 2.6a16.95 16.95 0 0 0-7.07.76l-28.47 8.94-7.94-5.8Z" fill-rule="evenodd"></path></g></symbol><symbol id="logo-bitvavo" viewBox="13.67 19.79 52.66 38.42"><path d="M36.57,19.79H52.08L29.19,58.21H13.67Z" style="fill:#0051FF"></path><path d="M50.81,38.87H66.33L54.88,58.21H39.36Z" style="fill:#0051FF"></path></symbol><symbol id="logo-coinbase" viewBox="3.139 3 17.722 18"><path fill="#0052FF" d="M12.151 6.721c-2.925 0-4.943 2.246-4.944 5.296 0 3.016 2.051 5.262 4.977 5.262 2.119 0 3.8-1.341 4.406-3.285h4.238C20.054 18.184 16.557 21 12.185 21c-5.178 0-9.046-3.821-9.046-8.983S7.107 3 12.185 3c4.472 0 7.902 2.816 8.676 6.972H16.59c-.639-1.944-2.32-3.251-4.439-3.251"></path></symbol><symbol id="logo-coinhouse" viewBox="0 0 22.227 25.901"><path d="m0 6.498c1.691-0.99 3.379-1.987 5.074-2.97 1.916-1.11 3.841-2.205 5.76-3.31 1.051-0.604 2.388 0.116 2.396 1.315 0.013 2.517 0 5.033 7e-3 7.55 2e-3 0.585-0.21 1-0.768 1.24-0.648 0.278-1.27 0.619-1.923 0.88-0.74 0.297-1.369-0.115-1.405-0.912-0.031-0.682-8e-3 -1.366-8e-3 -2.05 0-0.186 0.01-0.373 0-0.559-0.048-0.883-0.66-1.287-1.466-0.944-0.365 0.156-0.708 0.367-1.056 0.562-0.51 0.285-1.006 0.598-1.527 0.862-0.436 0.22-0.638 0.528-0.636 1.026 0.013 2.516 0.012 5.033 0 7.55-1e-3 0.46 0.193 0.75 0.584 0.966 1.852 1.018 1.45 0.786 1.494 2.663 0.012 0.497 0.02 0.995-3e-3 1.491-0.041 0.879-0.785 1.317-1.564 0.882-1.477-0.824-2.932-1.689-4.39-2.546-0.206-0.122-0.38-0.298-0.568-0.449v-13.247z" fill="#FFFFFF"></path><path d="m10.261 25.901c-0.197-0.127-0.39-0.258-0.59-0.379-0.46-0.276-0.7-0.674-0.7-1.214 0-2.485 4e-3 -4.97-3e-3 -7.456-1e-3 -0.63 0.327-1.066 0.835-1.34 0.613-0.33 1.265-0.594 1.908-0.867 0.653-0.277 1.322 0.148 1.347 0.876 0.027 0.807 0.022 1.615 1e-3 2.422-0.012 0.456 0.033 0.931 0.435 1.144 0.436 0.23 0.924 0.187 1.394-0.116 0.665-0.429 1.365-0.81 2.076-1.157 0.662-0.324 0.939-0.81 0.933-1.538-0.017-2.237-0.02-4.474 2e-3 -6.71 7e-3 -0.736-0.28-1.315-0.931-1.551-1.097-0.397-1.427-1.13-1.298-2.218 0.062-0.52-1e-3 -1.055 0.013-1.583 0.03-1.141 0.835-1.576 1.808-0.993 1.282 0.77 2.554 1.56 3.86 2.287 0.608 0.339 0.88 0.74 0.873 1.463-0.032 3.79-0.036 7.58 3e-3 11.37 7e-3 0.751-0.267 1.214-0.879 1.563-2.171 1.24-4.343 2.48-6.507 3.732-1.285 0.743-2.556 1.51-3.834 2.265z" fill="#267BBF"></path></symbol><symbol id="logo-crypto" viewBox="4.203 3 15.593 18"><g fill="#FFFFFF"><path d="M15.078 17.488h-1.114l-1.321-1.221v-.625l1.372-1.308v-2.083l1.795-1.17 2.048 1.544zm-4.597-3.283.208-1.954-.675-1.752h3.972l-.66 1.752.186 1.954zm.905 2.062-1.322 1.235H8.937l-2.795-4.877 2.062-1.53 1.81 1.156v2.083l1.372 1.308zM8.922 6.893h6.141l.733 3.125H8.204zM11.996 3 4.203 7.504v9L11.996 21l7.8-4.496v-9z"></path></g></symbol><symbol id="logo-kraken" viewBox="3 4.927 18 14.147"><path fill="#5741D9" d="M11.999 4.927C7.029 4.927 3 8.958 3 13.93v3.858a1.288 1.288 0 0 0 2.573 0V13.93a1.283 1.283 0 1 1 2.57 0v3.858a1.285 1.285 0 1 0 2.571 0V13.93a1.287 1.287 0 1 1 2.573 0v3.858a1.284 1.284 0 1 0 2.569 0V13.93a1.285 1.285 0 1 1 2.573 0v3.858a1.285 1.285 0 0 0 2.571 0V13.93a9 9 0 0 0-9.001-9.003"></path></symbol><symbol id="logo-okx" viewBox="0 8.625 24 6.75"><g fill="#FFFFFF"><path d="M 7.15 8.685 C 7.18 8.705 7.2 8.745 7.2 8.785 L 7.2 15.225 C 7.2 15.265 7.18 15.305 7.15 15.325 C 7.121 15.355 7.082 15.372 7.04 15.375 L 0.16 15.375 C 0.118 15.372 0.079 15.355 0.05 15.325 C 0.02 15.3 0.002 15.264 0 15.225 L 0 8.785 C 0 8.745 0.02 8.705 0.05 8.685 C 0.079 8.655 0.118 8.638 0.16 8.635 L 7.04 8.635 C 7.08 8.635 7.12 8.655 7.15 8.685 Z M 4.8 11.035 C 4.798 10.996 4.78 10.96 4.75 10.935 C 4.721 10.905 4.682 10.887 4.64 10.885 L 2.56 10.885 C 2.52 10.885 2.481 10.899 2.45 10.925 C 2.42 10.95 2.402 10.986 2.4 11.025 L 2.4 12.975 C 2.4 13.015 2.42 13.055 2.45 13.075 C 2.48 13.115 2.52 13.125 2.56 13.125 L 4.64 13.125 C 4.68 13.125 4.72 13.115 4.75 13.085 C 4.78 13.06 4.798 13.024 4.8 12.985 L 4.8 11.035 Z M 21.6 11.035 L 21.6 12.975 C 21.6 13.065 21.53 13.125 21.44 13.125 L 19.36 13.125 C 19.27 13.125 19.2 13.065 19.2 12.975 L 19.2 11.035 C 19.2 10.955 19.27 10.885 19.36 10.885 L 21.44 10.885 C 21.53 10.885 21.6 10.945 21.6 11.035 Z M 19.2 8.785 L 19.2 10.735 C 19.2 10.815 19.13 10.885 19.04 10.885 L 16.96 10.885 C 16.87 10.885 16.8 10.815 16.8 10.735 L 16.8 8.785 C 16.8 8.705 16.87 8.635 16.96 8.635 L 19.04 8.635 C 19.13 8.635 19.2 8.705 19.2 8.785 Z M 24 8.785 L 24 10.735 C 24 10.815 23.93 10.885 23.84 10.885 L 21.76 10.885 C 21.67 10.885 21.6 10.815 21.6 10.735 L 21.6 8.785 C 21.6 8.705 21.67 8.635 21.76 8.635 L 23.84 8.635 C 23.93 8.635 24 8.705 24 8.785 Z M 19.2 13.285 L 19.2 15.225 C 19.2 15.305 19.13 15.375 19.04 15.375 L 16.96 15.375 C 16.87 15.375 16.8 15.305 16.8 15.225 L 16.8 13.275 C 16.8 13.195 16.87 13.125 16.96 13.125 L 19.04 13.125 C 19.13 13.125 19.2 13.195 19.2 13.275 L 19.2 13.285 Z M 24 13.285 L 24 15.225 C 24 15.305 23.93 15.375 23.84 15.375 L 21.76 15.375 C 21.67 15.375 21.6 15.305 21.6 15.225 L 21.6 13.275 C 21.6 13.195 21.67 13.125 21.76 13.125 L 23.84 13.125 C 23.93 13.125 24 13.195 24 13.275 L 24 13.285 Z M 15.6 8.785 L 15.6 10.735 C 15.6 10.815 15.53 10.885 15.44 10.885 L 13.36 10.885 C 13.27 10.885 13.2 10.815 13.2 10.735 L 13.2 8.785 C 13.2 8.705 13.27 8.635 13.36 8.635 L 15.44 8.635 C 15.53 8.635 15.6 8.705 15.6 8.785 Z M 15.6 13.285 L 15.6 15.225 C 15.6 15.305 15.53 15.375 15.44 15.375 L 13.36 15.375 C 13.27 15.375 13.2 15.305 13.2 15.225 L 13.2 13.275 C 13.2 13.195 13.27 13.125 13.36 13.125 L 15.44 13.125 C 15.53 13.125 15.6 13.195 15.6 13.275 L 15.6 13.285 Z M 13.2 12.985 C 13.195 13.069 13.125 13.135 13.04 13.135 L 10.8 13.135 L 10.8 15.215 C 10.8 15.255 10.78 15.295 10.75 15.325 C 10.719 15.351 10.68 15.365 10.64 15.365 L 8.56 15.365 C 8.516 15.368 8.473 15.353 8.44 15.325 C 8.414 15.298 8.399 15.262 8.4 15.225 L 8.4 8.775 C 8.4 8.735 8.41 8.695 8.44 8.675 C 8.472 8.643 8.515 8.625 8.56 8.625 L 10.64 8.625 C 10.68 8.625 10.72 8.645 10.75 8.675 C 10.78 8.695 10.8 8.735 10.8 8.775 L 10.8 10.875 L 13.04 10.875 C 13.08 10.875 13.12 10.885 13.15 10.915 C 13.18 10.945 13.2 10.985 13.2 11.015 L 13.2 12.965 L 13.2 12.985 Z"></path></g></symbol><symbol id="logo-swissborg" viewBox="3 3 18 18"><path fill="#01C38D" fill-rule="evenodd" d="m14.146 3-1.477.838v7.118l.807.458v-5.42l2.768 1.57h.002l.538.304.449-.253v-.428l-3.757-2.13v-.74l.67-.381 3.89 2.209V8.11L16.17 9.165l-.063-.031a.8.8 0 0 0-.35-.085.81.81 0 0 0-.806.817c0 .45.361.816.806.816a.805.805 0 0 0 .797-.733l.008-.07 1.884-1.064 1.749.992v4.391l-1.75.993-7.113-4.04V3.839L9.854 3 5.157 5.666V8.1L3 9.323v5.348l2.157 1.225v2.438L9.854 21l1.477-.838v-7.134l-.807-.457v5.436l-3.308-1.875-.449.253v.428l3.757 2.13v.74l-.67.381-3.89-2.209V15.89l1.867-1.054.063.031a.8.8 0 0 0 .35.085.81.81 0 0 0 .806-.817.81.81 0 0 0-.806-.816.806.806 0 0 0-.798.733l-.006.07-1.886 1.064-1.748-.992V9.802l1.75-.993 7.113 4.039v7.314l1.477.838 4.697-2.666V15.9L21 14.677V9.33l-2.157-1.225V5.666zM5.963 6.145l3.891-2.209.67.38v.741l-4.56 2.585zm.419 2.197 4.142-2.35v4.702zm7.094 4.964 4.142 2.353-4.142 2.348zm0 6.377v-.74l4.56-2.586v1.498l-3.89 2.209z" clip-rule="evenodd"></path></symbol><symbol id="logo-traderepublic" viewBox="0 1.799 24 20.401"><g fill="#FFFFFF"><path d="M24 12.064v6.45h-.002l-.007.011a.635.635 0 0 1-.466.624l-8.841 2.272c-.264.07-.542.059-.798-.034L10.03 20.02a1.33 1.33 0 0 0-.798-.034L.738 22.183c-.32.081-.643-.132-.722-.476a1 1 0 0 1-.016-.15v-6.45c0-.299.193-.557.466-.624L9.24 12.21c.262-.068.538-.059.798.034l3.863 1.36c.26.09.535.102.798.035l8.563-2.2c.32-.082.646.128.721.474q.016.075.016.15zm-.006-9.623v6.462a.635.635 0 0 1-.465.624l-8.835 2.27c-.263.07-.542.058-.798-.035l-3.864-1.358a1.33 1.33 0 0 0-.798-.034L.74 12.567c-.32.081-.643-.132-.722-.475a1 1 0 0 1-.016-.15v-6.46c0-.299.194-.558.466-.622l8.775-2.272c.262-.067.538-.057.798.034l3.863 1.362c.26.088.536.102.798.034l8.553-2.202c.32-.08.647.13.723.476q.015.075.015.15z"></path></g></symbol></defs></svg>
 
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
@@ -2382,28 +2511,37 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="container">
     <div class="section-header center">
       <div class="sec-label">Comparaison directe</div>
-      <h1 class="sec-title">Comparatif de 2 plateformes crypto, critère par critère</h1>
+      <h1 class="sec-title" id="h2hTitre">Comparatif de 2 plateformes crypto, critère par critère</h1>
       <p class="sec-sub">Sélectionne deux exchanges pour voir qui gagne critère par critère.</p>
     </div>
     <div class="h2h-box">
       <div class="h2h-controls">
-        <select class="h2h-sel" id="h2hLeft" onchange="renderH2H()"></select>
+        <div class="h2h-choix"><select class="h2h-sel" id="h2hLeft"></select></div>
         <div class="vs-badge">VS</div>
-        <select class="h2h-sel" id="h2hRight" onchange="renderH2H()"></select>
+        <div class="h2h-choix"><select class="h2h-sel" id="h2hRight"></select></div>
       </div>
-      <div class="h2h-content" id="h2hContent">
-        <!-- Place réservée : les mêmes 10 lignes que le comparatif rempli par le script, pour que la page ne saute pas au chargement -->
-        <div class="h2h-row" style="background:var(--panel2)"><div class="h2h-cell"><span class="h2h-attente" style="width:3.36em"></span></div><div class="h2h-label">CRITÈRE</div><div class="h2h-cell"><span class="h2h-attente" style="width:4.28em"></span></div></div>
-        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:2.13em"></span></div><div class="h2h-label">Frais Trading Spot</div><div class="h2h-cell"><span class="h2h-attente" style="width:2.19em"></span></div></div>
-        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:2.6em"></span></div><div class="h2h-label">Frais Achat Carte</div><div class="h2h-cell"><span class="h2h-attente" style="width:2.7em"></span></div></div>
-        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:2.19em"></span> <span class="h2h-attente" style="width:1.9em"></span></div><div class="h2h-label">Retrait vers Banque</div><div class="h2h-cell"><span class="h2h-attente" style="width:1.91em"></span> <span class="h2h-attente" style="width:1.84em"></span></div></div>
-        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:1.38em"></span></div><div class="h2h-label">Dépôt Virement</div><div class="h2h-cell"><span class="h2h-attente" style="width:1.38em"></span></div></div>
-        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div><div class="h2h-label">Régulé France (MiCA)</div><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div></div>
-        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div><div class="h2h-label">Support en Français</div><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div></div>
-        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div><div class="h2h-label">Staking disponible</div><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div></div>
-        <div class="h2h-row"><div class="h2h-cell"><span class="h2h-attente" style="width:0.89em"></span> <span class="h2h-attente" style="width:1.83em"></span></div><div class="h2h-label">Adapté Débutants</div><div class="h2h-cell"><span class="h2h-attente" style="width:0.88em"></span> <span class="h2h-attente" style="width:1.6em"></span></div></div>
-        <div class="h2h-row" style="background:var(--panel2)"><div class="h2h-cell" style="font-size:1.2rem"><span class="h2h-attente" style="width:3.33em"></span></div><div class="h2h-label">NOTE COMPAREA</div><div class="h2h-cell" style="font-size:1.2rem"><span class="h2h-attente" style="width:3.24em"></span></div></div>
+      <div class="h2h-outils">
+        <button type="button" class="h2h-btn" id="h2hInverser"><svg class="h2h-btn-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4-4m-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Inverser</button>
+        <button type="button" class="h2h-btn h2h-bascule" id="h2hDiff" aria-pressed="false"><span class="h2h-piste" aria-hidden="true"><span class="h2h-pastille"></span></span>Voir seulement les différences</button>
       </div>
+      <table class="h2h-table" role="table" aria-labelledby="h2hTitre">
+        <!-- Place réservée : la table a déjà ses lignes, ses libellés et ses hauteurs ; le script ne remplit que les noms et les valeurs -->
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader" class="h2h-tete" id="h2hTeteA"><span class="h2h-tete-nom"><span class="h2h-attente" style="width:5em"></span></span></th><th scope="col" role="columnheader" class="h2h-tete-critere">CRITÈRE</th><th scope="col" role="columnheader" class="h2h-tete" id="h2hTeteB"><span class="h2h-tete-nom"><span class="h2h-attente" style="width:5.6em"></span></span></th></tr>
+        </thead>
+        <tbody role="rowgroup" id="h2hCorps">
+          <tr role="row" class="h2h-chiffre" data-ligne="spot"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.6em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Frais <span class="infobulle" data-terme="spot">Trading Spot</span></th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.6em"></span></span></td></tr>
+          <tr role="row" class="h2h-chiffre" data-ligne="buy"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.9em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Frais Achat Carte</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.9em"></span></span></td></tr>
+          <tr role="row" data-ligne="withdraw"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:2em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Retrait vers Banque</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:2em"></span></span></td></tr>
+          <tr role="row" class="h2h-chiffre" data-ligne="deposit"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Dépôt Virement</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1em"></span></span></td></tr>
+          <tr role="row" data-ligne="france"><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Régulé France (MiCA)</th><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td></tr>
+          <tr role="row" data-ligne="supportFR"><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Support en Français</th><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td></tr>
+          <tr role="row" data-ligne="staking"><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Staking disponible</th><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td></tr>
+          <tr role="row" data-ligne="beginner"><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Adapté Débutants</th><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td></tr>
+          <tr role="row" class="h2h-chiffre" data-ligne="note"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:2.4em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">NOTE COMPAREA</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:2.4em"></span></span></td></tr>
+        </tbody>
+      </table>
+      <p class="vh" id="h2hAnnonce" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -2474,7 +2612,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <!-- ═══ JAVASCRIPT ═══ -->
-<script src="donnees-comparea.js?v=2026-12-22"></script>
+<script src="donnees-comparea.js?v=2026-12-26"></script>
 <script>
 // ══════════════════════════════
 //  DATA
@@ -2485,92 +2623,161 @@ const DONNEES = window.COMPAREA_DONNEES || { maj: '', liensPartenaires: {}, gril
 const EX = DONNEES.plateformes;
 
 // ══════════════════════════════
-//  HEAD TO HEAD
+//  COMPARATIF DE 2 PLATEFORMES (refonte du 26/12/2026)
 // ══════════════════════════════
+// Les lignes et leurs libellés sont dans le HTML (avec l'infobulle « Trading Spot ») : le script ne remplit que les deux
+// en-têtes et les valeurs, lues dans donnees-comparea.js. Changer de plateforme ne refait pas la table : seules les valeurs
+// changent, en fondu. Repères : seulement sur les lignes chiffrées comparables (frais : le plus bas ; note : la plus haute),
+// jamais en cas d'égalité, de valeur manquante ou de valeur approximative (≈), jamais sur les lignes oui / non.
 const H2H_CRITERIA = [
-  { label:'Frais Trading Spot', key:'spot', unit:'%', low:true },
-  { label:'Frais Achat Carte', key:'buy', unit:'%', low:true },
-  { label:'Retrait vers Banque', key:'withdraw', unit:'€ env.', low:true },
-  { label:'Dépôt Virement', key:'deposit', unit:'€', low:true },
+  { key:'spot', unit:'%', low:true },
+  { key:'buy', unit:'%', low:true },
+  { key:'withdraw', unit:'€', low:true, approx:true },   // montants approximatifs : affichés avec ≈, sans repère
+  { key:'deposit', unit:'€', low:true },
 ];
-const H2H_BOOL = [
-  { label:'Régulé France (MiCA)', key:'france' },
-  { label:'Support en Français', key:'supportFR' },
-  { label:'Staking disponible', key:'staking' },
-  { label:'Adapté Débutants', key:'beginner' },
-];
+const H2H_BOOL = ['france', 'supportFR', 'staking', 'beginner'];
+const H2H_ICO_MIEUX = '<svg class="h2h-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 2.5 10.5 9.5H1.5Z" fill="currentColor"/></svg>';
+const H2H_ICO_MOINS = '<svg class="h2h-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 9.5 1.5 2.5H10.5Z" fill="currentColor"/></svg>';
+// Logo de l'en-tête : en blanc quand sa couleur fait moins de 3:1 sur le navy de l'en-tête (Kraken, 2,8:1)
+const H2H_LOGO_BLANC = { kraken:1 };
+const h2hLogo = id => `<svg class="logo-nom logo-${id}${H2H_LOGO_BLANC[id] ? ' logo-blanc' : ''}" aria-hidden="true" focusable="false"><use href="#logo-${id}"/></svg>`;
+// Nom de l'en-tête : couleur de la plateforme si elle fait au moins 4,5:1 sur le navy de l'en-tête, sinon blanc
+const H2H_FOND_TETE = [11, 20, 38];
+function h2hLuminance(c) {
+  const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+}
+function h2hCouleurNom(hex) {
+  const h = String(hex || '').replace('#', '');
+  if (!/^[0-9a-f]{6}$/i.test(h)) return '#FFFFFF';
+  const a = h2hLuminance([0, 2, 4].map(i => parseInt(h.substr(i, 2), 16))), b = h2hLuminance(H2H_FOND_TETE);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5 ? '#' + h.toUpperCase() : '#FFFFFF';
+}
 
+const h2h = {
+  gauche: document.getElementById('h2hLeft'), droite: document.getElementById('h2hRight'),
+  corps: document.getElementById('h2hCorps'), teteA: document.getElementById('h2hTeteA'), teteB: document.getElementById('h2hTeteB'),
+  diff: document.getElementById('h2hDiff'), annonce: document.getElementById('h2hAnnonce'),
+  avant: { a: null, b: null }
+};
+const h2hReduit = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function h2hFondu(el) {
+  if (el && el.animate && !h2hReduit()) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+}
+function h2hCellule(contenu, etat, texte) {
+  const v = `<span class="h2h-v${texte ? ' ' + texte : ''}">${etat === 'mieux' ? H2H_ICO_MIEUX : etat === 'moins' ? H2H_ICO_MOINS : ''}<span>${contenu}</span></span>`;
+  return { html: v + (etat === 'mieux' ? '<span class="h2h-badge">Meilleur</span>' : ''), cls: 'h2h-val' + (etat ? ' est-' + etat : '') };
+}
+function h2hLignes(L, R) {
+  const lignes = {};
+  H2H_CRITERIA.forEach(c => {
+    const lv = L.fees[c.key], rv = R.fees[c.key];
+    let ea = '', eb = '';
+    if (lv != null && rv != null && !c.approx && lv !== rv) {
+      const gaucheMieux = c.low ? lv < rv : lv > rv;
+      ea = gaucheMieux ? 'mieux' : 'moins';
+      eb = gaucheMieux ? 'moins' : 'mieux';
+    }
+    const cel = (p, v, e) => v == null ? h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque')
+                                       : h2hCellule((c.approx ? '<span class="approx">≈</span>&nbsp;' : '') + v + c.unit, e);
+    lignes[c.key] = { a: cel(L, lv, ea), b: cel(R, rv, eb), identique: lv === rv && (lv != null || (L.buyNote || '—') === (R.buyNote || '—')) };
+  });
+  H2H_BOOL.forEach(k => {
+    const lb = L.table[k] === true, rb = R.table[k] === true;
+    lignes[k] = { a: h2hCellule(lb ? '✓ Oui' : '✗ Non', '', 'h2h-texte'), b: h2hCellule(rb ? '✓ Oui' : '✗ Non', '', 'h2h-texte'), identique: lb === rb };
+  });
+  const ls = L.score, rs = R.score, egal = ls === rs;
+  lignes.note = {
+    a: h2hCellule(`${ls}/10`, egal ? '' : ls > rs ? 'mieux' : 'moins'),
+    b: h2hCellule(`${rs}/10`, egal ? '' : rs > ls ? 'mieux' : 'moins'),
+    identique: egal
+  };
+  return lignes;
+}
+// Une cellule n'est réécrite (et ne passe en fondu) que si sa valeur change vraiment
+function h2hMaj(td, cellule, anime) {
+  const cle = cellule.cls + '|' + cellule.html;
+  if (td._h2h === cle) return;
+  td._h2h = cle;
+  td.className = cellule.cls;
+  td.innerHTML = cellule.html;
+  if (anime) h2hFondu(td);
+}
+function h2hTete(th, p, anime) {
+  const html = `<span class="h2h-tete-nom" style="color:${h2hCouleurNom(p.color)}">${h2hLogo(p.id)}${p.name}</span>`;
+  if (th._h2h === html) return;
+  th._h2h = html;
+  th.innerHTML = html;
+  if (anime) h2hFondu(th.firstChild);
+}
+// « Voir seulement les différences » : les lignes identiques s'effacent en fondu puis sortent de la table
+function h2hDifferences(anime) {
+  const seul = h2h.diff.getAttribute('aria-pressed') === 'true';
+  Array.prototype.forEach.call(h2h.corps.rows, tr => {
+    const cacher = seul && tr.dataset.identique === '1';
+    if (tr._h2hAnim) { tr._h2hAnim.cancel(); tr._h2hAnim = null; tr.classList.remove('h2h-sort'); }
+    if (cacher === tr.hidden) return;
+    if (!cacher) {
+      tr.hidden = false;
+      if (anime) h2hFondu(tr);
+      return;
+    }
+    if (!anime || h2hReduit() || !tr.animate) { tr.hidden = true; return; }
+    tr.classList.add('h2h-sort');
+    const anim = tr.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' });
+    tr._h2hAnim = anim;
+    anim.onfinish = () => { tr._h2hAnim = null; tr.classList.remove('h2h-sort'); tr.hidden = true; anim.cancel(); };
+  });
+}
+function renderH2H(anime) {
+  const L = EX.find(e => e.id === h2h.gauche.value);
+  const R = EX.find(e => e.id === h2h.droite.value);
+  if (!L || !R) return;
+  h2hTete(h2h.teteA, L, anime);
+  h2hTete(h2h.teteB, R, anime);
+  const lignes = h2hLignes(L, R);
+  Array.prototype.forEach.call(h2h.corps.rows, tr => {
+    const l = lignes[tr.dataset.ligne];
+    if (!l) return;
+    h2hMaj(tr.cells[0], l.a, anime);
+    h2hMaj(tr.cells[2], l.b, anime);
+    tr.dataset.identique = l.identique ? '1' : '';
+  });
+  h2hDifferences(anime);
+  if (anime) h2h.annonce.textContent = `${L.name} VS ${R.name}`;
+  h2h.avant = { a: L.id, b: R.id };
+}
+// Choisir d'un côté la plateforme affichée de l'autre côté : les deux échangent leur place
+function h2hChoix(cote) {
+  if (h2h.gauche.value === h2h.droite.value) {
+    if (cote === 'gauche') h2h.droite.value = h2h.avant.a; else h2h.gauche.value = h2h.avant.b;
+  }
+  renderH2H(true);
+}
 function initH2H() {
+  if (!h2h.corps) return;
   const opts = EX.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
-  document.getElementById('h2hLeft').innerHTML = opts;
-  document.getElementById('h2hRight').innerHTML = opts;
+  h2h.gauche.innerHTML = opts;
+  h2h.droite.innerHTML = opts;
   // Paires reçues de l'accueil (?a=…&b=…) ; sinon, la paire par défaut Kraken / Coinbase
   const ids = EX.map(e => e.id);
   let pa = null, pb = null;
   try { const q = new URLSearchParams(location.search); pa = q.get('a'); pb = q.get('b'); } catch (err) {}
-  document.getElementById('h2hLeft').value = ids.indexOf(pa) > -1 ? pa : 'kraken';
-  document.getElementById('h2hRight').value = ids.indexOf(pb) > -1 ? pb : 'coinbase';
-  renderH2H();
-}
-
-function renderH2H() {
-  const lId = document.getElementById('h2hLeft').value;
-  const rId = document.getElementById('h2hRight').value;
-  const L = EX.find(e=>e.id===lId);
-  const R = EX.find(e=>e.id===rId);
-  if(!L||!R) return;
-
-  let rows = '';
-
-  // Header row
-  rows += `<div class="h2h-row" style="background:var(--panel2)">
-    <div class="h2h-cell" style="font-weight:700;color:${L.color}">${L.name}</div>
-    <div class="h2h-label">CRITÈRE</div>
-    <div class="h2h-cell" style="font-weight:700;color:${R.color}">${R.name}</div>
-  </div>`;
-
-  // Fee rows
-  H2H_CRITERIA.forEach(c => {
-    const lv = L.fees[c.key], rv = R.fees[c.key];
-    if (lv == null || rv == null) {
-      const lDisp = lv == null ? (L.buyNote||'—') : `${lv}${c.unit}`;
-      const rDisp = rv == null ? (R.buyNote||'—') : `${rv}${c.unit}`;
-      rows += `<div class="h2h-row">
-        <div class="h2h-cell">${lDisp}</div>
-        <div class="h2h-label">${c.label}</div>
-        <div class="h2h-cell">${rDisp}</div>
-      </div>`;
-      return;
-    }
-    const lWin = c.low ? lv <= rv : lv >= rv;
-    const rWin = c.low ? rv <= lv : rv >= lv;
-    const tie = lv === rv;
-    rows += `<div class="h2h-row">
-      <div class="h2h-cell ${!tie&&lWin?'win':'lose'}">${lv}${c.unit}</div>
-      <div class="h2h-label">${c.label}</div>
-      <div class="h2h-cell ${!tie&&rWin?'win':'lose'}">${rv}${c.unit}</div>
-    </div>`;
+  h2h.gauche.value = ids.indexOf(pa) > -1 ? pa : 'kraken';
+  h2h.droite.value = ids.indexOf(pb) > -1 && pb !== h2h.gauche.value ? pb : (h2h.gauche.value === 'coinbase' ? 'kraken' : 'coinbase');
+  h2h.gauche.addEventListener('change', () => h2hChoix('gauche'));
+  h2h.droite.addEventListener('change', () => h2hChoix('droite'));
+  document.getElementById('h2hInverser').addEventListener('click', () => {
+    const a = h2h.gauche.value;
+    h2h.gauche.value = h2h.droite.value;
+    h2h.droite.value = a;
+    renderH2H(true);
   });
-
-  // Bool rows
-  H2H_BOOL.forEach(c => {
-    const lv = L.table[c.key], rv = R.table[c.key];
-    const lBool = lv===true, rBool = rv===true;
-    rows += `<div class="h2h-row">
-      <div class="h2h-cell ${lBool?'win':'lose'}">${lBool?'✓ Oui':'✗ Non'}</div>
-      <div class="h2h-label">${c.label}</div>
-      <div class="h2h-cell ${rBool?'win':'lose'}">${rBool?'✓ Oui':'✗ Non'}</div>
-    </div>`;
+  h2h.diff.addEventListener('click', () => {
+    h2h.diff.setAttribute('aria-pressed', h2h.diff.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    h2hDifferences(true);
   });
-
-  // Score row
-  rows += `<div class="h2h-row" style="background:var(--panel2)">
-    <div class="h2h-cell ${L.score>=R.score?'win':'lose'}" style="font-size:1.2rem">${L.score}/10</div>
-    <div class="h2h-label">NOTE COMPAREA</div>
-    <div class="h2h-cell ${R.score>=L.score?'win':'lose'}" style="font-size:1.2rem">${R.score}/10</div>
-  </div>`;
-
-  document.getElementById('h2hContent').innerHTML = rows;
+  renderH2H(false);
 }
 initH2H();
 

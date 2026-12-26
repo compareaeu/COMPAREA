@@ -635,10 +635,21 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 @media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover .entete-nom, #entete .entete-pages a:not(.entete-cta):hover, #entete .entete-rubrique > summary:hover { color: #00e5c4; }
 }
+
+/* Logos devant les noms de plateformes isolés (26/12/2026) : symboles SVG repris de l'accueil, décoratifs (aria-hidden),
+   taille fixe, 8 px avant le nom, aucune animation. Un logo sous 3:1 sur son fond passe en blanc (.logo-blanc). */
+.logo-nom { display: inline-block; width: 22px; height: 22px; margin-right: 8px; vertical-align: middle; flex: none; overflow: visible; }
+.logo-blanc { filter: brightness(0) invert(1); }
+
+/* Signe « environ » (26/12/2026) : ≈ dans une pile de polices système qui possède ce glyphe (les fichiers Bebas Neue et Outfit
+   chargés n'en ont pas), même taille, graisse et couleur que le chiffre voisin ; hauteur de ligne nulle pour ne rien décaler. */
+.approx { font-family: system-ui, "Segoe UI", Arial, sans-serif; font-size: inherit; font-weight: inherit; color: inherit; line-height: 0; }
 </style>
-<script src="infobulles.js?v=2026-12-22" defer></script>
+<script src="infobulles.js?v=2026-12-26" defer></script>
 </head>
 <body>
+<!-- Logos des plateformes : tracés SVG en ligne, repris des symboles de l'accueil (aucune image externe). Sources : Simple Icons (CC0), Web3 Icons (MIT), theSVG (MIT), 2FA Directory (MIT), Ledger Live (MIT), dépôt officiel Bitvavo (ISC). Ils restent des marques de leurs propriétaires. -->
+<svg class="logos-pf-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><symbol id="logo-binance" viewBox="3.003 3 17.994 18"><path fill="#F0B90B" d="m7.068 12-2.03 2.03L3.003 12l2.03-2.03zm4.935-4.935 3.482 3.483 2.03-2.03L12.003 3 6.485 8.518l2.03 2.03zm6.964 2.905L16.937 12l2.03 2.03 2.03-2.03zm-6.964 6.965L8.52 13.452l-2.03 2.03L12.003 21l5.512-5.518-2.03-2.03zm0-2.905 2.03-2.03-2.03-2.03L9.967 12z"></path></symbol><symbol id="logo-bitvavo" viewBox="13.67 19.79 52.66 38.42"><path d="M36.57,19.79H52.08L29.19,58.21H13.67Z" style="fill:#0051FF"></path><path d="M50.81,38.87H66.33L54.88,58.21H39.36Z" style="fill:#0051FF"></path></symbol><symbol id="logo-coinbase" viewBox="3.139 3 17.722 18"><path fill="#0052FF" d="M12.151 6.721c-2.925 0-4.943 2.246-4.944 5.296 0 3.016 2.051 5.262 4.977 5.262 2.119 0 3.8-1.341 4.406-3.285h4.238C20.054 18.184 16.557 21 12.185 21c-5.178 0-9.046-3.821-9.046-8.983S7.107 3 12.185 3c4.472 0 7.902 2.816 8.676 6.972H16.59c-.639-1.944-2.32-3.251-4.439-3.251"></path></symbol><symbol id="logo-kraken" viewBox="3 4.927 18 14.147"><path fill="#5741D9" d="M11.999 4.927C7.029 4.927 3 8.958 3 13.93v3.858a1.288 1.288 0 0 0 2.573 0V13.93a1.283 1.283 0 1 1 2.57 0v3.858a1.285 1.285 0 1 0 2.571 0V13.93a1.287 1.287 0 1 1 2.573 0v3.858a1.284 1.284 0 1 0 2.569 0V13.93a1.285 1.285 0 1 1 2.573 0v3.858a1.285 1.285 0 0 0 2.571 0V13.93a9 9 0 0 0-9.001-9.003"></path></symbol></defs></svg>
 
 <div id="progress"></div>
 
@@ -1184,19 +1195,19 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <h3 class="sub-title">Comparaison frais trading avec la concurrence</h3>
       <div>
         <div class="comp-bar">
-          <div class="comp-bar-label"><strong>Bitvavo</strong><span class="good">0,25% taker</span></div>
+          <div class="comp-bar-label"><strong><svg class="logo-nom logo-bitvavo" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"/></svg>Bitvavo</strong><span class="good">0,25% taker</span></div>
           <div class="comp-bar-track"><div class="comp-bar-fill" style="width:25%"></div></div>
         </div>
         <div class="comp-bar">
-          <div class="comp-bar-label"><strong>Kraken Pro</strong><span class="warn">0,80% taker</span></div>
+          <div class="comp-bar-label"><strong><svg class="logo-nom logo-kraken logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-kraken"/></svg>Kraken Pro</strong><span class="warn">0,80% taker</span></div>
           <div class="comp-bar-track"><div class="comp-bar-fill gold" style="width:80%"></div></div>
         </div>
         <div class="comp-bar">
-          <div class="comp-bar-label"><strong>Binance</strong><span class="good">0,10% spot</span></div>
+          <div class="comp-bar-label"><strong><svg class="logo-nom logo-binance" aria-hidden="true" focusable="false"><use href="#logo-binance"/></svg>Binance</strong><span class="good">0,10% spot</span></div>
           <div class="comp-bar-track"><div class="comp-bar-fill" style="width:10%"></div></div>
         </div>
         <div class="comp-bar">
-          <div class="comp-bar-label"><strong>Coinbase</strong><span class="warn">0,50% taker</span></div>
+          <div class="comp-bar-label"><strong><svg class="logo-nom logo-coinbase" aria-hidden="true" focusable="false"><use href="#logo-coinbase"/></svg>Coinbase</strong><span class="warn">0,50% taker</span></div>
           <div class="comp-bar-track"><div class="comp-bar-fill gold" style="width:50%"></div></div>
         </div>
       </div>
@@ -1262,7 +1273,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
       <div class="pros-cons">
         <div class="pros-box" style="border-left-color:var(--teal)">
-          <div class="box-title" style="color:var(--teal)">Kraken Standard</div>
+          <div class="box-title" style="color:var(--teal)"><svg class="logo-nom logo-kraken logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-kraken"/></svg>Kraken Standard</div>
           <ul>
             <li>Interface simplifiée pour débutants</li>
             <li>Achat en 3 clics</li>
@@ -1274,7 +1285,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           </ul>
         </div>
         <div class="pros-box" style="border-left-color:var(--gold)">
-          <div class="box-title" style="color:var(--gold)">Kraken Pro</div>
+          <div class="box-title" style="color:var(--gold)"><svg class="logo-nom logo-kraken logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-kraken"/></svg>Kraken Pro</div>
           <ul>
             <li>Interface trading avancée</li>
             <li>Ordres limit, market, stop-loss…</li>
@@ -1346,37 +1357,37 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <tbody>
             <tr>
               <td class="highlight">ATOM (Cosmos)</td>
-              <td class="good">~15-20% APY</td>
+              <td class="good"><span class="approx">≈</span>&nbsp;15-20% APY</td>
               <td>Hebdomadaire</td>
               <td>21 jours</td>
             </tr>
             <tr>
               <td class="highlight">DOT (Polkadot)</td>
-              <td class="good">~10-14% APY</td>
+              <td class="good"><span class="approx">≈</span>&nbsp;10-14% APY</td>
               <td>Quotidienne</td>
               <td>28 jours</td>
             </tr>
             <tr>
               <td class="highlight">SOL (Solana)</td>
-              <td class="good">~6-8% APY</td>
+              <td class="good"><span class="approx">≈</span>&nbsp;6-8% APY</td>
               <td>Quotidienne</td>
               <td>2-3 jours</td>
             </tr>
             <tr>
               <td class="highlight">ADA (Cardano)</td>
-              <td class="warn">~3-5% APY</td>
+              <td class="warn"><span class="approx">≈</span>&nbsp;3-5% APY</td>
               <td>Quotidienne</td>
               <td>Flexible</td>
             </tr>
             <tr>
               <td class="highlight">ETH (Ethereum)</td>
-              <td class="warn">~3-4% APY</td>
+              <td class="warn"><span class="approx">≈</span>&nbsp;3-4% APY</td>
               <td>Quotidienne</td>
               <td>Variable</td>
             </tr>
             <tr>
               <td class="highlight">XTZ (Tezos)</td>
-              <td class="warn">~4-6% APY</td>
+              <td class="warn"><span class="approx">≈</span>&nbsp;4-6% APY</td>
               <td>Hebdomadaire</td>
               <td>Flexible</td>
             </tr>
@@ -1475,7 +1486,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <p>Le retrait SEPA coûte <strong>1 €</strong> (virement SEPA classique ou SEPA instantané), et <strong>0,90 €</strong> lorsque Kraken passe par son prestataire ClearJunction (SEPA instantané). Le montant minimum à retirer est de 2 € (3 € via ClearJunction). Kraken peut proposer plusieurs prestataires&nbsp;: les frais exacts s'affichent sur ta page de retrait avant de valider (grille Kraken consultée le 08/12/2026).</p>
 
       <h3 class="sub-title">Retraits crypto</h3>
-      <p>Les retraits crypto coûtent uniquement les frais réseau (gas fees). Kraken ne prélève pas de frais supplémentaires. Le délai dépend de la blockchain concernée (BTC&nbsp;: ~30 min, ETH&nbsp;: ~5 min, SOL&nbsp;: instantané).</p>
+      <p>Les retraits crypto coûtent uniquement les frais réseau (gas fees). Kraken ne prélève pas de frais supplémentaires. Le délai dépend de la blockchain concernée (BTC&nbsp;: <span class="approx">≈</span>&nbsp;30 min, ETH&nbsp;: <span class="approx">≈</span>&nbsp;5 min, SOL&nbsp;: instantané).</p>
 
       <!-- ═══ INSCRIPTION ═══ -->
       <h2 class="section-title" id="inscription">Inscription Étape par Étape</h2>
@@ -1582,9 +1593,9 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <thead>
             <tr>
               <th>Critère</th>
-              <th>Kraken</th>
-              <th>Bitvavo</th>
-              <th>Binance</th>
+              <th><svg class="logo-nom logo-kraken logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-kraken"/></svg>Kraken</th>
+              <th><svg class="logo-nom logo-bitvavo logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"/></svg>Bitvavo</th>
+              <th><svg class="logo-nom logo-binance" aria-hidden="true" focusable="false"><use href="#logo-binance"/></svg>Binance</th>
             </tr>
           </thead>
           <tbody>
@@ -1598,7 +1609,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
               <td>Frais retrait SEPA</td>
               <td class="warn">0,90 € – 1 €</td>
               <td class="good">0€</td>
-              <td class="warn">~1€</td>
+              <td class="warn"><span class="approx">≈</span>&nbsp;1€</td>
             </tr>
             <tr>
               <td>Régulation France</td>
@@ -1846,7 +1857,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.8rem;font-weight:700;">Frais en bref</div>
         <div class="sidebar-fees">
           <div class="sidebar-fee-row">
-            <span>Trading spot</span>
+            <span><span class="infobulle" data-terme="spot">Trading spot</span></span>
             <strong>0,80% taker</strong>
           </div>
           <div class="sidebar-fee-row">

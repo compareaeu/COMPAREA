@@ -45,7 +45,7 @@ var plateformes = [
       { signe:'−', profil:'Tous profils', texte:'Pas d\'agrément MiCA\u00a0: Binance France l\'a indiqué à ses clients' },
       { signe:'−', profil:'Tous profils', texte:'Comptes français clôturés le 31/12/2026 (annonce de Binance à ses clients, relayée par la presse\u00a0; pas de page officielle trouvée)' }
     ],
-    table:{ spot:'0.10%', buy:'1.8%', withdraw:'~1€', kyc:true, france:false, supportFR:false, staking:true, futures:true, beginner:false, note:5.88 }
+    table:{ spot:'0.10%', buy:'1.8%', withdraw:'≈\u00a01€', kyc:true, france:false, supportFR:false, staking:true, futures:true, beginner:false, note:5.88 }
   },
   {
     id:'coinbase', ancre:'classement-coinbase', availableFR:true, name:'Coinbase', letter:'C', tagline:'L\'exchange le plus simple',
@@ -64,7 +64,7 @@ var plateformes = [
       { signe:'−', profil:'Tous profils', texte:'Frais variables selon la grille, auxquels s\'ajoute un écart de prix (spread)' },
       { signe:'−', profil:'Tous profils', texte:'Fuite de données clients annoncée en mai 2025 (moins de 1 % des utilisateurs actifs mensuels)\u00a0; ni clés privées ni accès direct aux fonds concernés' }
     ],
-    table:{ spot:'0.50%', buy:'3.99%', withdraw:'~1.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.32 }
+    table:{ spot:'0.50%', buy:'3.99%', withdraw:'≈\u00a01.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.32 }
   },
   {
     id:'kraken', ancre:'classement-kraken', availableFR:true, name:'Kraken', letter:'K', tagline:'La référence sécurité absolue',
@@ -81,7 +81,7 @@ var plateformes = [
       { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 6,68 € de frais sur 100 € (simulation d\'achat, sans test en argent réel)' },
       { signe:'−', profil:'Tous profils', texte:'Juin 2024\u00a0: une faille du système de dépôt a été exploitée, environ 3 M$ retirés de la trésorerie de Kraken (faille corrigée)' }
     ],
-    table:{ spot:'0.80%', buy:'6.68%', withdraw:'~0.9€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:7.45 }
+    table:{ spot:'0.80%', buy:'6.68%', withdraw:'≈\u00a00.9€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:7.45 }
   },
   {
     id:'bitpanda', ancre:'classement-bitpanda', availableFR:true, name:'Bitpanda', letter:'P', tagline:'Le meilleur exchange européen',
@@ -97,11 +97,11 @@ var plateformes = [
       { signe:'+', profil:'Débutant', texte:'Support client 24 h/24, 7 j/7, avec des conseillers francophones (selon Bitpanda)' },
       { signe:'−', profil:'Débutant', texte:'Achat de Bitcoin à 0,99 % selon la grille\u00a0; 3,48 € perdus sur un aller-retour de 100 € par carte (mesuré en septembre 2026)' }
     ],
-    table:{ spot:'0.15%', buy:'0.99%', withdraw:'~1.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.41 }
+    table:{ spot:'0.15%', buy:'0.99%', withdraw:'≈\u00a01.5€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.41 }
   },
   {
     id:'okx', ancre:'classement-okx', availableFR:true, name:'OKX', letter:'O', tagline:'L\'alternative puissante & DeFi.Avancé',
-    color:'#6C63FF', bg:'rgba(108,99,255,0.12)',
+    color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:6.24, tags:['pro'],
  fees:{ spot:0.35, buy:1.99, withdraw:1.0, deposit:0, maker:0.20, taker:0.35 },
     best:'Traders avancés & DeFi',
@@ -114,7 +114,7 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA (OKX Europe Limited, Malte, MFSA, 27/01/2025)\u00a0; autorisé à servir la France en libre prestation de services' },
       { signe:'−', profil:'Tous profils', texte:'Support par assistant IA puis messages, pas de support téléphonique' }
     ],
-    table:{ spot:'0.35%', buy:'1.99%', withdraw:'~1€', kyc:true, france:'à confirmer', supportFR:false, staking:true, futures:true, beginner:false, note:6.24 }
+    table:{ spot:'0.35%', buy:'1.99%', withdraw:'≈\u00a01€', kyc:true, france:'à confirmer', supportFR:false, staking:true, futures:true, beginner:false, note:6.24 }
   },
   {
     id:'crypto', ancre:'classement-crypto-com', availableFR:true, name:'Crypto.com', letter:'C', tagline:'Les cartes crypto & cashback',
@@ -128,7 +128,7 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA à Malte (Foris DAX MT Limited, MFSA, 27/01/2025)' },
       { signe:'−', profil:'Débutant', texte:'8,83 € perdus sur un aller-retour de 100 € payé par carte (mesuré en septembre 2026)' }
     ],
-    table:{ spot:'0.50%', buy:'2.99%', withdraw:'~1.5€', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.36 }
+    table:{ spot:'0.50%', buy:'2.99%', withdraw:'≈\u00a01.5€', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.36 }
   },
   {
     id:'bitvavo', ancre:'classement-bitvavo', availableFR:true, name:'Bitvavo', letter:'BV', tagline:'Licence MiCA européenne, frais bas',

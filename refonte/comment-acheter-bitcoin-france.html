@@ -559,11 +559,17 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 @media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
   #entete .entete-logo:hover .entete-nom, #entete .entete-pages a:not(.entete-cta):hover, #entete .entete-rubrique > summary:hover { color: #00e5c4; }
 }
+
+/* Logos devant les noms de plateformes isolés (26/12/2026) : symboles SVG repris de l'accueil, décoratifs (aria-hidden),
+   taille fixe, 8 px avant le nom, aucune animation. Un logo sous 3:1 sur son fond passe en blanc (.logo-blanc). */
+.logo-nom { display: inline-block; width: 22px; height: 22px; margin-right: 8px; vertical-align: middle; flex: none; overflow: visible; }
+.logo-blanc { filter: brightness(0) invert(1); }
 </style>
-<script src="infobulles.js?v=2026-12-22" defer></script>
+<script src="infobulles.js?v=2026-12-26" defer></script>
 </head>
 <body>
-<svg class="logos-pf-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><symbol id="logo-crypto" viewBox="3.843 2.64 16.313 18.72"><g fill="#FFFFFF"><path d="M15.078 17.488h-1.114l-1.321-1.221v-.625l1.372-1.308v-2.083l1.795-1.17 2.048 1.544zm-4.597-3.283.208-1.954-.675-1.752h3.972l-.66 1.752.186 1.954zm.905 2.062-1.322 1.235H8.937l-2.795-4.877 2.062-1.53 1.81 1.156v2.083l1.372 1.308zM8.922 6.893h6.141l.733 3.125H8.204zM11.996 3 4.203 7.504v9L11.996 21l7.8-4.496v-9z"></path></g></symbol><symbol id="logo-coinbase" viewBox="2.779 2.64 18.442 18.72"><path fill="#0052FF" d="M12.151 6.721c-2.925 0-4.943 2.246-4.944 5.296 0 3.016 2.051 5.262 4.977 5.262 2.119 0 3.8-1.341 4.406-3.285h4.238C20.054 18.184 16.557 21 12.185 21c-5.178 0-9.046-3.821-9.046-8.983S7.107 3 12.185 3c4.472 0 7.902 2.816 8.676 6.972H16.59c-.639-1.944-2.32-3.251-4.439-3.251"></path></symbol><symbol id="logo-bitpanda" viewBox="13.2 -1.8 63.6 93.6"><g fill="#FFFFFF"><path d="M53.17 7.92c11.91-3.75 19.35 6.71 19.35 13.15v4.14c0 9.78-5.03 14.33-5.03 14.33S75 43.35 75 51.52v5.2c0 13.5-8.23 19.85-15.67 22.21L24.11 90l-7.94-5.8 39.1-12.28c7.2-2.26 11.8-9.6 11.8-14.79v-5.08a6.67 6.67 0 0 0-8.72-6.37l-25.5 8v12.84l-7.93 2.5V16.8ZM15 10.78l7.93 5.8V71.7l28.67-9a7.88 7.88 0 0 0 5.55-7.54v-7.04l1.8-.57a4.7 4.7 0 0 1 6.13 4.5v5.07c0 4.65-4.18 10.94-10.4 12.9L15 82.5V10.78Zm49.59 10.88c0-3.9-4.3-7.68-9.03-6.2l-22.7 7.14v22.8l22.71-7.14c5.45-1.7 9.02-6.39 9.02-12.88Zm-8.43-4.31c3.54-1.12 6.45 1.78 6.45 4.32v3.7c0 5.4-2.85 9.52-7.63 11L34.84 42.7v-8.29l15.32-4.81a6.52 6.52 0 0 0 4.51-6.19v-5.6l1.49-.46ZM43.23.68c6.18-1.96 11.2.82 12.85 2l3.57 2.6a16.95 16.95 0 0 0-7.07.76l-28.47 8.94-7.94-5.8Z" fill-rule="evenodd"></path></g></symbol></defs></svg>
+<!-- Logos des plateformes : tracés SVG en ligne, repris des symboles de l'accueil (aucune image externe). Sources : Simple Icons (CC0), Web3 Icons (MIT), theSVG (MIT), 2FA Directory (MIT), Ledger Live (MIT), dépôt officiel Bitvavo (ISC). Ils restent des marques de leurs propriétaires. -->
+<svg class="logos-pf-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><symbol id="logo-crypto" viewBox="3.843 2.64 16.313 18.72"><g fill="#FFFFFF"><path d="M15.078 17.488h-1.114l-1.321-1.221v-.625l1.372-1.308v-2.083l1.795-1.17 2.048 1.544zm-4.597-3.283.208-1.954-.675-1.752h3.972l-.66 1.752.186 1.954zm.905 2.062-1.322 1.235H8.937l-2.795-4.877 2.062-1.53 1.81 1.156v2.083l1.372 1.308zM8.922 6.893h6.141l.733 3.125H8.204zM11.996 3 4.203 7.504v9L11.996 21l7.8-4.496v-9z"></path></g></symbol><symbol id="logo-coinbase" viewBox="2.779 2.64 18.442 18.72"><path fill="#0052FF" d="M12.151 6.721c-2.925 0-4.943 2.246-4.944 5.296 0 3.016 2.051 5.262 4.977 5.262 2.119 0 3.8-1.341 4.406-3.285h4.238C20.054 18.184 16.557 21 12.185 21c-5.178 0-9.046-3.821-9.046-8.983S7.107 3 12.185 3c4.472 0 7.902 2.816 8.676 6.972H16.59c-.639-1.944-2.32-3.251-4.439-3.251"></path></symbol><symbol id="logo-bitpanda" viewBox="13.2 -1.8 63.6 93.6"><g fill="#FFFFFF"><path d="M53.17 7.92c11.91-3.75 19.35 6.71 19.35 13.15v4.14c0 9.78-5.03 14.33-5.03 14.33S75 43.35 75 51.52v5.2c0 13.5-8.23 19.85-15.67 22.21L24.11 90l-7.94-5.8 39.1-12.28c7.2-2.26 11.8-9.6 11.8-14.79v-5.08a6.67 6.67 0 0 0-8.72-6.37l-25.5 8v12.84l-7.93 2.5V16.8ZM15 10.78l7.93 5.8V71.7l28.67-9a7.88 7.88 0 0 0 5.55-7.54v-7.04l1.8-.57a4.7 4.7 0 0 1 6.13 4.5v5.07c0 4.65-4.18 10.94-10.4 12.9L15 82.5V10.78Zm49.59 10.88c0-3.9-4.3-7.68-9.03-6.2l-22.7 7.14v22.8l22.71-7.14c5.45-1.7 9.02-6.39 9.02-12.88Zm-8.43-4.31c3.54-1.12 6.45 1.78 6.45 4.32v3.7c0 5.4-2.85 9.52-7.63 11L34.84 42.7v-8.29l15.32-4.81a6.52 6.52 0 0 0 4.51-6.19v-5.6l1.49-.46ZM43.23.68c6.18-1.96 11.2.82 12.85 2l3.57 2.6a16.95 16.95 0 0 0-7.07.76l-28.47 8.94-7.94-5.8Z" fill-rule="evenodd"></path></g></symbol><symbol id="logo-binance" viewBox="3.003 3 17.994 18"><path fill="#F0B90B" d="m7.068 12-2.03 2.03L3.003 12l2.03-2.03zm4.935-4.935 3.482 3.483 2.03-2.03L12.003 3 6.485 8.518l2.03 2.03zm6.964 2.905L16.937 12l2.03 2.03 2.03-2.03zm-6.964 6.965L8.52 13.452l-2.03 2.03L12.003 21l5.512-5.518-2.03-2.03zm0-2.905 2.03-2.03-2.03-2.03L9.967 12z"></path></symbol><symbol id="logo-bitvavo" viewBox="13.67 19.79 52.66 38.42"><path d="M36.57,19.79H52.08L29.19,58.21H13.67Z" style="fill:#0051FF"></path><path d="M50.81,38.87H66.33L54.88,58.21H39.36Z" style="fill:#0051FF"></path></symbol><symbol id="logo-kraken" viewBox="3 4.927 18 14.147"><path fill="#5741D9" d="M11.999 4.927C7.029 4.927 3 8.958 3 13.93v3.858a1.288 1.288 0 0 0 2.573 0V13.93a1.283 1.283 0 1 1 2.57 0v3.858a1.285 1.285 0 1 0 2.571 0V13.93a1.287 1.287 0 1 1 2.573 0v3.858a1.284 1.284 0 1 0 2.569 0V13.93a1.285 1.285 0 1 1 2.573 0v3.858a1.285 1.285 0 0 0 2.571 0V13.93a9 9 0 0 0-9.001-9.003"></path></symbol></defs></svg>
 
 <!-- NAV -->
 <!-- ═══ EN-TÊTE COMPAREA : identique sur toutes les pages ═══ -->
@@ -784,7 +790,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <thead>
           <tr>
             <th>Plateforme</th>
-            <th>Frais spot</th>
+            <th>Frais <span class="infobulle" data-terme="spot">spot</span></th>
             <th>Agrément MiCA</th>
             <th>Support FR</th>
             <th>Débutant</th>
@@ -793,7 +799,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         </thead>
         <tbody>
           <tr>
-            <td class="td-highlight">Bitvavo</td>
+            <td class="td-highlight"><svg class="logo-nom logo-bitvavo" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"/></svg>Bitvavo</td>
             <td>0.25%</td>
             <td class="badge-ok">✓</td>
             <td class="badge-ok">✓</td>
@@ -801,7 +807,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             <td class="td-highlight">8.71/10</td>
           </tr>
           <tr>
-            <td class="td-highlight">Bitpanda</td>
+            <td class="td-highlight"><svg class="logo-nom logo-bitpanda" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"/></svg>Bitpanda</td>
             <td>0.15%</td>
             <td class="badge-ok">✓</td>
             <td class="badge-ok">✓</td>
@@ -809,7 +815,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             <td class="td-highlight">8.41/10</td>
           </tr>
           <tr>
-            <td class="td-highlight">Kraken <span class="badge-best">Sécurité</span></td>
+            <td class="td-highlight"><svg class="logo-nom logo-kraken logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-kraken"/></svg>Kraken <span class="badge-best">Sécurité</span></td>
             <td>0.80%</td>
             <td class="badge-ok">✓</td>
             <td class="badge-ok">✓</td>
@@ -817,7 +823,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             <td class="td-highlight">7.45/10</td>
           </tr>
           <tr>
-            <td class="td-highlight">Coinbase <span class="badge-best">Débutants</span></td>
+            <td class="td-highlight"><svg class="logo-nom logo-coinbase" aria-hidden="true" focusable="false"><use href="#logo-coinbase"/></svg>Coinbase <span class="badge-best">Débutants</span></td>
             <td>0.50%</td>
             <td class="badge-ok">✓</td>
             <td class="badge-ok">✓</td>
@@ -825,7 +831,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             <td class="td-highlight">7.32/10</td>
           </tr>
           <tr style="opacity:0.55;">
-            <td class="td-highlight">Binance <span style="background:rgba(255,78,106,0.12);color:#ff4e6a;border:1px solid rgba(255,78,106,0.3);padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;margin-left:6px;">Non accessible FR</span></td>
+            <td class="td-highlight"><svg class="logo-nom logo-binance" aria-hidden="true" focusable="false"><use href="#logo-binance"/></svg>Binance <span style="background:rgba(255,78,106,0.12);color:#ff4e6a;border:1px solid rgba(255,78,106,0.3);padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;margin-left:6px;">Non accessible FR</span></td>
             <td>0.10%</td>
             <td class="badge-no">✗ Radié 07/2026</td>
             <td class="badge-no">✗</td>
