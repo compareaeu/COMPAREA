@@ -637,6 +637,9 @@ tbody td {
    fix-layout-shift (rien ne bouge au chargement : texte statique, pas de hauteur maximale), break-ui (texte
    jamais coupé de 320 à 1440 px). ═══ */
 #faq .sec-title { scroll-margin-top: calc(var(--entete-h, 120px) + 24px); }
+/* Fond navy (26/12/2026) : comme le podium, les 5 étapes et la newsletter, la FAQ n'est plus une bande navy2.
+   Seule la couleur de fond change : aucune dimension, aucun texte. */
+#faq { background: var(--navy); }
 .faq-list { max-width: 760px; margin: 0 auto; }
 .faq-item { border-top: 1px solid rgba(0,229,196,0.2); }
 .faq-item:last-child { border-bottom: 1px solid rgba(0,229,196,0.2); }
