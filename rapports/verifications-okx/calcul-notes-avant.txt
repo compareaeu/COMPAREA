@@ -1,0 +1,17 @@
+Poids lus dans l'en-tête du tableau : 20 %, 18 %, 18 %, 15 %, 10 %, 10 %, 9 % | somme 100.00 %
+Score recalculé pour chaque ligne du tableau (notes lues dans les cellules) :
+  Bitvavo         notes [10, 9, 8, 9, 8, 6, 10] -> 8.71 | écrit 8.71 | identique
+  Bitpanda        notes [9, 8, 7, 10, 9, 7, 9] -> 8.41 | écrit 8.41 | identique
+  Trade Republic  notes [10, 9, 7, 10, 7, 4, 9] -> 8.29 | écrit 8.29 | identique
+  Coinhouse       notes [10, 9, 4, 8, 10, 5, 9] -> 7.85 | écrit 7.85 | identique
+  Kraken          notes [9, 10, 3, 6, 8, 8, 9] -> 7.45 | écrit 7.45 | identique
+  Coinbase        notes [9, 9, 1, 10, 8, 7, 8] -> 7.32 | écrit 7.32 | identique
+  Crypto.com      notes [8, 7, 1, 8, 5, 9, 8] -> 6.36 | écrit 6.36 | identique
+  OKX             notes [8, 7, 6, 5, 2, 9, 5] -> 6.24 | écrit 6.24 | identique
+  SwissBorg       notes [8, 6, 1, 9, 5, 7, 7] -> 6.04 | écrit 6.04 | identique
+  Bybit           notes [6, 6, 7, 5, 3, 9, 5] -> 5.94 | écrit 5.94 | identique
+  Binance         notes [1, 7, 10, 4, 3, 10, 8] -> 5.88 | écrit 5.88 | identique
+  KuCoin          notes [2, 5, 5, 5, 1, 10, 3] -> 4.32 | écrit 4.32 | identique
+
+OKX avant (Support FR 2) : 8×0,20 + 7×0,18 + 6×0,18 + 5×0,15 + 2×0,10 + 9×0,10 + 5×0,09 = 1,60 + 1,26 + 1,08 + 0,75 + 0,20 + 0,90 + 0,45 = 6,24
+OKX après (Support FR 4) : 8×0,20 + 7×0,18 + 6×0,18 + 5×0,15 + 4×0,10 + 9×0,10 + 5×0,09 = 1,60 + 1,26 + 1,08 + 0,75 + 0,40 + 0,90 + 0,45 = 6,44

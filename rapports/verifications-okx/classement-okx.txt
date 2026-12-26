@@ -1,0 +1,27 @@
+Classement AVANT (accroches, f1590b5) :
+   1  Bitvavo        8,71
+   2  Bitpanda       8,41
+   3  Trade Republic 8,29
+   4  Coinhouse      7,85
+   5  Kraken         7,45
+   6  Coinbase       7,32
+   7  Crypto.com     6,36
+   8  OKX            6,24
+   9  SwissBorg      6,04
+  10  Binance        5,88  (non disponible en France)
+Classement APRÈS (OKX) :
+   1  Bitvavo        8,71
+   2  Bitpanda       8,41
+   3  Trade Republic 8,29
+   4  Coinhouse      7,85
+   5  Kraken         7,45
+   6  Coinbase       7,32
+   7  OKX            6,44
+   8  Crypto.com     6,36
+   9  SwissBorg      6,04
+  10  Binance        5,88  (non disponible en France)
+Valeurs du fichier de données qui changent (4) :
+  DONNEES.plateformes[okx].score : 6.24 → 6.44
+  DONNEES.plateformes[okx].table.france : "à confirmer" → true
+  DONNEES.plateformes[okx].table.supportFR : false → true
+  DONNEES.plateformes[okx].table.note : 6.24 → 6.44
