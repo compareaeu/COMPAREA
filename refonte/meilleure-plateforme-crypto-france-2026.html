@@ -40,6 +40,63 @@
   }
   </script>
 
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure plateforme crypto pour débuter en France ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Je recommande Bitvavo (9,01/10) ou Bitpanda (8,70/10) : agréées MiCA, avec dépôt et retrait par virement gratuits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle plateforme a les frais les plus bas en France ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pour le trading spot, Bitvavo, Bitpanda (mode avancé Fusion) et Bybit ont les taux de base les plus bas de mon comparatif : 0,25 % pour un achat immédiat. Trade Republic facture 1 € par ordre, plus un écart de prix. Par carte, c'est souvent plus cher."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Est-ce que Binance est autorisé en France ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Depuis le 2 juillet 2026, Binance n'a plus le droit de proposer ses services en France : elle n'a pas l'agrément MiCA."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Par quoi remplacer Binance ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Par une plateforme agréée MiCA. Mon trio de tête : Bitvavo, Bitpanda et Trade Republic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il payer des impôts sur ses gains crypto en France ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Les gains sur les cryptos sont soumis à la flat tax de 31,4 % (12,8 % d'impôt + 18,6 % de prélèvements sociaux). Tu as vendu pour 305 € de crypto ou moins dans l'année ? Pas d'impôt, mais tu dois quand même déclarer tes ventes. Voir en détail : Fiscalité crypto en France."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle plateforme est la plus sécurisée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aucune n'est sans risque. Bitvavo, Trade Republic, Coinhouse, Coinbase et Kraken ont 9/10 en sécurité dans mes notes. Active la double authentification (2FA)."
+      }
+    }
+  ]
+}
+  </script>
+
   <style>
     :root {
       --navy:#0b1426; --navy2:#0f1d35; --navy3:#142440;
@@ -210,14 +267,26 @@
     .criteria-title{font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;}
     .criteria-desc{font-size:0.78rem;color:var(--muted);}
 
-    /* FAQ */
+    /* FAQ repliable (27/12/2026) : même composant que la FAQ de l'accueil (details natifs et chevron) */
     .faq{margin:1.5rem 0;}
-    .faq-item{
-      border-bottom:1px solid var(--border);
-      padding:1rem 0;
-    }
-    .faq-q{font-weight:700;font-size:0.92rem;margin-bottom:0.5rem;color:var(--white);}
-    .faq-a{font-size:0.88rem;color:var(--muted);}
+    .faq-item{border-top:1px solid rgba(0,229,196,0.2);}
+    .faq-item:last-child{border-bottom:1px solid rgba(0,229,196,0.2);}
+    .faq-item>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:14px 6px;
+      list-style:none;cursor:pointer;font-size:17px;font-weight:700;line-height:1.4;color:#ffffff;border-radius:6px;
+      -webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+    .faq-item>summary::-webkit-details-marker{display:none;}
+    .faq-item>summary::marker{content:'';}
+    .faq-item>summary:active{background:rgba(0,229,196,0.06);}
+    .faq-item>summary:focus-visible{outline:2px solid #00e5c4;outline-offset:2px;}
+    @media (hover:hover) and (pointer:fine){.faq-item>summary:hover{background:rgba(0,229,196,0.04);}}
+    .faq-chevron{flex-shrink:0;width:22px;height:22px;color:#00e5c4;transition:transform 200ms cubic-bezier(0.23,1,0.32,1);}
+    .faq-item[open] .faq-chevron{transform:rotate(180deg);}
+    .faq-body{padding:2px 6px 22px;}
+    .faq-body p{margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.92);}
+    a.lien-texte{color:#00e5c4;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+    a.lien-texte:focus-visible{outline:2px solid #00e5c4;outline-offset:3px;border-radius:3px;}
+    @media (min-width:700px){.faq-item>summary{font-size:19px;}.faq-body p{font-size:17px;}}
+    @media (prefers-reduced-motion:reduce){.faq-chevron{transition:none;}}
 
     /* CTA FINAL */
     .cta-box{
@@ -276,17 +345,17 @@
     #classement-7-criteres .cl-notes a{color:var(--teal);font-weight:600;}
     #classement-7-criteres .cl-liste{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:12px;}
     /* Place gardée pendant le chargement de donnees-comparea.js, à la hauteur mesurée de la liste des 10 fiches fermées,
-       arguments en entier, accroche dans le détail (3850 px à 1440, 3891 à 820, 5242 à 412, 5383 à 390, 5525 à 360, 6213 à 320) : l'arrivée par
+       arguments en entier, accroche dans le détail (4160 px à 1440 et à 820, 5290 à 430, 5530 à 412, 5640 à 390, 5750 à 360, 6500 à 320, mesuré le 27/12/2026) : l'arrivée par
        une ancre #classement-… ne fait plus sauter la page. Un palier par groupe de largeurs, calé sur les téléphones courants.
        À remesurer si une plateforme s'ajoute ou si les textes changent beaucoup. Sans JavaScript, rien n'est réservé. */
-    @media (scripting:enabled){#classement-7-criteres .cl-liste:not(.est-pret){min-height:3850px;}}
-    @media (scripting:enabled) and (max-width:899px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:3940px;}}
-    @media (scripting:enabled) and (max-width:640px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4320px;}}
-    @media (scripting:enabled) and (max-width:480px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5020px;}}
-    @media (scripting:enabled) and (max-width:420px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5230px;}}
-    @media (scripting:enabled) and (max-width:400px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5380px;}}
-    @media (scripting:enabled) and (max-width:360px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5530px;}}
-    @media (scripting:enabled) and (max-width:340px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:6210px;}}
+    @media (scripting:enabled){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4160px;}}
+    @media (scripting:enabled) and (max-width:899px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4160px;}}
+    @media (scripting:enabled) and (max-width:640px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4800px;}}
+    @media (scripting:enabled) and (max-width:480px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5290px;}}
+    @media (scripting:enabled) and (max-width:420px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5530px;}}
+    @media (scripting:enabled) and (max-width:400px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5640px;}}
+    @media (scripting:enabled) and (max-width:360px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5750px;}}
+    @media (scripting:enabled) and (max-width:340px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:6500px;}}
     #classement-7-criteres .cl-ligne{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}
     #classement-7-criteres .cl-tete{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,auto);align-items:center;column-gap:12px;}
     #classement-7-criteres .cl-pos{font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:1.9rem;line-height:1;color:#b8cfe6;min-width:1.4ch;text-align:center;}
@@ -311,6 +380,7 @@
     #classement-7-criteres .cl-chiffres dd{margin:3px 0 0;font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:1.35rem;line-height:1.1;letter-spacing:0.02em;color:#ffffff;overflow-wrap:anywhere;}
     #classement-7-criteres .cl-chiffres dd{align-self:baseline;}   /* valeur en texte (ex. « 1€ fixe ») sur la même ligne de base que les chiffres */
     #classement-7-criteres .cl-chiffres dd.cl-val-texte{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:0.84rem;font-weight:600;line-height:1.35;letter-spacing:0;}
+    #classement-7-criteres .cl-partiel{display:block;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:0.72rem;font-weight:500;line-height:1.35;letter-spacing:0;color:var(--muted);}
     #classement-7-criteres .cl-cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin-top:12px;}
     #classement-7-criteres .cl-args{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
     #classement-7-criteres .cl-args li{display:grid;grid-template-columns:1.1em minmax(0,1fr);column-gap:6px;font-size:0.88rem;line-height:1.45;color:#dbe7f3;}
@@ -360,6 +430,26 @@
       #classement-7-criteres .cl-partenaire{flex:1 0 auto;}
       #classement-7-criteres .cl-apercu .cl-args{gap:6px;}
     }
+    /* Podium (commande du 27/12/2026, exception à la règle 3 validée) : les 3 premières cases entières aux couleurs du
+       podium de l'accueil (or, argent, bronze), couleur unie ; textes, signes, jauge, séparateurs et focus en navy.
+       La couleur suit la place (nth-child), pas la plateforme. La bulle d'une infobulle (posée dans body) ne change pas. */
+    #classement-7-criteres .cl-ligne:nth-child(1){--podium:#FFC947;}
+    #classement-7-criteres .cl-ligne:nth-child(2){--podium:#C0C7D1;}
+    #classement-7-criteres .cl-ligne:nth-child(3){--podium:#CD7F32;}
+    #classement-7-criteres .cl-ligne:nth-child(-n+3){background:var(--podium);border-color:var(--podium);color:#0b1426;}
+    #classement-7-criteres .cl-ligne:nth-child(-n+3) :is(.cl-pos,.cl-nom,.cl-chiffre,.cl-sur,.cl-indispo,.cl-tagline,.cl-ideal,.cl-ideal strong,.cl-chiffres dt,.cl-chiffres dd,.cl-partiel,.cl-args li,.cl-signe,.cl-profil,.cl-voir,.cl-detail > summary,.cl-detail h3,.infobulle){color:#0b1426;}
+    #classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-signe{-webkit-text-stroke:0.6px #0b1426;}   /* + et − bien gras : le signe distingue, pas la couleur */
+    #classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-voir,#classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-detail > summary{font-weight:700;}
+    #classement-7-criteres .cl-ligne:nth-child(-n+3) :is(.cl-voir,.cl-detail > summary){padding-inline:10px;margin-inline:-8px;border-radius:8px;}
+    #classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-jauge{background:rgba(11,20,38,0.24);}
+    #classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-jauge-rempli{background:#0b1426;}
+    #classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-chiffres{border-top-color:#0b1426;}
+    /* Logo sur une pastille navy, couleurs gardées (color:#fff : Bitvavo suit la couleur du texte) ; marge négative :
+       la place dans la case ne change pas, rien ne se décale */
+    #classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-logo{width:44px;height:44px;margin:-4px;padding:5px;box-sizing:border-box;
+      border-radius:12px;background:#0b1426 !important;color:#ffffff;}
+    #classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-partenaire{background:#0b1426;color:#ffffff;}
+    #classement-7-criteres .cl-ligne:nth-child(-n+3) :focus-visible{outline-color:#0b1426;}
     @media (prefers-reduced-motion:reduce){
       #classement-7-criteres .cl-detail[open] > :not(summary){animation:none;}
       #classement-7-criteres .cl-voir:active,#classement-7-criteres .cl-partenaire:active,#classement-7-criteres .cl-detail > summary:active{transform:none;}
@@ -370,6 +460,8 @@
       .alert-text a, .page > p > a, footer a, #classement-7-criteres .cl-notes a { transition: color 0.15s ease; }
       footer a:hover, #classement-7-criteres .cl-notes a:hover, #classement-7-criteres .cl-voir:hover, #classement-7-criteres .cl-detail > summary:hover { color: #ffffff; }
       #classement-7-criteres .cl-partenaire:hover { opacity: 0.88; }
+      /* Cases du podium : pas de texte blanc ; au survol, un fond navy léger */
+      #classement-7-criteres .cl-ligne:nth-child(-n+3) :is(.cl-voir, .cl-detail > summary):hover { color: #0b1426; background: rgba(11, 20, 38, 0.1); }
       /* couleur écrite dans la balise elle-même : !important est nécessaire pour la remplacer au survol */
       .alert-text a:hover, .page > p > a:hover, .btn-ex:hover { color: #ffffff !important; }
     }
@@ -535,10 +627,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 .logo-nom { display: inline-block; width: 22px; height: 22px; margin-right: 8px; vertical-align: middle; flex: none; overflow: visible; }
 .logo-blanc { filter: brightness(0) invert(1); }
 </style>
-<script src="infobulles.js?v=2026-12-26" defer></script>
+<script src="infobulles.js?v=2026-12-27" defer></script>
 </head>
 <body>
-<svg class="logos-pf-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><symbol id="logo-bitvavo" viewBox="12.617 18.737 54.766 40.526"><path d="M36.57,19.79H52.08L29.19,58.21H13.67Z" style="fill:#0051FF"></path><path d="M50.81,38.87H66.33L54.88,58.21H39.36Z" style="fill:#0051FF"></path></symbol><symbol id="logo-swissborg" viewBox="2.64 2.64 18.72 18.72"><path fill="#01C38D" fill-rule="evenodd" d="m14.146 3-1.477.838v7.118l.807.458v-5.42l2.768 1.57h.002l.538.304.449-.253v-.428l-3.757-2.13v-.74l.67-.381 3.89 2.209V8.11L16.17 9.165l-.063-.031a.8.8 0 0 0-.35-.085.81.81 0 0 0-.806.817c0 .45.361.816.806.816a.805.805 0 0 0 .797-.733l.008-.07 1.884-1.064 1.749.992v4.391l-1.75.993-7.113-4.04V3.839L9.854 3 5.157 5.666V8.1L3 9.323v5.348l2.157 1.225v2.438L9.854 21l1.477-.838v-7.134l-.807-.457v5.436l-3.308-1.875-.449.253v.428l3.757 2.13v.74l-.67.381-3.89-2.209V15.89l1.867-1.054.063.031a.8.8 0 0 0 .35.085.81.81 0 0 0 .806-.817.81.81 0 0 0-.806-.816.806.806 0 0 0-.798.733l-.006.07-1.886 1.064-1.748-.992V9.802l1.75-.993 7.113 4.039v7.314l1.477.838 4.697-2.666V15.9L21 14.677V9.33l-2.157-1.225V5.666zM5.963 6.145l3.891-2.209.67.38v.741l-4.56 2.585zm.419 2.197 4.142-2.35v4.702zm7.094 4.964 4.142 2.353-4.142 2.348zm0 6.377v-.74l4.56-2.586v1.498l-3.89 2.209z" clip-rule="evenodd"></path></symbol><symbol id="logo-coinbase" viewBox="2.779 2.64 18.442 18.72"><path fill="#0052FF" d="M12.151 6.721c-2.925 0-4.943 2.246-4.944 5.296 0 3.016 2.051 5.262 4.977 5.262 2.119 0 3.8-1.341 4.406-3.285h4.238C20.054 18.184 16.557 21 12.185 21c-5.178 0-9.046-3.821-9.046-8.983S7.107 3 12.185 3c4.472 0 7.902 2.816 8.676 6.972H16.59c-.639-1.944-2.32-3.251-4.439-3.251"></path></symbol><symbol id="logo-bitpanda" viewBox="13.2 -1.8 63.6 93.6"><g fill="#FFFFFF"><path d="M53.17 7.92c11.91-3.75 19.35 6.71 19.35 13.15v4.14c0 9.78-5.03 14.33-5.03 14.33S75 43.35 75 51.52v5.2c0 13.5-8.23 19.85-15.67 22.21L24.11 90l-7.94-5.8 39.1-12.28c7.2-2.26 11.8-9.6 11.8-14.79v-5.08a6.67 6.67 0 0 0-8.72-6.37l-25.5 8v12.84l-7.93 2.5V16.8ZM15 10.78l7.93 5.8V71.7l28.67-9a7.88 7.88 0 0 0 5.55-7.54v-7.04l1.8-.57a4.7 4.7 0 0 1 6.13 4.5v5.07c0 4.65-4.18 10.94-10.4 12.9L15 82.5V10.78Zm49.59 10.88c0-3.9-4.3-7.68-9.03-6.2l-22.7 7.14v22.8l22.71-7.14c5.45-1.7 9.02-6.39 9.02-12.88Zm-8.43-4.31c3.54-1.12 6.45 1.78 6.45 4.32v3.7c0 5.4-2.85 9.52-7.63 11L34.84 42.7v-8.29l15.32-4.81a6.52 6.52 0 0 0 4.51-6.19v-5.6l1.49-.46ZM43.23.68c6.18-1.96 11.2.82 12.85 2l3.57 2.6a16.95 16.95 0 0 0-7.07.76l-28.47 8.94-7.94-5.8Z" fill-rule="evenodd"></path></g></symbol><symbol id="logo-kraken" viewBox="2.64 4.567 18.72 14.867"><path fill="#5741D9" d="M11.999 4.927C7.029 4.927 3 8.958 3 13.93v3.858a1.288 1.288 0 0 0 2.573 0V13.93a1.283 1.283 0 1 1 2.57 0v3.858a1.285 1.285 0 1 0 2.571 0V13.93a1.287 1.287 0 1 1 2.573 0v3.858a1.284 1.284 0 1 0 2.569 0V13.93a1.285 1.285 0 1 1 2.573 0v3.858a1.285 1.285 0 0 0 2.571 0V13.93a9 9 0 0 0-9.001-9.003"></path></symbol><symbol id="logo-binance" viewBox="2.643 2.64 18.714 18.72"><path fill="#F0B90B" d="m7.068 12-2.03 2.03L3.003 12l2.03-2.03zm4.935-4.935 3.482 3.483 2.03-2.03L12.003 3 6.485 8.518l2.03 2.03zm6.964 2.905L16.937 12l2.03 2.03 2.03-2.03zm-6.964 6.965L8.52 13.452l-2.03 2.03L12.003 21l5.512-5.518-2.03-2.03zm0-2.905 2.03-2.03-2.03-2.03L9.967 12z"></path></symbol><symbol id="logo-traderepublic" viewBox="-0.48 1.319 24.96 21.361"><g fill="#FFFFFF"><path d="M24 12.064v6.45h-.002l-.007.011a.635.635 0 0 1-.466.624l-8.841 2.272c-.264.07-.542.059-.798-.034L10.03 20.02a1.33 1.33 0 0 0-.798-.034L.738 22.183c-.32.081-.643-.132-.722-.476a1 1 0 0 1-.016-.15v-6.45c0-.299.193-.557.466-.624L9.24 12.21c.262-.068.538-.059.798.034l3.863 1.36c.26.09.535.102.798.035l8.563-2.2c.32-.082.646.128.721.474q.016.075.016.15zm-.006-9.623v6.462a.635.635 0 0 1-.465.624l-8.835 2.27c-.263.07-.542.058-.798-.035l-3.864-1.358a1.33 1.33 0 0 0-.798-.034L.74 12.567c-.32.081-.643-.132-.722-.475a1 1 0 0 1-.016-.15v-6.46c0-.299.194-.558.466-.622l8.775-2.272c.262-.067.538-.057.798.034l3.863 1.362c.26.088.536.102.798.034l8.553-2.202c.32-.08.647.13.723.476q.015.075.015.15z"></path></g></symbol><symbol id="logo-coinhouse" viewBox="-0.518 -0.518 23.263 26.937"><path d="m0 6.498c1.691-0.99 3.379-1.987 5.074-2.97 1.916-1.11 3.841-2.205 5.76-3.31 1.051-0.604 2.388 0.116 2.396 1.315 0.013 2.517 0 5.033 7e-3 7.55 2e-3 0.585-0.21 1-0.768 1.24-0.648 0.278-1.27 0.619-1.923 0.88-0.74 0.297-1.369-0.115-1.405-0.912-0.031-0.682-8e-3 -1.366-8e-3 -2.05 0-0.186 0.01-0.373 0-0.559-0.048-0.883-0.66-1.287-1.466-0.944-0.365 0.156-0.708 0.367-1.056 0.562-0.51 0.285-1.006 0.598-1.527 0.862-0.436 0.22-0.638 0.528-0.636 1.026 0.013 2.516 0.012 5.033 0 7.55-1e-3 0.46 0.193 0.75 0.584 0.966 1.852 1.018 1.45 0.786 1.494 2.663 0.012 0.497 0.02 0.995-3e-3 1.491-0.041 0.879-0.785 1.317-1.564 0.882-1.477-0.824-2.932-1.689-4.39-2.546-0.206-0.122-0.38-0.298-0.568-0.449v-13.247z" fill="#FFFFFF"></path><path d="m10.261 25.901c-0.197-0.127-0.39-0.258-0.59-0.379-0.46-0.276-0.7-0.674-0.7-1.214 0-2.485 4e-3 -4.97-3e-3 -7.456-1e-3 -0.63 0.327-1.066 0.835-1.34 0.613-0.33 1.265-0.594 1.908-0.867 0.653-0.277 1.322 0.148 1.347 0.876 0.027 0.807 0.022 1.615 1e-3 2.422-0.012 0.456 0.033 0.931 0.435 1.144 0.436 0.23 0.924 0.187 1.394-0.116 0.665-0.429 1.365-0.81 2.076-1.157 0.662-0.324 0.939-0.81 0.933-1.538-0.017-2.237-0.02-4.474 2e-3 -6.71 7e-3 -0.736-0.28-1.315-0.931-1.551-1.097-0.397-1.427-1.13-1.298-2.218 0.062-0.52-1e-3 -1.055 0.013-1.583 0.03-1.141 0.835-1.576 1.808-0.993 1.282 0.77 2.554 1.56 3.86 2.287 0.608 0.339 0.88 0.74 0.873 1.463-0.032 3.79-0.036 7.58 3e-3 11.37 7e-3 0.751-0.267 1.214-0.879 1.563-2.171 1.24-4.343 2.48-6.507 3.732-1.285 0.743-2.556 1.51-3.834 2.265z" fill="#267BBF"></path></symbol><symbol id="logo-crypto" viewBox="3.843 2.64 16.313 18.72"><g fill="#FFFFFF"><path d="M15.078 17.488h-1.114l-1.321-1.221v-.625l1.372-1.308v-2.083l1.795-1.17 2.048 1.544zm-4.597-3.283.208-1.954-.675-1.752h3.972l-.66 1.752.186 1.954zm.905 2.062-1.322 1.235H8.937l-2.795-4.877 2.062-1.53 1.81 1.156v2.083l1.372 1.308zM8.922 6.893h6.141l.733 3.125H8.204zM11.996 3 4.203 7.504v9L11.996 21l7.8-4.496v-9z"></path></g></symbol><symbol id="logo-okx" viewBox="-0.48 8.145 24.96 7.71"><g fill="#FFFFFF"><path d="M 7.15 8.685 C 7.18 8.705 7.2 8.745 7.2 8.785 L 7.2 15.225 C 7.2 15.265 7.18 15.305 7.15 15.325 C 7.121 15.355 7.082 15.372 7.04 15.375 L 0.16 15.375 C 0.118 15.372 0.079 15.355 0.05 15.325 C 0.02 15.3 0.002 15.264 0 15.225 L 0 8.785 C 0 8.745 0.02 8.705 0.05 8.685 C 0.079 8.655 0.118 8.638 0.16 8.635 L 7.04 8.635 C 7.08 8.635 7.12 8.655 7.15 8.685 Z M 4.8 11.035 C 4.798 10.996 4.78 10.96 4.75 10.935 C 4.721 10.905 4.682 10.887 4.64 10.885 L 2.56 10.885 C 2.52 10.885 2.481 10.899 2.45 10.925 C 2.42 10.95 2.402 10.986 2.4 11.025 L 2.4 12.975 C 2.4 13.015 2.42 13.055 2.45 13.075 C 2.48 13.115 2.52 13.125 2.56 13.125 L 4.64 13.125 C 4.68 13.125 4.72 13.115 4.75 13.085 C 4.78 13.06 4.798 13.024 4.8 12.985 L 4.8 11.035 Z M 21.6 11.035 L 21.6 12.975 C 21.6 13.065 21.53 13.125 21.44 13.125 L 19.36 13.125 C 19.27 13.125 19.2 13.065 19.2 12.975 L 19.2 11.035 C 19.2 10.955 19.27 10.885 19.36 10.885 L 21.44 10.885 C 21.53 10.885 21.6 10.945 21.6 11.035 Z M 19.2 8.785 L 19.2 10.735 C 19.2 10.815 19.13 10.885 19.04 10.885 L 16.96 10.885 C 16.87 10.885 16.8 10.815 16.8 10.735 L 16.8 8.785 C 16.8 8.705 16.87 8.635 16.96 8.635 L 19.04 8.635 C 19.13 8.635 19.2 8.705 19.2 8.785 Z M 24 8.785 L 24 10.735 C 24 10.815 23.93 10.885 23.84 10.885 L 21.76 10.885 C 21.67 10.885 21.6 10.815 21.6 10.735 L 21.6 8.785 C 21.6 8.705 21.67 8.635 21.76 8.635 L 23.84 8.635 C 23.93 8.635 24 8.705 24 8.785 Z M 19.2 13.285 L 19.2 15.225 C 19.2 15.305 19.13 15.375 19.04 15.375 L 16.96 15.375 C 16.87 15.375 16.8 15.305 16.8 15.225 L 16.8 13.275 C 16.8 13.195 16.87 13.125 16.96 13.125 L 19.04 13.125 C 19.13 13.125 19.2 13.195 19.2 13.275 L 19.2 13.285 Z M 24 13.285 L 24 15.225 C 24 15.305 23.93 15.375 23.84 15.375 L 21.76 15.375 C 21.67 15.375 21.6 15.305 21.6 15.225 L 21.6 13.275 C 21.6 13.195 21.67 13.125 21.76 13.125 L 23.84 13.125 C 23.93 13.125 24 13.195 24 13.275 L 24 13.285 Z M 15.6 8.785 L 15.6 10.735 C 15.6 10.815 15.53 10.885 15.44 10.885 L 13.36 10.885 C 13.27 10.885 13.2 10.815 13.2 10.735 L 13.2 8.785 C 13.2 8.705 13.27 8.635 13.36 8.635 L 15.44 8.635 C 15.53 8.635 15.6 8.705 15.6 8.785 Z M 15.6 13.285 L 15.6 15.225 C 15.6 15.305 15.53 15.375 15.44 15.375 L 13.36 15.375 C 13.27 15.375 13.2 15.305 13.2 15.225 L 13.2 13.275 C 13.2 13.195 13.27 13.125 13.36 13.125 L 15.44 13.125 C 15.53 13.125 15.6 13.195 15.6 13.275 L 15.6 13.285 Z M 13.2 12.985 C 13.195 13.069 13.125 13.135 13.04 13.135 L 10.8 13.135 L 10.8 15.215 C 10.8 15.255 10.78 15.295 10.75 15.325 C 10.719 15.351 10.68 15.365 10.64 15.365 L 8.56 15.365 C 8.516 15.368 8.473 15.353 8.44 15.325 C 8.414 15.298 8.399 15.262 8.4 15.225 L 8.4 8.775 C 8.4 8.735 8.41 8.695 8.44 8.675 C 8.472 8.643 8.515 8.625 8.56 8.625 L 10.64 8.625 C 10.68 8.625 10.72 8.645 10.75 8.675 C 10.78 8.695 10.8 8.735 10.8 8.775 L 10.8 10.875 L 13.04 10.875 C 13.08 10.875 13.12 10.885 13.15 10.915 C 13.18 10.945 13.2 10.985 13.2 11.015 L 13.2 12.965 L 13.2 12.985 Z"></path></g></symbol></defs></svg>
+<svg class="logos-pf-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><symbol id="logo-bitvavo" viewBox="12.617 18.737 54.766 40.526"><path d="M36.57,19.79H52.08L29.19,58.21H13.67Z" style="fill:#0051FF"></path><path d="M50.81,38.87H66.33L54.88,58.21H39.36Z" style="fill:#0051FF"></path></symbol><symbol id="logo-swissborg" viewBox="2.64 2.64 18.72 18.72"><path fill="#01C38D" fill-rule="evenodd" d="m14.146 3-1.477.838v7.118l.807.458v-5.42l2.768 1.57h.002l.538.304.449-.253v-.428l-3.757-2.13v-.74l.67-.381 3.89 2.209V8.11L16.17 9.165l-.063-.031a.8.8 0 0 0-.35-.085.81.81 0 0 0-.806.817c0 .45.361.816.806.816a.805.805 0 0 0 .797-.733l.008-.07 1.884-1.064 1.749.992v4.391l-1.75.993-7.113-4.04V3.839L9.854 3 5.157 5.666V8.1L3 9.323v5.348l2.157 1.225v2.438L9.854 21l1.477-.838v-7.134l-.807-.457v5.436l-3.308-1.875-.449.253v.428l3.757 2.13v.74l-.67.381-3.89-2.209V15.89l1.867-1.054.063.031a.8.8 0 0 0 .35.085.81.81 0 0 0 .806-.817.81.81 0 0 0-.806-.816.806.806 0 0 0-.798.733l-.006.07-1.886 1.064-1.748-.992V9.802l1.75-.993 7.113 4.039v7.314l1.477.838 4.697-2.666V15.9L21 14.677V9.33l-2.157-1.225V5.666zM5.963 6.145l3.891-2.209.67.38v.741l-4.56 2.585zm.419 2.197 4.142-2.35v4.702zm7.094 4.964 4.142 2.353-4.142 2.348zm0 6.377v-.74l4.56-2.586v1.498l-3.89 2.209z" clip-rule="evenodd"></path></symbol><!-- logo-bybit : SVG « mono » bybit du paquet @web3icons/core 4.1.1 (licence MIT, github.com/0xa3k5/web3icons). --><symbol id="logo-bybit" viewBox="2.64 8.64 18.72 6.72"><path fill="#FFFFFF" d="M15.829 13.626V9h.93v4.626zM4.993 15H3v-4.626h1.913c.93 0 1.471.507 1.471 1.3 0 .513-.348.845-.588.955.287.13.655.423.655 1.04 0 .863-.609 1.33-1.458 1.33m-.154-3.82h-.91v1.065h.91c.395 0 .615-.214.615-.533 0-.317-.22-.532-.615-.532m.06 1.877h-.97v1.137h.97c.42 0 .622-.259.622-.571s-.201-.565-.622-.565zm4.388.046V15h-.923v-1.898l-1.431-2.728h1.01l.889 1.864.877-1.864h1.01zM13.355 15h-1.993v-4.626h1.913c.93 0 1.47.507 1.47 1.3 0 .513-.347.845-.588.955.287.13.655.423.655 1.04 0 .863-.608 1.33-1.457 1.33m-.155-3.82h-.91v1.065h.91c.395 0 .616-.214.616-.533 0-.317-.22-.532-.616-.532m.06 1.877h-.97v1.137h.97c.422 0 .622-.259.622-.571s-.2-.565-.622-.565zm6.495-1.876V15h-.929v-3.82h-1.245v-.806H21v.806z"/></symbol><symbol id="logo-coinbase" viewBox="2.779 2.64 18.442 18.72"><path fill="#0052FF" d="M12.151 6.721c-2.925 0-4.943 2.246-4.944 5.296 0 3.016 2.051 5.262 4.977 5.262 2.119 0 3.8-1.341 4.406-3.285h4.238C20.054 18.184 16.557 21 12.185 21c-5.178 0-9.046-3.821-9.046-8.983S7.107 3 12.185 3c4.472 0 7.902 2.816 8.676 6.972H16.59c-.639-1.944-2.32-3.251-4.439-3.251"></path></symbol><symbol id="logo-bitpanda" viewBox="13.2 -1.8 63.6 93.6"><g fill="#FFFFFF"><path d="M53.17 7.92c11.91-3.75 19.35 6.71 19.35 13.15v4.14c0 9.78-5.03 14.33-5.03 14.33S75 43.35 75 51.52v5.2c0 13.5-8.23 19.85-15.67 22.21L24.11 90l-7.94-5.8 39.1-12.28c7.2-2.26 11.8-9.6 11.8-14.79v-5.08a6.67 6.67 0 0 0-8.72-6.37l-25.5 8v12.84l-7.93 2.5V16.8ZM15 10.78l7.93 5.8V71.7l28.67-9a7.88 7.88 0 0 0 5.55-7.54v-7.04l1.8-.57a4.7 4.7 0 0 1 6.13 4.5v5.07c0 4.65-4.18 10.94-10.4 12.9L15 82.5V10.78Zm49.59 10.88c0-3.9-4.3-7.68-9.03-6.2l-22.7 7.14v22.8l22.71-7.14c5.45-1.7 9.02-6.39 9.02-12.88Zm-8.43-4.31c3.54-1.12 6.45 1.78 6.45 4.32v3.7c0 5.4-2.85 9.52-7.63 11L34.84 42.7v-8.29l15.32-4.81a6.52 6.52 0 0 0 4.51-6.19v-5.6l1.49-.46ZM43.23.68c6.18-1.96 11.2.82 12.85 2l3.57 2.6a16.95 16.95 0 0 0-7.07.76l-28.47 8.94-7.94-5.8Z" fill-rule="evenodd"></path></g></symbol><symbol id="logo-kraken" viewBox="2.64 4.567 18.72 14.867"><path fill="#5741D9" d="M11.999 4.927C7.029 4.927 3 8.958 3 13.93v3.858a1.288 1.288 0 0 0 2.573 0V13.93a1.283 1.283 0 1 1 2.57 0v3.858a1.285 1.285 0 1 0 2.571 0V13.93a1.287 1.287 0 1 1 2.573 0v3.858a1.284 1.284 0 1 0 2.569 0V13.93a1.285 1.285 0 1 1 2.573 0v3.858a1.285 1.285 0 0 0 2.571 0V13.93a9 9 0 0 0-9.001-9.003"></path></symbol><symbol id="logo-binance" viewBox="2.643 2.64 18.714 18.72"><path fill="#F0B90B" d="m7.068 12-2.03 2.03L3.003 12l2.03-2.03zm4.935-4.935 3.482 3.483 2.03-2.03L12.003 3 6.485 8.518l2.03 2.03zm6.964 2.905L16.937 12l2.03 2.03 2.03-2.03zm-6.964 6.965L8.52 13.452l-2.03 2.03L12.003 21l5.512-5.518-2.03-2.03zm0-2.905 2.03-2.03-2.03-2.03L9.967 12z"></path></symbol><symbol id="logo-traderepublic" viewBox="-0.48 1.319 24.96 21.361"><g fill="#FFFFFF"><path d="M24 12.064v6.45h-.002l-.007.011a.635.635 0 0 1-.466.624l-8.841 2.272c-.264.07-.542.059-.798-.034L10.03 20.02a1.33 1.33 0 0 0-.798-.034L.738 22.183c-.32.081-.643-.132-.722-.476a1 1 0 0 1-.016-.15v-6.45c0-.299.193-.557.466-.624L9.24 12.21c.262-.068.538-.059.798.034l3.863 1.36c.26.09.535.102.798.035l8.563-2.2c.32-.082.646.128.721.474q.016.075.016.15zm-.006-9.623v6.462a.635.635 0 0 1-.465.624l-8.835 2.27c-.263.07-.542.058-.798-.035l-3.864-1.358a1.33 1.33 0 0 0-.798-.034L.74 12.567c-.32.081-.643-.132-.722-.475a1 1 0 0 1-.016-.15v-6.46c0-.299.194-.558.466-.622l8.775-2.272c.262-.067.538-.057.798.034l3.863 1.362c.26.088.536.102.798.034l8.553-2.202c.32-.08.647.13.723.476q.015.075.015.15z"></path></g></symbol><symbol id="logo-coinhouse" viewBox="-0.518 -0.518 23.263 26.937"><path d="m0 6.498c1.691-0.99 3.379-1.987 5.074-2.97 1.916-1.11 3.841-2.205 5.76-3.31 1.051-0.604 2.388 0.116 2.396 1.315 0.013 2.517 0 5.033 7e-3 7.55 2e-3 0.585-0.21 1-0.768 1.24-0.648 0.278-1.27 0.619-1.923 0.88-0.74 0.297-1.369-0.115-1.405-0.912-0.031-0.682-8e-3 -1.366-8e-3 -2.05 0-0.186 0.01-0.373 0-0.559-0.048-0.883-0.66-1.287-1.466-0.944-0.365 0.156-0.708 0.367-1.056 0.562-0.51 0.285-1.006 0.598-1.527 0.862-0.436 0.22-0.638 0.528-0.636 1.026 0.013 2.516 0.012 5.033 0 7.55-1e-3 0.46 0.193 0.75 0.584 0.966 1.852 1.018 1.45 0.786 1.494 2.663 0.012 0.497 0.02 0.995-3e-3 1.491-0.041 0.879-0.785 1.317-1.564 0.882-1.477-0.824-2.932-1.689-4.39-2.546-0.206-0.122-0.38-0.298-0.568-0.449v-13.247z" fill="#FFFFFF"></path><path d="m10.261 25.901c-0.197-0.127-0.39-0.258-0.59-0.379-0.46-0.276-0.7-0.674-0.7-1.214 0-2.485 4e-3 -4.97-3e-3 -7.456-1e-3 -0.63 0.327-1.066 0.835-1.34 0.613-0.33 1.265-0.594 1.908-0.867 0.653-0.277 1.322 0.148 1.347 0.876 0.027 0.807 0.022 1.615 1e-3 2.422-0.012 0.456 0.033 0.931 0.435 1.144 0.436 0.23 0.924 0.187 1.394-0.116 0.665-0.429 1.365-0.81 2.076-1.157 0.662-0.324 0.939-0.81 0.933-1.538-0.017-2.237-0.02-4.474 2e-3 -6.71 7e-3 -0.736-0.28-1.315-0.931-1.551-1.097-0.397-1.427-1.13-1.298-2.218 0.062-0.52-1e-3 -1.055 0.013-1.583 0.03-1.141 0.835-1.576 1.808-0.993 1.282 0.77 2.554 1.56 3.86 2.287 0.608 0.339 0.88 0.74 0.873 1.463-0.032 3.79-0.036 7.58 3e-3 11.37 7e-3 0.751-0.267 1.214-0.879 1.563-2.171 1.24-4.343 2.48-6.507 3.732-1.285 0.743-2.556 1.51-3.834 2.265z" fill="#FFFFFF"></path></symbol><symbol id="logo-crypto" viewBox="3.843 2.64 16.313 18.72"><g fill="#FFFFFF"><path d="M15.078 17.488h-1.114l-1.321-1.221v-.625l1.372-1.308v-2.083l1.795-1.17 2.048 1.544zm-4.597-3.283.208-1.954-.675-1.752h3.972l-.66 1.752.186 1.954zm.905 2.062-1.322 1.235H8.937l-2.795-4.877 2.062-1.53 1.81 1.156v2.083l1.372 1.308zM8.922 6.893h6.141l.733 3.125H8.204zM11.996 3 4.203 7.504v9L11.996 21l7.8-4.496v-9z"></path></g></symbol><symbol id="logo-okx" viewBox="-0.48 8.145 24.96 7.71"><g fill="#FFFFFF"><path d="M 7.15 8.685 C 7.18 8.705 7.2 8.745 7.2 8.785 L 7.2 15.225 C 7.2 15.265 7.18 15.305 7.15 15.325 C 7.121 15.355 7.082 15.372 7.04 15.375 L 0.16 15.375 C 0.118 15.372 0.079 15.355 0.05 15.325 C 0.02 15.3 0.002 15.264 0 15.225 L 0 8.785 C 0 8.745 0.02 8.705 0.05 8.685 C 0.079 8.655 0.118 8.638 0.16 8.635 L 7.04 8.635 C 7.08 8.635 7.12 8.655 7.15 8.685 Z M 4.8 11.035 C 4.798 10.996 4.78 10.96 4.75 10.935 C 4.721 10.905 4.682 10.887 4.64 10.885 L 2.56 10.885 C 2.52 10.885 2.481 10.899 2.45 10.925 C 2.42 10.95 2.402 10.986 2.4 11.025 L 2.4 12.975 C 2.4 13.015 2.42 13.055 2.45 13.075 C 2.48 13.115 2.52 13.125 2.56 13.125 L 4.64 13.125 C 4.68 13.125 4.72 13.115 4.75 13.085 C 4.78 13.06 4.798 13.024 4.8 12.985 L 4.8 11.035 Z M 21.6 11.035 L 21.6 12.975 C 21.6 13.065 21.53 13.125 21.44 13.125 L 19.36 13.125 C 19.27 13.125 19.2 13.065 19.2 12.975 L 19.2 11.035 C 19.2 10.955 19.27 10.885 19.36 10.885 L 21.44 10.885 C 21.53 10.885 21.6 10.945 21.6 11.035 Z M 19.2 8.785 L 19.2 10.735 C 19.2 10.815 19.13 10.885 19.04 10.885 L 16.96 10.885 C 16.87 10.885 16.8 10.815 16.8 10.735 L 16.8 8.785 C 16.8 8.705 16.87 8.635 16.96 8.635 L 19.04 8.635 C 19.13 8.635 19.2 8.705 19.2 8.785 Z M 24 8.785 L 24 10.735 C 24 10.815 23.93 10.885 23.84 10.885 L 21.76 10.885 C 21.67 10.885 21.6 10.815 21.6 10.735 L 21.6 8.785 C 21.6 8.705 21.67 8.635 21.76 8.635 L 23.84 8.635 C 23.93 8.635 24 8.705 24 8.785 Z M 19.2 13.285 L 19.2 15.225 C 19.2 15.305 19.13 15.375 19.04 15.375 L 16.96 15.375 C 16.87 15.375 16.8 15.305 16.8 15.225 L 16.8 13.275 C 16.8 13.195 16.87 13.125 16.96 13.125 L 19.04 13.125 C 19.13 13.125 19.2 13.195 19.2 13.275 L 19.2 13.285 Z M 24 13.285 L 24 15.225 C 24 15.305 23.93 15.375 23.84 15.375 L 21.76 15.375 C 21.67 15.375 21.6 15.305 21.6 15.225 L 21.6 13.275 C 21.6 13.195 21.67 13.125 21.76 13.125 L 23.84 13.125 C 23.93 13.125 24 13.195 24 13.275 L 24 13.285 Z M 15.6 8.785 L 15.6 10.735 C 15.6 10.815 15.53 10.885 15.44 10.885 L 13.36 10.885 C 13.27 10.885 13.2 10.815 13.2 10.735 L 13.2 8.785 C 13.2 8.705 13.27 8.635 13.36 8.635 L 15.44 8.635 C 15.53 8.635 15.6 8.705 15.6 8.785 Z M 15.6 13.285 L 15.6 15.225 C 15.6 15.305 15.53 15.375 15.44 15.375 L 13.36 15.375 C 13.27 15.375 13.2 15.305 13.2 15.225 L 13.2 13.275 C 13.2 13.195 13.27 13.125 13.36 13.125 L 15.44 13.125 C 15.53 13.125 15.6 13.195 15.6 13.275 L 15.6 13.285 Z M 13.2 12.985 C 13.195 13.069 13.125 13.135 13.04 13.135 L 10.8 13.135 L 10.8 15.215 C 10.8 15.255 10.78 15.295 10.75 15.325 C 10.719 15.351 10.68 15.365 10.64 15.365 L 8.56 15.365 C 8.516 15.368 8.473 15.353 8.44 15.325 C 8.414 15.298 8.399 15.262 8.4 15.225 L 8.4 8.775 C 8.4 8.735 8.41 8.695 8.44 8.675 C 8.472 8.643 8.515 8.625 8.56 8.625 L 10.64 8.625 C 10.68 8.625 10.72 8.645 10.75 8.675 C 10.78 8.695 10.8 8.735 10.8 8.775 L 10.8 10.875 L 13.04 10.875 C 13.08 10.875 13.12 10.885 13.15 10.915 C 13.18 10.945 13.2 10.985 13.2 11.015 L 13.2 12.965 L 13.2 12.985 Z"></path></g></symbol></defs></svg>
 
 <!-- NAVBAR -->
 <!-- ═══ EN-TÊTE COMPAREA : identique sur toutes les pages ═══ -->
@@ -684,11 +776,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <h1>Meilleure plateforme crypto<br><span>France 2026</span></h1>
     <div class="article-meta">
       <span>Mis à jour&nbsp;: <strong>Décembre 2026</strong></span>
-      <span><strong>8 min</strong> de lecture</span>
-      <span><strong>6 plateformes</strong> comparées</span>
+      <span><strong>10 plateformes</strong> comparées</span>
     </div>
     <p class="article-intro">
-      Coinbase, Kraken, Bitpanda, OKX... choisir la bonne plateforme crypto en France en 2026 n'est pas simple. Frais, sécurité, agrément MiCA, support en français — je compare tout pour toi. Mon verdict&nbsp;: la meilleure plateforme dépend de ton profil.
+      Coinbase, Kraken, Bitpanda, OKX... choisir la bonne plateforme crypto en France en 2026 n'est pas simple. Frais, sécurité, agrément MiCA, support en français — je compare tout pour toi. Mon verdict&nbsp;: la meilleure plateforme dépend de ton profil. En décembre 2026, mon trio de tête est Bitvavo (9,01/10), Bitpanda (8,70/10) et Trade Republic (8,39/10).
     </p>
   </div>
 
@@ -697,7 +788,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-box alert-warn" style="margin-bottom:2rem;">
-    <div class="alert-text"><strong>Mise à jour du 26/11/2026&nbsp;:</strong> selon plusieurs médias qui citent un e-mail de Binance France à ses clients, tous les comptes français seront clôturés le <strong>31 décembre 2026</strong>. À partir du <strong>29 novembre 2026</strong>, des frais mensuels de 0,025 % du solde (minimum 10 USDC, le montant le plus élevé étant retenu) s'appliquent aux comptes encore ouverts&nbsp;; les comptes dont les cryptos ont été entièrement retirées avant cette date ne paient pas ces frais. Je n'ai pas trouvé cette annonce sur une page officielle de Binance&nbsp;: il s'agit d'une information rapportée par la presse, à vérifier dans tes e-mails de Binance France. Sources&nbsp;: <a href="https://cryptoast.fr/binance-annonce-cloture-comptes-utilisateurs-francais-31-decembre/" target="_blank" rel="noopener">Cryptoast</a>, <a href="https://cointelegraph.com/news/binance-france-emails-announce-closure-of-its-users-accounts-on-dec-31" target="_blank" rel="noopener">Cointelegraph</a>.</div>
+    <div class="alert-text"><strong>Mise à jour du 26/11/2026&nbsp;:</strong> selon plusieurs médias qui citent un e-mail de Binance France à ses clients, tous les comptes français seront clôturés le <strong>31 décembre 2026</strong>. À partir du <strong>29 novembre 2026</strong>, des frais mensuels de 0,025 % du solde (minimum 10 USDC, soit ≈&nbsp;9,35&nbsp;€ au taux BCE du 24/12/2026, le montant le plus élevé étant retenu) s'appliquent aux comptes encore ouverts&nbsp;; les comptes dont les cryptos ont été entièrement retirées avant cette date ne paient pas ces frais. Sources&nbsp;: <a href="https://cryptoast.fr/binance-annonce-cloture-comptes-utilisateurs-francais-31-decembre/" target="_blank" rel="noopener">Cryptoast</a>, <a href="https://cointelegraph.com/news/binance-france-emails-announce-closure-of-its-users-accounts-on-dec-31" target="_blank" rel="noopener">Cointelegraph</a>.</div>
   </div>
 
   <!-- TABLE DES MATIÈRES -->
@@ -705,128 +796,41 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="toc-title">Sommaire</div>
     <ol>
       <li><a href="#criteres">Les critères essentiels pour choisir</a></li>
-      <li><a href="#comparatif">Tableau comparatif complet</a></li>
       <li><a href="#classement">Mon classement 2026</a></li>
-      <li><a href="#coinbase">Coinbase — Meilleur pour les débutants</a></li>
-      <li><a href="#bitpanda">Bitpanda — Meilleur exchange européen</a></li>
-      <li><a href="#kraken">Kraken — Meilleur pour la sécurité (frais carte à éviter)</a></li>
+      <li><a href="#coinbase">Coinbase&nbsp;: simple, mais chère par carte</a></li>
+      <li><a href="#bitpanda">Bitpanda&nbsp;: grand choix, virements gratuits</a></li>
+      <li><a href="#kraken">Kraken&nbsp;: grand choix, évite la carte</a></li>
       <li><a href="#binance">Binance — non accessible en France</a></li>
       <li><a href="#psan">La réglementation en France (PSAN / MiCA)</a></li>
       <li><a href="#faq">Questions fréquentes</a></li>
     </ol>
   </div>
 
-  <div class="alert-box alert-info">
-    <div class="alert-text">
-      <strong>Ma méthode&nbsp;:</strong> Toutes les plateformes comparées dans cet article sont évaluées sur les critères frais, sécurité, interface, support et réglementation. Les frais sont vérifiés directement sur les sites officiels en octobre 2026. J'ai en outre mesuré en argent réel un aller-retour de 100 € sur Bitpanda (3,48 € perdus) et Coinbase (8,66 €) en paiement par carte, en septembre 2026&nbsp;; Kraken n'a fait l'objet que d'une simulation d'achat. Détail&nbsp;: <a href="methodologie.html#cout-mauvais-choix" style="color:var(--teal)">méthodologie</a>.
-    </div>
-  </div>
-
   <!-- CRITÈRES -->
   <h2 id="criteres">Les critères essentiels pour choisir</h2>
 
-  <p>Avant de te recommander une plateforme, voici les 5 critères qui font vraiment la différence pour un investisseur français en 2026&nbsp;:</p>
+  <p>Avant de te recommander une plateforme, voici les critères qui font vraiment la différence pour un investisseur français en 2026 (détail de ma méthode dans <a href="methodologie.html" class="lien-texte">méthodologie</a>)&nbsp;:</p>
 
   <div class="criteria-grid">
     <div class="criteria-card">
       <div class="criteria-title">Les frais de trading</div>
-      <div class="criteria-desc">De 0.10% à 0.80% selon la plateforme. Sur 10 000€ investis, l'écart peut dépasser 500€ par an.</div>
+      <div class="criteria-desc">De 0,25&nbsp;% à 0,99&nbsp;% pour un achat immédiat selon la plateforme (Trade Republic&nbsp;: 1&nbsp;€ par ordre). Sur un achat de 1&nbsp;000&nbsp;€, cela fait de 2,50&nbsp;€ à 9,90&nbsp;€.</div>
     </div>
     <div class="criteria-card">
       <div class="criteria-title">Le statut réglementaire</div>
-      <div class="criteria-desc">Depuis juillet 2026, l'agrément MiCA (CASP) remplace l'ancien enregistrement PSAN pour opérer en France. Indispensable.</div>
+      <div class="criteria-desc">Depuis juillet 2026, l'agrément MiCA remplace l'ancien enregistrement PSAN pour opérer en France. Indispensable.</div>
     </div>
     <div class="criteria-card">
       <div class="criteria-title">La sécurité</div>
-      <div class="criteria-desc">Historique de hacks, cold storage, assurance des fonds, authentification 2FA.</div>
+      <div class="criteria-desc">Piratages passés, stockage hors ligne (cold storage), assurance des fonds, authentification 2FA.</div>
     </div>
     <div class="criteria-card">
       <div class="criteria-title">L'interface</div>
-      <div class="criteria-desc">Une interface intuitive est cruciale pour les débutants. Certaines plateformes sont réservées aux traders avancés.</div>
+      <div class="criteria-desc">Une interface facile à utiliser est cruciale pour les débutants. Certaines plateformes sont réservées aux traders avancés.</div>
     </div>
     <div class="criteria-card">
       <div class="criteria-title">Le support français</div>
       <div class="criteria-desc">En cas de problème, avoir un support réactif en français change tout. Rares sont les plateformes à le proposer.</div>
-    </div>
-  </div>
-
-  <!-- TABLEAU COMPARATIF -->
-  <h2 id="comparatif">Tableau comparatif complet</h2>
-
-  <p>Voici le comparatif des plateformes crypto accessibles en France en 2026, classées par note, basé sur mes mesures et mes vérifications de frais (octobre 2026). Le classement complet (12 plateformes) est sur la page d'accueil et dans ma méthodologie&nbsp;:</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Plateforme</th>
-          <th>Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)</th>
-          <th>Agrément MiCA</th>
-          <th>Support FR</th>
-          <th>Débutant</th>
-          <th>Note</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><svg class="logo-nom logo-bitvavo" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"/></svg><strong>Bitvavo</strong></td>
-          <td><span class="fc-lo">0.25%</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><strong style="color:var(--teal)">8.71/10</strong></td>
-        </tr>
-        <tr>
-          <td><svg class="logo-nom logo-bitpanda" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"/></svg><strong>Bitpanda</strong> <span class="badge-best">Europe</span></td>
-          <td><span class="fc-lo">0.15%</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><strong style="color:var(--teal)">8.41/10</strong></td>
-        </tr>
-        <tr>
-          <td><svg class="logo-nom logo-kraken logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-kraken"/></svg><strong>Kraken</strong> <span class="badge-best">Sécurité</span></td>
-          <td><span class="fc-hi">0.80%</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><span class="ico-no">✗</span></td>
-          <td><strong style="color:var(--gold)">7.45/10</strong></td>
-        </tr>
-        <tr>
-          <td><svg class="logo-nom logo-coinbase" aria-hidden="true" focusable="false"><use href="#logo-coinbase"/></svg><strong>Coinbase</strong> <span class="badge-best">Débutants</span></td>
-          <td><span class="fc-hi">0.50%</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><strong style="color:var(--teal)">7.32/10</strong></td>
-        </tr>
-        <tr>
-          <td><svg class="logo-nom logo-okx" aria-hidden="true" focusable="false"><use href="#logo-okx"/></svg><strong>OKX</strong></td>
-          <td><span class="fc-hi">0.35%</span></td>
-          <td><span class="ico-yes">✓</span></td>
-          <td><span class="ico-no">✗</span></td>
-          <td><span class="ico-no">✗</span></td>
-          <td><strong style="color:var(--gold)">6.44/10</strong></td>
-        </tr>
-        <tr style="opacity:0.6;">
-          <td><svg class="logo-nom logo-binance" aria-hidden="true" focusable="false"><use href="#logo-binance"/></svg><strong>Binance</strong> <span style="background:rgba(255,78,106,0.12);color:var(--red);border:1px solid rgba(255,78,106,0.3);padding:3px 8px;border-radius:6px;font-size:0.7rem;font-weight:700;">Non accessible FR</span></td>
-          <td><span class="fc-lo">0.10%</span></td>
-          <td><span class="ico-no">✗ Radié 07/2026</span></td>
-          <td><span class="ico-no">✗</span></td>
-          <td><span class="ico-no">✗</span></td>
-          <td><strong style="color:var(--red)">5.88/10</strong></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="alert-box alert-info">
-    <div class="alert-text"><strong>Bitvavo (n°1 de mon classement, 8.71/10)</strong>&nbsp;: agrément MiCA, frais spot de 0,15 % (maker) à 0,25 % (taker), dépôt SEPA gratuit, support en français. Bitvavo accepte la carte (1,00 % de frais de dépôt, soit environ 1,25 % avec les frais de trading)&nbsp;; le dépôt par SEPA ou Apple Pay est gratuit. Je n'ai pas testé Bitvavo en argent réel. <a href="https://bitvavo.com/invite?a=2EB3642D10" target="_blank" rel="noopener sponsored" style="color:var(--teal);font-weight:600;">S'inscrire sur Bitvavo →</a> (lien de parrainage)</div>
-  </div>
-
-  <div class="alert-box alert-warn">
-    <div class="alert-text">
-      <strong>Important&nbsp;:</strong> Les frais indiqués sont les frais spot de base pour un utilisateur standard. Ils peuvent varier selon ton volume de trading et les promotions en cours. Vérifie toujours les frais officiels avant de t'inscrire.
     </div>
   </div>
 
@@ -838,29 +842,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <p class="sec-sub cl-intro">Je note chaque plateforme crypto sur 10 pour que tu puisses les comparer. Trois critères comptent le plus&nbsp;: le statut MiCA en France, la sécurité et les frais. Viennent ensuite la facilité d'utilisation, le support en français, le choix de cryptos, les dépôts et les retraits.</p>
       <p class="sec-sub cl-notes"><a href="methodologie.html#notes-detaillees">Vois le détail des notes par plateforme&nbsp;→</a></p>
     </div>
-    <!-- Bandeau Bitvavo -->
-    <a href="https://bitvavo.com/invite?a=2EB3642D10" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(26,83,240,0.06);border:1px solid rgba(26,83,240,0.25);border-radius:14px;padding:1rem 1.5rem;text-decoration:none;margin-bottom:1.5rem;transition:border-color 0.2s;flex-wrap:wrap;">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div class="logo-pf-boite" style="width:40px;height:40px;background:rgba(26,83,240,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:#1A53F0;font-size:1.1rem;flex-shrink:0;"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"/></svg></div>
-        <div>
-          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">Bitvavo — Licence MiCA européenne (liste blanche AMF)</div>
-          <div style="font-size:0.78rem;color:var(--muted);">Frais parmi les plus bas (0.25%) · Staking flexible · Support FR · Dépôt SEPA gratuit</div>
-        </div>
-      </div>
-      <div style="background:rgba(26,83,240,0.8);color:#fff;font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Outfit', 'Outfit Fallback', sans-serif;">Ouvrir un compte →</div>
-    </a>
-
-    <!-- Bandeau SwissBorg -->
-    <a href="https://swissborg.com/fr/r/ederliDL3PJGAZ" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(1,195,141,0.06);border:1px solid rgba(1,195,141,0.25);border-radius:14px;padding:1rem 1.5rem;text-decoration:none;margin-bottom:1.5rem;transition:border-color 0.2s;flex-wrap:wrap;">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div class="logo-pf-boite" style="width:40px;height:40px;background:rgba(1,195,141,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;color:#01C38D;font-size:1.1rem;flex-shrink:0;"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-swissborg"/></svg></div>
-        <div>
-          <div style="font-weight:700;color:var(--white);font-size:0.95rem;">SwissBorg — Gestion de patrimoine crypto intelligente</div>
-          <div style="font-size:0.78rem;color:var(--muted);">Staking intelligent · Interface premium · Disponible en France · Agrément MiCA AMF</div>
-        </div>
-      </div>
-      <div style="background:rgba(1,195,141,0.8);color:#fff;font-weight:700;font-size:0.85rem;padding:10px 20px;border-radius:8px;white-space:nowrap;font-family:'Outfit', 'Outfit Fallback', sans-serif;">Ouvrir un compte →</div>
-    </a>
     <ol class="cl-liste" id="classementListe" aria-labelledby="titre-classement-7-criteres"></ol>
     <p class="cl-maj" id="classementNotesMaj" hidden></p>
     <p class="cl-parrainage">Certains liens sur ce site sont des liens de parrainage.</p>
@@ -871,7 +852,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <p>Voici mon verdict après analyse complète de chaque plateforme disponible en France en 2026&nbsp;:</p>
 
   <!-- COINBASE -->
-  <h2 id="coinbase">Coinbase — Meilleure pour les débutants</h2>
+  <h2 id="coinbase">Coinbase&nbsp;: simple, mais chère par carte</h2>
 
   <div class="ex-cards">
     <div class="ex-card">
@@ -881,10 +862,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <h3>Coinbase</h3>
           <div class="ex-tagline">Agréé MiCA au Luxembourg&nbsp;; site et application en français</div>
         </div>
-        <div class="ex-score">7,32/10</div>
+        <div class="ex-score">7,42/10</div>
       </div>
       <div class="ex-card-body">
-        <p>Coinbase est <strong>la plateforme la plus simple pour débuter en crypto</strong>. Son interface ultra-intuitive, son support en français et sa cotation en Bourse (NASDAQ) en font l'exchange le plus rassurant pour les nouveaux investisseurs. Ses frais sont élevés&nbsp;: 8,66 € perdus sur un aller-retour de 100 € payé par carte (mesuré en septembre 2026). La simplicité a un coût.</p>
+        <p>Coinbase est simple à prendre en main, avec un site en français et une société cotée en Bourse. Par carte, ses frais sont élevés&nbsp;: 8,66&nbsp;€ perdus sur un aller-retour de 100&nbsp;€ (septembre 2026).</p>
       </div>
       <div class="ex-card-foot">
         <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.50%</strong> · MiCA&nbsp;: <strong style="color:var(--teal)">✓</strong></div>
@@ -894,7 +875,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <!-- BITPANDA -->
-  <h2 id="bitpanda">Bitpanda — Meilleur exchange européen</h2>
+  <h2 id="bitpanda">Bitpanda&nbsp;: grand choix, virements gratuits</h2>
 
   <div class="ex-cards">
     <div class="ex-card">
@@ -902,22 +883,22 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="ex-logo logo-pf-boite" style="background:rgba(0,212,170,0.15);color:#00D4AA"><svg class="logo-pf" role="img" aria-label="Bitpanda" focusable="false"><use href="#logo-bitpanda"/></svg></div>
         <div>
           <h3>Bitpanda</h3>
-          <div class="ex-tagline">Cryptos, actions, ETF et métaux dans une seule application</div>
+          <div class="ex-tagline">Plus de 650 cryptos et des achats automatiques</div>
         </div>
-        <div class="ex-score">8,41/10</div>
+        <div class="ex-score">8,70/10</div>
       </div>
       <div class="ex-card-body">
-        <p>Bitpanda est une plateforme autrichienne <strong>100% réglementée en Europe (agrément MiCA)</strong>. Elle se distingue par sa capacité à investir dès 1€, son système de DCA automatique et la possibilité d'acheter des actions, ETF et métaux précieux en plus des cryptos.</p>
+        <p>Bitpanda est une plateforme autrichienne agréée MiCA. Elle propose plus de 650 cryptos et des achats automatiques (DCA).</p>
       </div>
       <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.15%</strong> · MiCA&nbsp;: <strong style="color:var(--teal)">✓</strong></div>
+        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.25%</strong> · MiCA&nbsp;: <strong style="color:var(--teal)">✓</strong></div>
         <a href="https://www.bitpanda.com/?ref=354824805571018004" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(0,212,170,0.15);color:#00D4AA;border:1px solid rgba(0,212,170,0.4);">S'inscrire sur Bitpanda →</a>
       </div>
     </div>
   </div>
 
   <!-- KRAKEN -->
-  <h2 id="kraken">Kraken — Agréée MiCA, mais évite la carte</h2>
+  <h2 id="kraken">Kraken&nbsp;: grand choix, évite la carte</h2>
 
   <div class="ex-cards">
     <div class="ex-card">
@@ -927,10 +908,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <h3>Kraken</h3>
           <div class="ex-tagline">Agréé MiCA en Irlande, autorisé en France</div>
         </div>
-        <div class="ex-score" style="color:var(--gold)">7,45/10</div>
+        <div class="ex-score" style="color:var(--gold)">7,37/10</div>
       </div>
       <div class="ex-card-body">
-        <p>Kraken est agréée MiCA par la Banque centrale d'Irlande. En juin 2024, <strong>une faille du système de dépôt a été exploitée</strong> (près de 3 M$ retirés de la trésorerie de Kraken, aucun actif client en danger selon Kraken). Idéale pour les investisseurs qui privilégient la sécurité, avec un virement SEPA gratuit, mais des frais Pro de 0.40% maker / 0.80% taker au palier d'entrée. Mais attention à l'achat par carte bancaire&nbsp;: ma simulation d'achat (devis sans validation, 29/09/2026) affiche <strong>6,68€ de frais sur 100€ investis</strong> — le montant le plus élevé relevé parmi les plateformes comparées sur ce site. Dépose toujours par virement SEPA sur Kraken.</p>
+        <p>Kraken est agréée MiCA par la Banque centrale d'Irlande. En juin 2024, une faille a permis de retirer près de 3&nbsp;M$ de sa trésorerie (aucun actif client en danger selon Kraken). Dépôt par virement gratuit&nbsp;; frais de trading de base de 0,40&nbsp;% (maker) à 0,80&nbsp;% (taker). Attention à l'achat par carte&nbsp;: ma simulation du 29/09/2026 affiche 6,68&nbsp;€ de frais sur 100&nbsp;€ investis, le montant le plus élevé relevé sur ce site. Dépose par virement.</p>
       </div>
       <div class="ex-card-foot">
         <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.80%</strong> · Achat carte&nbsp;: <strong style="color:var(--red)">6,68€/100€</strong> · MiCA&nbsp;: <strong style="color:var(--teal)">✓</strong></div>
@@ -942,7 +923,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <!-- BINANCE -->
   <h2 id="binance">Binance — non accessible en France</h2>
 
-  <p>Binance reste le plus grand exchange mondial en volume, mais depuis le <strong>2 juillet 2026</strong>, son enregistrement PSAN en France a été radié par l'AMF et elle n'a pas obtenu d'agrément MiCA. Elle est donc <strong>exclue de mon classement</strong> ci-dessus — elle ne peut plus être ouverte par un résident français&nbsp;; les comptes existants ne servent plus qu'à retirer ses fonds avant leur clôture annoncée au 31 décembre 2026. Je la mentionne ici à titre informatif uniquement. Pour comparer Binance et Coinbase en détail, voir mon <a href="binance-vs-coinbase.html" style="color:var(--teal)">comparatif Binance vs Coinbase 2026</a>.</p>
+  <p>Binance reste le plus grand exchange (plateforme) mondial en volume, mais depuis le <strong>2 juillet 2026</strong>, son enregistrement PSAN en France a été radié par l'AMF et elle n'a pas obtenu d'agrément MiCA. Elle est donc <strong>exclue de mon classement</strong> ci-dessus — elle ne peut plus être ouverte par un résident français&nbsp;; les comptes existants ne servent plus qu'à retirer ses fonds avant leur clôture annoncée au 31 décembre 2026. Je la mentionne ici à titre informatif uniquement.</p>
 
   <div class="ex-cards">
     <div class="ex-card" style="opacity:0.75;">
@@ -955,7 +936,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="ex-score" style="background:rgba(255,78,106,0.1);border-color:rgba(255,78,106,0.25);color:var(--red);">✗ Non éligible</div>
       </div>
       <div class="ex-card-body">
-        <p>Binance affiche des frais spot parmi les plus bas du marché (<strong>0.10%</strong>) et reste l'exchange le plus liquide au monde. Mais depuis la radiation de son enregistrement PSAN (02/07/2026) et faute d'agrément MiCA, elle n'est plus une option légale pour un résident français en 2026 — quels que soient ses avantages tarifaires par ailleurs.</p>
+        <p>Binance affiche des frais spot parmi les plus bas du marché (<strong>0.10%</strong>) et reste l'exchange (plateforme) le plus liquide au monde. Mais depuis la radiation de son enregistrement PSAN (02/07/2026) et faute d'agrément MiCA, elle n'est plus une option légale pour un résident français en 2026 — quels que soient ses avantages tarifaires par ailleurs.</p>
       </div>
       <div class="ex-card-foot">
         <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.10%</strong> · PSAN radié (07/2026) · MiCA&nbsp;: <strong style="color:var(--red)">✗</strong></div>
@@ -967,7 +948,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <!-- PSAN -->
   <h2 id="psan">La réglementation en France&nbsp;: de PSAN à MiCA</h2>
 
-  <p>En France, les plateformes crypto devaient être enregistrées comme <strong>Prestataire de Services sur Actifs Numériques (PSAN)</strong> auprès de l'AMF (Autorité des Marchés Financiers). Ce régime transitoire a pris fin en juillet 2026&nbsp;: les plateformes doivent désormais détenir un <strong>agrément MiCA (CASP)</strong>. Ce statut garantit que la plateforme respecte les règles anti-blanchiment et protège les utilisateurs.</p>
+  <p>En France, les plateformes crypto devaient être enregistrées comme <strong>Prestataire de Services sur Actifs Numériques (PSAN)</strong> auprès de l'AMF (Autorité des Marchés Financiers). Ce régime transitoire a pris fin en juillet 2026&nbsp;: les plateformes doivent désormais détenir un <strong>agrément MiCA</strong>. Ce statut garantit que la plateforme respecte les règles anti-blanchiment et protège les utilisateurs.</p>
 
   <div class="alert-box alert-warn">
     <div class="alert-text">
@@ -975,45 +956,47 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </div>
   </div>
 
-  <p>Les plateformes présentées dans cet article comme accessibles en France sont&nbsp;: <strong>Bitvavo, Bitpanda, Kraken, Coinbase et OKX</strong> (agrément MiCA, voir ma <a href="methodologie.html#notes-detaillees" style="color:var(--teal);font-weight:600;">méthodologie</a>). Binance, qui figurait auparavant sur cette liste, a perdu son enregistrement PSAN le 2 juillet 2026 et n'y figure donc plus.</p>
-
   <!-- FAQ -->
   <h2>Questions fréquentes</h2>
 
   <div class="faq" id="faq">
-    <div class="faq-item">
-      <div class="faq-q">Quelle est la meilleure plateforme crypto pour débuter en France&nbsp;?</div>
-      <div class="faq-a">Pour les débutants, je recommande <strong>Coinbase</strong> pour sa simplicité ou <strong>Bitpanda</strong> pour ses frais plus bas. Les deux détiennent un agrément MiCA et proposent un support en français. Attention&nbsp;: mes mesures en argent réel placent Bitpanda (3,48 € perdus sur un aller-retour de 100 € par carte) bien devant Coinbase (8,66 €).</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">Quelle plateforme a les frais les plus bas en France&nbsp;?</div>
-      <div class="faq-a">Sur le papier, <strong>Binance</strong> proposait des frais spot parmi les plus bas (0.10%), mais elle n'est plus accessible légalement en France depuis juillet 2026. Pour le trading spot, <strong>Bitpanda</strong> (0.15%) offre le meilleur tarif parmi les plateformes agréées MiCA que j'ai mesurées en argent réel&nbsp;; <strong>Kraken</strong> est passée à 0.40% maker / 0.80% taker au palier d'entrée. Attention toutefois à l'achat par carte sur Kraken&nbsp;: 6,68€ de frais sur 100€ investis (simulation d'achat, sans test en argent réel) — le plus élevé du comparatif. Préfère le virement SEPA.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">Est-ce que Binance est légal en France&nbsp;?</div>
-      <div class="faq-a">Non. Depuis le 2 juillet 2026, Binance n'est plus enregistrée PSAN en France (radiation du registre AMF) et n'a pas obtenu d'agrément MiCA. Elle n'est donc plus accessible légalement aux résidents français, malgré son enregistrement PSAN obtenu en 2022 et perdu depuis.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">Faut-il payer des impôts sur ses gains crypto en France&nbsp;?</div>
-      <div class="faq-a">Oui. En France, les plus-values crypto sont soumises à la flat tax de <strong>31,4%</strong> (12,8% d'impôt + 18,6% de prélèvements sociaux). Tu es exonéré si tes gains annuels sont inférieurs à 305€.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">Quelle plateforme est la plus sécurisée&nbsp;?</div>
-      <div class="faq-a">Aucune plateforme n'est à l'abri d'un incident. <strong>Kraken</strong> est agréée MiCA, mais une faille du système de dépôt a été exploitée en juin 2024 (près de 3 M$ retirés de sa trésorerie, aucun actif client en danger selon Kraken). <strong>Coinbase</strong> est cotée au Nasdaq et a une assurance contre le vol qui couvre une partie des cryptos conservées&nbsp;; elle a subi une fuite de données clients en mai 2025, sans accès aux fonds.</div>
-    </div>
+    <details class="faq-item" open>
+      <summary><span>Quelle est la meilleure plateforme crypto pour débuter en France ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="faq-body"><p>Je recommande Bitvavo (9,01/10) ou Bitpanda (8,70/10) : agréées MiCA, avec dépôt et retrait par virement gratuits.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><span>Quelle plateforme a les frais les plus bas en France ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="faq-body"><p>Pour le trading spot, Bitvavo, Bitpanda (mode avancé Fusion) et Bybit ont les taux de base les plus bas de mon comparatif : 0,25 % pour un achat immédiat. Trade Republic facture 1 € par ordre, plus un écart de prix. Par carte, c'est souvent plus cher.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><span>Est-ce que Binance est autorisé en France ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="faq-body"><p>Non. Depuis le 2 juillet 2026, Binance n'a plus le droit de proposer ses services en France : elle n'a pas l'agrément MiCA.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><span>Par quoi remplacer Binance ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="faq-body"><p>Par une plateforme agréée MiCA. Mon trio de tête : Bitvavo, Bitpanda et Trade Republic.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><span>Faut-il payer des impôts sur ses gains crypto en France ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="faq-body"><p>Oui. Les gains sur les cryptos sont soumis à la flat tax de 31,4 % (12,8 % d'impôt + 18,6 % de prélèvements sociaux). Tu as vendu pour 305 € de crypto ou moins dans l'année ? Pas d'impôt, mais tu dois quand même déclarer tes ventes. Voir en détail : <a href="fiscalite-crypto-france-2026.html" class="lien-texte">Fiscalité crypto en France</a>.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><span>Quelle plateforme est la plus sécurisée ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="faq-body"><p>Aucune n'est sans risque. Bitvavo, Trade Republic, Coinhouse, Coinbase et Kraken ont 9/10 en sécurité dans mes notes. Active la double authentification (2FA).</p></div>
+    </details>
   </div>
 
   <!-- CTA FINAL -->
   <div class="cta-box">
-    <h2>Compare toutes les plateformes</h2>
-    <p>Utilise mon comparateur gratuit pour trouver la plateforme crypto idéale selon ton profil — frais, sécurité, disponibilité en France.</p>
-    <a href="index.html" class="btn-lg">Comparer gratuitement → comparea.eu</a>
+    <h2>Compare 2 plateformes</h2>
+    <p>Choisis deux plateformes et compare leurs frais et leurs notes.</p>
+    <a href="comparer-2-plateformes-crypto.html" class="btn-lg">Comparer 2 plateformes →</a>
   </div>
 
   <!-- DISCLAIMER -->
   <div class="alert-box alert-warn">
     <div class="alert-text">
-      <strong>Avertissement&nbsp;:</strong> Cet article est fourni à titre informatif uniquement. Investir dans les cryptomonnaies comporte des risques de perte en capital. Les frais indiqués sont vérifiés en octobre 2026 mais peuvent évoluer. Le statut réglementaire de Binance a changé le 2 juillet 2026&nbsp;; vérifie toujours le statut PSAN/MiCA actuel avant de t'inscrire sur une plateforme. Ceci n'est pas un conseil en investissement.
+      <strong>Avertissement&nbsp;:</strong> Cet article est fourni à titre informatif uniquement. Investir dans les cryptomonnaies comporte des risques de perte en capital. Les frais indiqués sont vérifiés en décembre 2026 mais peuvent évoluer. Le statut réglementaire de Binance a changé le 2 juillet 2026&nbsp;; vérifie toujours le statut PSAN/MiCA actuel avant de t'inscrire sur une plateforme. Ceci n'est pas un conseil en investissement.
     </div>
   </div>
 
@@ -1022,10 +1005,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <!-- FOOTER -->
 <footer>
   <p>© 2026 <a href="index.html">COMPAREA</a> — Comparateur plateformes crypto France · <a href="mentions-legales.html">Mentions légales</a></p>
-  <p style="margin-top:0.5rem;">Données vérifiées en octobre 2026 · Cet article contient des liens affiliés</p>
+  <p style="margin-top:0.5rem;">Données vérifiées en décembre 2026 · Cet article contient des liens affiliés</p>
 </footer>
 
-<script src="donnees-comparea.js?v=2026-12-26"></script>
+<script src="donnees-comparea.js?v=2026-12-27"></script>
 <script>
 // Classement sur 7 critères : mêmes données et même rendu que l'accueil (fichier partagé donnees-comparea.js).
 // Si le fichier manquait, la liste resterait vide, sans erreur.
@@ -1047,13 +1030,12 @@ const EX = DONNEES.plateformes;
       ${plus.length ? `<ul class="cl-args cl-plus" aria-label="Avantages">${plus.map(li).join('')}</ul>` : '<span></span>'}
       ${moins.length ? `<ul class="cl-args cl-moins" aria-label="Inconvénients">${moins.map(li).join('')}</ul>` : ''}
     </div>`;
-  // Bouton partenaire : seulement les liens de parrainage déjà affichés sur cette page (bandeaux Bitvavo et SwissBorg,
-  // fiches détaillées Coinbase, Bitpanda et Kraken). Les autres plateformes n'ont pas de bouton (voir le rapport de la partie 6).
+  // Bouton partenaire : liens de parrainage du fichier de données (commande du 27/12/2026). Aucun pour OKX, Bybit et Binance.
   const LP = DONNEES.liensPartenaires || {};
   const LIEN_PARTENAIRE = { bitvavo: LP.bitvavo, swissborg: LP.swissborg, coinbase: LP.coinbase, bitpanda: LP.bitpanda,
-    kraken: 'https://invite.kraken.com/JDNW/y2v1ml9c' };
+    kraken: LP.kraken, coinhouse: LP.coinhouse, crypto: LP.crypto, traderepublic: LP.traderepublic };
   // Chiffres : mêmes valeurs et mêmes intitulés que le comparatif de la page Comparer (sauf les frais spot, déjà dans la fiche)
-  const chiffre = (lib, val) => `<div><dt>${lib}</dt><dd${/[a-zà-ÿ]{3}/i.test(val) ? ' class="cl-val-texte"' : ''}>${esc(val)}</dd></div>`;
+  const chiffre = (lib, val, mention) => `<div><dt>${lib}</dt><dd${/[a-zà-ÿ]{3}/i.test(val) ? ' class="cl-val-texte"' : ''}>${esc(val)}${mention ? `<small class="cl-partiel">${esc(mention)}</small>` : ''}</dd></div>`;
   // « Frais Achat Carte » : la valeur de la grille, table.buy, telle qu'elle est écrite (décision du 26/12/2026 : fees.buy n'est plus lu ici)
   const grilleCarte = p => { const t = p.table && p.table.buy; return t == null || String(t).trim() === '' ? (p.buyNote || '—') : String(t); };
   liste.innerHTML = DONNEES.classement().map((p, i) => {
@@ -1078,7 +1060,7 @@ const EX = DONNEES.plateformes;
       ${p.best ? `<p class="cl-ideal">Idéal pour\u00a0: <strong>${esc(p.best)}</strong></p>` : ''}
       <dl class="cl-chiffres">
         ${chiffre('Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)', DONNEES.fraisSpot(p))}
-        ${chiffre('Frais Achat Carte', grilleCarte(p))}
+        ${chiffre('Frais Achat Carte', grilleCarte(p), p.buyPartiel)}
         ${chiffre('Dépôt Virement', f.deposit == null ? '—' : f.deposit + '€')}
       </dl>
       <div class="cl-apercu">${colonnes(plus.slice(0, 3), moins.slice(0, 3))}</div>

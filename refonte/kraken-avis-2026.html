@@ -467,6 +467,8 @@ footer a { color: var(--teal); text-decoration: none; }
 #progress { position: fixed; top: 64px; left: 0; height: 3px; background: var(--teal); z-index: 199; transition: width 0.1s; }
 
 @media(max-width:600px) {
+  .note-hero { flex-wrap: wrap; }
+  .note-details { min-width: 0; }
   .sommaire ol { column-count: 1; }
   .article-hero h1 { font-size: 1.8rem; }
   h2.section-title { font-size: 1.4rem; }
@@ -645,7 +647,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
    chargés n'en ont pas), même taille, graisse et couleur que le chiffre voisin ; hauteur de ligne nulle pour ne rien décaler. */
 .approx { font-family: system-ui, "Segoe UI", Arial, sans-serif; font-size: inherit; font-weight: inherit; color: inherit; line-height: 0; }
 </style>
-<script src="infobulles.js?v=2026-12-26" defer></script>
+<script src="infobulles.js?v=2026-12-27" defer></script>
 </head>
 <body>
 <!-- Logos des plateformes : tracés SVG en ligne, repris des symboles de l'accueil (aucune image externe). Sources : Simple Icons (CC0), Web3 Icons (MIT), theSVG (MIT), 2FA Directory (MIT), Ledger Live (MIT), dépôt officiel Bitvavo (ISC). Ils restent des marques de leurs propriétaires. -->
@@ -803,15 +805,14 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <h1>Kraken Avis 2026 —<br><span>Analyse Complète, Frais & Verdict</span></h1>
     <div class="article-meta">
       <span>Par <strong>COMPAREA</strong></span>
-      <span>Lecture&nbsp;: 12 min</span>
-      <span><strong>Données vérifiées</strong> — Octobre 2026</span>
+      <span><strong>Données vérifiées</strong> — Décembre 2026</span>
       <span><strong>Investisseurs français</strong></span>
     </div>
     <p class="article-lead">
       Kraken est l'une des plateformes crypto les plus anciennes du monde, fondée en 2011. Jamais hackée, agréée MiCA. Mais est-elle vraiment faite pour <em>toi</em>&nbsp;? Mon analyse complète répond à toutes les questions que se posent les investisseurs français en 2026.
     </p>
     <div class="note-hero">
-      <div class="note-big">7.45</div>
+      <div class="note-big">7.37</div>
       <div class="note-details">
         <div class="note-label">Note COMPAREA</div>
         <div class="note-stars">★★★½</div>
@@ -852,7 +853,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <li><a href="#fiscalite">Fiscalité France</a></li>
           <li><a href="#comparatif">Kraken vs Binance vs Bitvavo</a></li>
           <li><a href="#pour-qui">Pour qui est Kraken&nbsp;?</a></li>
-          <li><a href="#faq">FAQ — 15 questions</a></li>
+          <li><a href="#faq">FAQ — 14 questions</a></li>
         </ol>
       </div>
 
@@ -862,7 +863,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <div class="verdict-card">
         <div class="verdict-grid">
           <div class="verdict-item">
-            <div class="verdict-score green">10/10</div>
+            <div class="verdict-score green">9/10</div>
             <div class="verdict-label">Sécurité</div>
           </div>
           <div class="verdict-item">
@@ -882,7 +883,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             <div class="verdict-label">Support FR</div>
           </div>
           <div class="verdict-item">
-            <div class="verdict-score green">8/10</div>
+            <div class="verdict-score green">9/10</div>
             <div class="verdict-label">Cryptos</div>
           </div>
         </div>
@@ -898,11 +899,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             <li>Faille de juin 2024 corrigée en quelques heures, aucun actif client en danger (selon Kraken)</li>
             <li>Agrément MiCA ✓</li>
             <li>95% des fonds en cold storage (stockage hors-ligne, déconnecté d'internet)</li>
-            <li>Retrait SEPA&nbsp;: 1 € (0,90 € via le prestataire ClearJunction)</li>
+            <li>Retrait par virement&nbsp;: 1 € (0,90 € via le prestataire ClearJunction)</li>
             <li>Support 24/7 en français</li>
             <li>Preuves de réserves auditées publiques</li>
             <li>500+ cryptomonnaies</li>
-            <li>xStocks (actions tokenisées)</li>
             <li>Interface débutant ET trader avancé</li>
             <li>Inscription dès 10€</li>
           </ul>
@@ -956,7 +956,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         </div>
       </div>
 
-      <p>Kraken se distingue en proposant <strong>trois applications complémentaires</strong>&nbsp;: Kraken (interface grand public), Kraken Pro (trading avancé) et Krak (carte de paiement Mastercard). L'écosystème s'est enrichi en 2025-2026 avec le lancement des <strong>xStocks</strong>, permettant d'investir dans des actions tokenisées comme Tesla, Apple ou Amazon.</p>
+      <p>Kraken se distingue en proposant <strong>trois applications complémentaires</strong>&nbsp;: Kraken (interface grand public), Kraken Pro (trading avancé) et Krak (carte de paiement Mastercard).</p>
 
       <!-- ═══ SÉCURITÉ ═══ -->
       <h2 class="section-title" id="securite">Sécurité</h2>
@@ -1050,7 +1050,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             </tr>
             <tr>
               <td class="highlight">Banque Centrale d'Irlande</td>
-              <td><span class="good">✓ Agréé CASP</span></td>
+              <td><span class="good">✓ Agréé</span></td>
               <td>Passeport européen via Payward Europe Solutions</td>
             </tr>
             <tr>
@@ -1125,7 +1125,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           </tbody>
         </table>
       </div>
-      <p style="font-size:0.82rem;color:var(--muted);">Paliers 1 à 8 sur 12 (volume sur 30 jours, exprimé en dollars par Kraken). Les paliers supérieurs existent&nbsp;: consulte la <a href="https://www.kraken.com/fr-fr/features/fee-schedule" target="_blank" rel="noopener" style="color:var(--teal)">grille officielle Kraken</a>. Source&nbsp;: grille Kraken consultée en octobre 2026.</p>
+      <p style="font-size:0.82rem;color:var(--muted);">Paliers 1 à 8 sur 12 (volume sur 30 jours, exprimé en dollars par Kraken). Les paliers supérieurs existent&nbsp;: consulte la <a href="https://www.kraken.com/fr-fr/features/fee-schedule" target="_blank" rel="noopener" style="color:var(--teal)">grille officielle Kraken</a>. Source&nbsp;: grille Kraken consultée en décembre 2026.</p>
 
       <h3 class="sub-title">Frais d'achat instantané (Kraken standard)</h3>
       <div class="tbl-scroll">
@@ -1161,10 +1161,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           </thead>
           <tbody>
             <tr>
-              <td class="highlight">Virement SEPA</td>
+              <td class="highlight">Virement</td>
               <td class="good">Gratuit</td>
               <td class="good">0,90 € – 1 €</td>
-              <td>0 à 5 jours ouvrables (quasi instantané en SEPA instantané)</td>
+              <td>0 à 5 jours ouvrables (quasi instantané par virement instantané)</td>
             </tr>
             <tr>
               <td class="highlight">Carte bancaire</td>
@@ -1189,7 +1189,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <div class="info-box">
-        <strong>Conseil COMPAREA&nbsp;:</strong> Pour minimiser les frais, utilise toujours le virement SEPA pour déposer, et Kraken Pro pour trader. Cette combinaison est la moins chère chez Kraken, mais les frais Pro ne sont plus parmi les plus bas du marché&nbsp;: voir la comparaison ci-dessous.
+        <strong>Conseil COMPAREA&nbsp;:</strong> Pour minimiser les frais, utilise toujours le virement pour déposer, et Kraken Pro pour trader. Cette combinaison est la moins chère chez Kraken, mais les frais Pro ne sont plus parmi les plus bas du marché&nbsp;: voir la comparaison ci-dessous.
       </div>
 
       <h3 class="sub-title">Comparaison frais trading avec la concurrence</h3>
@@ -1253,11 +1253,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
               <td>Sélection rigoureuse après audit</td>
               <td class="warn">Progressif</td>
             </tr>
-            <tr>
-              <td>xStocks (actions token.)</td>
-              <td>TSLA, AAPL, AMZN + 97 autres</td>
-              <td class="good">✓ Nouveau 2026</td>
-            </tr>
           </tbody>
         </table>
       </div>
@@ -1303,17 +1298,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
       <!-- ═══ FONCTIONNALITÉS ═══ -->
       <h2 class="section-title" id="fonctionnalites">Fonctionnalités Avancées 2026</h2>
-
-      <h3 class="sub-title">xStocks — La révolution de 2026</h3>
-      <p>Le lancement des <strong>xStocks</strong> est la grande innovation de Kraken en 2026. En partenariat avec le Nasdaq (mars 2026), Kraken permet maintenant d'investir dans <strong>100 actifs financiers tokenisés</strong> directement depuis l'interface crypto&nbsp;:</p>
-      <ul style="list-style:none;margin:0.8rem 0;">
-        <li style="color:var(--muted);padding:4px 0;">86 actions des plus grandes entreprises mondiales (Tesla, Apple, Amazon, Nvidia…)</li>
-        <li style="color:var(--muted);padding:4px 0;">14 ETFs thématiques</li>
-        <li style="color:var(--muted);padding:4px 0;">Métaux précieux tokenisés (or, argent, cuivre, platine, palladium)</li>
-      </ul>
-      <div class="info-box">
-        <strong>Important&nbsp;:</strong> Les xStocks ne confèrent pas de droits de vote, mais les dividendes sont bien reflétés dans la valeur du token. C'est une façon innovante de diversifier son portefeuille sans changer de plateforme.
-      </div>
 
       <h3 class="sub-title">Margin Trading & Futures</h3>
       <div class="tbl-scroll">
@@ -1403,7 +1387,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.04em;color:var(--white);margin-bottom:0.7rem;">Le staking n'est pas taxé à 31,4% — il peut atteindre 45%</h3>
         <p style="color:var(--muted);font-size:0.92rem;line-height:1.7;margin-bottom:0.8rem;">Presque tous les investisseurs supposent que leurs gains crypto sont taxés au <strong style="color:var(--white)">PFU de 31,4%</strong>. C'est vrai pour les plus-values de cession. <strong style="color:var(--gold)">Ce n'est pas vrai pour les récompenses de staking.</strong></p>
         <p style="color:var(--muted);font-size:0.92rem;line-height:1.7;margin-bottom:0.8rem;">Les récompenses de staking sont qualifiées de <strong style="color:var(--white)">revenus (BNC, selon impots.gouv.fr&nbsp;; interprétation variable, à faire valider par un professionnel)</strong> par l'administration fiscale française, taxés au <strong style="color:var(--white)">barème progressif de l'impôt sur le revenu</strong>.</p>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin:0.8rem 0;font-size:0.85rem;text-align:center;">
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.6rem;margin:0.8rem 0;font-size:0.85rem;text-align:center;overflow-wrap:break-word;">
           <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:0.7rem;">
             <div style="color:var(--teal);font-weight:700;font-size:1.1rem;">31,4%</div>
             <div style="color:var(--muted);">Plus-values crypto (PFU)</div>
@@ -1437,7 +1421,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           </thead>
           <tbody>
             <tr>
-              <td class="highlight">Virement SEPA</td>
+              <td class="highlight">Virement</td>
               <td class="good">✓</td>
               <td class="good">Gratuit</td>
               <td>1-3 jours ouvrés</td>
@@ -1483,7 +1467,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <h3 class="sub-title">Retraits vers compte bancaire</h3>
-      <p>Le retrait SEPA coûte <strong>1 €</strong> (virement SEPA classique ou SEPA instantané), et <strong>0,90 €</strong> lorsque Kraken passe par son prestataire ClearJunction (SEPA instantané). Le montant minimum à retirer est de 2 € (3 € via ClearJunction). Kraken peut proposer plusieurs prestataires&nbsp;: les frais exacts s'affichent sur ta page de retrait avant de valider (grille Kraken consultée le 08/12/2026).</p>
+      <p>Le retrait par virement coûte <strong>1 €</strong> (virement classique ou virement instantané), et <strong>0,90 €</strong> lorsque Kraken passe par son prestataire ClearJunction (virement instantané). Le montant minimum à retirer est de 2 € (3 € via ClearJunction). Kraken peut proposer plusieurs prestataires&nbsp;: les frais exacts s'affichent sur ta page de retrait avant de valider (grille Kraken consultée le 08/12/2026).</p>
 
       <h3 class="sub-title">Retraits crypto</h3>
       <p>Les retraits crypto coûtent uniquement les frais réseau (gas fees). Kraken ne prélève pas de frais supplémentaires. Le délai dépend de la blockchain concernée (BTC&nbsp;: <span class="approx">≈</span>&nbsp;30 min, ETH&nbsp;: <span class="approx">≈</span>&nbsp;5 min, SOL&nbsp;: instantané).</p>
@@ -1519,7 +1503,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <div class="step-num">4</div>
           <div class="step-content">
             <div class="step-title">Premier dépôt (1 min)</div>
-            <div class="step-desc">Rends-toi dans "Financement" → "Dépôt". Choisis le virement SEPA pour les meilleurs frais. Envoie ton premier virement avec la référence fournie par Kraken.</div>
+            <div class="step-desc">Rends-toi dans "Financement" → "Dépôt". Choisis le virement pour les meilleurs frais. Envoie ton premier virement avec la référence fournie par Kraken.</div>
           </div>
         </li>
         <li class="step">
@@ -1606,7 +1590,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
               <td class="good">0,10% / 0,10%</td>
             </tr>
             <tr>
-              <td>Frais retrait SEPA</td>
+              <td>Frais de retrait par virement</td>
               <td class="warn">0,90 € – 1 €</td>
               <td class="good">0€</td>
               <td class="warn"><span class="approx">≈</span>&nbsp;1€</td>
@@ -1659,7 +1643,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
       <div class="highlight-box">
         <h3>Verdict comparatif COMPAREA</h3>
-        <p><strong>Sécurité & fiabilité&nbsp;:</strong> Kraken gagne haut la main. <strong>Frais spot bruts&nbsp;:</strong> Bitvavo (0,15 % / 0,25 %) fait mieux que Kraken (0,40 % / 0,80 %)&nbsp;; Binance affichait les plus bas mais n'est plus accessible en France. <strong>Facilité pour débutants&nbsp;:</strong> Bitvavo est légèrement plus accessible. <strong>Au classement général&nbsp;:</strong> Kraken est n°5 de mon classement (7.45/10), derrière Bitvavo, Bitpanda, Trade Republic et Coinhouse&nbsp;: excellente pour la sécurité, pénalisée par ses frais.</p>
+        <p><strong>Sécurité & fiabilité&nbsp;:</strong> Kraken gagne haut la main. <strong>Frais spot bruts&nbsp;:</strong> Bitvavo (0,15 % / 0,25 %) fait mieux que Kraken (0,40 % / 0,80 %)&nbsp;; Binance affichait les plus bas mais n'est plus accessible en France. <strong>Facilité pour débutants&nbsp;:</strong> Bitvavo est légèrement plus accessible. <strong>Au classement général&nbsp;:</strong> Kraken est n°6 de mon classement (7.37/10), derrière Bitvavo, Bitpanda, Trade Republic, Coinhouse et Coinbase&nbsp;: excellente pour la sécurité, pénalisée par ses frais.</p>
       </div>
 
       <!-- ═══ POUR QUI ═══ -->
@@ -1715,7 +1699,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="faq-q" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('span').textContent=this.nextElementSibling.classList.contains('open')?'−':'+'" >
           Quels sont les frais réels sur Kraken pour acheter du Bitcoin&nbsp;? <span>+</span>
         </div>
-        <div class="faq-a">Achat instantané (interface standard)&nbsp;: 1% de frais + spread. Achat via Kraken Pro (ordre limit)&nbsp;: 0,40% maker ou 0,80% taker (palier d'entrée). Si tu achètes via carte bancaire, ma simulation d'achat (devis relevé sans validation, 29/09/2026) affiche <strong>6,68€ de frais sur 100€ investis</strong>. Ma recommandation&nbsp;: utilise le virement SEPA + Kraken Pro pour minimiser tes coûts.</div>
+        <div class="faq-a">Achat instantané (interface standard)&nbsp;: 1% de frais + spread. Achat via Kraken Pro (ordre limit)&nbsp;: 0,40% maker ou 0,80% taker (de base). Si tu achètes via carte bancaire, ma simulation d'achat (devis relevé sans validation, 29/09/2026) affiche <strong>6,68€ de frais sur 100€ investis</strong>. Ma recommandation&nbsp;: utilise le virement + Kraken Pro pour minimiser tes coûts.</div>
       </div>
 
       <div class="faq-item">
@@ -1729,7 +1713,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="faq-q" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('span').textContent=this.nextElementSibling.classList.contains('open')?'−':'+'" >
           Quel est le montant minimum pour investir sur Kraken&nbsp;? <span>+</span>
         </div>
-        <div class="faq-a">Le dépôt minimum est de 1€ par virement SEPA. Pour les achats instantanés, le minimum est de 10€. Kraken est donc accessible avec de très petits budgets, idéal pour commencer progressivement.</div>
+        <div class="faq-a">Le dépôt minimum est de 1€ par virement. Pour les achats instantanés, le minimum est de 10€. Kraken est donc accessible avec de très petits budgets, idéal pour commencer progressivement.</div>
       </div>
 
       <div class="faq-item">
@@ -1743,7 +1727,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="faq-q" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('span').textContent=this.nextElementSibling.classList.contains('open')?'−':'+'" >
           Comment retirer de l'argent de Kraken vers ma banque&nbsp;? <span>+</span>
         </div>
-        <div class="faq-a">Va dans "Financement" → "Retirer" → "Euros (SEPA)". Saisis ton IBAN et le montant. Les frais sont de 1 € par virement SEPA (classique ou instantané), ou de 0,90 € lorsque Kraken passe par son prestataire ClearJunction en SEPA instantané&nbsp;; le montant minimum est de 2 € (3 € via ClearJunction) (grille Kraken consultée le 08/12/2026). Le délai est de 0 à 5 jours ouvrables (quasi instantané en SEPA instantané). Certaines banques peuvent bloquer le virement la première fois&nbsp;; tu devras alors contacter ton conseiller.</div>
+        <div class="faq-a">Va dans "Financement" → "Retirer" → "Euros (SEPA)". Saisis ton IBAN et le montant. Les frais sont de 1 € par virement (classique ou instantané), ou de 0,90 € lorsque Kraken passe par son prestataire ClearJunction en virement instantané&nbsp;; le montant minimum est de 2 € (3 € via ClearJunction) (grille Kraken consultée le 08/12/2026). Le délai est de 0 à 5 jours ouvrables (quasi instantané par virement instantané). Certaines banques peuvent bloquer le virement la première fois&nbsp;; tu devras alors contacter ton conseiller.</div>
       </div>
 
       <div class="faq-item">
@@ -1767,12 +1751,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="faq-a">Oui. Kraken propose actuellement une offre de bienvenue&nbsp;: trade 100€ et reçois 15€ en crypto (conditions susceptibles de changer, voir le lien partenaire). Tu peux également parrainer des proches via un lien dédié. Les récompenses de parrainage sont considérées comme un revenu en France (à déclarer).</div>
       </div>
 
-      <div class="faq-item">
-        <div class="faq-q" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('span').textContent=this.nextElementSibling.classList.contains('open')?'−':'+'" >
-          Qu'est-ce que les xStocks de Kraken&nbsp;? <span>+</span>
-        </div>
-        <div class="faq-a">Les xStocks sont des actifs financiers tokenisés — 86 actions (Tesla, Apple, Amazon…), 14 ETFs et des métaux précieux. Ils permettent d'investir dans ces actifs directement depuis l'interface Kraken, sans ouvrir un compte-titre séparé. Ils ne confèrent pas de droits de vote mais les dividendes sont bien reflétés.</div>
-      </div>
 
       <div class="faq-item">
         <div class="faq-q" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('span').textContent=this.nextElementSibling.classList.contains('open')?'−':'+'" >
@@ -1792,7 +1770,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="faq-q" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('span').textContent=this.nextElementSibling.classList.contains('open')?'−':'+'" >
           Kraken vs Coinbase&nbsp;: laquelle choisir en France&nbsp;? <span>+</span>
         </div>
-        <div class="faq-a">Kraken est généralement préférable pour les investisseurs français. Les frais ne sont plus un avantage de Kraken (Kraken Pro&nbsp;: 0,40% maker / 0,80% taker au palier d'entrée, contre 0,50% taker chez Coinbase), mais le support est meilleur, et les deux sont bien régulées. Coinbase a l'avantage d'être cotée en bourse (transparence supplémentaire) mais ses frais élevés pénalisent les traders actifs.</div>
+        <div class="faq-a">Kraken est généralement préférable pour les investisseurs français. Les frais ne sont plus un avantage de Kraken (Kraken Pro&nbsp;: 0,40% maker / 0,80% taker de base, contre 0,50% taker chez Coinbase), mais le support est meilleur, et les deux sont bien régulées. Coinbase a l'avantage d'être cotée en bourse (transparence supplémentaire) mais ses frais élevés pénalisent les traders actifs.</div>
       </div>
 
       <div class="faq-item">
@@ -1806,8 +1784,8 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <h2 class="section-title">Mon Verdict Final</h2>
 
       <div class="verdict-card" style="border:1px solid rgba(0,229,196,0.3);">
-        <div style="display:flex;align-items:center;gap:1.2rem;margin-bottom:1.2rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--gold);line-height:1">7.45</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;margin-bottom:1.2rem;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--gold);line-height:1">7.37</div>
           <div>
             <div style="font-size:0.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em">Note Globale COMPAREA</div>
             <div style="color:var(--gold);font-size:1.3rem;">★★★½</div>
@@ -1815,10 +1793,10 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           </div>
         </div>
         <p style="color:var(--muted);">
-          <strong style="color:var(--white)">Kraken est une excellente option pour les investisseurs français qui placent la sécurité au premier plan.</strong> Avec 15 ans d'existence, un agrément MiCA, un support 24/7 en français et une gamme Pro complète (API, margin, futures), elle offre un très bon rapport sécurité/fonctionnalités. Au classement général, elle est n°5 (7.45/10), derrière Bitvavo, Bitpanda, Trade Republic et Coinhouse.
+          <strong style="color:var(--white)">Kraken est une excellente option pour les investisseurs français qui placent la sécurité au premier plan.</strong> Avec 15 ans d'existence, un agrément MiCA, un support 24/7 en français et une gamme Pro complète (API, margin, futures), elle offre un très bon rapport sécurité/fonctionnalités. Au classement général, elle est n°6 (7.37/10), derrière Bitvavo, Bitpanda, Trade Republic, Coinhouse et Coinbase.
         </p>
         <p style="color:var(--muted);">
-          Son seul point faible notable&nbsp;: les frais d'achat instantané (1% + spread) et carte (6,68€ sur 100€ investis, simulation d'achat) sont élevés. La solution&nbsp;: utiliser exclusivement le virement SEPA + Kraken Pro pour trader. L'absence de la Krak Card en France est également un manque temporaire.
+          Son seul point faible notable&nbsp;: les frais d'achat instantané (1% + spread) et carte (6,68€ sur 100€ investis, simulation d'achat) sont élevés. La solution&nbsp;: utiliser exclusivement le virement + Kraken Pro pour trader. L'absence de la Krak Card en France est également un manque temporaire.
         </p>
         <p style="color:var(--muted);">
           <strong style="color:var(--white)">Si ta priorité est la sécurité et la conformité réglementaire</strong>, Kraken est l'une des meilleures options disponibles en France en 2026. Si tu es un trader très actif cherchant les frais les plus bas, Bitvavo mérite d'être comparée — Binance n'est plus une option légale en France depuis juillet 2026.
@@ -1843,7 +1821,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
       <div class="sidebar-card">
         <div class="sidebar-note">
-          <div class="sidebar-note-num">7.45</div>
+          <div class="sidebar-note-num">7.37</div>
           <div style="color:var(--gold)">★★★½</div>
           <div class="sidebar-note-label">Note COMPAREA 2026</div>
         </div>
@@ -1865,11 +1843,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             <strong style="color:var(--gold)">1% + spread</strong>
           </div>
           <div class="sidebar-fee-row">
-            <span>Dépôt SEPA</span>
+            <span>Dépôt par virement</span>
             <strong style="color:var(--teal)">Gratuit</strong>
           </div>
           <div class="sidebar-fee-row">
-            <span>Retrait SEPA</span>
+            <span>Retrait par virement</span>
             <strong style="color:var(--teal)">dès 0,90 €</strong>
           </div>
           <div class="sidebar-fee-row">

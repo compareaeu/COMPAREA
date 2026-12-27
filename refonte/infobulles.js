@@ -1,12 +1,15 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   COMPAREA — infobulles (MiCA, AMF, spot, spread, KYC) : un seul composant pour tout le site
+   COMPAREA — infobulles des mots techniques : un seul composant pour tout le site
    - Les définitions sont écrites une seule fois, ici.
-   - MiCA et AMF : chaque occurrence du mot (casse exacte, mot entier) dans le texte visible
-     est balisée au chargement, y compris le texte ajouté ensuite par les scripts des pages.
-     Exclus : titres h1 à h6, liens, boutons, summary, option, code, en-tête et pied de page,
-     cellules qui ont déjà une infobulle (data-tip), et tout ce qui n'est pas du texte visible.
-   - spot, spread, KYC : seulement là où la page les balise elle-même (<span class="infobulle" data-terme="spot">,
-     data-terme="spread", data-terme="kyc").
+   - Chaque occurrence d'un terme (mot entier) dans le texte visible est balisée au chargement,
+     y compris le texte ajouté ensuite par les scripts des pages.
+     Exclus : titres h1 à h6, liens, boutons, summary, option, code, menu (#entete) et pied de page,
+     champs de formulaire, cellules qui ont déjà une infobulle (data-tip), et tout ce qui n'est pas
+     du texte visible.
+   - spread, KYC : seulement là où la page les balise elle-même (<span class="infobulle" data-terme="spread">,
+     data-terme="kyc").
+   - Guide des frais (frais-crypto-guide-2026) : mesure Search Console en cours, seuls MiCA et AMF y
+     sont balisés automatiquement, comme avant.
    - Sans script, le mot reste du texte normal : le style n'existe que lorsque ce fichier s'exécute.
    Skills : emil-design-eng (fondu 180 ms ease-out, ouverture instantanée si une autre bulle vient
    de se fermer, rien si mouvement réduit), mobile-native (survol réservé à la souris, toucher = clic,
@@ -23,12 +26,41 @@
     amf: "AMF (Autorité des marchés financiers)\u00a0: autorité publique qui veille à protéger les investisseurs. Elle publie sur son site la liste des plateformes crypto autorisées en France.",
     spot: "Trading spot\u00a0: acheter ou vendre une crypto tout de suite, au prix du moment, une fois ton compte de la plateforme approvisionné.",
     spread: "Spread\u00a0: écart entre le prix auquel tu achètes une crypto et le prix auquel tu pourrais la revendre au même moment. Il est déjà compris dans le prix affiché\u00a0: tu le verras rarement dans la ligne des frais.",
-    kyc: "KYC (Know Your Customer)\u00a0: vérification de ton identité par la plateforme, demandée avant ton premier achat. Il faut une pièce d'identité, parfois un selfie."
+    kyc: "KYC (Know Your Customer)\u00a0: vérification de ton identité par la plateforme, demandée avant ton premier achat. Il faut une pièce d'identité, parfois un selfie.",
+    psan: "PSAN (prestataire de services sur actifs numériques)\u00a0: ancien enregistrement français des plateformes crypto auprès de l'AMF, remplacé en 2026 par l'agrément européen MiCA.",
+    '2fa': "2FA (double authentification)\u00a0: pour te connecter, il faut ton mot de passe et un second code, reçu ou créé sur ton téléphone.",
+    cold: "Cold storage (stockage hors ligne)\u00a0: les clés des cryptos sont gardées sur des appareils non reliés à Internet, donc plus difficiles à pirater.",
+    dca: "DCA (achat régulier)\u00a0: tu investis une petite somme fixe à intervalle régulier, par exemple chaque mois, quel que soit le prix.",
+    maker: "Maker\u00a0: tu fixes ton prix et tu attends qu'un autre utilisateur l'accepte. Les frais sont souvent plus bas.",
+    taker: "Taker\u00a0: tu achètes ou vends tout de suite, à un prix déjà proposé. Les frais sont souvent plus élevés.",
+    bafin: "BaFin\u00a0: autorité allemande qui surveille les banques et les marchés financiers.",
+    esma: "ESMA\u00a0: autorité européenne des marchés financiers. Elle publie le registre des plateformes crypto agréées MiCA.",
+    mifid: "MiFID II\u00a0: règles européennes qui encadrent les placements financiers, dont les futures, pour protéger les investisseurs.",
+    wallet: "Wallet (portefeuille)\u00a0: l'outil qui garde les clés de tes cryptos et permet de les envoyer ou de les recevoir.",
+    web3: "Web3\u00a0: des services qui fonctionnent directement sur la blockchain, sans passer par une plateforme centrale.",
+    cashback: "Cashback\u00a0: une petite partie de ce que tu paies t'est rendue, ici en crypto.",
+    borg: "BORG\u00a0: la crypto créée par SwissBorg. En bloquer peut te donner du cashback sur les frais.",
+    f3916: "3916-bis\u00a0: formulaire joint à ta déclaration de revenus pour signaler un compte crypto ouvert à l'étranger."
   };
-  var TERMES_AUTO = { 'MiCA': 'mica', 'AMF': 'amf' };
-  var MOTIF = /(^|[^\p{L}\p{N}_])(MiCA|AMF)(?![\p{L}\p{N}_])/u;
+  // Formes écrites reconnues ; les plus longues d'abord (« double authentification (2FA) » en une seule bulle)
+  var GUIDE = /frais-crypto-guide/.test(window.location.pathname);
+  var FORMES = GUIDE ? ['MiCA', 'AMF'] : [
+    'MiCA', 'AMF', 'PSAN', 'BaFin', 'ESMA', 'MiFID(?: II)?', '[Ss]pot', '[Mm]akers?', '[Tt]akers?', 'DCA',
+    '[Dd]ouble authentification \\(2FA\\)', '2FA \\(double authentification\\)', '[Aa]uthentification à deux facteurs',
+    '[Aa]uthentification 2FA', '[Dd]ouble authentification', '2FA', '[Cc]old [Ss]torage', '[Ww]allets?', 'Web3',
+    '[Cc]ashback', 'BORG', '3916[-\u2011]bis'
+  ];
+  var MOTIF = new RegExp('(^|[^\\p{L}\\p{N}_])(' + FORMES.join('|') + ')(?![\\p{L}\\p{N}_])', 'u');
+  function terme(forme) {
+    var f = forme.toLowerCase();
+    if (/2fa|authentification/.test(f)) return '2fa';
+    if (/^cold/.test(f)) return 'cold';
+    if (/^mifid/.test(f)) return 'mifid';
+    if (/^3916/.test(f)) return 'f3916';
+    return f.replace(/^(maker|taker|wallet)s$/, '$1');
+  }
   var EXCLUS = 'h1,h2,h3,h4,h5,h6,a,button,summary,option,select,textarea,code,pre,kbd,samp,script,style,noscript,template,svg,title,'
-             + '#entete,header,footer,[data-tip],.infobulle,.infobulle-bulle';
+             + '#entete,footer,nav,[role="button"],[role="tab"],[data-tip],.infobulle,.infobulle-bulle';
 
   var racine = document.documentElement;
   racine.classList.add('ib-actif');
@@ -75,10 +107,12 @@
     el.setAttribute('aria-describedby', bulle(terme).id);
   }
 
-  /* ── Balisage automatique de MiCA et AMF dans le texte visible ── */
+  /* ── Balisage automatique des termes dans le texte visible ── */
   function exclu(noeud) {
     var p = noeud.parentElement;
-    return !p || !!p.closest(EXCLUS);
+    if (!p || p.closest(EXCLUS)) return true;
+    var champ = p.closest('label');   // toucher le libellé d'une case ou d'un champ doit agir sur le champ
+    return !!champ && (champ.hasAttribute('for') || !!champ.querySelector('input, select, textarea'));
   }
   function baliser(racineScan) {
     if (!racineScan || !document.body) return;
@@ -96,7 +130,7 @@
         if (debut > 0) frag.appendChild(document.createTextNode(reste.slice(0, debut)));
         var s = document.createElement('span');
         s.className = 'infobulle';
-        s.setAttribute('data-terme', TERMES_AUTO[m[2]]);
+        s.setAttribute('data-terme', terme(m[2]));
         s.textContent = m[2];
         preparer(s);
         frag.appendChild(s);
@@ -113,7 +147,7 @@
       }
       n.parentNode.replaceChild(frag, n);
     });
-    // Termes balisés directement dans la page (spot)
+    // Termes balisés directement dans la page (spot, spread, KYC)
     var dejaLa = racineScan.querySelectorAll ? racineScan.querySelectorAll('.infobulle[data-terme]') : [];
     for (var i = 0; i < dejaLa.length; i++) preparer(dejaLa[i]);
   }
