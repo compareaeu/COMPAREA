@@ -69,7 +69,7 @@ Vérifié au calculateur : Trade Republic n'affiche jamais « 0 % » et n'est pa
 - Liens internes : 427 contrôlés, 1 cassé, présent avant : « Avis plateformes » (`/#avis`) dans le fil d'Ariane de l'avis Kraken.
 - Liens de parrainage : 8 sur 8 exacts, `noopener sponsored`, nouvel onglet. Aucun pour OKX, Bybit, Binance.
 - 15 pages à 320, 390 et 1280 px : aucun débordement, aucune erreur de console.
-- Podium, texte navy sur tes visuels (1280, 390, 320 px, fermées et ouvertes) : argent 6,2:1 au moins ; or 4,15:1 à deux endroits sur ordinateur ; bronze jusqu'à 2,27:1. Avec un voile blanc (or 6 %, bronze 28 %, **non appliqué**) : 4,58:1 au moins partout. Contour de focus navy, bulle d'infobulle inchangée.
+- Podium, texte navy sur tes visuels (1280, 390, 320 px, fermées et ouvertes) : argent 6,2:1 au moins ; or 4,15:1 à deux endroits sur ordinateur ; bronze jusqu'à 2,27:1. Tu as choisi le 27/12 de garder les couleurs telles quelles, sans voile. Contour de focus navy, bulle d'infobulle inchangée.
 - Classement : place réservée au chargement remise à la nouvelle hauteur de la liste.
 - Arrivée par une ancre au téléphone : décalage de 0,08 le plus souvent (0,13 une fois sur 7), contre 0,03 avant. Il vient de l'arrivée des polices web sur les nouveaux textes (0 sans elles).
 
@@ -124,7 +124,6 @@ En ligne, il n'a déjà ni KuCoin ni lien vers Binance vs Coinbase : **ne le té
 
 ## À décider
 
-0. Voile clair sur le bronze (28 %) et l'or (6 %) ? Sans lui, des textes du bronze restent sous 4,5:1.
 1. Frais d'achat : garder « ≥ 1,10 € » (grille) pour Bybit, ou remettre ton relevé « au moins 2,10 € » ? Je garde la grille.
 2. Tableau des frais d'achat : mettre à jour OKX, Coinbase et Crypto.com (point 9) ?
 3. Comparer : écrire « 0,99 % achat / 1,29 % vente » pour Coinhouse (point 15) ?
