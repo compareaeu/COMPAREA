@@ -211,43 +211,6 @@
     .ico-yes{color:var(--teal);}
     .ico-no{color:var(--red);opacity:0.7;}
 
-    /* CARTES EXCHANGES */
-    .ex-cards{display:flex;flex-direction:column;gap:1.5rem;margin:1.5rem 0;}
-    .ex-card{
-      background:var(--panel);border:1px solid var(--border);
-      border-radius:16px;overflow:hidden;transition:border-color 0.2s;
-    }
-    .ex-card:hover{border-color:var(--teal);}
-    .ex-card-head{
-      display:flex;align-items:center;gap:14px;
-      padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);
-    }
-    .ex-logo{
-      width:46px;height:46px;border-radius:12px;
-      display:flex;align-items:center;justify-content:center;
-      font-family:'Bebas Neue',sans-serif;font-size:1.1rem;flex-shrink:0;
-    }
-    .ex-card-head h3{margin:0;font-size:1rem;}
-    .ex-tagline{font-size:0.78rem;color:var(--muted);margin-top:2px;}
-    .ex-score{
-      margin-left:auto;
-      background:rgba(0,229,196,0.1);border:1px solid rgba(0,229,196,0.25);
-      color:var(--teal);font-family:'Bebas Neue',sans-serif;
-      font-size:1.2rem;padding:5px 12px;border-radius:8px;
-    }
-    .ex-card-body{padding:1.2rem 1.5rem;}
-    .ex-card-foot{
-      padding:1rem 1.5rem;border-top:1px solid var(--border);
-      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
-    }
-    .ex-fee{font-size:0.82rem;color:var(--muted);}
-    .ex-fee strong{color:var(--teal);}
-    .btn-ex{
-      display:inline-flex;align-items:center;gap:6px;
-      padding:8px 18px;border-radius:8px;font-size:0.82rem;
-      font-weight:700;text-decoration:none;transition:all 0.2s;
-    }
-
     /* ENCADRÉS */
     .alert-box{
       border-radius:var(--r);padding:1.2rem 1.5rem;margin:1.5rem 0;
@@ -348,20 +311,20 @@
        arguments en entier, accroche dans le détail (4160 px à 1440 et à 820, 5290 à 430, 5530 à 412, 5640 à 390, 5750 à 360, 6500 à 320, mesuré le 27/12/2026) : l'arrivée par
        une ancre #classement-… ne fait plus sauter la page. Un palier par groupe de largeurs, calé sur les téléphones courants.
        À remesurer si une plateforme s'ajoute ou si les textes changent beaucoup. Sans JavaScript, rien n'est réservé. */
-    @media (scripting:enabled){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4160px;}}
-    @media (scripting:enabled) and (max-width:899px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4160px;}}
-    @media (scripting:enabled) and (max-width:640px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4800px;}}
-    @media (scripting:enabled) and (max-width:480px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5290px;}}
-    @media (scripting:enabled) and (max-width:420px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5530px;}}
-    @media (scripting:enabled) and (max-width:400px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5640px;}}
-    @media (scripting:enabled) and (max-width:360px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5750px;}}
-    @media (scripting:enabled) and (max-width:340px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:6500px;}}
+    @media (scripting:enabled){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4200px;}}
+    @media (scripting:enabled) and (max-width:899px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4200px;}}
+    @media (scripting:enabled) and (max-width:640px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:4820px;}}
+    @media (scripting:enabled) and (max-width:480px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5330px;}}
+    @media (scripting:enabled) and (max-width:420px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5580px;}}
+    @media (scripting:enabled) and (max-width:400px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5680px;}}
+    @media (scripting:enabled) and (max-width:360px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:5810px;}}
+    @media (scripting:enabled) and (max-width:340px){#classement-7-criteres .cl-liste:not(.est-pret){min-height:6580px;}}
     #classement-7-criteres .cl-ligne{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}
     #classement-7-criteres .cl-tete{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,auto);align-items:center;column-gap:12px;}
     #classement-7-criteres .cl-pos{font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:1.9rem;line-height:1;color:#b8cfe6;min-width:1.4ch;text-align:center;}
     #classement-7-criteres .cl-logo{width:36px;height:36px;display:flex;align-items:center;justify-content:center;}
     #classement-7-criteres .cl-logo .logo-pf{height:100%;}
-    #classement-7-criteres .cl-nom{font-weight:700;font-size:1.02rem;color:#ffffff;overflow-wrap:anywhere;}
+    #classement-7-criteres .cl-nom{margin:0;font-weight:700;font-size:1.02rem;color:#ffffff;overflow-wrap:anywhere;}
     #classement-7-criteres .cl-note{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:110px;}
     #classement-7-criteres .cl-chiffre{font-family:'Bebas Neue','Bebas Fallback',sans-serif;font-size:1.7rem;line-height:1;color:#00e5c4;letter-spacing:0.03em;}
     #classement-7-criteres .cl-sur{font-size:0.8rem;color:#a8bdd4;font-family:'Outfit','Outfit Fallback',sans-serif;letter-spacing:0;margin-left:2px;}
@@ -396,7 +359,7 @@
       transition:transform 160ms cubic-bezier(0.23,1,0.32,1);}
     #classement-7-criteres .cl-voir:active{transform:scale(0.97);}
     #classement-7-criteres .cl-voir[hidden]{display:none;}   /* détail ouvert : « Voir les N autres » disparaît (sinon display:inline-flex l'emporte sur hidden) */
-    #classement-7-criteres .cl-voir:focus-visible,#classement-7-criteres .cl-detail h3:focus-visible{outline:2px solid #00e5c4;outline-offset:3px;border-radius:4px;}
+    #classement-7-criteres .cl-voir:focus-visible,#classement-7-criteres .cl-detail h4:focus-visible{outline:2px solid #00e5c4;outline-offset:3px;border-radius:4px;}
     #classement-7-criteres .cl-partenaire{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;margin-left:auto;border-radius:10px;
       background:#00e5c4;color:#0b1426;font:700 0.88rem 'Outfit','Outfit Fallback',sans-serif;text-decoration:none;white-space:nowrap;
       touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),opacity 150ms ease;}
@@ -414,7 +377,7 @@
     #classement-7-criteres .cl-detail > summary:active{transform:scale(0.97);}
     #classement-7-criteres .cl-detail > summary:focus-visible{outline:2px solid #00e5c4;outline-offset:3px;border-radius:4px;}
     #classement-7-criteres .cl-detail[open] .lib-ferme,#classement-7-criteres .cl-detail:not([open]) .lib-ouvert{display:none;}
-    #classement-7-criteres .cl-detail h3{font-size:1rem;margin:6px 0 0;color:#ffffff;outline:none;}
+    #classement-7-criteres .cl-detail h4{font-size:1rem;margin:6px 0 0;color:#ffffff;outline:none;}
     #classement-7-criteres .cl-detail[open] > :not(summary){animation:cl-fondu 160ms cubic-bezier(0.23,1,0.32,1);}
     @keyframes cl-fondu{from{opacity:0}to{opacity:1}}
     #classement-7-criteres .cl-parrainage,#classement-7-criteres .cl-maj{font-size:0.8rem;color:#a8bdd4;margin:1rem 0 0;}
@@ -438,7 +401,7 @@
     #classement-7-criteres .cl-ligne:nth-child(2){background:#C0C7D1 url("img/podium-argent.jpg") center / cover no-repeat;}
     #classement-7-criteres .cl-ligne:nth-child(3){background:#CD7F32 url("img/podium-bronze.jpg") center / cover no-repeat;}
     #classement-7-criteres .cl-ligne:nth-child(-n+3){background-origin:border-box;border-color:transparent;color:#0b1426;}
-    #classement-7-criteres .cl-ligne:nth-child(-n+3) :is(.cl-pos,.cl-nom,.cl-chiffre,.cl-sur,.cl-indispo,.cl-tagline,.cl-ideal,.cl-ideal strong,.cl-chiffres dt,.cl-chiffres dd,.cl-partiel,.cl-args li,.cl-signe,.cl-profil,.cl-voir,.cl-detail > summary,.cl-detail h3,.infobulle){color:#0b1426;}
+    #classement-7-criteres .cl-ligne:nth-child(-n+3) :is(.cl-pos,.cl-nom,.cl-chiffre,.cl-sur,.cl-indispo,.cl-tagline,.cl-ideal,.cl-ideal strong,.cl-chiffres dt,.cl-chiffres dd,.cl-partiel,.cl-args li,.cl-signe,.cl-profil,.cl-voir,.cl-detail > summary,.cl-detail h4,.infobulle){color:#0b1426;}
     #classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-signe{-webkit-text-stroke:0.6px #0b1426;}   /* + et − bien gras : le signe distingue, pas la couleur */
     #classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-voir,#classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-detail > summary{font-weight:700;}
     #classement-7-criteres .cl-ligne:nth-child(-n+3) :is(.cl-voir,.cl-detail > summary){padding-inline:10px;margin-inline:-8px;border-radius:8px;}
@@ -464,7 +427,7 @@
       /* Cases du podium : pas de texte blanc ; au survol, un fond clair (il garde le contraste) */
       #classement-7-criteres .cl-ligne:nth-child(-n+3) :is(.cl-voir, .cl-detail > summary):hover { color: #0b1426; background: rgba(255, 255, 255, 0.35); }
       /* couleur écrite dans la balise elle-même : !important est nécessaire pour la remplacer au survol */
-      .alert-text a:hover, .page > p > a:hover, .btn-ex:hover { color: #ffffff !important; }
+      .alert-text a:hover, .page > p > a:hover { color: #ffffff !important; }
     }
   </style>
 <style id="logos-pf-css">
@@ -785,7 +748,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div>
 
   <div class="alert-box alert-warn" style="margin-top:-1.5rem;margin-bottom:2rem;">
-    <div class="alert-text"><strong>Mise à jour importante (septembre 2026)&nbsp;:</strong> Binance n'est plus enregistrée PSAN en France depuis le 2 juillet 2026 (radiation du registre AMF) et n'a pas obtenu d'agrément MiCA. Elle n'est donc plus accessible légalement aux résidents français et ne figure plus dans mon classement des plateformes recommandées — elle est présentée en fin d'article à titre informatif uniquement.</div>
+    <div class="alert-text"><strong>Mise à jour importante (septembre 2026)&nbsp;:</strong> Binance n'est plus enregistrée PSAN en France depuis le 2 juillet 2026 (radiation du registre AMF) et n'a pas obtenu d'agrément MiCA. Elle n'est donc plus accessible légalement aux résidents français et ne figure plus dans mon classement des plateformes recommandées — elle est présentée en fin de classement à titre informatif uniquement.</div>
   </div>
 
   <div class="alert-box alert-warn" style="margin-bottom:2rem;">
@@ -797,11 +760,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="toc-title">Sommaire</div>
     <ol>
       <li><a href="#criteres">Les critères essentiels pour choisir</a></li>
-      <li><a href="#classement">Mon classement 2026</a></li>
-      <li><a href="#coinbase">Coinbase&nbsp;: simple, mais chère par carte</a></li>
-      <li><a href="#bitpanda">Bitpanda&nbsp;: grand choix, virements gratuits</a></li>
-      <li><a href="#kraken">Kraken&nbsp;: grand choix, évite la carte</a></li>
-      <li><a href="#binance">Binance — non accessible en France</a></li>
+      <li><a href="#classement-7-criteres">Mon classement 2026</a></li>
       <li><a href="#psan">La réglementation en France (PSAN / MiCA)</a></li>
       <li><a href="#faq">Questions fréquentes</a></li>
     </ol>
@@ -847,104 +806,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <p class="cl-maj" id="classementNotesMaj" hidden></p>
     <p class="cl-parrainage">Certains liens sur ce site sont des liens de parrainage.</p>
   </section>
-
-  <!-- CLASSEMENT -->
-  <h2 id="classement">Mon classement 2026</h2>
-  <p>Voici mon verdict après analyse complète de chaque plateforme disponible en France en 2026&nbsp;:</p>
-
-  <!-- COINBASE -->
-  <h2 id="coinbase">Coinbase&nbsp;: simple, mais chère par carte</h2>
-
-  <div class="ex-cards">
-    <div class="ex-card">
-      <div class="ex-card-head">
-        <div class="ex-logo logo-pf-boite" style="background:rgba(0,82,255,0.15);color:#0052FF"><svg class="logo-pf" role="img" aria-label="Coinbase" focusable="false"><use href="#logo-coinbase"/></svg></div>
-        <div>
-          <h3>Coinbase</h3>
-          <div class="ex-tagline">Agréé MiCA au Luxembourg&nbsp;; site et application en français</div>
-        </div>
-        <div class="ex-score">7,42/10</div>
-      </div>
-      <div class="ex-card-body">
-        <p>Coinbase est simple à prendre en main, avec un site en français et une société cotée en Bourse. Par carte, ses frais sont élevés&nbsp;: 8,66&nbsp;€ perdus sur un aller-retour de 100&nbsp;€ (septembre 2026).</p>
-      </div>
-      <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.50%</strong> · MiCA&nbsp;: <strong style="color:var(--teal)">✓</strong></div>
-        <a href="https://coinbase.com/join/99WQY8T?src=referral-link" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(0,82,255,0.15);color:#6699ff;border:1px solid rgba(0,82,255,0.4);">S'inscrire sur Coinbase →</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- BITPANDA -->
-  <h2 id="bitpanda">Bitpanda&nbsp;: grand choix, virements gratuits</h2>
-
-  <div class="ex-cards">
-    <div class="ex-card">
-      <div class="ex-card-head">
-        <div class="ex-logo logo-pf-boite" style="background:rgba(0,212,170,0.15);color:#00D4AA"><svg class="logo-pf" role="img" aria-label="Bitpanda" focusable="false"><use href="#logo-bitpanda"/></svg></div>
-        <div>
-          <h3>Bitpanda</h3>
-          <div class="ex-tagline">Plus de 650 cryptos et des achats automatiques</div>
-        </div>
-        <div class="ex-score">8,70/10</div>
-      </div>
-      <div class="ex-card-body">
-        <p>Bitpanda est une plateforme autrichienne agréée MiCA. Elle propose plus de 650 cryptos et des achats automatiques (DCA).</p>
-      </div>
-      <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.25%</strong> · MiCA&nbsp;: <strong style="color:var(--teal)">✓</strong></div>
-        <a href="https://www.bitpanda.com/?ref=354824805571018004" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(0,212,170,0.15);color:#00D4AA;border:1px solid rgba(0,212,170,0.4);">S'inscrire sur Bitpanda →</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- KRAKEN -->
-  <h2 id="kraken">Kraken&nbsp;: grand choix, évite la carte</h2>
-
-  <div class="ex-cards">
-    <div class="ex-card">
-      <div class="ex-card-head">
-        <div class="ex-logo logo-pf-boite" style="background:rgba(87,65,217,0.15);color:#5741D9"><svg class="logo-pf" role="img" aria-label="Kraken" focusable="false"><use href="#logo-kraken"/></svg></div>
-        <div>
-          <h3>Kraken</h3>
-          <div class="ex-tagline">Agréé MiCA en Irlande, autorisé en France</div>
-        </div>
-        <div class="ex-score" style="color:var(--gold)">7,37/10</div>
-      </div>
-      <div class="ex-card-body">
-        <p>Kraken est agréée MiCA par la Banque centrale d'Irlande. En juin 2024, une faille a permis de retirer près de 3&nbsp;M$ de sa trésorerie (aucun actif client en danger selon Kraken). Dépôt par virement gratuit&nbsp;; frais de trading de base de 0,40&nbsp;% (maker) à 0,80&nbsp;% (taker). Attention à l'achat par carte&nbsp;: ma simulation du 29/09/2026 affiche 6,68&nbsp;€ de frais sur 100&nbsp;€ investis, le montant le plus élevé relevé sur ce site. Dépose par virement.</p>
-      </div>
-      <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.80%</strong> · Achat carte&nbsp;: <strong style="color:var(--red)">6,68€/100€</strong> · MiCA&nbsp;: <strong style="color:var(--teal)">✓</strong></div>
-        <a href="https://invite.kraken.com/JDNW/y2v1ml9c" target="_blank" rel="noopener sponsored" class="btn-ex" style="background:rgba(87,65,217,0.15);color:#9b8ee8;border:1px solid rgba(87,65,217,0.4);">S'inscrire sur Kraken →</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- BINANCE -->
-  <h2 id="binance">Binance — non accessible en France</h2>
-
-  <p>Binance reste le plus grand exchange (plateforme) mondial en volume, mais depuis le <strong>2 juillet 2026</strong>, son enregistrement PSAN en France a été radié par l'AMF et elle n'a pas obtenu d'agrément MiCA. Elle est donc <strong>exclue de mon classement</strong> ci-dessus — elle ne peut plus être ouverte par un résident français&nbsp;; les comptes existants ne servent plus qu'à retirer ses fonds avant leur clôture annoncée au 31 décembre 2026. Je la mentionne ici à titre informatif uniquement.</p>
-
-  <div class="ex-cards">
-    <div class="ex-card" style="opacity:0.75;">
-      <div class="ex-card-head">
-        <div class="ex-logo logo-pf-boite" style="background:rgba(240,185,11,0.15);color:#F0B90B"><svg class="logo-pf" role="img" aria-label="Binance" focusable="false"><use href="#logo-binance"/></svg></div>
-        <div>
-          <h3>Binance</h3>
-          <div class="ex-tagline">Non agréée MiCA — PSAN radié (07/2026)</div>
-        </div>
-        <div class="ex-score" style="background:rgba(255,78,106,0.1);border-color:rgba(255,78,106,0.25);color:var(--red);">✗ Non éligible</div>
-      </div>
-      <div class="ex-card-body">
-        <p>Binance affiche des frais spot parmi les plus bas du marché (<strong>0.10%</strong>) et reste l'exchange (plateforme) le plus liquide au monde. Mais depuis la radiation de son enregistrement PSAN (02/07/2026) et faute d'agrément MiCA, elle n'est plus une option légale pour un résident français en 2026 — quels que soient ses avantages tarifaires par ailleurs.</p>
-      </div>
-      <div class="ex-card-foot">
-        <div class="ex-fee">Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: <strong>0.10%</strong> · PSAN radié (07/2026) · MiCA&nbsp;: <strong style="color:var(--red)">✗</strong></div>
-      </div>
-      <p style="font-size:0.78rem;color:var(--dim);padding:0 1.5rem 1.2rem;">Pas de lien d'inscription&nbsp;: la plateforme n'est plus accessible légalement aux résidents français.</p>
-    </div>
-  </div>
 
   <!-- PSAN -->
   <h2 id="psan">La réglementation en France&nbsp;: de PSAN à MiCA</h2>
@@ -1009,7 +870,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <p style="margin-top:0.5rem;">Données vérifiées en décembre 2026 · Cet article contient des liens affiliés</p>
 </footer>
 
-<script src="donnees-comparea.js?v=2026-12-27"></script>
+<script src="donnees-comparea.js?v=2026-12-27-2"></script>
 <script>
 // Classement sur 7 critères : mêmes données et même rendu que l'accueil (fichier partagé donnees-comparea.js).
 // Si le fichier manquait, la liste resterait vide, sans erreur.
@@ -1055,7 +916,7 @@ const EX = DONNEES.plateformes;
       <div class="cl-tete">
         <span class="cl-pos">${i + 1}</span>
         <span class="cl-logo logo-pf-boite"><svg class="logo-pf" role="img" aria-label="${esc(p.name)}" focusable="false"><use href="#logo-${p.id}"/></svg></span>
-        <span class="cl-nom">${esc(p.name)}</span>
+        <h3 class="cl-nom">${esc(p.name)}</h3>
         ${noteHtml}
       </div>
       ${p.best ? `<p class="cl-ideal">Idéal pour\u00a0: <strong>${esc(p.best)}</strong></p>` : ''}
@@ -1070,7 +931,7 @@ const EX = DONNEES.plateformes;
         <details class="cl-detail" id="detail-${p.ancre}">
           <summary><span class="lib-ferme">Voir le détail</span><span class="lib-ouvert">Masquer le détail</span></summary>
           ${p.tagline ? `<p class="cl-tagline">${esc(p.tagline)}</p>` : ''}
-          <h3 tabindex="-1">Avantages et inconvénients de ${esc(p.name)}</h3>
+          <h4 tabindex="-1">Avantages et inconvénients de ${esc(p.name)}</h4>
           ${colonnes(plus, moins)}
         </details>
         ${partenaire}
@@ -1097,7 +958,7 @@ const EX = DONNEES.plateformes;
   }
   function ouvrir(ligne, focus) {
     basculer(ligne, true, null);
-    if (focus) { const h = ligne.querySelector('.cl-detail h3'); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'nearest', behavior: 'instant' }); }
+    if (focus) { const h = ligne.querySelector('.cl-detail h4'); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'nearest', behavior: 'instant' }); }
   }
   liste.addEventListener('click', e => {
     const s = e.target.closest('.cl-detail > summary');
@@ -1108,11 +969,16 @@ const EX = DONNEES.plateformes;
   // Recherche dans la page (Ctrl+F) : le navigateur ouvre le détail qui contient le mot
   liste.addEventListener('toggle', e => { const l = e.target.closest && e.target.closest('.cl-ligne'); if (l) synchro(l); }, true);
   // Arrivée avec une ancre #classement-… : la fiche courte (fermée) vient à l'écran ; le détail reste replié
+  // Adresses de l'ancienne rubrique détaillée (liens gardés ailleurs, favoris) : elles mènent au classement
+  const ANCIENNES = new Map([['classement', 'classement-7-criteres'], ['coinbase', 'classement-coinbase'],
+    ['bitpanda', 'classement-bitpanda'], ['kraken', 'classement-kraken'], ['binance', 'classement-binance']]);
   function ancre() {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = decodeURIComponent(location.hash.slice(1));
+    const nouvelle = ANCIENNES.get(id);
+    if (nouvelle) { id = nouvelle; history.replaceState(null, '', '#' + id); }
     if (id.indexOf('classement-') !== 0) return;
     const l = document.getElementById(id);
-    if (!l || !l.classList.contains('cl-ligne')) return;
+    if (!l || (!nouvelle && !l.classList.contains('cl-ligne'))) return;
     l.scrollIntoView({ block: 'start', behavior: 'instant' });   // directement, sans long défilement animé
   }
   ancre();

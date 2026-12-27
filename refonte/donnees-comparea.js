@@ -47,7 +47,7 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Frais spot de base\u00a0: 0,10\u00a0% (hors France)' },
       { signe:'−', profil:'Tous profils', texte:'Enregistrement PSAN radié le 02/07/2026 (fin du régime sans agrément MiCA)' },
       { signe:'−', profil:'Tous profils', texte:'Pas d\'agrément MiCA\u00a0: Binance France l\'a indiqué à ses clients' },
-      { signe:'−', profil:'Tous profils', texte:'Comptes français clôturés le 31/12/2026 (annonce de Binance à ses clients, relayée par la presse)' }
+      { signe:'−', profil:'Tous profils', texte:'Compte déjà ouvert\u00a0: retire tes cryptos avant la clôture annoncée au 31/12/2026 (selon la presse)' }
     ],
     table:{ spot:'0.10%', buy:'1.8%', withdraw:'≈\u00a01€', kyc:true, france:false, supportFR:false, staking:true, futures:true, beginner:false, note:5.88 }
   },
@@ -60,7 +60,7 @@ var plateformes = [
     best:'Débuter, puis passer à la version avancée (Coinbase Advanced)',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Site et application en français' },
+      { signe:'+', profil:'Tous profils', texte:'Simple à prendre en main, site et application en français' },
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA au Luxembourg (20/06/2025)' },
       { signe:'+', profil:'Tous profils', texte:'Dépôt et retrait par virement gratuits' },
       { signe:'+', profil:'Tous profils', texte:'Plus de 200 cryptos' },
@@ -85,7 +85,7 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA en Irlande (25/06/2025)' },
       { signe:'+', profil:'Débutant', texte:'Dépôt par virement gratuit' },
       { signe:'+', profil:'Trader', texte:'Produits avancés et risqués\u00a0: futures (MiFID II), levier jusqu\'à 10x' },
-      { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 6,68\u00a0€ de frais sur 100\u00a0€ (simulation)' },
+      { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 6,68\u00a0€ de frais sur 100\u00a0€ (simulation du 29/09/2026, sans achat réel), le plus élevé que j\'ai relevé. Mieux vaut déposer par virement.' },
       { signe:'−', profil:'Trader', texte:'Frais de trading de base élevés\u00a0: 0,40\u00a0% à 0,80\u00a0%' },
       { signe:'−', profil:'Tous profils', texte:'Juin 2024\u00a0: une faille a permis de retirer environ 3 M$ de la réserve de Kraken (corrigée\u00a0; aucun argent client touché selon Kraken)' },
       { signe:'−', profil:'Tous profils', texte:'Retrait par virement\u00a0: 1\u00a0€' }
