@@ -10,7 +10,7 @@ Skills utilisés : fix-layout-shift, break-ui, emil-design-eng, mobile-native, u
 - Partie 3 : page Binance vs Coinbase supprimée, redirection 301 dans `.htaccess`, liens, sitemap et carte de blog retirés. KuCoin retiré. « 10 plateformes ».
 - Partie 4 : frais, notes, OKX, couleurs Coinhouse et OKX, liens de parrainage, accroches, avantages et inconvénients, Bybit (logo de @web3icons/core 4.1.1, licence MIT, symbole seul).
 - Parties 5 et 6 : page classement et méthodologie.
-- Ajout : les 3 premières cases du classement en or, argent, bronze (textes navy, pastille navy sous le logo).
+- Ajout : les 3 premières cases du classement ont tes visuels or, argent et bronze (`refonte/img/`, fichiers non modifiés ; textes navy, pastille navy sous le logo). Reçus en JPEG : nommés `.jpg`, pas `.webp`.
 - Accueil : avec « réduire les animations », Bitvavo restait caché derrière la planète depuis l'ajout de Bybit ; les 10 logos sont visibles.
 - Kraken (avis) : débordement de 43 px à 320 px corrigé (il existait avant), rang mis à jour (n°6, 7,37).
 
@@ -69,7 +69,7 @@ Vérifié au calculateur : Trade Republic n'affiche jamais « 0 % » et n'est pa
 - Liens internes : 427 contrôlés, 1 cassé, présent avant : « Avis plateformes » (`/#avis`) dans le fil d'Ariane de l'avis Kraken.
 - Liens de parrainage : 8 sur 8 exacts, `noopener sponsored`, nouvel onglet. Aucun pour OKX, Bybit, Binance.
 - 15 pages à 320, 390 et 1280 px : aucun débordement, aucune erreur de console.
-- Podium : contraste le plus faible 4,93:1 (fiches fermées et ouvertes, 1280, 390, 320 px), contour de focus navy, bulle d'infobulle inchangée.
+- Podium, texte navy sur tes visuels (1280, 390, 320 px, fermées et ouvertes) : argent 6,2:1 au moins ; or 4,15:1 à deux endroits sur ordinateur ; bronze jusqu'à 2,27:1. Avec un voile blanc (or 6 %, bronze 28 %, **non appliqué**) : 4,58:1 au moins partout. Contour de focus navy, bulle d'infobulle inchangée.
 - Classement : place réservée au chargement remise à la nouvelle hauteur de la liste.
 - Arrivée par une ancre au téléphone : décalage de 0,08 le plus souvent (0,13 une fois sur 7), contre 0,03 avant. Il vient de l'arrivée des polices web sur les nouveaux textes (0 sans elles).
 
@@ -112,6 +112,7 @@ En ligne, il n'a déjà ni KuCoin ni lien vers Binance vs Coinbase : **ne le té
 
 ## À signaler
 
+- Les 3 visuels du podium pèsent 1,05 Mo au total (compression en WebP possible, à ton accord).
 - Bybit sur « Frais d'achat » : ligne « ≥ 1,10 €, frais affichés, hors écart de prix (grille Bybit) », sans coche « relevé ». L'ancien relevé « au moins 2,10 € (26/11) » a été retiré.
 - « 6 articles » n'existe pas sur le blog (ni dans le dépôt, ni en ligne).
 - OKX (4.2) : « France » et « Support FR » étaient déjà à oui ; le libellé parle de MiCA, pas de PSAN.
@@ -123,6 +124,7 @@ En ligne, il n'a déjà ni KuCoin ni lien vers Binance vs Coinbase : **ne le té
 
 ## À décider
 
+0. Voile clair sur le bronze (28 %) et l'or (6 %) ? Sans lui, des textes du bronze restent sous 4,5:1.
 1. Frais d'achat : garder « ≥ 1,10 € » (grille) pour Bybit, ou remettre ton relevé « au moins 2,10 € » ? Je garde la grille.
 2. Tableau des frais d'achat : mettre à jour OKX, Coinbase et Crypto.com (point 9) ?
 3. Comparer : écrire « 0,99 % achat / 1,29 % vente » pour Coinhouse (point 15) ?
@@ -131,7 +133,7 @@ En ligne, il n'a déjà ni KuCoin ni lien vers Binance vs Coinbase : **ne le té
 
 ## Fichiers
 
-À téléverser (dossier refonte/ du ZIP) : `.htaccess`, `donnees-comparea.js`, `infobulles.js`, `a-propos.html`, `blog.html`, `calculateur-frais-crypto.html`, `comment-acheter-bitcoin-france.html`, `comparer-2-plateformes-crypto.html`, `fiscalite-crypto-france-2026.html`, `frais-achat-crypto.html`, `glossaire.html`, `index.html`, `kraken-avis-2026.html`, `meilleure-plateforme-crypto-france-2026.html`, `mentions-legales.html`, `methodologie.html`, `sitemap.xml`.
+À téléverser (dossier refonte/ du ZIP) : `.htaccess`, `donnees-comparea.js`, `infobulles.js`, `a-propos.html`, `blog.html`, `calculateur-frais-crypto.html`, `comment-acheter-bitcoin-france.html`, `comparer-2-plateformes-crypto.html`, `fiscalite-crypto-france-2026.html`, `frais-achat-crypto.html`, `glossaire.html`, `index.html`, `kraken-avis-2026.html`, `meilleure-plateforme-crypto-france-2026.html`, `mentions-legales.html`, `methodologie.html`, `sitemap.xml`, `img/podium-or.jpg`, `img/podium-argent.jpg`, `img/podium-bronze.jpg`.
 
 Fichiers supprimés (à effacer aussi sur IONOS) : `binance-vs-coinbase.html`.
 

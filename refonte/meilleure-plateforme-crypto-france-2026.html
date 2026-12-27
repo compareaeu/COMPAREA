@@ -430,13 +430,14 @@
       #classement-7-criteres .cl-partenaire{flex:1 0 auto;}
       #classement-7-criteres .cl-apercu .cl-args{gap:6px;}
     }
-    /* Podium (commande du 27/12/2026, exception à la règle 3 validée) : les 3 premières cases entières aux couleurs du
-       podium de l'accueil (or, argent, bronze), couleur unie ; textes, signes, jauge, séparateurs et focus en navy.
-       La couleur suit la place (nth-child), pas la plateforme. La bulle d'une infobulle (posée dans body) ne change pas. */
-    #classement-7-criteres .cl-ligne:nth-child(1){--podium:#FFC947;}
-    #classement-7-criteres .cl-ligne:nth-child(2){--podium:#C0C7D1;}
-    #classement-7-criteres .cl-ligne:nth-child(3){--podium:#CD7F32;}
-    #classement-7-criteres .cl-ligne:nth-child(-n+3){background:var(--podium);border-color:var(--podium);color:#0b1426;}
+    /* Podium (commandes du 27/12/2026, exception à la règle 3 validée) : les visuels or, argent et bronze d'Eder (img/,
+       copiés tels quels) remplissent les 3 premières cases (cover, centré), fermées comme ouvertes ; textes, signes,
+       jauge, séparateurs et focus en navy. La couleur de repli (podium de l'accueil) s'affiche pendant le chargement.
+       Le visuel suit la place (nth-child), pas la plateforme. La bulle d'une infobulle (posée dans body) ne change pas. */
+    #classement-7-criteres .cl-ligne:nth-child(1){background:#FFC947 url("img/podium-or.jpg") center / cover no-repeat;}
+    #classement-7-criteres .cl-ligne:nth-child(2){background:#C0C7D1 url("img/podium-argent.jpg") center / cover no-repeat;}
+    #classement-7-criteres .cl-ligne:nth-child(3){background:#CD7F32 url("img/podium-bronze.jpg") center / cover no-repeat;}
+    #classement-7-criteres .cl-ligne:nth-child(-n+3){background-origin:border-box;border-color:transparent;color:#0b1426;}
     #classement-7-criteres .cl-ligne:nth-child(-n+3) :is(.cl-pos,.cl-nom,.cl-chiffre,.cl-sur,.cl-indispo,.cl-tagline,.cl-ideal,.cl-ideal strong,.cl-chiffres dt,.cl-chiffres dd,.cl-partiel,.cl-args li,.cl-signe,.cl-profil,.cl-voir,.cl-detail > summary,.cl-detail h3,.infobulle){color:#0b1426;}
     #classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-signe{-webkit-text-stroke:0.6px #0b1426;}   /* + et − bien gras : le signe distingue, pas la couleur */
     #classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-voir,#classement-7-criteres .cl-ligne:nth-child(-n+3) .cl-detail > summary{font-weight:700;}
@@ -460,8 +461,8 @@
       .alert-text a, .page > p > a, footer a, #classement-7-criteres .cl-notes a { transition: color 0.15s ease; }
       footer a:hover, #classement-7-criteres .cl-notes a:hover, #classement-7-criteres .cl-voir:hover, #classement-7-criteres .cl-detail > summary:hover { color: #ffffff; }
       #classement-7-criteres .cl-partenaire:hover { opacity: 0.88; }
-      /* Cases du podium : pas de texte blanc ; au survol, un fond navy léger */
-      #classement-7-criteres .cl-ligne:nth-child(-n+3) :is(.cl-voir, .cl-detail > summary):hover { color: #0b1426; background: rgba(11, 20, 38, 0.1); }
+      /* Cases du podium : pas de texte blanc ; au survol, un fond clair (il garde le contraste) */
+      #classement-7-criteres .cl-ligne:nth-child(-n+3) :is(.cl-voir, .cl-detail > summary):hover { color: #0b1426; background: rgba(255, 255, 255, 0.35); }
       /* couleur écrite dans la balise elle-même : !important est nécessaire pour la remplacer au survol */
       .alert-text a:hover, .page > p > a:hover, .btn-ex:hover { color: #ffffff !important; }
     }

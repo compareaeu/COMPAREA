@@ -1878,6 +1878,8 @@ html.fp-gouttiere { scrollbar-gutter: stable; }   /* seulement quand la barre de
   text-decoration: underline; text-underline-offset: 3px; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) and (pointer: fine) { .fp-liens a:hover { color: #ffffff; } }
+/* « spot » (infobulle) : zone à toucher d'au moins 44 px, sans déplacer le texte */
+.fp-frais .infobulle { padding: 12px 8px; margin: 0 -8px; }
 /* Ordinateur et tablette : avantages et inconvénients côte à côte */
 @media (min-width: 601px) { .fp-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; } }
 /* Téléphone : panneau qui monte du bas, pleine largeur, défilable ; bouton partenaire sur toute la largeur */
@@ -2938,6 +2940,9 @@ async function submitBrevo(e) {
     el.lastChild.insertBefore(document.createTextNode(pf.getAttribute('data-name')), el.lastChild.firstChild);
     /* Clic ou toucher sur la plateforme au premier plan : sa fiche s'ouvre, depuis le logo touché */
     el.addEventListener('click', function(e){ fiche(e, pf, el.firstChild); });
+    /* Le bouton de la souris ne déplace pas le focus sur ce calque : sinon, au retour d'une fiche, le lien de l'anneau
+       perdait le focus, la plateforme rentrait et le clic était perdu */
+    el.addEventListener('mousedown', function(e){ if(e.button===0) e.preventDefault(); });
     if(!layer){ layer=document.createElement('div'); layer.className='hero-hot'; layer.setAttribute('aria-hidden','true'); hero.appendChild(layer); }
     layer.appendChild(el); return el;
   }
@@ -3125,7 +3130,10 @@ async function submitBrevo(e) {
   function afficher(i, sens) {
     idx = i;
     var p = LISTE[i];
+    // Le contenu est remplacé : un focus posé dedans (lien, bouton partenaire) revient sur la fiche, sinon il sort de la fenêtre
+    var reprendre = contenu.contains(document.activeElement);
     contenu.innerHTML = rendu(p, i + 1);
+    if (reprendre) boite.focus({ preventScroll: true });
     var pr = LISTE[i - 1], su = LISTE[i + 1];
     bPrec.disabled = !pr; bSuiv.disabled = !su;
     bPrec.setAttribute('aria-label', pr ? 'Plateforme précédente' + nb + ': ' + pr.name : 'Plateforme précédente');
