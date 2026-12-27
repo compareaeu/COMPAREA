@@ -18,6 +18,12 @@
 Encadré « Mise à jour importante (septembre 2026) » : « elle est présentée en fin d'article à titre informatif uniquement »
 devient « elle est présentée en fin de classement à titre informatif uniquement » (la fin d'article n'existe plus).
 
+## Images du podium : les tiennes (en ligne) reprises dans le dépôt
+Les 3 images en ligne (mises le 27/12 à 16 h UTC) n'étaient pas celles du dépôt. Je les ai copiées telles quelles
+dans le dépôt et le ZIP, pour qu'un téléversement ne les écrase pas. Contraste du texte navy, mesuré derrière
+chaque ligne (1280, 390, 320 px, cases fermées et ouvertes) : bronze 4,50:1 au plus bas (avant 2,23:1),
+or 4,60:1 (avant 4,10:1), argent 6,20:1. Les anciennes images restent dans le dépôt (version aaef791).
+
 ## Informations de la section qui ne sont pas dans les cases
 Cette liste devait venir avant la suppression : je ne l'ai pas envoyée à ce moment-là. Rien n'est perdu
 (texte complet dans le dépôt, version aaef791) : toute phrase peut être remise dans une case.
@@ -44,8 +50,12 @@ Nuances, reprises autrement :
 ## Skills
 fix-layout-shift, break-ui, mobile-native, ui-ux-pro-max (déjà chargés plus tôt). emil-design-eng : rien à animer.
 
-## À téléverser sur IONOS
-meilleure-plateforme-crypto-france-2026.html, donnees-comparea.js, index.html, comparer-2-plateformes-crypto.html,
-calculateur-frais-crypto.html, frais-achat-crypto.html, et le dossier img/ (sans lui, les 3 plaques du podium restent invisibles).
+## À téléverser sur IONOS (comparé au site en ligne, en lecture seule)
+1. donnees-comparea.js
+2. meilleure-plateforme-crypto-france-2026.html, index.html, comparer-2-plateformes-crypto.html,
+   calculateur-frais-crypto.html, frais-achat-crypto.html
+3. .htaccess : il manque en ligne (binance-vs-coinbase.html répond 404 au lieu de rediriger).
+   Fichier caché ; son texte est aussi dans htaccess-a-renommer.txt.
+Rien à faire pour img/ ni pour les autres fichiers : ils sont déjà à jour.
 
-Capture : captures-commande-27-12/retrait-mon-classement-390.jpg et -1280.jpg.
+Captures : captures-commande-27-12/retrait-mon-classement-390.jpg et -1280.jpg, podium-*.jpg.
