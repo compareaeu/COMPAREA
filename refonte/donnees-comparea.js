@@ -44,6 +44,7 @@ var plateformes = [
     best:'',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
+      { signe:'+', profil:'Tous profils', texte:'Le plus grand exchange (plateforme) mondial en volume' },
       { signe:'+', profil:'Tous profils', texte:'Frais spot de base\u00a0: 0,10\u00a0% (hors France)' },
       { signe:'−', profil:'Tous profils', texte:'Enregistrement PSAN radié le 02/07/2026 (fin du régime sans agrément MiCA)' },
       { signe:'−', profil:'Tous profils', texte:'Pas d\'agrément MiCA\u00a0: Binance France l\'a indiqué à ses clients' },
@@ -86,7 +87,7 @@ var plateformes = [
       { signe:'+', profil:'Débutant', texte:'Dépôt par virement gratuit' },
       { signe:'+', profil:'Trader', texte:'Produits avancés et risqués\u00a0: futures (MiFID II), levier jusqu\'à 10x' },
       { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 6,68\u00a0€ de frais sur 100\u00a0€ (simulation du 29/09/2026, sans achat réel), le plus élevé que j\'ai relevé. Mieux vaut déposer par virement.' },
-      { signe:'−', profil:'Trader', texte:'Frais de trading de base élevés\u00a0: 0,40\u00a0% à 0,80\u00a0%' },
+      { signe:'−', profil:'Trader', texte:'Frais de trading de base élevés\u00a0: 0,40\u00a0% (maker) à 0,80\u00a0% (taker)' },
       { signe:'−', profil:'Tous profils', texte:'Juin 2024\u00a0: une faille a permis de retirer environ 3 M$ de la réserve de Kraken (corrigée\u00a0; aucun argent client touché selon Kraken)' },
       { signe:'−', profil:'Tous profils', texte:'Retrait par virement\u00a0: 1\u00a0€' }
     ],

@@ -7,12 +7,16 @@
 - Coinbase, avantages : « Simple à prendre en main, site et application en français ».
 - Binance, inconvénients : « Compte déjà ouvert : retire tes cryptos avant la clôture annoncée au 31/12/2026 (selon la presse) ».
 - Bitpanda : rien ajouté.
+- Ajouté ensuite à ta demande (points 1 et 5 de la liste ci-dessous) :
+  Binance, avantages : « Le plus grand exchange (plateforme) mondial en volume » ;
+  Kraken, inconvénients : « Frais de trading de base élevés : 0,40 % (maker) à 0,80 % (taker) » (chiffres inchangés,
+  maker et taker ouvrent leur infobulle).
 - Ces 3 lignes viennent du fichier de données : la fiche de la ronde (accueil) affiche les mêmes pour Coinbase et Kraken.
 - Nom de chaque plateforme en h3, titre du détail en h4 : même apparence, mesurée à 10 largeurs.
 - Anciennes adresses (#classement, #coinbase, #bitpanda, #kraken, #binance) : elles mènent au classement.
 - Boutons « Ouvrir un compte » : présents sur les 8 cases qui ont un lien de parrainage, aperçu et détail ouvert.
   Les liens de la section retirée étaient identiques.
-- Numéro ?v= du fichier de données : 2026-12-27-2. Place réservée au chargement recalée.
+- Numéro ?v= du fichier de données : 2026-12-27-3. Place réservée au chargement recalée.
 
 ## Une phrase changée sans que tu l'aies demandé
 Encadré « Mise à jour importante (septembre 2026) » : « elle est présentée en fin d'article à titre informatif uniquement »
@@ -28,11 +32,11 @@ or 4,60:1 (avant 4,10:1), argent 6,20:1. Les anciennes images restent dans le d�
 Cette liste devait venir avant la suppression : je ne l'ai pas envoyée à ce moment-là. Rien n'est perdu
 (texte complet dans le dépôt, version aaef791) : toute phrase peut être remise dans une case.
 
-1. Binance : « le plus grand exchange (plateforme) mondial en volume ».
+1. REMIS : Binance, « le plus grand exchange (plateforme) mondial en volume ».
 2. Binance : « reste l'exchange (plateforme) le plus liquide au monde ».
 3. Binance : « des frais spot parmi les plus bas du marché » (le 0,10 % est dans la case).
 4. Kraken : « agréée MiCA par la Banque centrale d'Irlande » (la case dit « en Irlande » ; le nom reste sur la page Avis Kraken).
-5. Kraken : « 0,40 % (maker) à 0,80 % (taker) » (la case dit « 0,40 % à 0,80 % »).
+5. REMIS : Kraken, « 0,40 % (maker) à 0,80 % (taker) ».
 
 Nuances, reprises autrement :
 - Bitpanda : « plateforme autrichienne » (la case dit « Agréé MiCA en Autriche »).
@@ -58,4 +62,4 @@ fix-layout-shift, break-ui, mobile-native, ui-ux-pro-max (déjà chargés plus t
    Fichier caché ; son texte est aussi dans htaccess-a-renommer.txt.
 Rien à faire pour img/ ni pour les autres fichiers : ils sont déjà à jour.
 
-Captures : captures-commande-27-12/retrait-mon-classement-390.jpg et -1280.jpg, podium-*.jpg.
+Captures : captures-commande-27-12/retrait-mon-classement-390.jpg et -1280.jpg, ajout-binance-kraken.jpg, podium-*.jpg.
