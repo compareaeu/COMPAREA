@@ -12,3 +12,5 @@ Le skill Impeccable ne se lance que si je tape moi-même une commande /impeccabl
 
 RÈGLE 5 - UI/UX Pro Max
 Pour toute demande de design, de mise en page, de version mobile ou d'animation, utilise aussi automatiquement le skill ui-ux-pro-max, en plus des skills de la règle 1. Ses recommandations ne passent jamais avant mes consignes ni avant les règles 2 et 3. Dis-moi à chaque fois si tu l'as utilisé.
+
+RÉPONSES COURTES. Réponds en quelques lignes, orientées action. Si une de mes demandes pose un problème, dis-le en liste courte (fais ça / ne fais pas ça, raison en une phrase) et attends mon OK sur ce point. Sinon, exécute. Rapport final : fait, pas fait, à décider. Les listes et captures que je demande restent dues.
