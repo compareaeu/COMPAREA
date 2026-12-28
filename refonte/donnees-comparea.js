@@ -33,6 +33,18 @@ var grillesFrais = {
   bybit:     'https://www.bybit.eu/en-EU/help-center/article/Trading-Fee-Structure'
 };
 
+// Notes sur 10 par critère : mêmes valeurs que le tableau de la méthodologie (methodologie.html, « Notes détaillées »).
+// score = somme des (note × poids) / 100. Binance (non autorisée en France) n'a pas de notes affichées.
+var criteresNotes = [
+  { cle:'regulation',   nom:'Régulation',       poids:20 },
+  { cle:'securite',     nom:'Sécurité',         poids:18 },
+  { cle:'frais',        nom:'Frais',            poids:18 },
+  { cle:'facilite',     nom:'Facilité',         poids:15 },
+  { cle:'supportFR',    nom:'Support FR',       poids:10 },
+  { cle:'offre',        nom:'Offre',            poids:10 },
+  { cle:'depotRetrait', nom:'Dépôt et retrait', poids:9 }
+];
+
 // Les plateformes
 var plateformes = [
   {
@@ -44,8 +56,8 @@ var plateformes = [
     best:'',
     // Avantages (+) et inconvénients (−) : classement-arguments-sources.csv du 22/12/2026, ordre du fichier
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Le plus grand exchange (plateforme) mondial en volume' },
-      { signe:'+', profil:'Tous profils', texte:'Frais spot de base\u00a0: 0,10\u00a0% (hors France)' },
+      { signe:'+', profil:'Trader', texte:'Le plus grand exchange (plateforme) mondial en volume' },
+      { signe:'+', profil:'Trader', texte:'Frais spot de base\u00a0: 0,10\u00a0% (hors France)' },
       { signe:'−', profil:'Tous profils', texte:'Enregistrement PSAN radié le 02/07/2026 (fin du régime sans agrément MiCA)' },
       { signe:'−', profil:'Tous profils', texte:'Pas d\'agrément MiCA\u00a0: Binance France l\'a indiqué à ses clients' },
       { signe:'−', profil:'Tous profils', texte:'Compte déjà ouvert\u00a0: retire tes cryptos avant la clôture annoncée au 31/12/2026 (selon la presse)' }
@@ -56,20 +68,21 @@ var plateformes = [
     id:'coinbase', ancre:'classement-coinbase', availableFR:true, name:'Coinbase', letter:'C', tagline:'Agréé MiCA au Luxembourg\u00a0; site et application en français',
     color:'#0052FF', bg:'rgba(0,82,255,0.12)',
     score:7.42, tags:['debutant','france'],
+    notes:{ regulation:9, securite:9, frais:1, facilite:10, supportFR:8, offre:8, depotRetrait:8 },
     fees:{ spot:0.50, buy:null, withdraw:0, deposit:0, maker:0.25, taker:0.50 },
     buyNote:'affiché avant de valider',
     best:'Débuter, puis passer à la version avancée (Coinbase Advanced)',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Simple à prendre en main, site et application en français' },
+      { signe:'+', profil:'Débutant', texte:'Simple à prendre en main, site et application en français' },
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA au Luxembourg (20/06/2025)' },
       { signe:'+', profil:'Tous profils', texte:'Dépôt et retrait par virement gratuits' },
-      { signe:'+', profil:'Tous profils', texte:'Plus de 200 cryptos' },
+      { signe:'+', profil:'Trader', texte:'Plus de 200 cryptos' },
       { signe:'+', profil:'Tous profils', texte:'Société cotée en Bourse (Nasdaq)' },
       { signe:'+', profil:'Tous profils', texte:'Assurance contre le vol, pour une partie des cryptos' },
       { signe:'+', profil:'Trader', texte:'Version avancée (Coinbase Advanced)\u00a0: frais de base de 0,25\u00a0% à 0,50\u00a0%' },
       { signe:'−', profil:'Débutant', texte:'8,66\u00a0€ perdus sur un aller-retour de 100\u00a0€ par carte (septembre 2026)' },
-      { signe:'−', profil:'Tous profils', texte:'Un écart de prix (spread) s\'ajoute aux frais' },
+      { signe:'−', profil:'Débutant', texte:'Un écart de prix (spread) s\'ajoute aux frais' },
       { signe:'−', profil:'Tous profils', texte:'Mai 2025\u00a0: fuite de données de clients, sans accès à leurs fonds' }
     ],
     table:{ spot:'0.50%', buy:'affiché avant de valider', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.42 }
@@ -78,13 +91,14 @@ var plateformes = [
     id:'kraken', ancre:'classement-kraken', availableFR:true, name:'Kraken', letter:'K', tagline:'Agréé MiCA en Irlande, autorisé en France',
     color:'#5741D9', bg:'rgba(87,65,217,0.12)',
     score:7.37, tags:['pro','france'],
+    notes:{ regulation:9, securite:9, frais:3, facilite:6, supportFR:8, offre:9, depotRetrait:9 },
     fees:{ spot:0.80, buy:6.68, withdraw:1, deposit:0, maker:0.40, taker:0.80 },
     best:'Utilisateurs avancés\u00a0: Kraken Pro et futures réglementés',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Plus de 600 cryptos' },
+      { signe:'+', profil:'Trader', texte:'Plus de 600 cryptos' },
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA en Irlande (25/06/2025)' },
-      { signe:'+', profil:'Débutant', texte:'Dépôt par virement gratuit' },
+      { signe:'+', profil:'Tous profils', texte:'Dépôt par virement gratuit' },
       { signe:'+', profil:'Trader', texte:'Produits avancés et risqués\u00a0: futures (MiFID II), levier jusqu\'à 10x' },
       { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 6,68\u00a0€ de frais sur 100\u00a0€ (simulation du 29/09/2026, sans achat réel), le plus élevé que j\'ai relevé. Mieux vaut déposer par virement.' },
       { signe:'−', profil:'Trader', texte:'Frais de trading de base élevés\u00a0: 0,40\u00a0% (maker) à 0,80\u00a0% (taker)' },
@@ -97,11 +111,12 @@ var plateformes = [
     id:'bitpanda', ancre:'classement-bitpanda', availableFR:true, name:'Bitpanda', letter:'P', tagline:'Plus de 650 cryptos et des achats automatiques',
     color:'#00D4AA', bg:'rgba(0,212,170,0.12)',
     score:8.70, tags:['debutant','france'],
+    notes:{ regulation:9, securite:8, frais:7, facilite:10, supportFR:9, offre:9, depotRetrait:10 },
     fees:{ spot:0.25, buy:1.86, withdraw:0, deposit:0, maker:0.25, taker:0.25 },
     best:'Débuter, avec un plan d\'épargne automatique',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Plus de 650 cryptos' },
+      { signe:'+', profil:'Trader', texte:'Plus de 650 cryptos' },
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA en Autriche (09/04/2025)' },
       { signe:'+', profil:'Tous profils', texte:'Dépôt et retrait par virement gratuits' },
       { signe:'+', profil:'Débutant', texte:'3,48\u00a0€ perdus sur un aller-retour de 100\u00a0€ par carte\u00a0: le meilleur de mes 4 tests par carte (septembre 2026)' },
@@ -115,6 +130,7 @@ var plateformes = [
     id:'okx', ancre:'classement-okx', availableFR:true, name:'OKX', letter:'O', tagline:'Agréé MiCA à Malte\u00a0; plus de 240 cryptos',
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:6.89, tags:['pro'],
+    notes:{ regulation:8, securite:7, frais:6, facilite:5, supportFR:4, offre:9, depotRetrait:10 },
  fees:{ spot:0.35, buy:null, withdraw:0, deposit:0, maker:0.20, taker:0.35 },
     buyNote:'affiché avant de valider',
     best:'Utilisateurs avancés\u00a0: wallet pour la finance sans intermédiaire',
@@ -122,12 +138,12 @@ var plateformes = [
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Dépôt et retrait par virement gratuits' },
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA à Malte (27/01/2025)' },
-      { signe:'+', profil:'Tous profils', texte:'Plus de 240 cryptos' },
-      { signe:'+', profil:'Tous profils', texte:'Wallet Web3\u00a0: tu gardes tes clés' },
-      { signe:'+', profil:'Tous profils', texte:'Frais de trading de base\u00a0: de 0,20\u00a0% à 0,35\u00a0%' },
+      { signe:'+', profil:'Trader', texte:'Plus de 240 cryptos' },
+      { signe:'+', profil:'Trader', texte:'Wallet Web3\u00a0: tu gardes tes clés' },
+      { signe:'+', profil:'Trader', texte:'Frais de trading de base\u00a0: de 0,20\u00a0% à 0,35\u00a0%' },
       { signe:'+', profil:'Trader', texte:'Produits dérivés risqués, avec un compte dédié (X-Perps)' },
-      { signe:'−', profil:'Tous profils', texte:'Selon moi, plus adaptée aux habitués qu\'aux débutants (note facilité 5/10)' },
-      { signe:'−', profil:'Tous profils', texte:'Aide par robot puis messages, pas de téléphone' }
+      { signe:'−', profil:'Débutant', texte:'Selon moi, plus adaptée aux habitués qu\'aux débutants (note facilité 5/10)' },
+      { signe:'−', profil:'Débutant', texte:'Aide par robot puis messages, pas de téléphone' }
     ],
     table:{ spot:'0.35%', buy:'affiché avant de valider', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:6.89 }
   },
@@ -135,12 +151,13 @@ var plateformes = [
     id:'crypto', ancre:'classement-crypto-com', availableFR:true, name:'Crypto.com', letter:'C', tagline:'Carte Visa avec cashback en crypto',
     color:'#1199FA', bg:'rgba(17,153,250,0.12)',
     score:6.36, tags:['debutant','france'],
+    notes:{ regulation:8, securite:7, frais:1, facilite:8, supportFR:5, offre:9, depotRetrait:8 },
     fees:{ spot:0.50, buy:null, withdraw:1, deposit:0, maker:0.25, taker:0.50 },
     buyNote:'jusqu\'à 4%',
     best:'Ceux qui veulent surtout la carte Visa à cashback',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Plus de 400 cryptos' },
+      { signe:'+', profil:'Trader', texte:'Plus de 400 cryptos' },
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA à Malte (27/01/2025)' },
       { signe:'+', profil:'Tous profils', texte:'Carte Visa avec cashback en crypto' },
       { signe:'+', profil:'Tous profils', texte:'Dépôt par virement gratuit' },
@@ -154,17 +171,18 @@ var plateformes = [
     id:'bitvavo', ancre:'classement-bitvavo', availableFR:true, name:'Bitvavo', letter:'BV', tagline:'Agréé MiCA aux Pays-Bas\u00a0; frais de trading de base de 0,15\u00a0% à 0,25\u00a0%',
     color:'#1A53F0', bg:'rgba(26,83,240,0.12)',
     score:9.01, tags:['debutant','france','lowfee'],
+    notes:{ regulation:10, securite:9, frais:8, facilite:9, supportFR:8, offre:9, depotRetrait:10 },
     fees:{ spot:0.25, buy:1.25, withdraw:0, deposit:0, maker:0.15, taker:0.25 },
     best:'Débuter avec un dépôt par virement gratuit',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
-      { signe:'+', profil:'Débutant', texte:'Dépôt et retrait par virement gratuits' },
+      { signe:'+', profil:'Tous profils', texte:'Dépôt et retrait par virement gratuits' },
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA aux Pays-Bas (26/06/2025)' },
-      { signe:'+', profil:'Tous profils', texte:'Plus de 400 cryptos' },
+      { signe:'+', profil:'Trader', texte:'Plus de 400 cryptos' },
       { signe:'+', profil:'Tous profils', texte:'Frais de trading de base\u00a0: de 0,15\u00a0% à 0,25\u00a0%' },
       { signe:'+', profil:'Tous profils', texte:'Accès non autorisé à ton compte\u00a0: jusqu\'à 100 000\u00a0€ remboursés (garantie volontaire de Bitvavo\u00a0; plainte et demande sous 90 jours)' },
       { signe:'+', profil:'Investisseur régulier', texte:'Staking flexible ou à durée fixe' },
-      { signe:'+', profil:'Tous profils', texte:'Site et application en français\u00a0; aide par chat et e-mail' },
+      { signe:'+', profil:'Débutant', texte:'Site et application en français\u00a0; aide par chat et e-mail' },
       { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 1,25\u00a0%, plus cher que par virement' }
     ],
     refLink:'https://bitvavo.com/invite?a=2EB3642D10',
@@ -174,17 +192,18 @@ var plateformes = [
     id:'coinhouse', ancre:'classement-coinhouse', availableFR:true, name:'Coinhouse', letter:'CH', tagline:'Société française, agréée MiCA par l\'AMF',
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:7.85, tags:['debutant','france'],
+    notes:{ regulation:10, securite:9, frais:4, facilite:8, supportFR:10, offre:5, depotRetrait:9 },
     fees:{ spot:0.99, buy:2.63, withdraw:0, deposit:0, maker:0.99, taker:0.99 },
     best:'Débuter avec un service client en France, joignable par téléphone',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
-      { signe:'+', profil:'Tous profils', texte:'Service client en France, joignable par téléphone (lundi au vendredi, 9h30-18h)' },
+      { signe:'+', profil:'Débutant', texte:'Service client en France, joignable par téléphone (lundi au vendredi, 9h30-18h)' },
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par l\'AMF (07/05/2026)' },
       { signe:'+', profil:'Tous profils', texte:'Société française, basée à Paris' },
       { signe:'+', profil:'Tous profils', texte:'Retrait en euros gratuit' },
       { signe:'+', profil:'Tous profils', texte:'Premier acteur enregistré PSAN par l\'AMF (2020)' },
-      { signe:'−', profil:'Débutant', texte:'Frais élevés\u00a0: 0,99\u00a0% à l\'achat par virement, 1,99\u00a0% par carte, 1,29\u00a0% à la vente' },
-      { signe:'−', profil:'Tous profils', texte:'Choix limité\u00a0: environ 60 cryptos' },
+      { signe:'−', profil:'Tous profils', texte:'Frais élevés\u00a0: 0,99\u00a0% à l\'achat par virement, 1,99\u00a0% par carte, 1,29\u00a0% à la vente' },
+      { signe:'−', profil:'Trader', texte:'Choix limité\u00a0: environ 60 cryptos' },
       { signe:'−', profil:'Tous profils', texte:'Envoyer tes cryptos ailleurs\u00a0: 0,29\u00a0% (de 1,49\u00a0€ à 150\u00a0€), plus les frais du réseau' }
     ],
     refLink:'https://coinhouse.onelink.me/bCWk/tpvzeow2?deep_link_sub5=TRM84A',
@@ -194,6 +213,7 @@ var plateformes = [
     id:'traderepublic', ancre:'classement-trade-republic', availableFR:true, name:'Trade Republic', letter:'TR', tagline:'Banque surveillée par la BaFin\u00a0; 1\u00a0€ par ordre',
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:8.39, tags:['debutant','france'],
+    notes:{ regulation:10, securite:9, frais:7, facilite:10, supportFR:7, offre:5, depotRetrait:9 },
     fees:{ spot:null, buy:null, withdraw:0, deposit:0, maker:null, taker:null },
     buyNote:'1€ par ordre + écart de prix',
     best:'Acheter les grandes cryptos auprès d\'une banque',
@@ -204,8 +224,8 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Cryptos gardées hors ligne (cold storage) par BitGo Europe' },
       { signe:'+', profil:'Tous profils', texte:'Retrait en euros gratuit' },
       { signe:'+', profil:'Tous profils', texte:'Envoi et réception d\'environ 50 cryptos avec un wallet externe' },
-      { signe:'+', profil:'Tous profils', texte:'Staking sur certaines cryptos (Solana, Ethereum…)' },
-      { signe:'−', profil:'Tous profils', texte:'Choix limité\u00a0: environ 50 cryptos' },
+      { signe:'+', profil:'Investisseur régulier', texte:'Staking sur certaines cryptos (Solana, Ethereum…)' },
+      { signe:'−', profil:'Trader', texte:'Choix limité\u00a0: environ 50 cryptos' },
       { signe:'−', profil:'Débutant', texte:'2,77\u00a0€ perdus sur un aller-retour de 100\u00a0€ par virement (test du 02/11/2026\u00a0: 1\u00a0€ à l\'achat, 1\u00a0€ à la vente)' }
     ],
     refLink:'https://refnocode.trade.re/p1rwrs0z',
@@ -215,6 +235,7 @@ var plateformes = [
     id:'swissborg', ancre:'classement-swissborg', availableFR:true, name:'SwissBorg', letter:'SB', tagline:'Agréé MiCA par l\'AMF\u00a0; achats récurrents automatiques (Auto-Invest)',
     color:'#01C38D', bg:'rgba(1,195,141,0.12)',
     score:6.24, tags:['debutant','france'],
+    notes:{ regulation:8, securite:6, frais:1, facilite:9, supportFR:5, offre:9, depotRetrait:7 },
     fees:{ spot:null, buy:2.25, withdraw:0.10, withdrawPct:true, withdrawMin:1.5, deposit:0, maker:null, taker:null },
     buyNote:'Coût caché non publié',
     best:'Investir régulièrement, sans y penser',
@@ -222,10 +243,10 @@ var plateformes = [
     arguments:[
       { signe:'+', profil:'Investisseur régulier', texte:'Achats automatiques réguliers (DCA)' },
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA par l\'AMF (05/03/2026)' },
-      { signe:'+', profil:'Tous profils', texte:'Plus de 400 cryptos' },
-      { signe:'+', profil:'Tous profils', texte:'Cashback en BORG (le jeton de SwissBorg) si tu en bloques' },
+      { signe:'+', profil:'Trader', texte:'Plus de 400 cryptos' },
+      { signe:'+', profil:'Investisseur régulier', texte:'Cashback en BORG (le jeton de SwissBorg) si tu en bloques' },
       { signe:'−', profil:'Débutant', texte:'9,15\u00a0€ perdus sur un aller-retour de 100\u00a0€ par carte (septembre 2026)' },
-      { signe:'−', profil:'Tous profils', texte:'Septembre 2025\u00a0: son partenaire Kiln a été piraté (≈ 41 M$ volés)\u00a0; SwissBorg a annoncé aider les clients à en récupérer une bonne partie' },
+      { signe:'−', profil:'Investisseur régulier', texte:'Septembre 2025\u00a0: son partenaire Kiln a été piraté (≈ 41 M$ volés)\u00a0; SwissBorg a annoncé aider les clients à en récupérer une bonne partie' },
       { signe:'−', profil:'Tous profils', texte:'Retrait par virement\u00a0: 0,10\u00a0% (minimum 1,50\u00a0€)' },
       { signe:'−', profil:'Tous profils', texte:'Déclaration 3916-bis\u00a0: à vérifier selon l\'entité qui détient ton compte' }
     ],
@@ -236,6 +257,7 @@ var plateformes = [
     id:'bybit', ancre:'classement-bybit', availableFR:true, name:'Bybit', letter:'BY', tagline:'Agréé MiCA en Autriche\u00a0; plus de 115 cryptos',
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:6.22, tags:['france','lowfee'],
+    notes:{ regulation:7, securite:6, frais:7, facilite:5, supportFR:4, offre:7, depotRetrait:7 },
     fees:{ spot:0.25, buy:1.1, withdraw:null, deposit:null, maker:0.25, taker:0.25 },
     buyPartiel:'hors écart de prix',   // 1,10\u00a0% hors écart de prix : jamais comparé aux coûts complets
     inconnu:{ supportFR:true },        // support en français non confirmé : affiché « — »
@@ -243,10 +265,10 @@ var plateformes = [
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre (grille : grillesFrais.bybit ; pas de lien de parrainage)
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA en Autriche (28/05/2025)' },
-      { signe:'+', profil:'Tous profils', texte:'Frais de trading de base\u00a0: 0,25\u00a0%' },
-      { signe:'+', profil:'Tous profils', texte:'Plus de 115 cryptos' },
+      { signe:'+', profil:'Trader', texte:'Frais de trading de base\u00a0: 0,25\u00a0%' },
+      { signe:'+', profil:'Trader', texte:'Plus de 115 cryptos' },
       { signe:'+', profil:'Débutant', texte:'Achat par carte à 1,10\u00a0% (Visa, Mastercard)' },
-      { signe:'+', profil:'Tous profils', texte:'Staking via Bybit Earn' },
+      { signe:'+', profil:'Investisseur régulier', texte:'Staking via Bybit Earn' },
       { signe:'+', profil:'Tous profils', texte:'Carte Mastercard Bybit' },
       { signe:'−', profil:'Tous profils', texte:'Février 2025\u00a0: environ 1,5 Md$ volés\u00a0; réserves rétablies selon Bybit' },
       { signe:'−', profil:'Tous profils', texte:'Sur liste noire AMF de 2022 à février 2025' },
@@ -276,6 +298,6 @@ function classement() {
 // Libellé « Frais de trading (spot) » : le texte de table.spot (Trade Republic : « 1€ fixe »)
 function fraisSpot(p) { return p.table.spot; }
 
-window.COMPAREA_DONNEES = { maj: maj, NOTES_MAJ_LE: NOTES_MAJ_LE, liensPartenaires: liensPartenaires, grillesFrais: grillesFrais, plateformes: plateformes,
+window.COMPAREA_DONNEES = { maj: maj, NOTES_MAJ_LE: NOTES_MAJ_LE, liensPartenaires: liensPartenaires, grillesFrais: grillesFrais, plateformes: plateformes, criteresNotes: criteresNotes,
   noteTexte: noteTexte, classement: classement, fraisSpot: fraisSpot };
 })();

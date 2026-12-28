@@ -3,11 +3,10 @@
    - Les définitions sont écrites une seule fois, ici.
    - Chaque occurrence d'un terme (mot entier) dans le texte visible est balisée au chargement,
      y compris le texte ajouté ensuite par les scripts des pages.
-     Exclus : titres h1 à h6, liens, boutons, summary, option, code, menu (#entete) et pied de page,
-     champs de formulaire, cellules qui ont déjà une infobulle (data-tip), et tout ce qui n'est pas
-     du texte visible.
-   - spread, KYC : seulement là où la page les balise elle-même (<span class="infobulle" data-terme="spread">,
-     data-terme="kyc").
+     Exclus : titres (h1 à h6, titres de cartes et d'étapes, questions de FAQ), liens, boutons, summary,
+     option, code, menu (#entete) et pied de page, champs de formulaire, cellules qui ont déjà une infobulle
+     (data-tip), et tout ce qui n'est pas du texte visible.
+   - KYC : seulement là où la page le balise elle-même (<span class="infobulle" data-terme="kyc">).
    - Guide des frais (frais-crypto-guide-2026) : mesure Search Console en cours, seuls MiCA et AMF y
      sont balisés automatiquement, comme avant.
    - Sans script, le mot reste du texte normal : le style n'existe que lorsque ce fichier s'exécute.
@@ -28,7 +27,11 @@
     spread: "Spread\u00a0: écart entre le prix auquel tu achètes une crypto et le prix auquel tu pourrais la revendre au même moment. Il est déjà compris dans le prix affiché\u00a0: tu le verras rarement dans la ligne des frais.",
     kyc: "KYC (Know Your Customer)\u00a0: vérification de ton identité par la plateforme, demandée avant ton premier achat. Il faut une pièce d'identité, parfois un selfie.",
     psan: "PSAN (prestataire de services sur actifs numériques)\u00a0: ancien enregistrement français des plateformes crypto auprès de l'AMF, remplacé en 2026 par l'agrément européen MiCA.",
-    '2fa': "2FA (double authentification)\u00a0: pour te connecter, il faut ton mot de passe et un second code, reçu ou créé sur ton téléphone.",
+    '2fa': "Double vérification (2FA)\u00a0: pour te connecter, il faut ton mot de passe puis un second code, reçu ou créé sur ton téléphone.",
+    staking: "Staking\u00a0: tu mets tes cryptos à contribution pour faire fonctionner leur réseau et tu reçois une récompense. Elles peuvent être bloquées un temps.",
+    derive: "Produit dérivé\u00a0: un contrat qui mise sur le prix d'une crypto sans que tu la possèdes. Très risqué\u00a0: tu peux perdre tout l'argent misé.",
+    futures: "Futures (contrats à terme)\u00a0: un produit dérivé qui mise sur le prix futur d'une crypto. Très risqué.",
+    levier: "Levier\u00a0: tu mises plus d'argent que tu n'en as, avec de l'argent prêté. Les gains et les pertes sont multipliés.",
     cold: "Cold storage (stockage hors ligne)\u00a0: les clés des cryptos sont gardées sur des appareils non reliés à Internet, donc plus difficiles à pirater.",
     dca: "DCA (achat régulier)\u00a0: tu investis une petite somme fixe à intervalle régulier, par exemple chaque mois, quel que soit le prix.",
     maker: "Maker\u00a0: tu fixes ton prix et tu attends qu'un autre utilisateur l'accepte. Les frais sont souvent plus bas.",
@@ -42,9 +45,13 @@
     borg: "BORG\u00a0: la crypto créée par SwissBorg. En bloquer peut te donner du cashback sur les frais.",
     f3916: "3916-bis\u00a0: formulaire joint à ta déclaration de revenus pour signaler un compte crypto ouvert à l'étranger."
   };
-  // Formes écrites reconnues ; les plus longues d'abord (« double authentification (2FA) » en une seule bulle)
+  // Formes écrites reconnues ; les plus longues d'abord (« double vérification à la connexion (mot de passe + code) » en une seule bulle).
+  // « performances futures » (futur, pas le produit) est reconnu pour être laissé tel quel.
   var GUIDE = /frais-crypto-guide/.test(window.location.pathname);
   var FORMES = GUIDE ? ['MiCA', 'AMF'] : [
+    '[Pp]erformances\\s+futures',
+    '[Dd]ouble\\s+vérification\\s+à\\s+la\\s+connexion\\s+\\(mot\\s+de\\s+passe\\s+\\+\\s+code\\)',
+    '[Ss]preads?', '[Ss]taking', '[Pp]roduits?\\s+dérivés?', '[Dd]érivés', '[Ff]utures', '[Ll]eviers?',
     'MiCA', 'AMF', 'PSAN', 'BaFin', 'ESMA', 'MiFID(?: II)?', '[Ss]pot', '[Mm]akers?', '[Tt]akers?', 'DCA',
     '[Dd]ouble authentification \\(2FA\\)', '2FA \\(double authentification\\)', '[Aa]uthentification à deux facteurs',
     '[Aa]uthentification 2FA', '[Dd]ouble authentification', '2FA', '[Cc]old [Ss]torage', '[Ww]allets?', 'Web3',
@@ -53,14 +60,18 @@
   var MOTIF = new RegExp('(^|[^\\p{L}\\p{N}_])(' + FORMES.join('|') + ')(?![\\p{L}\\p{N}_])', 'u');
   function terme(forme) {
     var f = forme.toLowerCase();
-    if (/2fa|authentification/.test(f)) return '2fa';
+    if (/^performances/.test(f)) return null;
+    if (/2fa|authentification|vérification/.test(f)) return '2fa';
+    if (/dérivé/.test(f)) return 'derive';
     if (/^cold/.test(f)) return 'cold';
     if (/^mifid/.test(f)) return 'mifid';
     if (/^3916/.test(f)) return 'f3916';
-    return f.replace(/^(maker|taker|wallet)s$/, '$1');
+    return f.replace(/^(maker|taker|wallet|spread|levier)s$/, '$1');
   }
   var EXCLUS = 'h1,h2,h3,h4,h5,h6,a,button,summary,option,select,textarea,code,pre,kbd,samp,script,style,noscript,template,svg,title,'
-             + '#entete,footer,nav,[role="button"],[role="tab"],[data-tip],.infobulle,.infobulle-bulle';
+             + '#entete,footer,nav,[role="button"],[role="tab"],[data-tip],.infobulle,.infobulle-bulle,'
+             // titres qui ne sont pas des balises h1 à h6 : cartes, étapes, glossaire, questions de FAQ
+             + '.faq-q,.step-title,.criteria-title,.anchor-box-title,.term-name,.hcard-header,.fee-card-title,.section-title,.sub-title';
 
   var racine = document.documentElement;
   racine.classList.add('ib-actif');
@@ -124,19 +135,27 @@
     var liste = [];
     while (marcheur.nextNode()) liste.push(marcheur.currentNode);
     liste.forEach(function (n) {
-      var texte = n.nodeValue, frag = document.createDocumentFragment(), reste = texte, m;
+      var texte = n.nodeValue, frag = document.createDocumentFragment(), reste = texte, m, balises = 0, avant = '';
       while ((m = MOTIF.exec(reste))) {
-        var debut = m.index + m[1].length;
-        if (debut > 0) frag.appendChild(document.createTextNode(reste.slice(0, debut)));
+        var debut = m.index + m[1].length, cle = terme(m[2]);
+        if (cle === null) {   // expression laissée telle quelle
+          avant += reste.slice(0, debut + m[2].length);
+          reste = reste.slice(debut + m[2].length);
+          continue;
+        }
+        avant += reste.slice(0, debut);
+        if (avant) { frag.appendChild(document.createTextNode(avant)); avant = ''; }
         var s = document.createElement('span');
         s.className = 'infobulle';
-        s.setAttribute('data-terme', terme(m[2]));
+        s.setAttribute('data-terme', cle);
         s.textContent = m[2];
         preparer(s);
         frag.appendChild(s);
+        balises++;
         reste = reste.slice(debut + m[2].length);
       }
-      if (reste) frag.appendChild(document.createTextNode(reste));
+      if (!balises) return;   // rien à baliser : le texte n'est pas touché (l'observateur ne reboucle pas)
+      if (avant + reste) frag.appendChild(document.createTextNode(avant + reste));
       // Dans une boîte flex ou grid, chaque morceau deviendrait un bloc à part : on garde la phrase d'un seul tenant
       var d = getComputedStyle(n.parentNode).display;
       if (/flex|grid/.test(d)) {
