@@ -38,3 +38,14 @@ Rien n'a été téléversé.
 
 ## Skills
 fix-layout-shift, break-ui, emil-design-eng, mobile-native, ui-ux-pro-max. Impeccable : non.
+
+## Suite : infobulle « staking »
+Texte remplacé, sur tout le site (une seule définition, dans `infobulles.js`) :
+« Staking : tu mets certaines cryptos de côté pour aider leur réseau à fonctionner. En échange, tu en reçois un peu plus. Le gain n'est pas garanti, leur prix peut baisser et elles peuvent rester bloquées un temps. »
+
+- 196 ouvertures testées (320 et 390 px, téléphone à l'horizontale, 1280 px) : texte exact, bulle entière à l'écran.
+- Aperçu v13 et ZIP `a-televerser-28-12-2026-v2.zip` : ils remplacent la v12 et le premier ZIP.
+- Capture : `captures-ajustements-28-12-2026/390-4-infobulle-staking-glossaire.jpg`.
+- Le `?v=` reste 2026-12-28. Si le premier ZIP a déjà été téléversé, il faudra le changer.
+
+À décider : le glossaire compare le staking à un « livret épargne » (définition affichée) et à un « compte épargne » (JSON-LD), ce qui contredit « le gain n'est pas garanti ». Non changé.
