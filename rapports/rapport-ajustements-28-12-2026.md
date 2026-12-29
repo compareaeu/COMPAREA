@@ -48,4 +48,8 @@ Texte remplacé, sur tout le site (une seule définition, dans `infobulles.js`) 
 - Capture : `captures-ajustements-28-12-2026/390-4-infobulle-staking-glossaire.jpg`.
 - Le `?v=` reste 2026-12-28. Si le premier ZIP a déjà été téléversé, il faudra le changer.
 
-À décider : le glossaire compare le staking à un « livret épargne » (définition affichée) et à un « compte épargne » (JSON-LD), ce qui contredit « le gain n'est pas garanti ». Non changé.
+## Suite : glossaire (validé)
+La définition du staking ne le compare plus à de l'épargne. « comme des intérêts. C'est l'équivalent d'un livret épargne mais en crypto. » (texte affiché) et « comme un compte épargne. » (JSON-LD) sont remplacés par « Le gain n'est pas garanti et leur prix peut baisser. »
+
+- ZIP `a-televerser-28-12-2026-v3.zip` : il remplace les précédents. Par rapport à la v2, seul `glossaire.html` change.
+- Capture : `captures-ajustements-28-12-2026/390-5-glossaire-staking.jpg`.
