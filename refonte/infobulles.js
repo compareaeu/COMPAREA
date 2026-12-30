@@ -27,7 +27,7 @@
     spread: "Spread\u00a0: écart entre le prix auquel tu achètes une crypto et le prix auquel tu pourrais la revendre au même moment. Il est déjà compris dans le prix affiché\u00a0: tu le verras rarement dans la ligne des frais.",
     kyc: "KYC (Know Your Customer)\u00a0: vérification de ton identité par la plateforme, demandée avant ton premier achat. Il faut une pièce d'identité, parfois un selfie.",
     psan: "PSAN (prestataire de services sur actifs numériques)\u00a0: ancien enregistrement français des plateformes crypto auprès de l'AMF, remplacé en 2026 par l'agrément européen MiCA.",
-    '2fa': "Double vérification (2FA)\u00a0: pour te connecter, il faut ton mot de passe puis un second code, reçu ou créé sur ton téléphone.",
+    '2fa': "Code de sécurité (2FA)\u00a0: après ton mot de passe, la plateforme demande un second code, reçu ou créé sur ton téléphone. On parle aussi de double authentification.",
     staking: "Staking\u00a0: tu mets certaines cryptos de côté pour aider leur réseau à fonctionner. En échange, tu en reçois un peu plus. Le gain n'est pas garanti, leur prix peut baisser et elles peuvent rester bloquées un temps.",
     derive: "Produit dérivé\u00a0: un contrat qui mise sur le prix d'une crypto sans que tu la possèdes. Très risqué\u00a0: tu peux perdre tout l'argent misé.",
     futures: "Futures (contrats à terme)\u00a0: un produit dérivé qui mise sur le prix futur d'une crypto. Très risqué.",
@@ -45,13 +45,13 @@
     borg: "BORG\u00a0: la crypto créée par SwissBorg. En bloquer peut te donner du cashback sur les frais.",
     f3916: "3916-bis\u00a0: formulaire joint à ta déclaration de revenus pour signaler un compte crypto ouvert à l'étranger."
   };
-  // Formes écrites reconnues ; les plus longues d'abord (« double vérification à la connexion (mot de passe + code) » en une seule bulle).
+  // Formes écrites reconnues ; les plus longues d'abord (« code de sécurité en plus du mot de passe » en une seule bulle).
   // « performances futures » (futur, pas le produit) est reconnu pour être laissé tel quel.
   var GUIDE = /frais-crypto-guide/.test(window.location.pathname);
   var FORMES = GUIDE ? ['MiCA', 'AMF'] : [
     '[Pp]erformances\\s+futures',
-    '[Dd]ouble\\s+vérification\\s+à\\s+la\\s+connexion\\s+\\(mot\\s+de\\s+passe\\s+\\+\\s+code\\)',
-    '[Ss]preads?', '[Ss]taking', '[Pp]roduits?\\s+dérivés?', '[Dd]érivés', '[Ff]utures', '[Ll]eviers?',
+    '[Cc]ode\\s+de\\s+sécurité\\s+en\\s+plus\\s+du\\s+mot\\s+de\\s+passe',
+    '[Ss]preads?', '[Ss]taking', '[Ss]také(?:e|es|s)?', '[Pp]roduits?\\s+dérivés?', '[Dd]érivés', '[Ff]utures', '[Ll]eviers?',
     'MiCA', 'AMF', 'PSAN', 'BaFin', 'ESMA', 'MiFID(?: II)?', '[Ss]pot', '[Mm]akers?', '[Tt]akers?', 'DCA',
     '[Dd]ouble authentification \\(2FA\\)', '2FA \\(double authentification\\)', '[Aa]uthentification à deux facteurs',
     '[Aa]uthentification 2FA', '[Dd]ouble authentification', '2FA', '[Cc]old [Ss]torage', '[Ww]allets?', 'Web3',
@@ -61,7 +61,8 @@
   function terme(forme) {
     var f = forme.toLowerCase();
     if (/^performances/.test(f)) return null;
-    if (/2fa|authentification|vérification/.test(f)) return '2fa';
+    if (/2fa|authentification|code\s+de\s+sécurité/.test(f)) return '2fa';
+    if (/^stak/.test(f)) return 'staking';
     if (/dérivé/.test(f)) return 'derive';
     if (/^cold/.test(f)) return 'cold';
     if (/^mifid/.test(f)) return 'mifid';
