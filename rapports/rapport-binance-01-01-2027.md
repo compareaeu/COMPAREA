@@ -17,6 +17,7 @@ Rien n'est en ligne.
 - « Détails et sources » : ce lien n'existait plus sur la page. La mention est recréée avec tes deux sources.
 - Sources de la fermeture affichées : Presse-citron et Cryptoast. Cointelegraph est retiré.
 - `?v=` non modifié : le site en ligne charge encore `donnees-comparea.js?v=2026-12-27-3`.
+- Comment acheter : les 2 liens sources, bleu foncé jusque-là, sont passés en turquoise #00e5c4 (ton accord).
 
 ## Laissé tel quel
 
@@ -44,4 +45,3 @@ Rien n'est en ligne.
 - Avant le 1er janvier, les pages afficheraient une date future.
 - Les deux sources n'ont pas pu être ouvertes d'ici (réseau bloqué). Vérifie que Presse-citron
   donne bien le 29 décembre.
-- Comment acheter : les liens sources sont bleu foncé sur fond sombre (contraste 2,0:1), comme avant.
