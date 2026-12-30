@@ -60,7 +60,7 @@ var plateformes = [
       { signe:'+', profil:'Trader', texte:'Frais spot de base\u00a0: 0,10\u00a0% (hors France)' },
       { signe:'−', profil:'Tous profils', texte:'Enregistrement PSAN radié le 02/07/2026 (fin du régime sans agrément MiCA)' },
       { signe:'−', profil:'Tous profils', texte:'Pas d\'agrément MiCA\u00a0: Binance France l\'a indiqué à ses clients' },
-      { signe:'−', profil:'Tous profils', texte:'Compte déjà ouvert\u00a0: retire tes cryptos avant la clôture annoncée au 31/12/2026 (selon la presse)' }
+      { signe:'−', profil:'Tous profils', texte:'Comptes français\u00a0: clôture annoncée au 31/12/2026, délai de retrait passé (selon la presse)' }
     ],
     table:{ spot:'0.10%', buy:'1.8%', withdraw:'≈\u00a01€', kyc:true, france:false, supportFR:false, staking:true, futures:true, beginner:false, note:5.88 }
   },
