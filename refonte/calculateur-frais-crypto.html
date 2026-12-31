@@ -870,7 +870,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="section-tete">
       <h2>Frais de retrait crypto&nbsp;: combien pour <span class="accent">récupérer tes euros</span>&nbsp;?</h2>
     </div>
-    <div class="retraits" id="retraits"><p>En décembre 2026&nbsp;:</p><ul><li><b class="num t-turq">0&nbsp;€</b> <span>sur Bitvavo, Bitpanda, Trade Republic, Coinhouse, Coinbase et OKX&nbsp;;</span></li><li><b class="num t-or">1&nbsp;€</b> <span>sur Kraken et Crypto.com&nbsp;;</span></li><li><b class="num t-rouge">0,10&nbsp;% <small>(1,50&nbsp;€ minimum)</small></b> <span>sur SwissBorg.</span></li></ul><p class="r-inconnu">Bybit&nbsp;: le tarif s’affiche seulement au moment de valider.</p></div>
+    <div class="retraits" id="retraits"><p>En décembre 2026&nbsp;:</p><ul><li><b class="num t-turq">0&nbsp;€</b> <span>sur Bitvavo, Bitpanda, Trade Republic, Coinhouse, Coinbase et OKX&nbsp;;</span></li><li><b class="num t-or">1&nbsp;€</b> <span>sur Kraken et Crypto.com&nbsp;;</span></li><li><b class="num t-rouge">0,10&nbsp;% <small>(1,50&nbsp;€ minimum)</small></b> <span>sur SwissBorg.</span></li></ul><p class="r-inconnu">Retrait chez Bybit&nbsp;: le tarif s’affiche seulement au moment de valider.</p></div>
   </section>
 
   <section class="bloc">
@@ -1285,7 +1285,7 @@ const EX = DONNEES.plateformes;
     // Tarif inconnu : la plateforme est citée, jamais comptée à 0 (même phrase que dans « Impossible à comparer »)
     var inconnus = PF.filter(function (p) { return p.fees.withdraw == null; }).map(function (p) {
       var r = (p.raisons || {}).withdraw || 'Son tarif n\u2019est pas publié.';
-      return p.name + '\u00a0: ' + r.charAt(0).toLowerCase() + r.slice(1);
+      return 'Retrait chez ' + p.name + '\u00a0: ' + r.charAt(0).toLowerCase() + r.slice(1);
     }).join(' ');
     return '<p>En ' + String(DONNEES.maj).toLowerCase() + '\u00a0:</p><ul>' + groupes.map(function (g, i) {
       var cl = i === 0 ? 't-turq' : i === groupes.length - 1 ? 't-rouge' : 't-or';

@@ -2,9 +2,42 @@
 
 Rien n'est en ligne.
 
-- Aperçu à ouvrir sur ton téléphone : `apercu-calculateur-frais-crypto-v5.html`
-- Captures : `calculateur-mobile-31-12.png`, `calculateur-ordinateur-31-12.png`
+- Aperçu à ouvrir sur ton téléphone : `apercu-calculateur-frais-crypto-v6.html`
+- Captures : `calculateur-mobile-31-12-v2.png`, `calculateur-ordinateur-31-12-v2.png`
 - Méthodologie, avant/après non appliqué : `methodologie-5-ans-avant-apres-31-12-v2.png`
+
+## Tes précisions (suite)
+
+| Point | État |
+|---|---|
+| 1. Note Kraken | **Pas modifiée, ton accord est nécessaire** (voir ci-dessous). |
+| 2. Date des grilles | Fait, sur trois phrases de la Méthodologie. |
+| 3. Phrase Bybit | Fait. |
+| 4. Tableau sur 5 ans, encadrés, À propos | Non appliqués : j'attends ta vérification SwissBorg. |
+
+### 1. Note Kraken
+
+C'est le texte actuel, pas le journal. Mais la phrase dit ce que la simulation a provoqué : elle a fait passer Kraken de 8,35 à 7,45 et de la 2ᵉ à la 5ᵉ place. Le 7,37 vient de la mise à jour du 27/12 (Sécurité 10 → 9, Offre 8 → 9) et la 6ᵉ place est le classement d'aujourd'hui : remplacer tel quel serait faux.
+
+Proposé : garder la phrase et ajouter à la fin « Depuis la mise à jour du 27/12/2026, elle est à 7,37, 6ᵉ. »
+
+### 2. Grilles (Méthodologie)
+
+Dates trouvées sur le site et dans mes rapports : Bitvavo, Bitpanda et SwissBorg (15/12), Coinhouse (22/12), OKX et Kraken (08/12). Aucune pour Binance, Coinbase et Crypto.com.
+
+| Avant | Après |
+|---|---|
+| …publiées par chaque plateforme, datées de décembre 2026 — à l'exception de Kraken. | …publiées par chaque plateforme (consultées en décembre 2026 pour Bitvavo, Bitpanda et SwissBorg) — à l'exception de Kraken. |
+| …correspondent aux grilles tarifaires publiées en décembre 2026 (à l'exception de Kraken, basé sur une simulation d'achat — voir note ci-dessus) et sont mis à jour… | …correspondent aux grilles tarifaires officielles, consultées en décembre 2026 pour Bitvavo, Bitpanda et SwissBorg (Kraken : ma simulation du 29/09, voir note ci-dessus), et sont mis à jour… |
+| …sur les pages officielles des plateformes (vérifiées en décembre 2026 lors de ma dernière revue). | …sur les pages officielles des plateformes (lors de ma dernière revue, en décembre 2026, pour Bitvavo, Bitpanda, SwissBorg, Coinhouse, OKX et Kraken). |
+
+Reste à voir : le calculateur et d'autres pages disent « frais relevés » ou « vérifiés en décembre 2026 » pour toutes les plateformes. Je n'ai pas de date pour Binance, Coinbase, Crypto.com, Bybit et Trade Republic. Non modifié.
+
+### 3. Phrase Bybit (calculateur)
+
+| Avant | Après |
+|---|---|
+| Bybit : le tarif s'affiche seulement au moment de valider. | Retrait chez Bybit : le tarif s'affiche seulement au moment de valider. |
 
 ## Tes 5 points
 
@@ -64,8 +97,8 @@ Rien n'est en ligne.
 
 1. **SwissBorg, « à vérifier »** : 2,25 % avec 5 € minimum à l'achat, retrait 0,10 % avec 1,50 € minimum. Valeurs inchangées, utilisées sur le calculateur, Frais d'achat, l'accueil, Comparer, Classement et Comment acheter.
 2. **Tableau actuel de la Méthodologie** : il donne Coinbase 3,99 %, Crypto.com 2,99 % et SwissBorg 135 €, ce que le calculateur contredit. Solution : appliquer le nouveau tableau après ta vérification SwissBorg.
-3. **Note Kraken dans la Méthodologie** : le texte dit « 7,45, 5ᵉ position », le tableau 7,37 (6ᵉ). Solution : ajouter « (7,37 et 6ᵉ depuis la mise à jour du 27/12/2026) ».
-4. **Date des grilles** : la Méthodologie dit « datées de » et « publiées en » décembre 2026, mais celles de Bitpanda (8 juillet) et SwissBorg (8 octobre) sont plus anciennes. Solution : « consultées en décembre 2026 » (déjà dans l'aperçu).
+3. **Note Kraken dans la Méthodologie** : en attente, voir « Tes précisions » ci-dessus.
+4. **Date des grilles** : traitée, voir « Tes précisions » ci-dessus.
 5. **Tarif « après un virement »** : la mise en garde s'appuie sur Bitpanda. Je n'ai pas vérifié si les taux de Kraken, OKX et Crypto.com valent aussi sur l'achat simple.
 6. **Retrait Kraken** : la page avis dit « dès 0,90 € » (via son prestataire), le reste du site 1 €. La page l'explique, je propose de laisser.
 7. **Encadrés proposés** : l'écart baisse quand le montant monte (270, 240, 180 €) à cause du minimum de SwissBorg. À expliquer en une ligne si tu appliques.
