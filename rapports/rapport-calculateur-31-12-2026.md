@@ -26,7 +26,7 @@ Rien n'est mis en ligne.
 ### Endroits du site touchés
 - Calculateur, achat par carte de 100 € : Bitpanda 1,86 € → 0,99 € ; Coinhouse 2,63 € → 1,99 € ; SwissBorg 2,25 € → 5 €.
 - Accueil, Classement, Comparer : rien.
-- Frais d'achat : affiche encore « 1,86 € perdus », « 2,63 € perdus » et « ≥ 2,25 € » (écrits à la main). Non modifié, voir « À décider ».
+- Frais d'achat : affiche encore « 1,86 € perdus », « 2,63 € perdus » et « ≥ 2,25 € » (écrits à la main ; sa légende dit « coût caché inclus » pour la grille). Non modifié, voir « À décider ».
 
 ## Textes nouveaux (absents de ton modèle)
 - Simulations : « Sur tes 100 €, 0,99 € part en frais chez Bitpanda. », « 1 pièce = 1 € », « Frais : 0,99 € », « Tes 500 € vont de ta banque à ta plateforme, sans frais. »
@@ -62,6 +62,6 @@ La plupart n'ont pas pu être ouverts directement (réseau limité) : j'ai trava
 ## À décider
 1. Appliquer les 53 phrases « mot simple (terme) » (`infobulles-31-12.md`, partie A) ?
 2. Ajouter les 21 nouvelles bulles (partie B) ?
-3. Frais d'achat : passer à 0,99 € / 1,99 € / 5 € ?
+3. Frais d'achat contredit le calculateur : 1,86 € / 2,63 € (« coût caché inclus ») contre 0,99 € / 1,99 € de frais annoncés ; ≥ 2,25 € contre 5 € pour SwissBorg. Elle chiffre aussi OKX, Coinbase et Crypto.com, que le calculateur dit « impossible à comparer ». Quels chiffres sont les bons ?
 4. Frais d'achat : un lien dans le texte reprend l'ancienne ligne du menu. L'aligner ?
 5. Retirer le rappel « Prochain contrôle : Maintenant » (calculateur, comparer, frais d'achat) ?
