@@ -109,7 +109,7 @@ var plateformes = [
       { signe:'−', profil:'Tous profils', texte:'Juin 2024\u00a0: une faille a permis de retirer environ 3 M$ de la réserve de Kraken (corrigée\u00a0; aucun argent client touché selon Kraken)' },
       { signe:'−', profil:'Tous profils', texte:'Retrait par virement\u00a0: 1\u00a0€' }
     ],
-    table:{ spot:'0.80%', buy:'6.68%', withdraw:'1€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:7.37 }
+    table:{ spot:'0.80%', buy:'affiché avant de valider', withdraw:'1€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:7.37 }
   },
   {
     id:'bitpanda', ancre:'classement-bitpanda', availableFR:true, name:'Bitpanda', letter:'P', tagline:'Plus de 650 cryptos et des achats automatiques',

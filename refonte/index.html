@@ -2243,7 +2243,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <li>
         <details class="entete-rubrique">
           <summary><span class="entete-libelle">Frais d'achat crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="entete-panneau"><a href="frais-achat-crypto.html">Combien coûte vraiment un achat de 100&nbsp;€ par carte&nbsp;: les frais relevés, plateforme par plateforme</a></div>
+          <div class="entete-panneau"><a href="frais-achat-crypto.html">Combien coûte un achat de 100&nbsp;€ par carte&nbsp;: les frais relevés, plateforme par plateforme</a></div>
         </details>
       </li>
       <li>
@@ -2596,7 +2596,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <!-- ═══ JAVASCRIPT ═══ -->
-<script src="donnees-comparea.js?v=2026-12-28"></script>
+<script src="donnees-comparea.js?v=2026-12-31"></script>
 <script>
 // ══════════════════════════════
 //  DATA
@@ -3095,9 +3095,9 @@ async function submitBrevo(e) {
       '<div><span class="fp-chiffre">' + rang + '<span class="fp-ordinal">' + ordinal(rang) + '</span></span><span class="fp-lib">au classement</span></div></div>' +
       (p.tagline ? '<p class="fp-accroche">' + esc(p.tagline) + '</p>' : '');
     if (mica) h += '<section class="fp-rub"><h3>' + esc(p.name) + nb + ': autorisée en France' + nb + '?</h3><p>' + esc(mica.texte) + '</p></section>';
-    // Grille avec un minimum (SwissBorg) : « ≥ 5 € ». Tarif d'une seule crypto (Bitpanda) : précisé entre parenthèses.
+    // Grille avec un minimum (SwissBorg) : « 5 € (minimum) ». Tarif d'une seule crypto (Bitpanda) : précisé entre parenthèses.
     var min = p.fees && p.fees.buyMin;
-    var frais = ligneFrais('Achat par carte', min ? '≥' + nb + min + nb + '€' : t.buy, p.buyPartiel || p.buyPrecision) +
+    var frais = ligneFrais('Achat par carte', min ? min + nb + '€' : t.buy, min ? 'minimum' : p.buyPartiel || p.buyPrecision) +
       ligneFrais('Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)', t.spot) +
       ligneFrais('Retrait', t.withdraw);
     if (frais) h += '<section class="fp-rub"><h3>' + esc(p.name) + nb + ': quels frais' + nb + '?</h3><dl class="fp-frais">' + frais + '</dl></section>';

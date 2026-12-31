@@ -628,7 +628,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <li>
         <details class="entete-rubrique">
           <summary><span class="entete-libelle">Frais d'achat crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="entete-panneau"><a href="frais-achat-crypto.html">Combien coûte vraiment un achat de 100&nbsp;€ par carte&nbsp;: les frais relevés, plateforme par plateforme</a></div>
+          <div class="entete-panneau"><a href="frais-achat-crypto.html">Combien coûte un achat de 100&nbsp;€ par carte&nbsp;: les frais relevés, plateforme par plateforme</a></div>
         </details>
       </li>
       <li>
@@ -876,7 +876,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <p style="margin-top:0.5rem;">Données vérifiées en décembre 2026 · Cet article contient des liens affiliés</p>
 </footer>
 
-<script src="donnees-comparea.js?v=2026-12-28"></script>
+<script src="donnees-comparea.js?v=2026-12-31"></script>
 <script>
 // Classement sur 7 critères : mêmes données et même rendu que l'accueil (fichier partagé donnees-comparea.js).
 // Si le fichier manquait, la liste resterait vide, sans erreur.
@@ -914,8 +914,9 @@ const EX = DONNEES.plateformes;
           </table>`;
   };
   // « Frais Achat Carte » : la valeur de la grille, table.buy, telle qu'elle est écrite (décision du 26/12/2026 : fees.buy n'est plus lu ici)
-  // Grille avec un minimum (SwissBorg) : « ≥ 5 € ». Tarif d'une seule crypto (Bitpanda) : précisé sous la valeur.
-  const grilleCarte = p => { if (p.fees && p.fees.buyMin) return '≥\u00a0' + p.fees.buyMin + '\u00a0€'; const t = p.table && p.table.buy; return t == null || String(t).trim() === '' ? (p.buyNote || '—') : String(t); };
+  // Grille avec un minimum (SwissBorg) : « 5 € (minimum) ». Tarif d'une seule crypto (Bitpanda) : précisé sous la valeur.
+  const grilleCarte = p => { if (p.fees && p.fees.buyMin) return p.fees.buyMin + '\u00a0€'; const t = p.table && p.table.buy; return t == null || String(t).trim() === '' ? (p.buyNote || '—') : String(t); };
+  const mentionCarte = p => p.fees && p.fees.buyMin ? '(minimum)' : p.buyPartiel || (p.buyPrecision ? `(${p.buyPrecision})` : '');
   liste.innerHTML = DONNEES.classement().map((p, i) => {
     const plus = p.arguments.filter(a => a.signe === '+'), moins = p.arguments.filter(a => a.signe !== '+');
     const note = DONNEES.noteTexte(p.score);
@@ -935,7 +936,7 @@ const EX = DONNEES.plateformes;
       ${p.best ? `<p class="cl-ideal">Idéal pour\u00a0: <strong>${esc(p.best)}</strong></p>` : ''}
       <dl class="cl-chiffres">
         ${chiffre('Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)', DONNEES.fraisSpot(p))}
-        ${chiffre('Frais Achat Carte', grilleCarte(p), p.buyPartiel || p.buyPrecision)}
+        ${chiffre('Frais Achat Carte', grilleCarte(p), mentionCarte(p))}
         ${chiffre('Dépôt Virement', f.deposit == null ? '—' : f.deposit + '€')}
       </dl>
       <div class="cl-apercu">${colonnes(plus.slice(0, 3), moins.slice(0, 3))}</div>
