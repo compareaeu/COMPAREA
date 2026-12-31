@@ -23,7 +23,7 @@
   var DEFINITIONS = {
     mica: "MiCA (Markets in Crypto-Assets)\u00a0: règlement européen visant à protéger les investisseurs crypto. Une plateforme doit avoir son agrément pour proposer ses services en Europe.",
     amf: "AMF (Autorité des marchés financiers)\u00a0: autorité publique qui veille à protéger les investisseurs. Elle publie sur son site la liste des plateformes crypto autorisées en France.",
-    spot: "Trading spot\u00a0: acheter ou vendre une crypto tout de suite, au prix du moment, une fois ton compte de la plateforme approvisionné.",
+    spot: "Acheter après un virement (spot)\u00a0: acheter ta crypto avec les euros déjà sur ton compte de la plateforme.",
     spread: "Spread\u00a0: écart entre le prix auquel tu achètes une crypto et le prix auquel tu pourrais la revendre au même moment. Il est déjà compris dans le prix affiché\u00a0: tu le verras rarement dans la ligne des frais.",
     kyc: "KYC (Know Your Customer)\u00a0: vérification de ton identité par la plateforme, demandée avant ton premier achat. Il faut une pièce d'identité, parfois un selfie.",
     psan: "PSAN (prestataire de services sur actifs numériques)\u00a0: ancien enregistrement français des plateformes crypto auprès de l'AMF, remplacé en 2026 par l'agrément européen MiCA.",

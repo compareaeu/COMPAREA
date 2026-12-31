@@ -261,7 +261,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 /* ── La réponse ── */
 .reponse { border-top: 3px solid var(--teal); padding-top: 9px; }
 .reponse-titre { font-weight: 600; font-size: .84rem; line-height: 1.35; color: var(--ink-soft); }
-.gagnant { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "etiquette etiquette" "noms prix" "note note" "alerte alerte" "annonce annonce"; column-gap: 10px; margin-top: 5px; }
+.gagnant { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "etiquette etiquette" "noms prix" "note note" "alerte alerte"; column-gap: 10px; margin-top: 5px; }
 .g-etiquette { grid-area: etiquette; color: var(--teal); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; }
 .g-noms { grid-area: noms; align-self: center; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-width: 0; font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
 .g-nom { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
@@ -270,11 +270,10 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .g-prix .num { font-size: clamp(2.7rem, 13vw, 3.6rem); line-height: .95; color: var(--teal); }
 .g-prix small { color: var(--muted); font-size: .76rem; line-height: 1.2; }
 .g-note { grid-area: note; margin-top: 3px; color: var(--muted); font-size: .84rem; line-height: 1.4; }
-.g-annonce { grid-area: annonce; justify-self: start; margin-top: 8px; padding: 3px 10px; border: 1px solid rgba(255,201,71,.45); border-radius: 10px; color: var(--gold); font-size: .79rem; font-weight: 600; line-height: 1.4; }
 .note-mode { grid-area: alerte; margin-top: 8px; padding: 7px 10px; border-left: 3px solid var(--gold); border-radius: 4px 10px 10px 4px; background: rgba(255,201,71,.08); font-size: .8rem; line-height: 1.4; color: var(--ink-strong); }
 .note-mode b { font-weight: 700; white-space: nowrap; }
 /* Ex aequo : le prix d'abord, les noms en dessous */
-.gagnant.ex-aequo { grid-template-columns: minmax(0, 1fr); grid-template-areas: "etiquette" "prix" "noms" "note" "alerte" "annonce"; }
+.gagnant.ex-aequo { grid-template-columns: minmax(0, 1fr); grid-template-areas: "etiquette" "prix" "noms" "note" "alerte"; }
 .gagnant.ex-aequo .g-prix { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 9px; text-align: left; }
 .gagnant.ex-aequo .g-noms { font-size: .93rem; font-weight: 600; gap: 4px 12px; margin-top: 3px; }
 .gagnant.ex-aequo .g-nom { gap: 6px; }
@@ -669,7 +668,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 .logo-nom { display: inline-block; width: 20px; height: 20px; margin-right: 8px; vertical-align: middle; flex: none; overflow: visible; }
 .logo-blanc { filter: brightness(0) invert(1); }
 </style>
-<script src="infobulles.js?v=2026-12-31" defer></script>
+<script src="infobulles.js?v=2026-12-31b" defer></script>
 <noscript><style>.calc-questions,.barre-bas{display:none!important}.calc-grille{grid-template-columns:minmax(0,1fr)!important}</style></noscript>
 </head>
 <body>
@@ -866,7 +865,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <p class="g-prix" id="g-zone"><span class="num" id="g-prix" data-v="0.99" aria-hidden="true">0,99&nbsp;€</span><span class="sr-seul" id="g-prix-lu">0,99&nbsp;€</span><small>de frais</small></p>
         <p class="g-note" id="g-note">0,99&nbsp;% pour un achat de Bitcoin</p>
         <p class="note-mode" id="note-mode" hidden=""></p>
-        <p class="g-annonce" id="g-annonce">Frais annoncés, sans le coût caché (spread)</p>
       </div>
       <div class="modes" id="modes" hidden="">
         <p class="aide">Acheter après un virement (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: d'abord tu déposes des euros, puis tu achètes ta crypto avec cet argent.</p>
@@ -877,7 +875,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <p class="aide" id="aide-now">Au prix du moment&nbsp;: tu paies le tarif immédiat (taker).</p>
         <p class="aide" id="aide-mine" hidden="">Tu fixes ton prix et tu attends&nbsp;: tu paies le tarif à ton prix (maker).</p>
       </div>
-      <p class="plus-ecart" id="plus-ecart">Un coût caché (spread) peut s'ajouter à ces frais.</p>
+      <p class="plus-ecart" id="plus-ecart" hidden="">Un coût caché (spread) peut s'ajouter à ces frais.</p>
       <figure class="simu rang-bas simu-achat" id="simu"><div class="ticket"><p class="tk-marque" aria-hidden="true">COMPAREA</p><p class="tk-l"><span>Ton achat&nbsp;:</span> <b>100&nbsp;€</b></p><p class="tk-l tk-frais"><span>Frais annoncés&nbsp;:</span> <b>0,99&nbsp;€</b></p><p class="tk-l tk-cache"><span>Coût caché (spread)&nbsp;:</span> <b>non publié</b></p></div></figure>
       <p class="plus-cher" id="plus-cher">Chez le plus cher (Coinhouse)&nbsp;: <b>1,99&nbsp;€</b>.</p>
     </section>
@@ -1073,7 +1071,7 @@ const EX = DONNEES.plateformes;
   function tarif(p, op, mode, montant) {
     var f = p.fees, raisons = p.raisons || {}, g = GRILLE[p.id] || {}, carte = tauxGrille(p.table && p.table.buy);
     function inconnu(raison) { return { p: p, connu: false, raison: (raison || INCONNU).replace('l\u2019écart de prix caché', 'le coût caché').replace('écart de prix caché', 'coût caché') }; }
-    function connu(eur, note, t) { return { p: p, connu: true, eur: centimes(eur), note: note, taux: t }; }
+    function connu(eur, note, t) { return { p: p, connu: true, eur: centimes(eur) || (eur > 0 ? 0.01 : 0), note: note, taux: t }; }
     if (op === 'card') {
       if (g.carte) return inconnu(g.carte);
       if (carte == null || p.buySimulation) return inconnu(raisons.buy);
@@ -1250,7 +1248,6 @@ const EX = DONNEES.plateformes;
     $('gagnant').classList.toggle('ex-aequo', !seul);
     mettre($('g-etiquette'), titre);
     var achat = etat.op === 'card' || etat.op === 'spot';
-    $('g-annonce').hidden = !achat;
     mettre($('g-noms'), g.map(function (l) { return '<span class="g-nom">' + logo(l.p.id) + '<span>' + l.p.name + avance(l.p.id) + '</span></span>'; }).join(''));
     rouler($('g-prix'), res.min);
     mettre($('g-prix-lu'), euros(res.min));
@@ -1269,7 +1266,7 @@ const EX = DONNEES.plateformes;
     var alerte = noteMode(res);
     mettre($('note-mode'), alerte);
     $('note-mode').hidden = !alerte;
-    $('plus-ecart').hidden = !achat;
+    $('plus-ecart').hidden = !spreadPublie(etat.op, g);   // sinon le ticket le dit déjà
 
     mettre($('bb-action'), achat ? 'Frais annoncés les plus bas, ' + (etat.op === 'card' ? 'par carte' : 'après virement')
       : (seul ? 'Le moins cher pour ' : 'Les moins chers pour ') + ACTIONS[etat.op]);
