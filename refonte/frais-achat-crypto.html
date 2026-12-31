@@ -2480,7 +2480,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <p style="margin-bottom:0;">Méthode complète et sources&nbsp;: <a href="methodologie.html" style="color:var(--teal);font-weight:600;">ma méthodologie →</a></p>
     </div>
     <p class="renvoi-guide">D'où viennent ces frais (carte bancaire, spread, trading spot)&nbsp;? Le <a href="frais-crypto-guide-2026.html">guide complet des frais crypto en France</a> les détaille.</p>
-    <p class="lien-croise"><a href="calculateur-frais-crypto.html">Calcule et compare les frais de chaque plateforme pour ton montant&nbsp;: achat par carte, trading spot, dépôt, retrait</a></p>
+    <p class="lien-croise"><a href="calculateur-frais-crypto.html">Compare les frais des plateformes crypto selon ton montant</a></p>
   </div>
 </section>
 </main>
@@ -2743,7 +2743,7 @@ function addUpdateBadge() {
   if (!footer || !DONNEES.maj) return;
   const badge = document.createElement('div');
   badge.style.cssText = 'text-align:center;margin-top:1rem;font-size:0.75rem;color:var(--dim);';
-  badge.innerHTML = `Données frais vérifiées en <strong style="color:var(--teal)">${DONNEES.maj}</strong> · Prochain contrôle\u00a0: <strong style="color:var(--muted)">${getNextCheckDate()}</strong>`;
+  badge.innerHTML = `Données frais vérifiées en <strong style="color:var(--teal)">${DONNEES.maj}</strong>`;
   footer.appendChild(badge);
 }
 

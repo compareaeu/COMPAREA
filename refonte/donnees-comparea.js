@@ -46,6 +46,7 @@ var criteresNotes = [
 ];
 
 // Les plateformes
+// Calculateur, achat par carte : il lit table.buy (le frais annoncé, sans le coût caché). fees.buy n'y est pas lu.
 var plateformes = [
   {
     id:'binance', ancre:'classement-binance', availableFR:false, name:'Binance', letter:'B', tagline:'Non agréée MiCA — PSAN radié (07/2026)',
@@ -94,9 +95,8 @@ var plateformes = [
     score:7.37, tags:['pro','france'],
     notes:{ regulation:9, securite:9, frais:3, facilite:6, supportFR:8, offre:9, depotRetrait:9 },
     fees:{ spot:0.80, buy:6.68, withdraw:1, deposit:0, maker:0.40, taker:0.80 },
-    // Calculateur : le 6,68 % par carte n'est connu que pour un achat de 100 € (simulation) ; autre montant = non comparé
-    buyMontantSeul:100, buySource:'ma simulation du 29/09, sans achat réel',
-    raisons:{ buy:'Je n\u2019ai ce tarif que pour un achat de {montant}.' },
+    buySimulation:true,   // calculateur : le 6,68 % par carte est une simulation, pas un achat réel : pas comparé
+    raisons:{ buy:'Je n\u2019ai qu\u2019une simulation du 29/09, sans achat réel.' },
     best:'Utilisateurs avancés\u00a0: Kraken Pro et futures réglementés',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -116,8 +116,8 @@ var plateformes = [
     color:'#00D4AA', bg:'rgba(0,212,170,0.12)',
     score:8.70, tags:['debutant','france'],
     notes:{ regulation:9, securite:8, frais:7, facilite:10, supportFR:9, offre:9, depotRetrait:10 },
-    fees:{ spot:0.25, buy:0.99, withdraw:0, deposit:0, maker:0.25, taker:0.25 },
-    buyPrecision:'Bitcoin',   // le 0,99 % est le tarif de l'achat simple de Bitcoin
+    fees:{ spot:0.25, buy:1.86, withdraw:0, deposit:0, maker:0.25, taker:0.25 },
+    buyPrecision:'Bitcoin',   // calculateur : le 0,99 % (table.buy) est le tarif de l'achat simple de Bitcoin
     best:'Débuter, avec un plan d\'épargne automatique',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -200,7 +200,7 @@ var plateformes = [
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:7.85, tags:['debutant','france'],
     notes:{ regulation:10, securite:9, frais:4, facilite:8, supportFR:10, offre:5, depotRetrait:9 },
-    fees:{ spot:0.99, buy:1.99, withdraw:0, deposit:0, maker:0.99, taker:0.99 },
+    fees:{ spot:0.99, buy:2.63, withdraw:0, deposit:0, maker:0.99, taker:0.99 },
     best:'Débuter avec un service client en France, joignable par téléphone',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
