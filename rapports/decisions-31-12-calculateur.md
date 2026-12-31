@@ -6,24 +6,28 @@ Rien n'est en ligne.
 - Captures : `calculateur-mobile-31-12-v2.png`, `calculateur-ordinateur-31-12-v2.png`
 - Méthodologie, avant/après non appliqué : `methodologie-5-ans-avant-apres-31-12-v2.png`
 
+## Tes dernières réponses
+
+1. **Kraken** : phrase ajoutée dans la Méthodologie, après l'exemple : « Depuis la mise à jour de mes notes Sécurité et Offre, le 27/12/2026, Kraken est à 7,37, en 6ᵉ position. »
+2. **« Frais relevés en décembre 2026 »** : gardé. D'après toi, Coinbase, Crypto.com, Trade Republic et Bybit ont été relus sur des sources officielles le 27/12, au moins en partie. Binance n'est pas comparée : aucune date de relevé pour elle.
+3. **Crypto.com 0,50 % après un virement** : non modifié, noté « à vérifier » (point 2 plus bas).
+
 ## Tes précisions (suite)
 
 | Point | État |
 |---|---|
-| 1. Note Kraken | **Pas modifiée, ton accord est nécessaire** (voir ci-dessous). |
+| 1. Note Kraken | Fait : phrase ajoutée avec ton texte. |
 | 2. Date des grilles | Fait, sur trois phrases de la Méthodologie. |
 | 3. Phrase Bybit | Fait. |
 | 4. Tableau sur 5 ans, encadrés, À propos | Non appliqués : j'attends ta vérification SwissBorg. |
 
 ### 1. Note Kraken
 
-C'est le texte actuel, pas le journal. Mais la phrase dit ce que la simulation a provoqué : elle a fait passer Kraken de 8,35 à 7,45 et de la 2ᵉ à la 5ᵉ place. Le 7,37 vient de la mise à jour du 27/12 (Sécurité 10 → 9, Offre 8 → 9) et la 6ᵉ place est le classement d'aujourd'hui : remplacer tel quel serait faux.
-
-Proposé : garder la phrase et ajouter à la fin « Depuis la mise à jour du 27/12/2026, Kraken est à 7,37, en 6ᵉ position. »
+La phrase d'origine (8,35 à 7,45, de la 2ᵉ à la 5ᵉ) est gardée : elle dit ce que la simulation a provoqué. La précision est ajoutée juste après.
 
 ### 2. Grilles (Méthodologie)
 
-Dates trouvées sur le site et dans mes rapports : Bitvavo, Bitpanda et SwissBorg (15/12), Coinhouse (22/12), OKX et Kraken (08/12). Aucune pour Binance, Coinbase et Crypto.com.
+Dates trouvées sur le site et dans mes rapports : Bitvavo, Bitpanda et SwissBorg (15/12), Coinhouse (22/12), OKX et Kraken (08/12). Aucune trouvée alors pour Binance, Coinbase et Crypto.com.
 
 | Avant | Après |
 |---|---|
@@ -31,7 +35,7 @@ Dates trouvées sur le site et dans mes rapports : Bitvavo, Bitpanda et SwissBor
 | …correspondent aux grilles tarifaires publiées en décembre 2026 (à l'exception de Kraken, basé sur une simulation d'achat — voir note ci-dessus) et sont mis à jour… | …correspondent aux grilles tarifaires officielles, consultées en décembre 2026 pour Bitvavo, Bitpanda et SwissBorg (Kraken : ma simulation du 29/09, voir note ci-dessus), et sont mis à jour… |
 | …sur les pages officielles des plateformes (vérifiées en décembre 2026 lors de ma dernière revue). | …sur les pages officielles des plateformes (lors de ma dernière revue, en décembre 2026, pour Bitvavo, Bitpanda, SwissBorg, Coinhouse, OKX et Kraken). |
 
-Reste à voir : le calculateur et d'autres pages disent « frais relevés » ou « vérifiés en décembre 2026 » pour toutes les plateformes. Je n'ai pas de date pour Binance, Coinbase, Crypto.com, Bybit et Trade Republic. Non modifié.
+Ces trois phrases ne citent pas Coinbase, Crypto.com, Trade Republic ni Bybit : je n'y ai pas touché, leur relecture du 27/12 n'étant que partielle.
 
 ### 3. Phrase Bybit (calculateur)
 
@@ -69,7 +73,7 @@ Reste à voir : le calculateur et d'autres pages disent « frais relevés » ou 
 | (rien) | Attention : ce tarif peut demander le mode avancé de la plateforme. Chez Bitpanda, par exemple : 0,25 % en mode avancé (Bitpanda Fusion), mais 0,99 % pour un achat simple de Bitcoin. |
 | Exemple | Exemple avec ton montant, par carte chez Bitvavo |
 | Pour comprendre chaque type de frais (carte, spread, virement, trading spot), lis le guide complet… | Pour comprendre les frais de carte et de virement, l'écart de prix caché (spread) et l'achat avec tes euros déposés (trading spot), lis le guide complet… |
-| (rien, sous les retraits) | Bybit : le tarif s'affiche seulement au moment de valider. |
+| (rien, sous les retraits) | Retrait chez Bybit : le tarif s'affiche seulement au moment de valider. |
 
 ### Kraken
 
@@ -96,14 +100,13 @@ Reste à voir : le calculateur et d'autres pages disent « frais relevés » ou 
 ## À vérifier
 
 1. **SwissBorg, « à vérifier »** : 2,25 % avec 5 € minimum à l'achat, retrait 0,10 % avec 1,50 € minimum. Valeurs inchangées, utilisées sur le calculateur, Frais d'achat, l'accueil, Comparer, Classement et Comment acheter.
-2. **Tableau actuel de la Méthodologie** : il donne Coinbase 3,99 %, Crypto.com 2,99 % et SwissBorg 135 €, ce que le calculateur contredit. Solution : appliquer le nouveau tableau après ta vérification SwissBorg.
-3. **Note Kraken dans la Méthodologie** : en attente, voir « Tes précisions » ci-dessus.
-4. **Date des grilles** : traitée, voir « Tes précisions » ci-dessus.
-5. **Tarif « après un virement »** : la mise en garde s'appuie sur Bitpanda. Je n'ai pas vérifié si les taux de Kraken, OKX et Crypto.com valent aussi sur l'achat simple.
-6. **Retrait Kraken** : la page avis dit « dès 0,90 € » (via son prestataire), le reste du site 1 €. La page l'explique, je propose de laisser.
-7. **Encadrés proposés** : l'écart baisse quand le montant monte (270, 240, 180 €) à cause du minimum de SwissBorg. À expliquer en une ligne si tu appliques.
-8. **Barème** : une ligne garde « Frais > 1,5 % ». Proposé : « plus de 1,5 % ».
-9. **Avis Kraken à 320 px** : la colonne « Commentaire » du tableau dépasse et se fait défiler. C'était déjà le cas avant.
+2. **Crypto.com 0,50 % après un virement, « à vérifier »** : sa grille « Exchange » affichait 0,12 % le 27/12, avec un accès depuis la France non vérifié. Valeur inchangée, affichée sur le calculateur, Frais d'achat (0,25 % / 0,50 %), Comparer et les fiches de l'accueil et du Classement.
+3. **Tableau actuel de la Méthodologie** : il donne Coinbase 3,99 %, Crypto.com 2,99 % et SwissBorg 135 €, ce que le calculateur contredit. Solution : appliquer le nouveau tableau après ta vérification SwissBorg.
+4. **Tarif « après un virement »** : la mise en garde s'appuie sur Bitpanda. Je n'ai pas vérifié si les taux de Kraken, OKX et Crypto.com valent aussi sur l'achat simple.
+5. **Retrait Kraken** : la page avis dit « dès 0,90 € » (via son prestataire), le reste du site 1 €. La page l'explique, je propose de laisser.
+6. **Encadrés proposés** : l'écart baisse quand le montant monte (270, 240, 180 €) à cause du minimum de SwissBorg. À expliquer en une ligne si tu appliques.
+7. **Barème** : une ligne garde « Frais > 1,5 % ». Proposé : « plus de 1,5 % ».
+8. **Avis Kraken à 320 px** : la colonne « Commentaire » du tableau dépasse et se fait défiler. C'était déjà le cas avant.
 
 ## Contrôles faits
 
