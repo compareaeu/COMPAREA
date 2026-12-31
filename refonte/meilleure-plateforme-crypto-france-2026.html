@@ -876,7 +876,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <p style="margin-top:0.5rem;">Données vérifiées en décembre 2026 · Cet article contient des liens affiliés</p>
 </footer>
 
-<script src="donnees-comparea.js?v=2026-12-31"></script>
+<script src="donnees-comparea.js?v=2026-12-31b"></script>
 <script>
 // Classement sur 7 critères : mêmes données et même rendu que l'accueil (fichier partagé donnees-comparea.js).
 // Si le fichier manquait, la liste resterait vide, sans erreur.
@@ -903,7 +903,8 @@ const EX = DONNEES.plateformes;
   const LIEN_PARTENAIRE = { bitvavo: LP.bitvavo, swissborg: LP.swissborg, coinbase: LP.coinbase, bitpanda: LP.bitpanda,
     kraken: LP.kraken, coinhouse: LP.coinhouse, crypto: LP.crypto, traderepublic: LP.traderepublic };
   // Chiffres : mêmes valeurs et mêmes intitulés que le comparatif de la page Comparer (sauf les frais spot, déjà dans la fiche)
-  const chiffre = (lib, val, mention) => `<div><dt>${lib}</dt><dd${/[a-zà-ÿ]{3}/i.test(val) ? ' class="cl-val-texte"' : ''}>${esc(val)}${mention ? `<small class="cl-partiel">${esc(mention)}</small>` : ''}</dd></div>`;
+  const frNombre = t => String(t).replace(/(\d)\.(\d)/g, '$1,$2').replace(/(\d)\s?(?=[%€])/g, '$1\u00a0');
+  const chiffre = (lib, val, mention) => `<div><dt>${lib}</dt><dd${/[a-zà-ÿ]{3}/i.test(val) ? ' class="cl-val-texte"' : ''}>${esc(frNombre(val))}${mention ? `<small class="cl-partiel">${esc(mention)}</small>` : ''}</dd></div>`;
   // Les 7 notes sur 10 et leur poids (critères et valeurs du fichier de données) ; rien pour une plateforme sans notes (Binance)
   const tableauNotes = p => {
     if (!p.notes || !DONNEES.criteresNotes) return '';
@@ -936,7 +937,7 @@ const EX = DONNEES.plateformes;
       ${p.best ? `<p class="cl-ideal">Idéal pour\u00a0: <strong>${esc(p.best)}</strong></p>` : ''}
       <dl class="cl-chiffres">
         ${chiffre('Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)', DONNEES.fraisSpot(p))}
-        ${chiffre('Frais Achat Carte', grilleCarte(p), mentionCarte(p))}
+        ${chiffre('Frais Achat Carte', grilleCarte(p) + (p.buyPartiel ? ',' : ''), mentionCarte(p))}
         ${chiffre('Dépôt Virement', f.deposit == null ? '—' : f.deposit + '€')}
       </dl>
       <div class="cl-apercu">${colonnes(plus.slice(0, 3), moins.slice(0, 3))}</div>

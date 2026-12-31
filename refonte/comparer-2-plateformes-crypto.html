@@ -2591,7 +2591,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <!-- ═══ JAVASCRIPT ═══ -->
-<script src="donnees-comparea.js?v=2026-12-31"></script>
+<script src="donnees-comparea.js?v=2026-12-31b"></script>
 <script>
 // ══════════════════════════════
 //  DATA
@@ -2657,17 +2657,19 @@ function h2hTauxGrille(t) {
   const m = typeof t === 'string' ? /^(\d+)(?:[.,](\d+))?%$/.exec(t) : null;
   return m ? Number(m[1] + '.' + (m[2] || '0')) : null;
 }
+// Écriture à la française : « 0,25 % », « 0 € » (mêmes chiffres, seul l'affichage change)
+const frNombre = t => String(t).replace(/(\d)\.(\d)/g, '$1,$2').replace(/(\d)\s?(?=[%€])/g, '$1\u00a0');
 const h2hEchappe = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function h2hLignes(L, R) {
   const lignes = {};
   H2H_CRITERIA.forEach(c => {
     if (c.texte) {
-      const cel = p => p.table[c.key] ? h2hCellule(h2hEchappe(p.table[c.key]), '', 'h2h-texte') : h2hCellule('—', '', 'h2h-texte h2h-remarque');
+      const cel = p => p.table[c.key] ? h2hCellule(h2hEchappe(frNombre(p.table[c.key])), '', 'h2h-texte') : h2hCellule('—', '', 'h2h-texte h2h-remarque');
       lignes[c.key] = { a: cel(L), b: cel(R) };
       return;
     }
-    // Frais hors écart de prix (Bybit) : affiché avec la mention, jamais comparé aux coûts complets
-    const partiel = p => c.key === 'buy' && p.buyPartiel ? ` <span class="h2h-partiel">(${p.buyPartiel})</span>` : '';
+    // Frais sans l'écart de prix (Bybit) : « 1,10 %, écart de prix en plus », jamais comparé aux coûts complets
+    const partiel = p => c.key === 'buy' && p.buyPartiel ? `,<span class="h2h-partiel">${p.buyPartiel}</span>` : '';
     // Grille avec un minimum (SwissBorg) : « 5 € (minimum) », comparé pour un achat de 100 € (5 € valent 5 %).
     // Tarif d'une seule crypto (Bitpanda) : précisé entre parenthèses.
     const mini = p => c.key === 'buy' && p.fees.buyMin;
@@ -2688,10 +2690,10 @@ function h2hLignes(L, R) {
         // Le texte de la grille, tel qu'il est écrit ; s'il ne se lit pas comme un taux, il s'affiche en texte, sans repère
         const t = texte(p);
         if (t == null || String(t).trim() === '') return h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque');
-        return v == null ? h2hCellule(h2hEchappe(t), '', 'h2h-texte') : h2hCellule(h2hEchappe(t) + partiel(p) + precision(p), e);
+        return v == null ? h2hCellule(h2hEchappe(frNombre(t)), '', 'h2h-texte') : h2hCellule(h2hEchappe(frNombre(t)) + partiel(p) + precision(p), e);
       }
       return v == null ? h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque')
-                       : h2hCellule(v + c.unit, e);
+                       : h2hCellule(frNombre(v + c.unit), e);
     };
     lignes[c.key] = { a: cel(L, lv, ea), b: cel(R, rv, eb) };
   });

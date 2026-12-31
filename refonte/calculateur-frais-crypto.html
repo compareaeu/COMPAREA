@@ -288,6 +288,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .simu-legende { display: flex; justify-content: space-between; gap: 10px; max-width: 440px; margin: 6px auto 0; font-size: .86rem; color: var(--muted); }
 .simu-frais { margin-left: auto; white-space: nowrap; }
 .simu-frais strong { color: var(--c, var(--teal)); }
+.simu-frais::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--c, var(--teal)); }
 
 /* Dépôt et retrait : le montant va de ta banque à la plateforme, ou l'inverse */
 .trajet { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: start; gap: 8px; max-width: 440px; margin: 16px auto 0; }
@@ -310,7 +311,9 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .stats dt { font-size: .84rem; font-weight: 700; color: var(--c); }
 .stats dd .num { display: block; margin-top: 4px; font-size: 2.15rem; color: #fff; }
 .stats dd small { display: block; font-size: .84rem; color: var(--muted); line-height: 1.35; }
-.plus-ecart { margin-top: 12px; font-size: .86rem; color: var(--muted); }
+.plus-ecart { margin-top: 8px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+.note-mode { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--gold); border-radius: 4px 12px 12px 4px; background: rgba(255,201,71,.08); font-size: .88rem; line-height: 1.5; color: var(--ink-strong); }
+.note-mode b { font-weight: 700; white-space: nowrap; }
 .rang-bas { --c: var(--teal); }
 .rang-milieu { --c: var(--gold); }
 .rang-haut { --c: var(--red); }
@@ -376,6 +379,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .retraits .num { white-space: normal; font-size: 2rem; }
 .retraits .num small { font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: .92rem; font-weight: 700; letter-spacing: 0; }
 .retraits li span { color: var(--ink-strong); line-height: 1.45; }
+.retraits .r-inconnu { margin-top: 10px; font-size: .9rem; line-height: 1.5; color: var(--muted); text-align: center; }
 .t-turq { color: var(--teal); }
 .t-or { color: var(--gold); }
 .t-rouge { color: var(--red); }
@@ -788,13 +792,14 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <button type="button" data-op="out" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8 12 3.5 16.5 8M4 20h16"></path></svg><span>Retirer mes euros</span></button>
         </div>
         <div class="modes" id="modes" hidden="">
-          <p class="aide">D'abord tu déposes des euros, puis tu achètes sur la plateforme (<span class="infobulle" data-terme="spot">trading spot</span>).</p>
+          <p class="aide">D'abord tu déposes des euros, puis tu achètes ta crypto avec cet argent (<span class="infobulle" data-terme="spot">trading spot</span>).</p>
           <div class="segment" role="group" aria-label="Quand acheter">
             <button type="button" data-mode="now" aria-pressed="true">Tout de suite</button>
             <button type="button" data-mode="mine" aria-pressed="false">À mon prix</button>
           </div>
           <p class="aide" id="aide-now">Au prix du moment&nbsp;: tu paies le tarif immédiat (taker).</p>
           <p class="aide" id="aide-mine" hidden="">Tu fixes ton prix et tu attends&nbsp;: tu paies le tarif à ton prix (maker).</p>
+          <p class="note-mode" id="note-mode">Attention&nbsp;: ce tarif peut demander le mode avancé de la plateforme. Chez Bitpanda, par exemple&nbsp;: <b>0,25&nbsp;%</b> en mode avancé (Bitpanda Fusion), mais <b>0,99&nbsp;%</b> pour un achat simple de Bitcoin.</p>
         </div>
       </div>
       <div class="q">
@@ -822,12 +827,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <p class="g-annonce" id="g-annonce">Frais annoncés, sans le coût caché</p>
         <p class="g-note" id="g-note">0,99&nbsp;% pour un achat de Bitcoin</p>
       </div>
+      <p class="plus-ecart" id="plus-ecart">Un écart de prix caché (spread) peut s'ajouter à ces frais.</p>
       <figure class="simu rang-bas" id="simu"><figcaption class="simu-phrase">Sur tes 100&nbsp;€, <b>0,99&nbsp;€</b> part en frais chez Bitpanda.</figcaption><svg class="pieces" viewBox="-10 0 337 101" aria-hidden="true"><circle class="p-reste" cx="6.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="22.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="38.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="54.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="70.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="86.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="102.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="118.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="134.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="150.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="166.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="182.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="198.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="214.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="230.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="246.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="262.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="278.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="294.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="310.5" cy="6.5" r="6.5"></circle><circle class="p-reste" cx="6.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="22.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="38.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="54.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="70.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="86.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="102.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="118.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="134.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="150.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="166.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="182.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="198.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="214.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="230.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="246.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="262.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="278.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="294.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="310.5" cy="22.5" r="6.5"></circle><circle class="p-reste" cx="6.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="22.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="38.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="54.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="70.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="86.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="102.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="118.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="134.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="150.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="166.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="182.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="198.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="214.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="230.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="246.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="262.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="278.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="294.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="310.5" cy="38.5" r="6.5"></circle><circle class="p-reste" cx="6.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="22.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="38.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="54.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="70.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="86.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="102.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="118.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="134.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="150.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="166.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="182.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="198.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="214.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="230.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="246.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="262.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="278.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="294.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="310.5" cy="54.5" r="6.5"></circle><circle class="p-reste" cx="6.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="22.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="38.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="54.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="70.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="86.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="102.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="118.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="134.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="150.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="166.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="182.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="198.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="214.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="230.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="246.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="262.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="278.5" cy="70.5" r="6.5"></circle><circle class="p-reste" cx="294.5" cy="70.5" r="6.5"></circle><path class="p-reste" d="M310.5 70.5L310.09 64.01A6.5 6.5 0 0 1 310.50 64.00Z"></path><path class="p-vide" d="M310.5 70.5L310.50 64.00A6.5 6.5 0 1 1 310.09 64.01Z"></path><circle class="p-frais p-contour" cx="310.5" cy="70.5" r="6"></circle><path class="p-frais" d="M310.5 70.5L310.50 64.00A6.5 6.5 0 1 1 310.09 64.01Z"></path></svg><p class="simu-legende"><span>1&nbsp;pièce = 1&nbsp;€</span><span class="simu-frais">Frais&nbsp;: <strong>0,99&nbsp;€</strong></span></p></figure>
       <dl class="stats" id="stats">
         <div class="rang-haut"><dt>Le plus cher</dt><dd><span class="num" id="haut-prix" data-v="5">5&nbsp;€</span><small id="haut-nom">SwissBorg</small></dd></div>
         <div class="rang-milieu"><dt>Différence</dt><dd><span class="num" id="ecart-prix" data-v="4.01">4,01&nbsp;€</span><small>entre le moins cher et le plus cher</small></dd></div>
       </dl>
-      <p class="plus-ecart" id="plus-ecart">Un écart de prix caché (spread) peut s'ajouter à ces frais.</p>
       <p class="sr-seul" role="status" id="annonce"></p>
     </section>
   </div>
@@ -858,14 +863,14 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"></path></svg><b>Achat après virement</b><span>Acheter avec l'argent déjà déposé.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8 12 3.5 16.5 8M4 20h16"></path></svg><b>Retrait</b><span>Renvoyer tes euros vers ta banque.</span></li>
     </ul>
-    <p class="renvoi-guide">Pour comprendre chaque type de frais (carte, spread, virement, trading spot), lis le <a href="frais-crypto-guide-2026.html">guide complet des frais crypto en France</a>.</p>
+    <p class="renvoi-guide">Pour comprendre les frais de carte et de virement, l'écart de prix caché (spread) et l'achat avec tes euros déposés (trading spot), lis le <a href="frais-crypto-guide-2026.html">guide complet des frais crypto en France</a>.</p>
   </section>
 
   <section class="bloc">
     <div class="section-tete">
       <h2>Frais de retrait crypto&nbsp;: combien pour <span class="accent">récupérer tes euros</span>&nbsp;?</h2>
     </div>
-    <div class="retraits" id="retraits"><p>En décembre 2026&nbsp;:</p><ul><li><b class="num t-turq">0&nbsp;€</b> <span>sur Bitvavo, Bitpanda, Trade Republic, Coinhouse, Coinbase et OKX&nbsp;;</span></li><li><b class="num t-or">1&nbsp;€</b> <span>sur Kraken et Crypto.com&nbsp;;</span></li><li><b class="num t-rouge">0,10&nbsp;% <small>(1,50&nbsp;€ minimum)</small></b> <span>sur SwissBorg.</span></li></ul></div>
+    <div class="retraits" id="retraits"><p>En décembre 2026&nbsp;:</p><ul><li><b class="num t-turq">0&nbsp;€</b> <span>sur Bitvavo, Bitpanda, Trade Republic, Coinhouse, Coinbase et OKX&nbsp;;</span></li><li><b class="num t-or">1&nbsp;€</b> <span>sur Kraken et Crypto.com&nbsp;;</span></li><li><b class="num t-rouge">0,10&nbsp;% <small>(1,50&nbsp;€ minimum)</small></b> <span>sur SwissBorg.</span></li></ul><p class="r-inconnu">Bybit&nbsp;: le tarif s’affiche seulement au moment de valider.</p></div>
   </section>
 
   <section class="bloc">
@@ -873,7 +878,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <h2>Comment calculer les <span class="accent">frais crypto</span>&nbsp;?</h2>
       <p>Multiplie ton montant par le pourcentage de frais. S'il existe un minimum plus élevé, c'est lui que tu paies.</p>
     </div>
-    <p class="formule"><small>Exemple</small><span class="num">100&nbsp;€ × 1,25&nbsp;% = <em>1,25&nbsp;€</em></span></p>
+    <p class="formule" id="formule"><small id="ex-titre">Exemple avec ton montant, par carte chez Bitvavo</small><span class="num" id="ex-calcul">100&nbsp;€ × 1,25&nbsp;% = <em>1,25&nbsp;€</em></span></p>
     <p class="lien-croise"><a href="frais-achat-crypto.html">Combien coûte un achat de 100&nbsp;€ par carte&nbsp;: les frais relevés, plateforme par plateforme</a></p>
   </section>
 </main>
@@ -946,7 +951,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <!-- ═══ JAVASCRIPT ═══ -->
-<script src="donnees-comparea.js?v=2026-12-31"></script>
+<script src="donnees-comparea.js?v=2026-12-31b"></script>
 <script>
 // ══════════════════════════════
 //  DATA
@@ -1246,6 +1251,25 @@ const EX = DONNEES.plateformes;
     $('impossible').hidden = !res.inconnus.length;
   }
 
+  // Après un virement, le tarif peut valoir seulement sur l'écran avancé : exemple chiffré avec Bitpanda (données)
+  function noteMode() {
+    var bp = PF.filter(function (p) { return p.id === 'bitpanda'; })[0];
+    var carte = bp && tauxGrille(bp.table && bp.table.buy), v = bp && (etat.mode === 'mine' ? bp.fees.maker : bp.fees.taker);
+    if (carte == null || v == null) return '';
+    return 'Attention\u00a0: ce tarif peut demander le mode avancé de la plateforme. Chez Bitpanda, par exemple\u00a0: <b>' +
+      taux(v) + '</b> en mode avancé (Bitpanda Fusion), mais <b>' + taux(carte) + '</b> pour un achat simple' + (bp.buyPrecision ? ' de ' + bp.buyPrecision : '') + '.';
+  }
+
+  // « Comment calculer » : le même calcul, avec le montant choisi et le taux par carte de Bitvavo (données)
+  function exemple() {
+    var bv = PF.filter(function (p) { return p.id === 'bitvavo'; })[0], r = bv && tauxGrille(bv.table && bv.table.buy);
+    $('formule').hidden = r == null;
+    if (r == null) return;
+    var mini = bv.fees.buyMin || 0, brut = centimes(etat.montant * r / 100);
+    mettre($('ex-titre'), 'Exemple avec ton montant, par carte chez Bitvavo');
+    mettre($('ex-calcul'), euros(etat.montant) + ' × ' + taux(r) + ' = <em>' + euros(Math.max(brut, mini)) + '</em>');
+  }
+
   // Frais de retrait, regroupés par tarif : du moins cher au plus cher (à 100 €)
   function phraseRetraits() {
     var groupes = [];
@@ -1258,10 +1282,15 @@ const EX = DONNEES.plateformes;
       g.noms.push(p.name);
     });
     groupes.sort(function (a, b) { return a.cout - b.cout; });
+    // Tarif inconnu : la plateforme est citée, jamais comptée à 0 (même phrase que dans « Impossible à comparer »)
+    var inconnus = PF.filter(function (p) { return p.fees.withdraw == null; }).map(function (p) {
+      var r = (p.raisons || {}).withdraw || 'Son tarif n\u2019est pas publié.';
+      return p.name + '\u00a0: ' + r.charAt(0).toLowerCase() + r.slice(1);
+    }).join(' ');
     return '<p>En ' + String(DONNEES.maj).toLowerCase() + '\u00a0:</p><ul>' + groupes.map(function (g, i) {
       var cl = i === 0 ? 't-turq' : i === groupes.length - 1 ? 't-rouge' : 't-or';
       return '<li><b class="num ' + cl + '">' + g.txt + '</b> <span>sur ' + liste(g.noms) + (i === groupes.length - 1 ? '.' : '\u00a0;') + '</span></li>';
-    }).join('') + '</ul>';
+    }).join('') + '</ul>' + (inconnus ? '<p class="r-inconnu">' + inconnus + '</p>' : '');
   }
 
   // ── Mise à jour après chaque choix ──
@@ -1279,6 +1308,8 @@ const EX = DONNEES.plateformes;
     $('modes').hidden = etat.op !== 'spot';
     $('aide-now').hidden = etat.mode !== 'now';
     $('aide-mine').hidden = etat.mode !== 'mine';
+    mettre($('note-mode'), noteMode());
+    $('note-mode').hidden = !noteMode();
     basculer();
     if (!ok) return;
 
@@ -1289,6 +1320,7 @@ const EX = DONNEES.plateformes;
     rendreLignes(res);
     rendreImpossible(res);
     mettre($('court'), courte(res));
+    exemple();
     if (options.rejouer) rejouer($('simu'));
     if (options.annoncer) {   // lecteurs d'écran : une seule annonce, une fois la saisie terminée
       clearTimeout(annonceTimer);

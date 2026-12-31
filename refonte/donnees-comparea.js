@@ -63,7 +63,7 @@ var plateformes = [
       { signe:'−', profil:'Tous profils', texte:'Pas d\'agrément MiCA\u00a0: Binance France l\'a indiqué à ses clients' },
       { signe:'−', profil:'Tous profils', texte:'Comptes français\u00a0: clôture annoncée au 31/12/2026, délai de retrait passé (selon la presse)' }
     ],
-    table:{ spot:'0.10%', buy:'1.8%', withdraw:'≈\u00a01€', kyc:true, france:false, supportFR:false, staking:true, futures:true, beginner:false, note:5.88 }
+    table:{ spot:'0,10%', buy:'1,8%', withdraw:'≈\u00a01€', kyc:true, france:false, supportFR:false, staking:true, futures:true, beginner:false, note:5.88 }
   },
   {
     id:'coinbase', ancre:'classement-coinbase', availableFR:true, name:'Coinbase', letter:'C', tagline:'Agréé MiCA au Luxembourg\u00a0; site et application en français',
@@ -87,7 +87,7 @@ var plateformes = [
       { signe:'−', profil:'Débutant', texte:'Un écart de prix (spread) s\'ajoute aux frais' },
       { signe:'−', profil:'Tous profils', texte:'Mai 2025\u00a0: fuite de données de clients, sans accès à leurs fonds' }
     ],
-    table:{ spot:'0.50%', buy:'affiché avant de valider', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.42 }
+    table:{ spot:'0,50%', buy:'affiché avant de valider', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.42 }
   },
   {
     id:'kraken', ancre:'classement-kraken', availableFR:true, name:'Kraken', letter:'K', tagline:'Agréé MiCA en Irlande, autorisé en France',
@@ -104,12 +104,12 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA en Irlande (25/06/2025)' },
       { signe:'+', profil:'Tous profils', texte:'Dépôt par virement gratuit' },
       { signe:'+', profil:'Trader', texte:'Produits avancés et risqués\u00a0: futures (MiFID II), levier jusqu\'à 10x' },
-      { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 6,68\u00a0€ de frais sur 100\u00a0€ (simulation du 29/09/2026, sans achat réel), le plus élevé que j\'ai relevé. Mieux vaut déposer par virement.' },
+      { signe:'−', profil:'Débutant', texte:'Achat par carte, ma simulation du 29/09\u00a0: 6,68\u00a0€ pour 100\u00a0€. Mieux vaut déposer par virement.' },
       { signe:'−', profil:'Trader', texte:'Frais de trading de base élevés\u00a0: 0,40\u00a0% (maker) à 0,80\u00a0% (taker)' },
       { signe:'−', profil:'Tous profils', texte:'Juin 2024\u00a0: une faille a permis de retirer environ 3 M$ de la réserve de Kraken (corrigée\u00a0; aucun argent client touché selon Kraken)' },
       { signe:'−', profil:'Tous profils', texte:'Retrait par virement\u00a0: 1\u00a0€' }
     ],
-    table:{ spot:'0.80%', buy:'affiché avant de valider', withdraw:'1€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:7.37 }
+    table:{ spot:'0,80%', buy:'affiché avant de valider', withdraw:'1€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:7.37 }
   },
   {
     id:'bitpanda', ancre:'classement-bitpanda', availableFR:true, name:'Bitpanda', letter:'P', tagline:'Plus de 650 cryptos et des achats automatiques',
@@ -129,7 +129,7 @@ var plateformes = [
       { signe:'+', profil:'Débutant', texte:'Aide 24 h/24 avec des conseillers francophones (selon Bitpanda)' },
       { signe:'−', profil:'Débutant', texte:'Achat simple de Bitcoin à 0,99\u00a0%, contre 0,25\u00a0% en mode avancé (Bitpanda Fusion)' }
     ],
-    table:{ spot:'0.25%', buy:'0.99%', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.70 }
+    table:{ spot:'0,25%', buy:'0,99%', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.70 }
   },
   {
     id:'okx', ancre:'classement-okx', availableFR:true, name:'OKX', letter:'O', tagline:'Agréé MiCA à Malte\u00a0; plus de 240 cryptos',
@@ -151,7 +151,7 @@ var plateformes = [
       { signe:'−', profil:'Débutant', texte:'Selon moi, plus adaptée aux habitués qu\'aux débutants (note facilité 5/10)' },
       { signe:'−', profil:'Débutant', texte:'Aide par robot puis messages, pas de téléphone' }
     ],
-    table:{ spot:'0.35%', buy:'affiché avant de valider', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:6.89 }
+    table:{ spot:'0,35%', buy:'affiché avant de valider', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:6.89 }
   },
   {
     id:'crypto', ancre:'classement-crypto-com', availableFR:true, name:'Crypto.com', letter:'C', tagline:'Carte Visa avec cashback en crypto',
@@ -172,7 +172,7 @@ var plateformes = [
       { signe:'−', profil:'Tous profils', texte:'Janvier 2022\u00a0: retraits frauduleux sur 483 comptes\u00a0; clients remboursés selon Crypto.com' },
       { signe:'−', profil:'Tous profils', texte:'Retrait par virement\u00a0: 1\u00a0€' }
     ],
-    table:{ spot:'0.50%', buy:'jusqu\'à 4%', withdraw:'1€', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.36 }
+    table:{ spot:'0,50%', buy:'jusqu\'à 4%', withdraw:'1€', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.36 }
   },
   {
     id:'bitvavo', ancre:'classement-bitvavo', availableFR:true, name:'Bitvavo', letter:'BV', tagline:'Agréé MiCA aux Pays-Bas\u00a0; frais de trading de base de 0,15\u00a0% à 0,25\u00a0%',
@@ -193,7 +193,7 @@ var plateformes = [
       { signe:'−', profil:'Débutant', texte:'Achat par carte\u00a0: 1,25\u00a0%, plus cher que par virement' }
     ],
     refLink:'https://bitvavo.com/invite?a=2EB3642D10',
-    table:{ spot:'0.25%', buy:'1.25%', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:9.01 }
+    table:{ spot:'0,25%', buy:'1,25%', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:9.01 }
   },
   {
     id:'coinhouse', ancre:'classement-coinhouse', availableFR:true, name:'Coinhouse', letter:'CH', tagline:'Société française, agréée MiCA par l\'AMF',
@@ -214,7 +214,7 @@ var plateformes = [
       { signe:'−', profil:'Tous profils', texte:'Envoyer tes cryptos ailleurs\u00a0: 0,29\u00a0% (de 1,49\u00a0€ à 150\u00a0€), plus les frais du réseau' }
     ],
     refLink:'https://coinhouse.onelink.me/bCWk/tpvzeow2?deep_link_sub5=TRM84A',
-    table:{ spot:'0.99% achat / 1.29% vente', buy:'1.99%', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.85 }
+    table:{ spot:'0,99% achat / 1,29% vente', buy:'1,99%', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.85 }
   },
   {
     id:'traderepublic', ancre:'classement-trade-republic', availableFR:true, name:'Trade Republic', letter:'TR', tagline:'Banque surveillée par la BaFin\u00a0; 1\u00a0€ par ordre',
@@ -269,24 +269,24 @@ var plateformes = [
     score:6.22, tags:['france','lowfee'],
     notes:{ regulation:7, securite:6, frais:7, facilite:5, supportFR:4, offre:7, depotRetrait:7 },
     fees:{ spot:0.25, buy:1.1, withdraw:null, deposit:null, maker:0.25, taker:0.25 },
-    buyPartiel:'hors écart de prix',   // 1,10\u00a0% hors écart de prix : jamais comparé aux coûts complets
+    buyPartiel:'écart de prix en plus',   // 1,10\u00a0%, écart de prix en plus : jamais comparé aux coûts complets
     raisons:{ buy:'{tarif}, sans compter l\u2019écart de prix caché (spread)\u00a0: le total est inconnu.',
       deposit:'Le tarif s\u2019affiche seulement au moment de valider.', withdraw:'Le tarif s\u2019affiche seulement au moment de valider.' },
     inconnu:{ supportFR:true },        // support en français non confirmé : affiché « — »
-    best:'Acheter par carte Visa ou Mastercard à 1,10\u00a0% (hors écart de prix)',
+    best:'Acheter par carte Visa ou Mastercard à 1,10\u00a0%, écart de prix en plus',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre (grille : grillesFrais.bybit ; pas de lien de parrainage)
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA en Autriche (28/05/2025)' },
       { signe:'+', profil:'Trader', texte:'Frais de trading de base\u00a0: 0,25\u00a0%' },
       { signe:'+', profil:'Trader', texte:'Plus de 115 cryptos' },
-      { signe:'+', profil:'Débutant', texte:'Achat par carte à 1,10\u00a0% (Visa, Mastercard)' },
+      { signe:'+', profil:'Débutant', texte:'Achat par carte à 1,10\u00a0%, écart de prix en plus (Visa, Mastercard)' },
       { signe:'+', profil:'Investisseur régulier', texte:'Staking via Bybit Earn' },
       { signe:'+', profil:'Tous profils', texte:'Carte Mastercard Bybit' },
       { signe:'−', profil:'Tous profils', texte:'Février 2025\u00a0: environ 1,5 Md$ volés\u00a0; réserves rétablies selon Bybit' },
       { signe:'−', profil:'Tous profils', texte:'Sur liste noire AMF de 2022 à février 2025' },
       { signe:'−', profil:'Débutant', texte:'Apple Pay et Google Pay\u00a0: 1,8\u00a0% + 0,24\u00a0€' }
     ],
-    table:{ spot:'0.25%', buy:'1.10%', withdraw:'affiché avant de valider', kyc:true, france:true, supportFR:false, staking:true, futures:null, beginner:false, note:6.22 }
+    table:{ spot:'0,25%', buy:'1,10%', withdraw:'affiché avant de valider', kyc:true, france:true, supportFR:false, staking:true, futures:null, beginner:false, note:6.22 }
   }
 ];
 

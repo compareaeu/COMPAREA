@@ -2596,7 +2596,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <!-- ═══ JAVASCRIPT ═══ -->
-<script src="donnees-comparea.js?v=2026-12-31"></script>
+<script src="donnees-comparea.js?v=2026-12-31b"></script>
 <script>
 // ══════════════════════════════
 //  DATA
@@ -3071,11 +3071,15 @@ async function submitBrevo(e) {
   }
   function ordinal(n) { return n === 1 ? 'er' : 'e'; }
   function valeur(t) { return /[a-zà-ÿ]{3}/i.test(t) ? ' class="fp-val-texte"' : ''; }
-  function ligneFrais(lib, v, mention) {
+  // Écriture à la française : « 0,25 % » (mêmes chiffres). « suite » : la mention continue la phrase (Bybit : « 1,10 %, écart de prix en plus »)
+  function frNombre(t) { return String(t).replace(/(\d)\.(\d)/g, '$1,$2').replace(/(\d)\s?(?=[%€])/g, '$1\u00a0'); }
+  function ligneFrais(lib, v, mention, suite) {
     if (v == null) return '';
     var t = String(v).trim();
     if (!t || /^n\/a$/i.test(t)) return '';
-    return '<div><dt>' + lib + '</dt><dd' + valeur(t) + '>' + esc(t) + (mention ? ' <small class="fp-partiel">(' + esc(mention) + ')</small>' : '') + '</dd></div>';
+    t = frNombre(t);
+    var apres = !mention ? '' : suite ? ', <small class="fp-partiel">' + esc(mention) + '</small>' : ' <small class="fp-partiel">(' + esc(mention) + ')</small>';
+    return '<div><dt>' + lib + '</dt><dd' + valeur(t) + '>' + esc(t) + apres + '</dd></div>';
   }
   function args(liste, plus) {
     if (!liste.length) return '';
@@ -3097,7 +3101,7 @@ async function submitBrevo(e) {
     if (mica) h += '<section class="fp-rub"><h3>' + esc(p.name) + nb + ': autorisée en France' + nb + '?</h3><p>' + esc(mica.texte) + '</p></section>';
     // Grille avec un minimum (SwissBorg) : « 5 € (minimum) ». Tarif d'une seule crypto (Bitpanda) : précisé entre parenthèses.
     var min = p.fees && p.fees.buyMin;
-    var frais = ligneFrais('Achat par carte', min ? min + nb + '€' : t.buy, min ? 'minimum' : p.buyPartiel || p.buyPrecision) +
+    var frais = ligneFrais('Achat par carte', min ? min + nb + '€' : t.buy, min ? 'minimum' : p.buyPartiel || p.buyPrecision, !min && !!p.buyPartiel) +
       ligneFrais('Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)', t.spot) +
       ligneFrais('Retrait', t.withdraw);
     if (frais) h += '<section class="fp-rub"><h3>' + esc(p.name) + nb + ': quels frais' + nb + '?</h3><dl class="fp-frais">' + frais + '</dl></section>';
