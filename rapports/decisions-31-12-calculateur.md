@@ -19,7 +19,7 @@ Rien n'est en ligne.
 
 C'est le texte actuel, pas le journal. Mais la phrase dit ce que la simulation a provoqué : elle a fait passer Kraken de 8,35 à 7,45 et de la 2ᵉ à la 5ᵉ place. Le 7,37 vient de la mise à jour du 27/12 (Sécurité 10 → 9, Offre 8 → 9) et la 6ᵉ place est le classement d'aujourd'hui : remplacer tel quel serait faux.
 
-Proposé : garder la phrase et ajouter à la fin « Depuis la mise à jour du 27/12/2026, elle est à 7,37, 6ᵉ. »
+Proposé : garder la phrase et ajouter à la fin « Depuis la mise à jour du 27/12/2026, Kraken est à 7,37, en 6ᵉ position. »
 
 ### 2. Grilles (Méthodologie)
 
