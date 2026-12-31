@@ -6,7 +6,7 @@
      Exclus : titres (h1 à h6, titres de cartes et d'étapes, questions de FAQ), liens, boutons, summary,
      option, code, menu (#entete) et pied de page, champs de formulaire, cellules qui ont déjà une infobulle
      (data-tip), et tout ce qui n'est pas du texte visible.
-   - KYC : seulement là où la page le balise elle-même (<span class="infobulle" data-terme="kyc">).
+   - KYC : balisé partout comme les autres mots (31/12/2026).
    - Guide des frais (frais-crypto-guide-2026) : mesure Search Console en cours, seuls MiCA et AMF y
      sont balisés automatiquement, comme avant.
    - Sans script, le mot reste du texte normal : le style n'existe que lorsque ce fichier s'exécute.
@@ -55,7 +55,7 @@
     'MiCA', 'AMF', 'PSAN', 'BaFin', 'ESMA', 'MiFID(?: II)?', '[Ss]pot', '[Mm]akers?', '[Tt]akers?', 'DCA',
     '[Dd]ouble authentification \\(2FA\\)', '2FA \\(double authentification\\)', '[Aa]uthentification à deux facteurs',
     '[Aa]uthentification 2FA', '[Dd]ouble authentification', '2FA', '[Cc]old [Ss]torage', '[Ww]allets?', 'Web3',
-    '[Cc]ashback', 'BORG', '3916[-\u2011]bis'
+    '[Cc]ashback', 'BORG', '3916[-\u2011]bis', 'KYC'
   ];
   var MOTIF = new RegExp('(^|[^\\p{L}\\p{N}_])(' + FORMES.join('|') + ')(?![\\p{L}\\p{N}_])', 'u');
   function terme(forme) {

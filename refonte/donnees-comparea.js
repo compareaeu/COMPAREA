@@ -71,6 +71,7 @@ var plateformes = [
     notes:{ regulation:9, securite:9, frais:1, facilite:10, supportFR:8, offre:8, depotRetrait:8 },
     fees:{ spot:0.50, buy:null, withdraw:0, deposit:0, maker:0.25, taker:0.50 },
     buyNote:'affiché avant de valider',
+    raisons:{ buy:'Le tarif s\u2019affiche seulement au moment de payer.' },
     best:'Débuter, puis passer à la version avancée (Coinbase Advanced)',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -93,6 +94,9 @@ var plateformes = [
     score:7.37, tags:['pro','france'],
     notes:{ regulation:9, securite:9, frais:3, facilite:6, supportFR:8, offre:9, depotRetrait:9 },
     fees:{ spot:0.80, buy:6.68, withdraw:1, deposit:0, maker:0.40, taker:0.80 },
+    // Calculateur : le 6,68 % par carte n'est connu que pour un achat de 100 € (simulation) ; autre montant = non comparé
+    buyMontantSeul:100, buySource:'ma simulation du 29/09, sans achat réel',
+    raisons:{ buy:'Je n\u2019ai ce tarif que pour un achat de {montant}.' },
     best:'Utilisateurs avancés\u00a0: Kraken Pro et futures réglementés',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -112,7 +116,8 @@ var plateformes = [
     color:'#00D4AA', bg:'rgba(0,212,170,0.12)',
     score:8.70, tags:['debutant','france'],
     notes:{ regulation:9, securite:8, frais:7, facilite:10, supportFR:9, offre:9, depotRetrait:10 },
-    fees:{ spot:0.25, buy:1.86, withdraw:0, deposit:0, maker:0.25, taker:0.25 },
+    fees:{ spot:0.25, buy:0.99, withdraw:0, deposit:0, maker:0.25, taker:0.25 },
+    buyPrecision:'Bitcoin',   // le 0,99 % est le tarif de l'achat simple de Bitcoin
     best:'Débuter, avec un plan d\'épargne automatique',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -133,6 +138,7 @@ var plateformes = [
     notes:{ regulation:8, securite:7, frais:6, facilite:5, supportFR:4, offre:9, depotRetrait:10 },
  fees:{ spot:0.35, buy:null, withdraw:0, deposit:0, maker:0.20, taker:0.35 },
     buyNote:'affiché avant de valider',
+    raisons:{ buy:'Le tarif s\u2019affiche seulement au moment de payer.' },
     best:'Utilisateurs avancés\u00a0: wallet pour la finance sans intermédiaire',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -154,6 +160,7 @@ var plateformes = [
     notes:{ regulation:8, securite:7, frais:1, facilite:8, supportFR:5, offre:9, depotRetrait:8 },
     fees:{ spot:0.50, buy:null, withdraw:1, deposit:0, maker:0.25, taker:0.50 },
     buyNote:'jusqu\'à 4%',
+    raisons:{ buy:'Seul le maximum est annoncé\u00a0: jusqu\u2019à 4\u00a0%.' },
     best:'Ceux qui veulent surtout la carte Visa à cashback',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -193,7 +200,7 @@ var plateformes = [
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:7.85, tags:['debutant','france'],
     notes:{ regulation:10, securite:9, frais:4, facilite:8, supportFR:10, offre:5, depotRetrait:9 },
-    fees:{ spot:0.99, buy:2.63, withdraw:0, deposit:0, maker:0.99, taker:0.99 },
+    fees:{ spot:0.99, buy:1.99, withdraw:0, deposit:0, maker:0.99, taker:0.99 },
     best:'Débuter avec un service client en France, joignable par téléphone',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -216,6 +223,8 @@ var plateformes = [
     notes:{ regulation:10, securite:9, frais:7, facilite:10, supportFR:7, offre:5, depotRetrait:9 },
     fees:{ spot:null, buy:null, withdraw:0, deposit:0, maker:null, taker:null },
     buyNote:'1€ par ordre + écart de prix',
+    raisons:{ buy:'1\u00a0€ par achat, plus un écart de prix caché (spread) dont je n\u2019ai pas le montant.',
+      spot:'1\u00a0€ par achat, plus un écart de prix caché (spread) dont je n\u2019ai pas le montant.' },
     best:'Acheter les grandes cryptos auprès d\'une banque',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -236,8 +245,9 @@ var plateformes = [
     color:'#01C38D', bg:'rgba(1,195,141,0.12)',
     score:6.24, tags:['debutant','france'],
     notes:{ regulation:8, securite:6, frais:1, facilite:9, supportFR:5, offre:9, depotRetrait:7 },
-    fees:{ spot:null, buy:2.25, withdraw:0.10, withdrawPct:true, withdrawMin:1.5, deposit:0, maker:null, taker:null },
+    fees:{ spot:null, buy:2.25, buyMin:5, withdraw:0.10, withdrawPct:true, withdrawMin:1.5, deposit:0, maker:null, taker:null },
     buyNote:'Coût caché non publié',
+    raisons:{ spot:'Le coût caché dans le prix n\u2019est pas publié.' },
     best:'Investir régulièrement, sans y penser',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -260,6 +270,8 @@ var plateformes = [
     notes:{ regulation:7, securite:6, frais:7, facilite:5, supportFR:4, offre:7, depotRetrait:7 },
     fees:{ spot:0.25, buy:1.1, withdraw:null, deposit:null, maker:0.25, taker:0.25 },
     buyPartiel:'hors écart de prix',   // 1,10\u00a0% hors écart de prix : jamais comparé aux coûts complets
+    raisons:{ buy:'{tarif}, sans compter l\u2019écart de prix caché (spread)\u00a0: le total est inconnu.',
+      deposit:'Le tarif s\u2019affiche seulement au moment de valider.', withdraw:'Le tarif s\u2019affiche seulement au moment de valider.' },
     inconnu:{ supportFR:true },        // support en français non confirmé : affiché « — »
     best:'Acheter par carte Visa ou Mastercard à 1,10\u00a0% (hors écart de prix)',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre (grille : grillesFrais.bybit ; pas de lien de parrainage)
