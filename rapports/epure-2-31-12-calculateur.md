@@ -47,13 +47,15 @@ Kraken, Coinbase et Bitvavo sont les moins contrastés (2,8 à 2,9:1 sur le fond
 | Page | Blancs à juste titre | Devraient être en couleur |
 |---|---|---|
 | Accueil, podium | Bitpanda, Trade Republic | aucun |
-| Accueil, fiches ouvertes depuis la ronde | Bitpanda, Coinhouse, Crypto.com, OKX, Trade Republic | Bybit (« I » orange) |
-| Classement | Bitpanda, Coinhouse, Crypto.com, OKX, Trade Republic | Bybit |
-| Frais d'achat | Bitpanda, Coinhouse, Crypto.com, OKX, Trade Republic | Bybit |
-| Comparer 2 plateformes | Bitpanda, Coinhouse, Crypto.com, OKX, Trade Republic | Bybit, Kraken |
-| Méthodologie | Bitpanda, Coinhouse, Crypto.com, OKX, Trade Republic | Bybit, Kraken, Coinbase, Bitvavo |
+| Accueil, fiches ouvertes depuis la ronde | Bitpanda, Crypto.com, OKX, Trade Republic | Bybit (« I » orange) |
+| Classement | Bitpanda, Crypto.com, OKX, Trade Republic | Bybit |
+| Frais d'achat | Bitpanda, Crypto.com, OKX, Trade Republic | Bybit |
+| Comparer 2 plateformes | Bitpanda, Crypto.com, OKX, Trade Republic | Bybit, Kraken |
+| Méthodologie | Bitpanda, Crypto.com, OKX, Trade Republic | Bybit, Kraken, Coinbase, Bitvavo |
 | Comment acheter | Bitpanda, Crypto.com | Kraken |
 | Avis Kraken | aucun | Kraken, Bitvavo (une fois) |
+
+Coinhouse est aussi en blanc sur l’accueil (fiches), le classement, les frais d’achat, Comparer et la méthodologie : à vérifier.
 
 Là où Kraken et SwissBorg sont en couleur ailleurs, ce sont les anciennes teintes (#5741D9 et #01C38D).
 
