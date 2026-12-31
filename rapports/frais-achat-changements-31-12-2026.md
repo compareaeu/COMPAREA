@@ -31,15 +31,26 @@ Inchangés : Kraken, Bybit, Binance, tes 4 tests par carte.
 - Retirés : le bandeau « Vérification trimestrielle recommandée » et la fenêtre « Vérification des frais » (avec « Prochain rappel »).
 - Gardé : « Données frais vérifiées en Décembre 2026 » en bas de page.
 
-## Accueil et méthodologie
+## Accueil, Comparer, Classement (achat par carte)
 
-- Accueil : rien à changer, sa fiche lit le fichier de données, déjà à ces valeurs.
-- Méthodologie : rien de changé. Seul le tableau « sur 5 ans » est concerné, et c'est un classement (ci-dessous).
+| Où | Avant | Après |
+|---|---|---|
+| SwissBorg : fiche de l'accueil, Comparer, Classement | 2,25% | ≥ 5 € |
+| Bitpanda : fiche de l'accueil et Comparer | 0.99% | 0.99% (Bitcoin) |
+| Bitpanda : Classement | 0.99% | 0.99%, « Bitcoin » en petit dessous |
+
+- Les autres montants y étaient déjà (Coinhouse 1,99, Coinbase, OKX, Crypto.com, Trade Republic).
+- Le calculateur ne change pas : il compte déjà 2,25 % avec 5 € minimum.
+
+## Méthodologie
+
+Rien de changé. Seul le tableau « sur 5 ans » est concerné, et c'est un classement (ci-dessous).
 
 ## Ce qui en dépend (non changé)
 
 - Notes : aucune ne repose sur les montants retirés.
-- Classement du site et accueil : triés par note, pas concernés.
+- Classement du site et accueil : triés par note ou par frais spot, pas concernés.
+- Comparer : quand SwissBorg est choisi, la ligne achat par carte n'a plus de couleur « meilleure valeur » (comme pour « jusqu'à 4 % »).
 - Couleurs du tableau Frais d'achat : OKX et Coinbase n'ont plus de pastille. SwissBorg garde la pastille or, alors que 5 € est le montant le plus haut hors simulation Kraken.
 
 ### Méthodologie, tableau sur 5 ans (100 € par mois)
@@ -69,7 +80,6 @@ Les montants d'aujourd'hui comparent encore Kraken à Bitvavo, pas à Bitpanda (
 2. « Comment acheter », 2 phrases « de 0,99 % à 3,99 % selon la grille » (3,99 % était Coinbase) : écrire « à 4 % » ?
 3. Titre « combien coûte vraiment un achat de 100 € ? » (repris dans le menu) : retirer « vraiment » ?
 4. Kraken « Simulation : 6,68 € » reste dans la colonne des frais annoncés. La garder ?
-5. Accueil, Comparer et Classement affichent « 2,25% » pour SwissBorg sans le minimum : ajouter « (min. 5 €) » ?
 
 Le guide (gelé) cite encore 3,99 % pour Coinbase : pas touché.
 Les 53 phrases et les 21 bulles : pas appliquées.

@@ -2668,9 +2668,12 @@ function h2hLignes(L, R) {
     }
     // Frais hors écart de prix (Bybit) : affiché avec la mention, jamais comparé aux coûts complets
     const partiel = p => c.key === 'buy' && p.buyPartiel ? ` <span class="h2h-partiel">(${p.buyPartiel})</span>` : '';
+    // Grille avec un minimum (SwissBorg) : « ≥ 5 € », sans repère. Tarif d'une seule crypto (Bitpanda) : précisé, repère gardé.
+    const texte = p => c.key === 'buy' && p.fees.buyMin ? '≥\u00a0' + p.fees.buyMin + '\u00a0€' : p.table[c.key];
+    const precision = p => c.key === 'buy' && p.buyPrecision ? ` <span class="h2h-partiel">(${p.buyPrecision})</span>` : '';
     // Ligne de la grille : valeurs comparées = lecture stricte de table[clé] ; autres lignes : fees[clé]
-    const lv = c.grille ? h2hTauxGrille(L.table[c.key]) : L.fees[c.key];
-    const rv = c.grille ? h2hTauxGrille(R.table[c.key]) : R.fees[c.key];
+    const lv = c.grille ? h2hTauxGrille(texte(L)) : L.fees[c.key];
+    const rv = c.grille ? h2hTauxGrille(texte(R)) : R.fees[c.key];
     let ea = '', eb = '';
     if (lv != null && rv != null && !partiel(L) && !partiel(R) && lv !== rv) {
       const gaucheMieux = c.low ? lv < rv : lv > rv;
@@ -2680,9 +2683,9 @@ function h2hLignes(L, R) {
     const cel = (p, v, e) => {
       if (c.grille) {
         // Le texte de la grille, tel qu'il est écrit ; s'il ne se lit pas comme un taux, il s'affiche en texte, sans repère
-        const t = p.table[c.key];
+        const t = texte(p);
         if (t == null || String(t).trim() === '') return h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque');
-        return v == null ? h2hCellule(h2hEchappe(t), '', 'h2h-texte') : h2hCellule(h2hEchappe(t) + partiel(p), e);
+        return v == null ? h2hCellule(h2hEchappe(t), '', /[a-zà-ÿ]{3}/i.test(t) ? 'h2h-texte' : '') : h2hCellule(h2hEchappe(t) + partiel(p) + precision(p), e);
       }
       return v == null ? h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque')
                        : h2hCellule(v + c.unit, e);

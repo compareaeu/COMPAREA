@@ -3095,7 +3095,9 @@ async function submitBrevo(e) {
       '<div><span class="fp-chiffre">' + rang + '<span class="fp-ordinal">' + ordinal(rang) + '</span></span><span class="fp-lib">au classement</span></div></div>' +
       (p.tagline ? '<p class="fp-accroche">' + esc(p.tagline) + '</p>' : '');
     if (mica) h += '<section class="fp-rub"><h3>' + esc(p.name) + nb + ': autorisée en France' + nb + '?</h3><p>' + esc(mica.texte) + '</p></section>';
-    var frais = ligneFrais('Achat par carte', t.buy, p.buyPartiel) +
+    // Grille avec un minimum (SwissBorg) : « ≥ 5 € ». Tarif d'une seule crypto (Bitpanda) : précisé entre parenthèses.
+    var min = p.fees && p.fees.buyMin;
+    var frais = ligneFrais('Achat par carte', min ? '≥' + nb + min + nb + '€' : t.buy, p.buyPartiel || p.buyPrecision) +
       ligneFrais('Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)', t.spot) +
       ligneFrais('Retrait', t.withdraw);
     if (frais) h += '<section class="fp-rub"><h3>' + esc(p.name) + nb + ': quels frais' + nb + '?</h3><dl class="fp-frais">' + frais + '</dl></section>';
