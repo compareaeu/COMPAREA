@@ -2408,12 +2408,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(255,255,255,0.08);color:#ffffff"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-okx"/></svg></div>OKX</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
             <td><span style="color:var(--muted);">affiché avant de valider</span></td>
-            <td><span style="color:var(--dim);font-style:italic;">0,20 % / 0,35 %*</span><br><span style="color:var(--dim);font-size:0.72rem;">0,08 % / 0,10 % avec compte dérivés</span></td>
+            <td><span style="color:var(--dim);font-style:italic;">0,10 % / 0,20 %*</span><br><span style="color:var(--dim);font-size:0.72rem;">0,08 % / 0,10 % avec compte dérivés</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(255,255,255,0.08);color:#ffffff"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-traderepublic"/></svg></div>Trade Republic</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
-            <td><span style="color:var(--muted);">1 € par ordre + écart de prix</span></td>
+            <td><span style="color:var(--muted);">1 € par ordre + coût caché (spread)</span></td>
             <td><span style="color:var(--dim);font-style:italic;">1 € / ordre*</span></td>
           </tr>
           <tr>
@@ -2443,8 +2443,8 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(1,195,141,0.12);color:#01C38D"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-swissborg"/></svg></div>SwissBorg</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
-            <td><span class="fc fc-md">5 €</span> <span style="color:var(--muted);font-size:0.72rem;">(minimum) de sa grille, hors coût caché (Pricing Policy, 8 oct. 2026)</span></td>
-            <td><span style="color:var(--dim);font-style:italic;">spread (coût caché)*</span></td>
+            <td><span style="color:var(--muted);">Dépôt par carte 2,25 % (au moins 5 €), puis échange : total non vérifié</span> <span style="color:var(--muted);font-size:0.72rem;">(Pricing Policy, 8 oct. 2026)</span></td>
+            <td><span style="color:var(--dim);font-style:italic;">0,99 %*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(87,65,217,0.15);color:#9b8ee8"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-kraken"/></svg></div>Kraken</div></td>
@@ -2461,7 +2461,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(255,255,255,0.08);color:#FFFFFF"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-bybit"/></svg></div>Bybit</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
-            <td><span class="fc fc-md">1,10 €</span><span style="color:var(--muted);font-size:0.72rem;">, écart de prix en plus (grille Bybit, Visa ou Mastercard)</span></td>
+            <td><span class="fc fc-md">1,10 €</span><span style="color:var(--muted);font-size:0.72rem;">, coût caché (spread) en plus (grille Bybit, Visa ou Mastercard)</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,25 % / 0,25 %*</span></td>
           </tr>
           <tr>
@@ -2482,7 +2482,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <p style="margin-bottom:0.5rem;"><strong>*Statut France</strong> = agrément MiCA à confirmer sur le registre officiel de l'AMF / ESMA. <strong style="color:#FB1110;">Binance</strong> n'est plus agréée pour opérer en France depuis juillet 2026 (caducité de l'enregistrement PSAN, pas d'agrément MiCA).</p>
       <p style="margin-bottom:0;">Méthode complète et sources&nbsp;: <a href="methodologie.html" style="color:var(--teal);font-weight:600;">ma méthodologie →</a></p>
     </div>
-    <p class="renvoi-guide">D'où viennent ces frais (carte bancaire, spread, trading spot)&nbsp;? Le <a href="frais-crypto-guide-2026.html">guide complet des frais crypto en France</a> les détaille.</p>
+    <p class="renvoi-guide">D'où viennent ces frais (carte bancaire, spread, achat après virement)&nbsp;? Le <a href="frais-crypto-guide-2026.html">guide complet des frais crypto en France</a> les détaille.</p>
     <p class="lien-croise"><a href="calculateur-frais-crypto.html">Compare les frais des plateformes crypto selon ton montant</a></p>
   </div>
 </section>
@@ -2544,7 +2544,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </div>
     <div class="footer-bottom">
       <span>© 2026 COMPAREA (comparea.eu) — Tous droits réservés</span>
-      <span>Données indicatives — Mise à jour continue</span>
     </div>
   </div>
 </footer>
@@ -2552,7 +2551,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <!-- ═══ JAVASCRIPT ═══ -->
-<script src="donnees-comparea.js?v=2026-12-31b"></script>
+<script src="donnees-comparea.js?v=2026-12-31c"></script>
 <script>
 // ══════════════════════════════
 //  DATA

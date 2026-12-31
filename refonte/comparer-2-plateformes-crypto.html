@@ -2510,7 +2510,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <tr role="row"><th scope="col" role="columnheader" class="h2h-tete" id="h2hTeteA"><span class="h2h-tete-nom"><span class="h2h-attente" style="width:5em"></span></span></th><th scope="col" role="columnheader" class="h2h-tete-critere">CRITÈRE</th><th scope="col" role="columnheader" class="h2h-tete" id="h2hTeteB"><span class="h2h-tete-nom"><span class="h2h-attente" style="width:5.6em"></span></span></th></tr>
         </thead>
         <tbody role="rowgroup" id="h2hCorps">
-          <tr role="row" class="h2h-chiffre" data-ligne="spot"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.6em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Frais <span class="infobulle" data-terme="spot">Trading Spot</span></th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.6em"></span></span></td></tr>
+          <tr role="row" class="h2h-chiffre" data-ligne="spot"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.6em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Frais après virement (<span class="infobulle" data-terme="spot">spot</span>)</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.6em"></span></span></td></tr>
           <tr role="row" class="h2h-chiffre" data-ligne="buy"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.9em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Frais Achat Carte</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.9em"></span></span></td></tr>
           <tr role="row" data-ligne="withdraw"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:2em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Retrait vers Banque</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:2em"></span></span></td></tr>
           <tr role="row" class="h2h-chiffre" data-ligne="deposit"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Dépôt Virement</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1em"></span></span></td></tr>
@@ -2583,7 +2583,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </div>
     <div class="footer-bottom">
       <span>© 2026 COMPAREA (comparea.eu) — Tous droits réservés</span>
-      <span>Données indicatives — Mise à jour continue</span>
     </div>
   </div>
 </footer>
@@ -2591,7 +2590,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <!-- ═══ JAVASCRIPT ═══ -->
-<script src="donnees-comparea.js?v=2026-12-31b"></script>
+<script src="donnees-comparea.js?v=2026-12-31c"></script>
 <script>
 // ══════════════════════════════
 //  DATA
@@ -2608,7 +2607,7 @@ const couleurPf = p => COULEUR_PAGE[p.id] || p;
 // ══════════════════════════════
 //  COMPARATIF DE 2 PLATEFORMES (refonte du 26/12/2026)
 // ══════════════════════════════
-// Les lignes et leurs libellés sont dans le HTML (avec l'infobulle « Trading Spot ») : le script ne remplit que les deux
+// Les lignes et leurs libellés sont dans le HTML (avec l'infobulle « spot ») : le script ne remplit que les deux
 // en-têtes et les valeurs, lues dans donnees-comparea.js. Changer de plateforme ne refait pas la table : seules les valeurs
 // changent, en fondu. Repères : seulement sur les lignes chiffrées comparables (frais : le plus bas ; note : la plus haute),
 // jamais en cas d'égalité, de valeur manquante ou de valeur approximative (≈), jamais sur les lignes oui / non.
@@ -2670,12 +2669,12 @@ function h2hLignes(L, R) {
     }
     // Frais sans l'écart de prix (Bybit) : « 1,10 %, écart de prix en plus », jamais comparé aux coûts complets
     const partiel = p => c.key === 'buy' && p.buyPartiel ? `,<span class="h2h-partiel">${p.buyPartiel}</span>` : '';
-    // Grille avec un minimum (SwissBorg) : « 5 € (minimum) », comparé pour un achat de 100 € (5 € valent 5 %).
+    // Grille avec un minimum (SwissBorg) : par carte, dépôt puis échange, total non vérifié : jamais comparé.
     // Tarif d'une seule crypto (Bitpanda) : précisé entre parenthèses.
-    const mini = p => c.key === 'buy' && p.fees.buyMin;
-    const texte = p => mini(p) ? p.fees.buyMin + '\u00a0€' : p.table[c.key];
-    const precision = p => { const m = mini(p) ? 'minimum' : c.key === 'buy' && p.buyPrecision; return m ? ` <span class="h2h-partiel">(${m})</span>` : ''; };
-    const grille = p => mini(p) ? Math.max(h2hTauxGrille(p.table[c.key]) || 0, p.fees.buyMin) : h2hTauxGrille(p.table[c.key]);
+    const etapes = p => c.key === 'buy' && p.fees.buyMin;
+    const texte = p => etapes(p) ? 'Dépôt par carte ' + frNombre(p.table.buy) + ' (au moins ' + p.fees.buyMin + '\u00a0€), puis échange\u00a0: total non vérifié' : p.table[c.key];
+    const precision = p => c.key === 'buy' && p.buyPrecision ? ` <span class="h2h-partiel">(${p.buyPrecision})</span>` : '';
+    const grille = p => etapes(p) ? null : h2hTauxGrille(p.table[c.key]);
     // Ligne de la grille : valeurs comparées = lecture stricte de table[clé] ; autres lignes : fees[clé]
     const lv = c.grille ? grille(L) : L.fees[c.key];
     const rv = c.grille ? grille(R) : R.fees[c.key];

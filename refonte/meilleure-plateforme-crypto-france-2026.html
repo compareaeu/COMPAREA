@@ -58,7 +58,7 @@
       "name": "Quelle plateforme a les frais les plus bas en France ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pour le trading spot, Bitvavo, Bitpanda (mode avancé Fusion) et Bybit ont les taux de base les plus bas de mon comparatif : 0,25 % pour un achat immédiat. Trade Republic facture 1 € par ordre, plus un écart de prix. Par carte, c'est souvent plus cher."
+        "text": "Pour acheter après un virement (spot), OKX (mode avancé), puis Bitvavo, Bitpanda (mode avancé Fusion) et Bybit ont les taux de base les plus bas de mon comparatif : de 0,20 % à 0,25 % pour un achat immédiat. Trade Republic facture 1 € par ordre, plus un coût caché (spread). Par carte, c'est souvent plus cher."
       }
     },
     {
@@ -780,7 +780,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <div class="criteria-grid">
     <div class="criteria-card">
       <div class="criteria-title">Les frais de trading</div>
-      <div class="criteria-desc">De 0,25&nbsp;% à 0,99&nbsp;% pour un achat immédiat selon la plateforme (Trade Republic&nbsp;: 1&nbsp;€ par ordre). Sur un achat de 1&nbsp;000&nbsp;€, cela fait de 2,50&nbsp;€ à 9,90&nbsp;€.</div>
+      <div class="criteria-desc">De 0,20&nbsp;% à 0,99&nbsp;% pour un achat immédiat selon la plateforme (Trade Republic&nbsp;: 1&nbsp;€ par ordre). Sur un achat de 1&nbsp;000&nbsp;€, cela fait de 2&nbsp;€ à 9,90&nbsp;€.</div>
     </div>
     <div class="criteria-card">
       <div class="criteria-title">Le statut réglementaire</div>
@@ -834,7 +834,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     </details>
     <details class="faq-item">
       <summary><span>Quelle plateforme a les frais les plus bas en France ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="faq-body"><p>Pour le trading spot, Bitvavo, Bitpanda (mode avancé Fusion) et Bybit ont les taux de base les plus bas de mon comparatif : 0,25 % pour un achat immédiat. Trade Republic facture 1 € par ordre, plus un écart de prix. Par carte, c'est souvent plus cher.</p></div>
+      <div class="faq-body"><p>Pour acheter après un virement (spot), OKX (mode avancé), puis Bitvavo, Bitpanda (mode avancé Fusion) et Bybit ont les taux de base les plus bas de mon comparatif : de 0,20 % à 0,25 % pour un achat immédiat. Trade Republic facture 1 € par ordre, plus un coût caché (spread). Par carte, c'est souvent plus cher.</p></div>
     </details>
     <details class="faq-item">
       <summary><span>Est-ce que Binance est autorisé en France ?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -876,7 +876,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   <p style="margin-top:0.5rem;">Données vérifiées en décembre 2026 · Cet article contient des liens affiliés</p>
 </footer>
 
-<script src="donnees-comparea.js?v=2026-12-31b"></script>
+<script src="donnees-comparea.js?v=2026-12-31c"></script>
 <script>
 // Classement sur 7 critères : mêmes données et même rendu que l'accueil (fichier partagé donnees-comparea.js).
 // Si le fichier manquait, la liste resterait vide, sans erreur.
@@ -936,7 +936,7 @@ const EX = DONNEES.plateformes;
       </div>
       ${p.best ? `<p class="cl-ideal">Idéal pour\u00a0: <strong>${esc(p.best)}</strong></p>` : ''}
       <dl class="cl-chiffres">
-        ${chiffre('Frais de trading (<span class="infobulle" data-terme="spot">spot</span>)', DONNEES.fraisSpot(p))}
+        ${chiffre('Frais après virement (<span class="infobulle" data-terme="spot">spot</span>)', DONNEES.fraisSpot(p))}
         ${chiffre('Frais Achat Carte', grilleCarte(p) + (p.buyPartiel ? ',' : ''), mentionCarte(p))}
         ${chiffre('Dépôt Virement', f.deposit == null ? '—' : f.deposit + '€')}
       </dl>

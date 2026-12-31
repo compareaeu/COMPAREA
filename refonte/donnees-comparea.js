@@ -84,7 +84,7 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Assurance contre le vol, pour une partie des cryptos' },
       { signe:'+', profil:'Trader', texte:'Version avancée (Coinbase Advanced)\u00a0: frais de base de 0,25\u00a0% à 0,50\u00a0%' },
       { signe:'−', profil:'Débutant', texte:'8,66\u00a0€ perdus sur un aller-retour de 100\u00a0€ par carte (septembre 2026)' },
-      { signe:'−', profil:'Débutant', texte:'Un écart de prix (spread) s\'ajoute aux frais' },
+      { signe:'−', profil:'Débutant', texte:'Un coût caché (spread) s\'ajoute aux frais' },
       { signe:'−', profil:'Tous profils', texte:'Mai 2025\u00a0: fuite de données de clients, sans accès à leurs fonds' }
     ],
     table:{ spot:'0,50%', buy:'affiché avant de valider', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.42 }
@@ -136,7 +136,7 @@ var plateformes = [
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:6.89, tags:['pro'],
     notes:{ regulation:8, securite:7, frais:6, facilite:5, supportFR:4, offre:9, depotRetrait:10 },
- fees:{ spot:0.35, buy:null, withdraw:0, deposit:0, maker:0.20, taker:0.35 },
+ fees:{ spot:0.20, buy:null, withdraw:0, deposit:0, maker:0.10, taker:0.20 },
     buyNote:'affiché avant de valider',
     raisons:{ buy:'Le tarif s\u2019affiche seulement au moment de payer.' },
     best:'Utilisateurs avancés\u00a0: wallet pour la finance sans intermédiaire',
@@ -146,12 +146,12 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA à Malte (27/01/2025)' },
       { signe:'+', profil:'Trader', texte:'Plus de 240 cryptos' },
       { signe:'+', profil:'Trader', texte:'Wallet Web3\u00a0: tu gardes tes clés' },
-      { signe:'+', profil:'Trader', texte:'Frais de trading de base\u00a0: de 0,20\u00a0% à 0,35\u00a0%' },
+      { signe:'+', profil:'Trader', texte:'Frais de trading de base\u00a0: de 0,10\u00a0% à 0,20\u00a0%' },
       { signe:'+', profil:'Trader', texte:'Produits dérivés risqués, avec un compte dédié (X-Perps)' },
       { signe:'−', profil:'Débutant', texte:'Selon moi, plus adaptée aux habitués qu\'aux débutants (note facilité 5/10)' },
       { signe:'−', profil:'Débutant', texte:'Aide par robot puis messages, pas de téléphone' }
     ],
-    table:{ spot:'0,35%', buy:'affiché avant de valider', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:6.89 }
+    table:{ spot:'0,20%', buy:'affiché avant de valider', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:6.89 }
   },
   {
     id:'crypto', ancre:'classement-crypto-com', availableFR:true, name:'Crypto.com', letter:'C', tagline:'Carte Visa avec cashback en crypto',
@@ -222,9 +222,9 @@ var plateformes = [
     score:8.39, tags:['debutant','france'],
     notes:{ regulation:10, securite:9, frais:7, facilite:10, supportFR:7, offre:5, depotRetrait:9 },
     fees:{ spot:null, buy:null, withdraw:0, deposit:0, maker:null, taker:null },
-    buyNote:'1€ par ordre + écart de prix',
-    raisons:{ buy:'1\u00a0€ par achat, plus un écart de prix caché (spread) dont je n\u2019ai pas le montant.',
-      spot:'1\u00a0€ par achat, plus un écart de prix caché (spread) dont je n\u2019ai pas le montant.' },
+    buyNote:'1€ par ordre + coût caché (spread)',
+    raisons:{ buy:'1\u00a0€ par achat, plus un coût caché (spread) dont je n\u2019ai pas le montant.',
+      spot:'1\u00a0€ par achat, plus un coût caché (spread) dont je n\u2019ai pas le montant.' },
     best:'Acheter les grandes cryptos auprès d\'une banque',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -238,16 +238,15 @@ var plateformes = [
       { signe:'−', profil:'Débutant', texte:'2,77\u00a0€ perdus sur un aller-retour de 100\u00a0€ par virement (test du 02/11/2026\u00a0: 1\u00a0€ à l\'achat, 1\u00a0€ à la vente)' }
     ],
     refLink:'https://refnocode.trade.re/p1rwrs0z',
-    table:{ spot:'1€ fixe', buy:'1€ par ordre + écart de prix', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.39 }
+    table:{ spot:'1€ fixe', buy:'1€ par ordre + coût caché (spread)', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.39 }
   },
   {
     id:'swissborg', ancre:'classement-swissborg', availableFR:true, name:'SwissBorg', letter:'SB', tagline:'Agréé MiCA par l\'AMF\u00a0; achats récurrents automatiques (Auto-Invest)',
     color:'#01C38D', bg:'rgba(1,195,141,0.12)',
     score:6.24, tags:['debutant','france'],
     notes:{ regulation:8, securite:6, frais:1, facilite:9, supportFR:5, offre:9, depotRetrait:7 },
-    fees:{ spot:null, buy:2.25, buyMin:5, withdraw:0.10, withdrawPct:true, withdrawMin:1.5, deposit:0, maker:null, taker:null },
+    fees:{ spot:0.99, buy:2.25, buyMin:5, withdraw:0.10, withdrawPct:true, withdrawMin:1.5, deposit:0, maker:0.99, taker:0.99 },
     buyNote:'Coût caché non publié',
-    raisons:{ spot:'Le coût caché dans le prix n\u2019est pas publié.' },
     best:'Investir régulièrement, sans y penser',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -261,7 +260,7 @@ var plateformes = [
       { signe:'−', profil:'Tous profils', texte:'Déclaration 3916-bis\u00a0: à vérifier selon l\'entité qui détient ton compte' }
     ],
     refLink:'https://swissborg.com/fr/r/ederliDL3PJGAZ',
-    table:{ spot:'spread (coût caché)', buy:'2,25%', withdraw:'0,10% (min 1,50€)', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.24 }
+    table:{ spot:'0,99%', buy:'2,25%', withdraw:'0,10% (min 1,50€)', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.24 }
   },
   {
     id:'bybit', ancre:'classement-bybit', availableFR:true, name:'Bybit', letter:'BY', tagline:'Agréé MiCA en Autriche\u00a0; plus de 115 cryptos',
@@ -269,17 +268,17 @@ var plateformes = [
     score:6.22, tags:['france','lowfee'],
     notes:{ regulation:7, securite:6, frais:7, facilite:5, supportFR:4, offre:7, depotRetrait:7 },
     fees:{ spot:0.25, buy:1.1, withdraw:null, deposit:null, maker:0.25, taker:0.25 },
-    buyPartiel:'écart de prix en plus',   // 1,10\u00a0%, écart de prix en plus : jamais comparé aux coûts complets
-    raisons:{ buy:'{tarif}, sans compter l\u2019écart de prix caché (spread)\u00a0: le total est inconnu.',
+    buyPartiel:'coût caché (spread) en plus',   // 1,10\u00a0%, coût caché (spread) en plus : jamais comparé aux coûts complets
+    raisons:{ buy:'{tarif}, sans compter le coût caché (spread)\u00a0: le total est inconnu.',
       deposit:'Le tarif s\u2019affiche seulement au moment de valider.', withdraw:'Le tarif s\u2019affiche seulement au moment de valider.' },
     inconnu:{ supportFR:true },        // support en français non confirmé : affiché « — »
-    best:'Acheter par carte Visa ou Mastercard à 1,10\u00a0%, écart de prix en plus',
+    best:'Acheter par carte Visa ou Mastercard à 1,10\u00a0%, coût caché (spread) en plus',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre (grille : grillesFrais.bybit ; pas de lien de parrainage)
     arguments:[
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA en Autriche (28/05/2025)' },
       { signe:'+', profil:'Trader', texte:'Frais de trading de base\u00a0: 0,25\u00a0%' },
       { signe:'+', profil:'Trader', texte:'Plus de 115 cryptos' },
-      { signe:'+', profil:'Débutant', texte:'Achat par carte à 1,10\u00a0%, écart de prix en plus (Visa, Mastercard)' },
+      { signe:'+', profil:'Débutant', texte:'Achat par carte à 1,10\u00a0%, coût caché (spread) en plus (Visa, Mastercard)' },
       { signe:'+', profil:'Investisseur régulier', texte:'Staking via Bybit Earn' },
       { signe:'+', profil:'Tous profils', texte:'Carte Mastercard Bybit' },
       { signe:'−', profil:'Tous profils', texte:'Février 2025\u00a0: environ 1,5 Md$ volés\u00a0; réserves rétablies selon Bybit' },
