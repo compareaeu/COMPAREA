@@ -600,6 +600,7 @@ tbody td {
 .fc-lo { background: rgba(0,229,196,0.14); color: var(--teal); }
 .fc-md { background: rgba(255,201,71,0.14); color: var(--gold); }
 .fc-hi { background: rgba(255,78,106,0.14); color: var(--red); }
+.th-mention { display: block; margin-top: 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--gold); }
 
 .ico-yes { color: var(--teal); font-size: 1rem; }
 .ico-no  { color: var(--red); opacity: 0.7; }
@@ -2390,7 +2391,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="section-header center">
       <div class="sec-label">Frais de transaction</div>
       <h1 class="sec-title">Frais d'achat crypto par carte&nbsp;: combien coûte vraiment un achat de 100&nbsp;€&nbsp;?</h1>
-      <p class="sec-sub">Le coût d'un achat de 100 € par carte relevé par moi, et les frais spot annoncés. Le statut en France de chaque plateforme est indiqué dans la colonne dédiée.</p>
+      <p class="sec-sub">Les frais annoncés pour un achat de 100 € par carte, sans le coût caché, et les frais spot. Le statut en France de chaque plateforme est indiqué dans la colonne dédiée.</p>
     </div>
     <div class="tbl-scroll">
       <table>
@@ -2398,7 +2399,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <tr>
             <th>Plateforme</th>
             <th>Statut France</th>
-            <th>Achat carte — 100 €</th>
+            <th>Achat carte — 100 €<span class="th-mention">Frais annoncés, sans le coût caché</span></th>
             <th>Frais <span class="infobulle" data-terme="spot">spot</span></th>
           </tr>
         </thead>
@@ -2406,43 +2407,43 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(255,255,255,0.08);color:#ffffff"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-okx"/></svg></div>OKX</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
-            <td><span class="fc fc-lo">1,99 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
+            <td><span style="color:var(--muted);">affiché avant de valider</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,20 % / 0,35 %*</span><br><span style="color:var(--dim);font-size:0.72rem;">0,08 % / 0,10 % avec compte dérivés</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(255,255,255,0.08);color:#ffffff"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-traderepublic"/></svg></div>Trade Republic</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
-            <td><span class="fc fc-lo">2,77 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ argent réel</span></td>
+            <td><span style="color:var(--muted);">1 € par ordre + écart de prix</span></td>
             <td><span style="color:var(--dim);font-style:italic;">1 € / ordre*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(0,212,170,0.12);color:#00D4AA"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"/></svg></div>Bitpanda</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
-            <td><span class="fc fc-lo">1,86 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
+            <td><span class="fc fc-lo">0,99 €</span> <span style="color:var(--muted);font-size:0.72rem;">(Bitcoin)</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
             <td><span style="color:var(--dim);font-style:italic;">premium/spread*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(255,255,255,0.08);color:#FFFFFF"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-coinhouse"/></svg></div>Coinhouse</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
-            <td><span class="fc fc-lo">2,63 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
+            <td><span class="fc fc-lo">1,99 €</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,99 % achat / 1,29 % vente*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(0,82,255,0.12);color:#6699ff"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-coinbase"/></svg></div>Coinbase</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
-            <td><span class="fc fc-md">4,86 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
+            <td><span style="color:var(--muted);">affiché avant de valider</span></td>
             <td><span style="color:var(--dim);font-style:italic;">variable + spread*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(17,153,250,0.12);color:#4db8ff"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-crypto"/></svg></div>Crypto.com</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
-            <td><span class="fc fc-md">5,31 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span></td>
+            <td><span class="fc fc-md">jusqu'à 4 %</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,25 % / 0,50 %*</span></td>
           </tr>
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(1,195,141,0.12);color:#01C38D"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-swissborg"/></svg></div>SwissBorg</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
-            <td><span class="fc fc-md">≥ 2,25 €</span> <span style="color:var(--muted);font-size:0.72rem;">frais affichés, hors coût caché (Pricing Policy, 8 oct. 2026)</span></td>
+            <td><span class="fc fc-md">≥ 5 €</span> <span style="color:var(--muted);font-size:0.72rem;">minimum de sa grille, hors coût caché (Pricing Policy, 8 oct. 2026)</span></td>
             <td><span style="color:var(--dim);font-style:italic;">spread (coût caché)*</span></td>
           </tr>
           <tr>
@@ -2454,7 +2455,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <tr>
             <td><div class="exc-cell"><div class="exc-dot logo-pf-boite" style="background:rgba(26,83,240,0.12);color:#1A53F0"><svg class="logo-pf" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"/></svg></div>Bitvavo</div></td>
             <td><span class="fc fc-lo">Agréée*</span></td>
-            <td><span class="fc fc-lo">1,25 € perdus</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span><br><span style="color:var(--dim);font-size:0.72rem;">1 % dépôt carte ou Apple Pay + 0,25 % trading&nbsp;; par virement&nbsp;: 0,25 €</span></td>
+            <td><span class="fc fc-lo">1,25 €</span> <span style="color:var(--teal);font-size:0.72rem;font-weight:700;">✓ grille</span><br><span style="color:var(--dim);font-size:0.72rem;">1 % dépôt carte ou Apple Pay + 0,25 % trading&nbsp;; par virement&nbsp;: 0,25 €</span></td>
             <td><span style="color:var(--dim);font-style:italic;">0,15 % / 0,25 %*</span></td>
           </tr>
           <tr>
@@ -2473,7 +2474,8 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </table>
     </div>
     <div style="margin-top:1.2rem;padding:1.1rem 1.4rem;background:rgba(0,229,196,0.04);border:1px solid rgba(0,229,196,0.15);border-radius:12px;font-size:0.82rem;color:var(--muted);line-height:1.6;">
-      <p style="margin-bottom:0.5rem;"><strong style="color:var(--teal);">✓ grille</strong> = coût d'un achat de 100 € relevé par moi sur la grille de frais de la plateforme (frais annoncés + coût caché inclus). <strong style="color:var(--teal);">✓ argent réel</strong> = mesuré sur un aller-retour de 100 € en argent réel (Trade Republic&nbsp;: virement, 2 novembre 2026). Mes mesures en argent réel par carte (septembre 2026, aller-retour de 100 €) sont&nbsp;: Bitpanda 3,48 €, Coinbase 8,66 €, Crypto.com 8,83 €, SwissBorg 9,15 €. Détail&nbsp;: <a href="methodologie.html#cout-mauvais-choix" style="color:var(--teal);font-weight:600;">méthodologie, section 4</a>.</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:var(--teal);">✓ grille</strong> = frais annoncés pour un achat de 100 € par carte, relevés par moi sur la grille de la plateforme, sans le coût caché.</p>
+      <p style="margin-bottom:0.5rem;"><strong>Trade Republic, mon test réel par virement, 02/11</strong>&nbsp;: 2,77 € perdus sur un aller-retour de 100 €. Mes mesures en argent réel par carte (septembre 2026, aller-retour de 100 €) sont&nbsp;: Bitpanda 3,48 €, Coinbase 8,66 €, Crypto.com 8,83 €, SwissBorg 9,15 €. Détail&nbsp;: <a href="methodologie.html#cout-mauvais-choix" style="color:var(--teal);font-weight:600;">méthodologie, section 4</a>.</p>
       <p style="margin-bottom:0.5rem;"><strong>Bybit</strong>&nbsp;: seul le frais plateforme est publié&nbsp;; le coût caché n'est pas inclus, le coût réel est donc plus élevé.</p>
       <p style="margin-bottom:0.5rem;"><strong style="color:var(--muted);">Frais spot*</strong> = tarif annoncé par la plateforme, <strong>en cours de vérification</strong> sur les grilles officielles. Ne pas confondre avec le coût réel&nbsp;: le frais annoncé n'inclut ni le spread ni le coût caché, souvent bien supérieurs.</p>
       <p style="margin-bottom:0.5rem;"><strong>*Statut France</strong> = agrément MiCA à confirmer sur le registre officiel de l'AMF / ESMA. <strong style="color:#FB1110;">Binance</strong> n'est plus agréée pour opérer en France depuis juillet 2026 (caducité de l'enregistrement PSAN, pas d'agrément MiCA).</p>
@@ -2565,178 +2567,6 @@ window.addEventListener('scroll', () => {
   document.getElementById('stb').classList.toggle('show', window.scrollY > 500);
 });
 
-// ═══════════════════════════════════════
-// SYSTÈME DE VÉRIFICATION TRIMESTRIELLE
-// ═══════════════════════════════════════
-
-const CHECK_INTERVAL_MONTHS = 3; // Vérification tous les 3 mois
-const STORAGE_KEY = 'comparea_last_check';
-const VERSION_KEY = 'comparea_data_version';
-const CURRENT_VERSION = '2026-04';
-
-// URLs officielles pour vérification manuelle
-const EXCHANGE_FEE_URLS = DONNEES.grillesFrais;
-
-function checkUpdateNeeded() {
-  const lastCheck = localStorage.getItem(STORAGE_KEY);
-  if (!lastCheck) {
-    localStorage.setItem(STORAGE_KEY, new Date().toISOString());
-    return false;
-  }
-  const lastDate = new Date(lastCheck);
-  const now = new Date();
-  const monthsDiff = (now.getFullYear() - lastDate.getFullYear()) * 12
-    + (now.getMonth() - lastDate.getMonth());
-  return monthsDiff >= CHECK_INTERVAL_MONTHS;
-}
-
-function getNextCheckDate() {
-  const lastCheck = localStorage.getItem(STORAGE_KEY);
-  if (!lastCheck) return 'Maintenant';
-  const d = new Date(lastCheck);
-  d.setMonth(d.getMonth() + CHECK_INTERVAL_MONTHS);
-  return d.toLocaleDateString('fr-FR', {month:'long', year:'numeric'});
-}
-
-function showUpdateBanner() {
-  if (document.getElementById('update-banner')) return;
-
-  const banner = document.createElement('div');
-  banner.id = 'update-banner';
-  banner.style.cssText = [
-    'position:fixed', 'bottom:0', 'left:0', 'right:0', 'z-index:9999',
-    'background:linear-gradient(135deg,rgba(14,28,52,0.98),rgba(11,20,38,0.98))',
-    'border-top:2px solid var(--gold)', 'padding:1rem 2rem',
-    'display:flex', 'align-items:center', 'gap:1rem', 'flex-wrap:wrap',
-    'backdrop-filter:blur(12px)'
-  ].join(';');
-
-  banner.innerHTML = `
-    <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:200px;">
-      <div>
-        <div style="font-weight:700;color:var(--gold);font-size:0.9rem;">
-          Vérification trimestrielle recommandée
-        </div>
-        <div style="font-size:0.78rem;color:var(--muted);">
-          Les frais des plateformes peuvent avoir changé — dernière vérification il y a plus de 3 mois
-        </div>
-      </div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button onclick="openCheckPanel()" style="background:var(--gold);color:var(--navy);border:none;padding:8px 16px;border-radius:8px;font-weight:700;font-size:0.82rem;cursor:pointer;font-family:'Outfit', 'Outfit Fallback', sans-serif;">
-        ✓ Vérifier les frais
-      </button>
-      <button onclick="dismissBanner()" style="background:rgba(255,255,255,0.08);color:var(--muted);border:1px solid var(--border);padding:8px 14px;border-radius:8px;font-size:0.82rem;cursor:pointer;font-family:'Outfit', 'Outfit Fallback', sans-serif;">
-        Plus tard
-      </button>
-    </div>
-  `;
-  document.body.appendChild(banner);
-}
-
-function dismissBanner() {
-  const b = document.getElementById('update-banner');
-  if(b) b.remove();
-  // Reporter de 30 jours
-  const d = new Date();
-  d.setDate(d.getDate() - 60); // 60 jours avant le prochain rappel
-  localStorage.setItem(STORAGE_KEY, d.toISOString());
-}
-
-function openCheckPanel() {
-  if (document.getElementById('check-panel')) return;
-
-  const panel = document.createElement('div');
-  panel.id = 'check-panel';
-  panel.style.cssText = [
-    'position:fixed', 'inset:0', 'z-index:10000',
-    'background:rgba(0,0,0,0.75)', 'display:flex',
-    'align-items:center', 'justify-content:center', 'padding:1rem'
-  ].join(';');
-
-  const exchangeRows = EX.map(ex => `
-    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
-      <div style="width:36px;height:36px;border-radius:10px;background:${ex.bg};color:${ex.color};display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;font-size:0.9rem;flex-shrink:0;">${ex.letter}</div>
-      <div style="flex:1;">
-        <div style="font-weight:700;font-size:0.9rem;">${ex.name}</div>
-        <div style="font-size:0.75rem;color:var(--muted);">Frais spot\u00a0: <strong style="color:var(--teal)">${ex.table.spot}</strong>${ex.fees.maker != null ? ` · Maker\u00a0: ${ex.fees.maker}% · Taker\u00a0: ${ex.fees.taker}%` : /caché/.test(ex.table.spot) ? ' · frais de vente\u00a0: coût caché non publié' : ''}</div>
-      </div>
-      ${EXCHANGE_FEE_URLS[ex.id] ? `<a href="${EXCHANGE_FEE_URLS[ex.id]}" target="_blank" rel="noopener"
-        style="background:rgba(0,229,196,0.1);border:1px solid rgba(0,229,196,0.25);color:var(--teal);padding:6px 12px;border-radius:7px;font-size:0.75rem;font-weight:700;text-decoration:none;white-space:nowrap;">
-        Vérifier →
-      </a>` : ''}
-    </div>
-  `).join('');
-
-  panel.innerHTML = `
-    <div style="background:var(--navy2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:600px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;">
-
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);">
-        <div>
-          <div style="font-family:'Bebas Neue', 'Bebas Fallback', sans-serif;font-size:1.4rem;letter-spacing:0.06em;color:var(--white);">
-            Vérification des frais
-          </div>
-          <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
-            Clique "Vérifier" pour chaque exchange (plateforme) et contrôle les frais officiels
-          </div>
-        </div>
-        <button onclick="closeCheckPanel()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.4rem;line-height:1;">×</button>
-      </div>
-
-      <div style="padding:0 1.5rem;overflow-y:auto;flex:1;">
-        ${exchangeRows}
-      </div>
-
-      <div style="padding:1.2rem 1.5rem;border-top:1px solid var(--border);background:rgba(0,229,196,0.04);">
-        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
-          Si un frais a changé, contacte-moi pour mettre à jour COMPAREA
-        </div>
-        <div style="display:flex;gap:10px;justify-content:flex-end;">
-          <button onclick="markAsChecked()" style="background:var(--teal);color:var(--navy);border:none;padding:10px 20px;border-radius:8px;font-weight:700;font-size:0.85rem;cursor:pointer;font-family:'Outfit', 'Outfit Fallback', sans-serif;">
-            ✓ Tout vérifié — Marquer comme à jour
-          </button>
-        </div>
-        <div style="font-size:0.72rem;color:var(--dim);text-align:right;margin-top:6px;">
-          Prochain rappel\u00a0: ${getNextCheckDate()}
-        </div>
-      </div>
-
-    </div>
-  `;
-  document.body.appendChild(panel);
-
-  // Fermer en cliquant dehors
-  panel.addEventListener('click', function(e) {
-    if(e.target === panel) closeCheckPanel();
-  });
-}
-
-function closeCheckPanel() {
-  const p = document.getElementById('check-panel');
-  if(p) p.remove();
-}
-
-function markAsChecked() {
-  localStorage.setItem(STORAGE_KEY, new Date().toISOString());
-  localStorage.setItem(VERSION_KEY, CURRENT_VERSION);
-  closeCheckPanel();
-  const b = document.getElementById('update-banner');
-  if(b) b.remove();
-
-  // Afficher confirmation
-  const toast = document.createElement('div');
-  toast.style.cssText = [
-    'position:fixed','top:80px','right:20px','z-index:10001',
-    'background:var(--panel2)','border:1px solid var(--teal)',
-    'border-radius:10px','padding:12px 20px',
-    'font-size:0.88rem','font-weight:600','color:var(--teal)',
-    'transition:all 0.3s','box-shadow:0 8px 32px rgba(0,0,0,0.4)'
-  ].join(';');
-  toast.textContent = 'Frais marqués comme vérifiés — Prochain rappel dans 3 mois';
-  document.body.appendChild(toast);
-  setTimeout(() => toast.remove(), 4000);
-}
-
 // Ajouter badge "Mis à jour" dans le footer
 function addUpdateBadge() {
   const footer = document.querySelector('footer');
@@ -2750,12 +2580,6 @@ function addUpdateBadge() {
 // Lancement au chargement
 document.addEventListener('DOMContentLoaded', function() {
   addUpdateBadge();
-  // Vérifier si une mise à jour est nécessaire (délai 3s pour ne pas gêner)
-  setTimeout(function() {
-    if (checkUpdateNeeded()) {
-      showUpdateBanner();
-    }
-  }, 3000);
 });
 
 // ═══ MOBILE ET TABLETTE : retour visuel au doigt sur tout ce qui est cliquable (zoom + surlignage turquoise) ═══
