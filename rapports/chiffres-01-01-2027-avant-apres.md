@@ -20,9 +20,24 @@
 | Méthodologie, bulle | SwissBorg | Carte : 2,25 % (minimum 5 €). | Carte : 2,25 % (minimum 5 €), puis 0,99 % d'échange. |
 | Pied de page : Comparer, Frais d'achat, accueil | date | Données frais vérifiées en Décembre 2026 | … Décembre 2026 et janvier 2027 |
 
-Sources ouvertes et conformes : aide OKX (page mise à jour le 22/12/2026, EUR 1,99 %) et Pricing Policy SwissBorg (mise à jour le 08/10/2026).
-
 Comparer colore désormais la meilleure valeur carte quand OKX est choisi (même règle que les autres).
+
+Sources vérifiées le 01/01/2027 :
+
+| Source | Date de la page | Ce qu'elle dit |
+|---|---|---|
+| [Pricing Policy SwissBorg](https://swissborg.com/legal/pricing-policy) | 08/10/2026 | offre Standard : dépôt carte 2,25 % (minimum 5 €, dépôt de 10 € au moins) ; échange 0,99 % |
+| Aide OKX, achat par carte (page Europe) | 22/12/2026 | EUR 1,99 % |
+| [Aide Crypto.com, Fees & Limits (EEA)](https://help.crypto.com/en/articles/10981986-fees-limits-eea) | 19/05/2026 | « Debit/Credit Card Purchase : Up to 4% » |
+| Aide SwissBorg (ton lien) | non lue | le site refuse la lecture automatique ; la Pricing Policy suffit |
+
+## Point 4 (dépôt Bybit) : NON appliqué
+
+La [page de dépôt en euros de Bybit EU](https://www.bybit.eu/fr-EU/fiat/trade/deposit/home/EUR), lue le 01/01/2027 sans connexion, affiche pour SEPA : « Le service est actuellement indisponible. Tout ordre en cours sera terminé dans un délai de 5 jours ouvrables. » (même message en anglais).
+
+Les articles d'aide citent encore le SEPA : la [FAQ dépôt](https://www.bybit.eu/en-EU/help-center/article/FAQ-Fiat-Deposit) (03/09/2026) dit « Bybit EU GmbH charges zero exchange deposit fees for Fiat Deposits ». Le cadre reste donc à 9 plateformes, avec la mention Bybit.
+
+Avant de l'appliquer : regarde dans l'appli Bybit EU, « Recharger EUR », si SEPA est proposé.
 
 ## À décider (proposé, non appliqué)
 
@@ -36,6 +51,9 @@ Comparer colore désormais la meilleure valeur carte quand OKX est choisi (même
 7. **Liens** : la « grille officielle » Crypto.com de la méthodologie pourrait pointer vers ton article d'aide (help.crypto.com).
 8. **SwissBorg sous 10 €** (leur dépôt carte minimum) : le calculateur affiche 5 € de frais pour 1 € ou 5 €. Proposé : « Dépôt par carte de 10 € minimum. » à la place du montant.
 9. **Pastille SwissBorg** (Frais d'achat) : restée or alors que 5,94 € est le montant le plus haut de la colonne. La passer en rouge ?
+10. **Crypto.com après virement** : la page d'aide EEA affiche « Cash to Crypto Purchase 0,80 % », le site dit 0,50 %. À vérifier dans l'appli avant de changer.
+11. **Bybit par carte** : la page de dépôt affiche « Carte bancaire 5,00 % » pour recharger en euros (le site dit 1,10 % pour l'achat). Ce ne sont peut-être pas les mêmes frais : à vérifier dans l'appli.
+12. **Bybit sous le cadre dépôt** : remplacer « le tarif s'affiche seulement au moment de valider » par « dépôt SEPA indisponible pour l'instant » ?
 
 Aucune note et aucun classement ne changent.
 
