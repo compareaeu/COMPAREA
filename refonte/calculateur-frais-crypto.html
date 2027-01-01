@@ -220,6 +220,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 /* En-tête de la rubrique : titre Bebas avec un mot en turquoise */
 .calc-tete { text-align: center; max-width: 800px; margin: 0 auto 24px; }
 .calc-tete h1 { font-size: clamp(1.45rem, 6.4vw, 2.5rem); }
+.calc-page .calc-accroche { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--ink-soft); text-wrap: balance; }
 /* Bebas n'a que des capitales : en les demandant aussi à la police de repli, les titres gardent le même nombre de lignes */
 @font-face { font-family: 'Bebas Titre Repli'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); size-adjust: 57.3%; ascent-override: 90%; descent-override: 30%; line-gap-override: 0%; }
 .calc-page h1, .calc-page h2 { text-transform: uppercase; font-family: 'Bebas Neue', 'Bebas Titre Repli', sans-serif; }
@@ -704,7 +705,8 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 </script>
 <main class="calc-page" id="calc">
   <header class="calc-tete">
-    <h1>Calculateur et comparatif des <span class="accent">frais crypto</span> par plateforme</h1>
+    <h1>Comparatif des <span class="accent">frais crypto</span></h1>
+    <p class="calc-accroche">Simule tes frais par plateforme avant de payer.</p>
   </header>
 
   <div class="calc-grille">
