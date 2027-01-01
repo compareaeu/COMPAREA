@@ -737,7 +737,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
       <div id="classement">
         <p class="releve">Relevés en <span id="date-releve">décembre 2026</span>.<span id="releve-cache"> Coût caché (<span class="infobulle" data-terme="spread">spread</span>) non compris.</span><span id="releve-avance" hidden=""> Mode avancé parfois nécessaire.</span></p>
-        <ul class="lignes" id="lignes"><!--lignes--><li class="ligne attente" data-id="bitpanda"><span class="l-nom"><svg class="logo-nom logo-bitpanda" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"></use></svg><span>Bitpanda (Bitcoin)</span></span><span class="l-prix num" data-v="0.99">0,99&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.4975; background-color: rgb(0, 229, 196);"><b></b></i></span></li><li class="ligne attente" data-id="bybit"><span class="l-nom"><svg class="logo-nom logo-bybit" aria-hidden="true" focusable="false"><use href="#logo-bybit"></use></svg><span>Bybit</span></span><span class="l-prix num" data-v="1.1">1,10&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.5528; background-color: rgb(255, 224, 136);"><b></b></i></span></li><li class="ligne attente" data-id="bitvavo"><span class="l-nom"><svg class="logo-nom logo-bitvavo" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"></use></svg><span>Bitvavo</span></span><span class="l-prix num" data-v="1.25">1,25&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.6281; background-color: rgb(255, 215, 111);"><b></b></i></span></li><li class="ligne attente" data-id="coinhouse"><span class="l-nom"><svg class="logo-nom logo-coinhouse" aria-hidden="true" focusable="false"><use href="#logo-coinhouse"></use></svg><span>Coinhouse</span></span><span class="l-prix num" data-v="1.99">1,99&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 1.0000; background-color: rgb(251, 17, 16);"><b></b></i></span></li></ul>
+        <ul class="lignes" id="lignes"><!--lignes--><li class="ligne attente" data-id="bitpanda"><span class="l-nom"><svg class="logo-nom logo-bitpanda" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"></use></svg><span>Bitpanda (Bitcoin)</span></span><span class="l-prix num" data-v="0.99">0,99&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.4975; background-color: rgb(0, 229, 196);"><b></b></i></span></li><li class="ligne attente" data-id="bybit"><span class="l-nom"><svg class="logo-nom logo-bybit" aria-hidden="true" focusable="false"><use href="#logo-bybit"></use></svg><span>Bybit</span></span><span class="l-prix num" data-v="1.1">1,10&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.5528; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="bitvavo"><span class="l-nom"><svg class="logo-nom logo-bitvavo" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"></use></svg><span>Bitvavo</span></span><span class="l-prix num" data-v="1.25">1,25&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.6281; background-color: rgb(255, 179, 0);"><b></b></i></span></li><li class="ligne attente" data-id="coinhouse"><span class="l-nom"><svg class="logo-nom logo-coinhouse" aria-hidden="true" focusable="false"><use href="#logo-coinhouse"></use></svg><span>Coinhouse</span></span><span class="l-prix num" data-v="1.99">1,99&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 1.0000; background-color: rgb(251, 17, 16);"><b></b></i></span></li></ul>
         <div class="explications" id="explications" hidden="">
           <p class="aide">Acheter après un virement (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: d'abord tu déposes des euros, puis tu achètes ta crypto avec cet argent.</p>
           <p class="aide" id="aide-now">Au prix du moment&nbsp;: tu paies le tarif immédiat (taker).</p>
@@ -949,15 +949,17 @@ const EX = DONNEES.plateformes;
     })(debut);
   }
 
-  // ── Jauges : turquoise pour la moins chère, rouge pour la plus chère, jaune clair → or → jaune orangé entre les deux ──
-  var TURQUOISE = '#00e5c4', ROUGE = '#FB1110', CLAIR = [255, 231, 154], OR = [255, 201, 71], ORANGE = [255, 154, 46];
+  // ── Jauges : turquoise pour la moins chère (et ex aequo) ; rouge pour la plus chère et toute plateforme à moins de 5 % d'elle ;
+  // les autres selon leur position entre la moins chère (0 %) et la plus chère (100 %) ──
+  var TURQUOISE = '#00e5c4', ROUGE = '#FB1110', JAUNE = '#fff36b', AMBRE = '#ffb300', ORANGE = '#ff6d00';
   var PLANCHER = .06;   // gratuit (ou presque) : une petite jauge, jamais vide
-  function melange(a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(', ') + ')'; }
   function couleur(v, min, max) {
-    if (v === min) return TURQUOISE;   // tout au même prix : min = max, tout est turquoise
-    if (v === max) return ROUGE;
-    var t = (v - min) / (max - min);
-    return t <= .5 ? melange(CLAIR, OR, t * 2) : melange(OR, ORANGE, t * 2 - 1);
+    var x = Math.round(v * 100), bas = Math.round(min * 100), haut = Math.round(max * 100);   // en centimes : seuils exacts
+    if (x === bas) return TURQUOISE;                          // tout au même prix : tout en turquoise
+    if ((haut - x) * 20 < haut) return ROUGE;                 // moins de 5 % sous la plus chère
+    if ((x - bas) * 4 <= haut - bas) return JAUNE;            // jusqu'à 25 %
+    if ((x - bas) * 5 <= (haut - bas) * 3) return AMBRE;      // jusqu'à 60 %
+    return ORANGE;
   }
   function longueur(v, max) { return max > 0 ? Math.max(v / max, PLANCHER) : PLANCHER; }
 
