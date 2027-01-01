@@ -915,9 +915,9 @@ const EX = DONNEES.plateformes;
           </table>`;
   };
   // « Frais Achat Carte » : la valeur de la grille, table.buy, telle qu'elle est écrite (décision du 26/12/2026 : fees.buy n'est plus lu ici)
-  // Grille avec un minimum (SwissBorg) : « 5 € (minimum) ». Tarif d'une seule crypto (Bitpanda) : précisé sous la valeur.
-  const grilleCarte = p => { if (p.fees && p.fees.buyMin) return p.fees.buyMin + '\u00a0€'; const t = p.table && p.table.buy; return t == null || String(t).trim() === '' ? (p.buyNote || '—') : String(t); };
-  const mentionCarte = p => p.fees && p.fees.buyMin ? '(minimum)' : p.buyPartiel || (p.buyPrecision ? `(${p.buyPrecision})` : '');
+  // Grille en deux temps (SwissBorg) : dépôt puis échange. Tarif d'une seule crypto (Bitpanda) : précisé sous la valeur.
+  const grilleCarte = p => { const t = p.table && p.table.buy; return t == null || String(t).trim() === '' ? (p.buyNote || '—') : String(t); };
+  const mentionCarte = p => p.fees && p.fees.buyEchange ? '(dépôt puis échange)' : p.buyPartiel || (p.buyPrecision ? `(${p.buyPrecision})` : '');
   liste.innerHTML = DONNEES.classement().map((p, i) => {
     const plus = p.arguments.filter(a => a.signe === '+'), moins = p.arguments.filter(a => a.signe !== '+');
     const note = DONNEES.noteTexte(p.score);

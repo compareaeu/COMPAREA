@@ -2669,10 +2669,10 @@ function h2hLignes(L, R) {
     }
     // Frais sans l'écart de prix (Bybit) : « 1,10 %, écart de prix en plus », jamais comparé aux coûts complets
     const partiel = p => c.key === 'buy' && p.buyPartiel ? `,<span class="h2h-partiel">${p.buyPartiel}</span>` : '';
-    // Grille avec un minimum (SwissBorg) : par carte, dépôt puis échange, total non vérifié : jamais comparé.
+    // Grille en deux temps (SwissBorg) : par carte, dépôt puis échange : deux frais, jamais comparés à un taux seul.
     // Tarif d'une seule crypto (Bitpanda) : précisé entre parenthèses.
     const etapes = p => c.key === 'buy' && p.fees.buyMin;
-    const texte = p => etapes(p) ? 'Dépôt par carte ' + frNombre(p.table.buy) + ' (au moins ' + p.fees.buyMin + '\u00a0€), puis échange\u00a0: total non vérifié' : p.table[c.key];
+    const texte = p => etapes(p) ? 'Dépôt par carte ' + frNombre(p.fees.buy + '%') + ' (au moins ' + p.fees.buyMin + '\u00a0€), puis échange ' + frNombre(p.fees.buyEchange + '%') + ' du reste' : p.table[c.key];
     const precision = p => c.key === 'buy' && p.buyPrecision ? ` <span class="h2h-partiel">(${p.buyPrecision})</span>` : '';
     const grille = p => etapes(p) ? null : h2hTauxGrille(p.table[c.key]);
     // Ligne de la grille : valeurs comparées = lecture stricte de table[clé] ; autres lignes : fees[clé]

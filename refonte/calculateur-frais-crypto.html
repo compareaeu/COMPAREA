@@ -272,7 +272,9 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
   padding: 8px 14px 10px; border-radius: 14px; background: var(--navy2); border: 1px solid rgba(255,255,255,.09); }
 .l-nom { grid-area: nom; display: flex; align-items: center; min-width: 0; font-size: 1rem; font-weight: 700; line-height: 1.3; }
 .l-nom .logo-nom { flex: none; width: 30px; height: 21px; margin-right: 8px; }
-.l-prix { grid-area: prix; justify-self: end; font-size: 1.6rem; }
+.l-montant { grid-area: prix; justify-self: end; display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.l-max { font-size: .875rem; font-weight: 600; color: var(--ink-soft); }
+.l-prix { font-size: 1.6rem; }
 .l-barre { grid-area: barre; display: block; height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); }
 .l-barre i { display: block; height: 100%; clip-path: inset(0 calc((1 - var(--r, 0)) * 100%) 0 0 round 99px); transition: clip-path .45s var(--ease-out), background-color .4s ease; }
 .l-barre b { display: block; height: 100%; background: #fff; opacity: 0; }
@@ -368,7 +370,7 @@ footer .disclaimer-box p, footer .footer-brand p, footer .footer-col a, footer .
 }
 /* Colonne du classement assez large : nom, jauge et montant sur une ligne */
 @container (min-width: 560px) {
-  .ligne { grid-template-columns: 190px minmax(0, 1fr) 100px; grid-template-areas: "nom barre prix"; gap: 0 20px; padding: 14px 20px; }
+  .ligne { grid-template-columns: 190px minmax(0, 1fr) 120px; grid-template-areas: "nom barre prix"; gap: 0 20px; padding: 14px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .calc-page *, .calc-page *::before { transition: none !important; animation: none !important; }
@@ -758,11 +760,11 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
       <div id="classement">
         <p class="releve" id="releve"><span id="releve-ordre">Du moins cher au plus cher.</span><span id="releve-cache"> Coût caché (<span class="infobulle" data-terme="spread">spread</span>) non compris.</span><span id="releve-avance" hidden=""> Mode avancé parfois nécessaire.</span></p>
-        <ul class="lignes" id="lignes"><!--lignes--><li class="ligne attente" data-id="bitpanda"><span class="l-nom"><svg class="logo-nom logo-bitpanda" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"></use></svg><span>Bitpanda (Bitcoin)</span></span><span class="l-prix num" data-v="0.99">0,99&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.4975; background-color: rgb(0, 229, 196);"><b></b></i></span></li><li class="ligne attente" data-id="bybit"><span class="l-nom"><svg class="logo-nom logo-bybit" aria-hidden="true" focusable="false"><use href="#logo-bybit"></use></svg><span>Bybit</span></span><span class="l-prix num" data-v="1.1">1,10&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.5528; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="bitvavo"><span class="l-nom"><svg class="logo-nom logo-bitvavo" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"></use></svg><span>Bitvavo</span></span><span class="l-prix num" data-v="1.25">1,25&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.6281; background-color: rgb(255, 179, 0);"><b></b></i></span></li><li class="ligne attente" data-id="coinhouse"><span class="l-nom"><svg class="logo-nom logo-coinhouse" aria-hidden="true" focusable="false"><use href="#logo-coinhouse"></use></svg><span>Coinhouse</span></span><span class="l-prix num" data-v="1.99">1,99&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 1.0000; background-color: rgb(251, 17, 16);"><b></b></i></span></li></ul>
-        <p class="releve releve-date" id="releve-date">Relevés en <span id="date-releve">décembre 2026</span>.</p>
+        <ul class="lignes" id="lignes"><!--lignes--><li class="ligne attente" data-id="bitpanda"><span class="l-nom"><svg class="logo-nom logo-bitpanda" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"></use></svg><span>Bitpanda (Bitcoin)</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="0.99">0,99&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.1667; background-color: rgb(0, 229, 196);"><b></b></i></span></li><li class="ligne attente" data-id="bybit"><span class="l-nom"><svg class="logo-nom logo-bybit" aria-hidden="true" focusable="false"><use href="#logo-bybit"></use></svg><span>Bybit</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="1.1">1,10&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.1852; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="bitvavo"><span class="l-nom"><svg class="logo-nom logo-bitvavo" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"></use></svg><span>Bitvavo</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="1.25">1,25&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.2104; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="coinhouse"><span class="l-nom"><svg class="logo-nom logo-coinhouse" aria-hidden="true" focusable="false"><use href="#logo-coinhouse"></use></svg><span>Coinhouse</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="1.99">1,99&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.3350; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="okx"><span class="l-nom"><svg class="logo-nom logo-okx" aria-hidden="true" focusable="false"><use href="#logo-okx"></use></svg><span>OKX</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="1.99">1,99&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.3350; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="crypto"><span class="l-nom"><svg class="logo-nom logo-crypto" aria-hidden="true" focusable="false"><use href="#logo-crypto"></use></svg><span>Crypto.com</span></span><span class="l-montant"><span class="l-max">jusqu’à</span><span class="l-prix num" data-v="4">4&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.6734; background-color: rgb(255, 109, 0);"><b></b></i></span></li><li class="ligne attente" data-id="swissborg"><span class="l-nom"><svg class="logo-nom logo-swissborg" aria-hidden="true" focusable="false"><use href="#logo-swissborg"></use></svg><span>SwissBorg</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="5.94">5,94&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 1.0000; background-color: rgb(251, 17, 16);"><b></b></i></span></li></ul>
+        <p class="releve releve-date" id="releve-date">Relevés en <span id="date-releve">décembre 2026 et janvier 2027</span>.</p>
         <details class="impossible" id="impossible">
-          <summary id="impossible-titre">6 plateformes sans chiffre&nbsp;: voir pourquoi</summary>
-          <ul id="impossible-liste"><li><span class="i-nom"><svg class="logo-nom logo-traderepublic" aria-hidden="true" focusable="false"><use href="#logo-traderepublic"></use></svg>Trade Republic</span><span class="i-raison">Je n’ai pas pu vérifier son frais de recharge par carte.</span></li><li><span class="i-nom"><svg class="logo-nom logo-coinbase" aria-hidden="true" focusable="false"><use href="#logo-coinbase"></use></svg>Coinbase</span><span class="i-raison">Le tarif s’affiche seulement au moment de payer.</span></li><li><span class="i-nom"><svg class="logo-nom logo-kraken" aria-hidden="true" focusable="false"><use href="#logo-kraken"></use></svg>Kraken</span><span class="i-raison">Je n’ai qu’une simulation du 29/09, sans achat réel.</span></li><li><span class="i-nom"><svg class="logo-nom logo-okx" aria-hidden="true" focusable="false"><use href="#logo-okx"></use></svg>OKX</span><span class="i-raison">Le tarif s’affiche seulement au moment de payer.</span></li><li><span class="i-nom"><svg class="logo-nom logo-crypto" aria-hidden="true" focusable="false"><use href="#logo-crypto"></use></svg>Crypto.com</span><span class="i-raison">Seul le maximum est annoncé&nbsp;: jusqu’à 4&nbsp;%.</span></li><li><span class="i-nom"><svg class="logo-nom logo-swissborg" aria-hidden="true" focusable="false"><use href="#logo-swissborg"></use></svg>SwissBorg</span><span class="i-raison">Dépôt par carte 2,25&nbsp;% (au moins 5&nbsp;€), puis échange&nbsp;: total non vérifié.</span></li></ul>
+          <summary id="impossible-titre">3 plateformes sans chiffre&nbsp;: voir pourquoi</summary>
+          <ul id="impossible-liste"><li><span class="i-nom"><svg class="logo-nom logo-traderepublic" aria-hidden="true" focusable="false"><use href="#logo-traderepublic"></use></svg>Trade Republic</span><span class="i-raison">Je n’ai pas pu vérifier son frais de recharge par carte.</span></li><li><span class="i-nom"><svg class="logo-nom logo-coinbase" aria-hidden="true" focusable="false"><use href="#logo-coinbase"></use></svg>Coinbase</span><span class="i-raison">Le tarif s’affiche seulement au moment de payer.</span></li><li><span class="i-nom"><svg class="logo-nom logo-kraken" aria-hidden="true" focusable="false"><use href="#logo-kraken"></use></svg>Kraken</span><span class="i-raison">Je n’ai qu’une simulation du 29/09, sans achat réel.</span></li></ul>
         </details>
       </div>
 
@@ -894,25 +896,26 @@ const EX = DONNEES.plateformes;
   // Ce que donnees-comparea.js ne dit pas sous forme de chiffre (grilles officielles relues)
   var GRILLE = {
     // 1 € par ordre ; pas d'ordre à ton prix pour les cryptos (support.traderepublic.com, « order types for trading Crypto »)
-    traderepublic: { virement: { fixe: 1, sansPrix: 'Pas d\u2019ordre à ton prix pour les cryptos.' } },
-    // Par carte : dépôt puis échange, total non vérifié
-    swissborg: { carte: 'Dépôt par carte 2,25\u00a0% (au moins 5\u00a0€), puis échange\u00a0: total non vérifié.' }
+    traderepublic: { virement: { fixe: 1, sansPrix: 'Pas d\u2019ordre à ton prix pour les cryptos.' } }
   };
 
   // ── Le frais d'une plateforme pour une action et un montant ──
   function tarif(p, op, mode, montant) {
     var f = p.fees, raisons = p.raisons || {}, g = GRILLE[p.id] || {}, carte = tauxGrille(p.table && p.table.buy);
     function inconnu(raison) { return { p: p, connu: false, raison: raison || INCONNU }; }
-    function connu(eur, t) { return { p: p, connu: true, eur: centimes(eur) || (eur > 0 ? 0.01 : 0), taux: t }; }
+    function connu(eur, max) { return { p: p, connu: true, eur: centimes(eur) || (eur > 0 ? 0.01 : 0), max: !!max }; }
     if (op === 'card') {
-      if (g.carte) return inconnu(g.carte);
+      // Dépôt par carte (au moins buyMin), puis échange de ce qui reste (SwissBorg)
+      if (f.buyEchange) { var depose = Math.max(montant * f.buy / 100, f.buyMin || 0); return connu(depose + Math.max(0, montant - depose) * f.buyEchange / 100); }
+      // Seul un maximum est publié (Crypto.com) : classé à ce maximum, toujours précédé de « jusqu'à »
+      if (f.buyMax) return connu(montant * f.buy / 100, true);
       if (carte == null || p.buySimulation) return inconnu(raisons.buy);
-      return connu(Math.max(montant * carte / 100, f.buyMin || 0), carte);
+      return connu(Math.max(montant * carte / 100, f.buyMin || 0));
     }
     if (op === 'spot') {
       if (g.virement) return mode === 'mine' ? inconnu(g.virement.sansPrix) : connu(g.virement.fixe);
       var v = mode === 'mine' ? f.maker : f.taker;
-      return v == null ? inconnu(raisons.spot) : connu(montant * v / 100, v);
+      return v == null ? inconnu(raisons.spot) : connu(montant * v / 100);
     }
     if (op === 'in') return f.deposit == null ? inconnu(raisons.deposit) : connu(f.deposit);
     if (f.withdraw == null) return inconnu(raisons.withdraw);
@@ -996,7 +999,7 @@ const EX = DONNEES.plateformes;
     var li = document.createElement('li');
     li.className = 'ligne';
     li.setAttribute('data-id', p.id);
-    li.innerHTML = '<span class="l-nom">' + logo(p.id) + '<span>' + p.name + '</span></span><span class="l-prix num"></span><span class="l-barre" aria-hidden="true"><i><b></b></i></span>';
+    li.innerHTML = '<span class="l-nom">' + logo(p.id) + '<span>' + p.name + '</span></span><span class="l-montant"><span class="l-max" hidden>jusqu\u2019à</span><span class="l-prix num"></span></span><span class="l-barre" aria-hidden="true"><i><b></b></i></span>';
     return li;
   }
   // Les plateformes changent de place : glissement de 350 ms depuis l'ancienne position
@@ -1024,6 +1027,7 @@ const EX = DONNEES.plateformes;
     connus.forEach(function (l) {
       var li = lignesDom[l.p.id] || (lignesDom[l.p.id] = nouvelleLigne(l.p)), i = li.querySelector('.l-barre i');
       ecrire(li.querySelector('.l-nom > span'), nomDe(l.p));
+      li.querySelector('.l-max').hidden = !l.max;
       rouler(li.querySelector('.l-prix'), l.eur);
       i.style.setProperty('--r', longueur(l.eur, res.max).toFixed(4));
       i.style.backgroundColor = couleur(l.eur, res.min, res.max);
@@ -1054,7 +1058,7 @@ const EX = DONNEES.plateformes;
   function annoncer(res, depot, differe) {
     var g = res.gagnants;
     var titre = g.length === 1 ? 'Le moins cher' : res.min === 0 ? 'Gratuit sur ' + g.length + ' plateformes' : res.min === res.max ? 'Même prix sur ' + g.length + ' plateformes' : 'Les moins chers';
-    var texte = 'Ta réponse pour ' + ACTIONS[etat.op] + (depot ? '' : ', ' + euros(etat.montant)) + '\u00a0: ' + titre + ', ' + liste(g.map(function (l) { return nomDe(l.p); })) + ', ' + euros(res.min) + ' de frais.';
+    var texte = 'Ta réponse pour ' + ACTIONS[etat.op] + (depot ? '' : ', ' + euros(etat.montant)) + '\u00a0: ' + titre + ', ' + liste(g.map(function (l) { return nomDe(l.p); })) + ', ' + (g.every(function (l) { return l.max; }) ? 'jusqu\u2019à ' : '') + euros(res.min) + ' de frais.';
     clearTimeout(attente);
     function dire() { ecrire($('annonce'), texte); }
     if (differe) attente = setTimeout(dire, 700); else dire();

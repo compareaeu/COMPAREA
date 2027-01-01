@@ -7,7 +7,7 @@
 (function () {
 
 // Date de la dernière vérification des frais (affichée en bas des pages)
-var maj = 'Décembre 2026';
+var maj = 'Décembre 2026 et janvier 2027';
 
 // Liens partenaires (parrainage)
 var liensPartenaires = {
@@ -136,9 +136,7 @@ var plateformes = [
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:6.89, tags:['pro'],
     notes:{ regulation:8, securite:7, frais:6, facilite:5, supportFR:4, offre:9, depotRetrait:10 },
- fees:{ spot:0.20, buy:null, withdraw:0, deposit:0, maker:0.10, taker:0.20 },
-    buyNote:'affiché avant de valider',
-    raisons:{ buy:'Le tarif s\u2019affiche seulement au moment de payer.' },
+ fees:{ spot:0.20, buy:1.99, withdraw:0, deposit:0, maker:0.10, taker:0.20 },
     best:'Utilisateurs avancés\u00a0: wallet pour la finance sans intermédiaire',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -151,16 +149,16 @@ var plateformes = [
       { signe:'−', profil:'Débutant', texte:'Selon moi, plus adaptée aux habitués qu\'aux débutants (note facilité 5/10)' },
       { signe:'−', profil:'Débutant', texte:'Aide par robot puis messages, pas de téléphone' }
     ],
-    table:{ spot:'0,20%', buy:'affiché avant de valider', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:6.89 }
+    table:{ spot:'0,20%', buy:'1,99%', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:true, beginner:false, note:6.89 }
   },
   {
     id:'crypto', ancre:'classement-crypto-com', availableFR:true, name:'Crypto.com', letter:'C', tagline:'Carte Visa avec cashback en crypto',
     color:'#1199FA', bg:'rgba(17,153,250,0.12)',
     score:6.36, tags:['debutant','france'],
     notes:{ regulation:8, securite:7, frais:1, facilite:8, supportFR:5, offre:9, depotRetrait:8 },
-    fees:{ spot:0.50, buy:null, withdraw:1, deposit:0, maker:0.25, taker:0.50 },
+    fees:{ spot:0.50, buy:4, buyMax:true,   // 4\u00a0% est un maximum : toujours précédé de « jusqu'à »
+     withdraw:1, deposit:0, maker:0.25, taker:0.50 },
     buyNote:'jusqu\'à 4%',
-    raisons:{ buy:'Seul le maximum est annoncé\u00a0: jusqu\u2019à 4\u00a0%.' },
     best:'Ceux qui veulent surtout la carte Visa à cashback',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -245,7 +243,8 @@ var plateformes = [
     color:'#01C38D', bg:'rgba(1,195,141,0.12)',
     score:6.24, tags:['debutant','france'],
     notes:{ regulation:8, securite:6, frais:1, facilite:9, supportFR:5, offre:9, depotRetrait:7 },
-    fees:{ spot:0.99, buy:2.25, buyMin:5, withdraw:0.10, withdrawPct:true, withdrawMin:1.5, deposit:0, maker:0.99, taker:0.99 },
+    fees:{ spot:0.99, buy:2.25, buyMin:5, buyEchange:0.99,   // par carte : dépôt 2,25 % (5 € minimum), puis échange 0,99 % du reste
+     withdraw:0.10, withdrawPct:true, withdrawMin:1.5, deposit:0, maker:0.99, taker:0.99 },
     buyNote:'Coût caché non publié',
     best:'Investir régulièrement, sans y penser',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
@@ -260,7 +259,7 @@ var plateformes = [
       { signe:'−', profil:'Tous profils', texte:'Déclaration 3916-bis\u00a0: à vérifier selon l\'entité qui détient ton compte' }
     ],
     refLink:'https://swissborg.com/fr/r/ederliDL3PJGAZ',
-    table:{ spot:'0,99%', buy:'2,25%', withdraw:'0,10% (min 1,50€)', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.24 }
+    table:{ spot:'0,99%', buy:'2,25% (min 5€) + 0,99%', withdraw:'0,10% (min 1,50€)', kyc:true, france:true, supportFR:false, staking:true, futures:false, beginner:true, note:6.24 }
   },
   {
     id:'bybit', ancre:'classement-bybit', availableFR:true, name:'Bybit', letter:'BY', tagline:'Agréé MiCA en Autriche\u00a0; plus de 115 cryptos',
