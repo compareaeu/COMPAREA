@@ -223,7 +223,7 @@ var plateformes = [
     notes:{ regulation:10, securite:9, frais:7, facilite:10, supportFR:7, offre:5, depotRetrait:9 },
     fees:{ spot:null, buy:null, withdraw:0, deposit:0, maker:null, taker:null },
     buyNote:'1€ par ordre + coût caché (spread)',
-    raisons:{ buy:'1\u00a0€ par achat, plus un coût caché (spread) dont je n\u2019ai pas le montant.',
+    raisons:{ buy:'Je n\u2019ai pas pu vérifier son frais de recharge par carte.',
       spot:'1\u00a0€ par achat, plus un coût caché (spread) dont je n\u2019ai pas le montant.' },
     best:'Acheter les grandes cryptos auprès d\'une banque',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
