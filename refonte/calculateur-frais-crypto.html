@@ -209,7 +209,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 
 /* ═══ CALCULATEUR (31/12/2026) — épuré, lisible au pouce : texte 16 px minimum, 24 px entre les blocs, 48 px entre les sections ;
    fix-layout-shift · break-ui · emil-design-eng · mobile-native · ui-ux-pro-max ═══ */
-.calc-page { overflow-anchor: none; max-width: 1072px; margin: 0 auto; padding: calc(var(--entete-h) + 8px) 16px 48px; line-height: 1.55; }
+.calc-page { overflow-anchor: none; max-width: 1072px; margin: 0 auto; padding: calc(var(--entete-h) + 24px) 16px 48px; line-height: 1.55; }
 .calc-page h1, .calc-page h2 { font-weight: 400; letter-spacing: .03em; line-height: 1.15; text-wrap: balance; }
 .calc-page p { text-wrap: pretty; }
 .calc-page [hidden] { display: none !important; }
@@ -257,6 +257,7 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .segment { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 12px; background: var(--navy); border: 1px solid rgba(255,255,255,.09); }
 .segment button { min-height: 44px; border: 1px solid transparent; border-radius: 9px; background: transparent; font-size: 1rem; font-weight: 600; }
 .segment button[aria-pressed="true"] { background: rgba(0,229,196,.14); border-color: var(--teal); color: var(--teal); }
+.calc-page .mode-phrase { margin-top: 6px; font-size: 1rem; line-height: 1.4; color: var(--ink-soft); text-wrap: balance; }
 
 /* Montant vide ou illisible : la dernière réponse reste en place, en retrait (rien ne saute) */
 .montant-manquant .lignes, .montant-manquant .impossible { opacity: .35; }
@@ -265,9 +266,6 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .reponse { min-width: 0; container-type: inline-size; }
 .releve { margin-bottom: 10px; font-size: 1rem; line-height: 1.4; color: var(--muted); }
 .lignes { list-style: none; display: flex; flex-direction: column; gap: 8px; overflow-anchor: none; }
-.explications { margin-top: 24px; }
-.aide { font-size: 1rem; line-height: 1.45; color: var(--ink-soft); }
-.aide + .aide { margin-top: 8px; }
 .ligne { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nom prix" "barre barre"; align-items: center; gap: 4px 10px;
   padding: 8px 14px 10px; border-radius: 14px; background: var(--navy2); border: 1px solid rgba(255,255,255,.09); }
 .l-nom { grid-area: nom; display: flex; align-items: center; min-width: 0; font-size: 1rem; font-weight: 700; line-height: 1.3; }
@@ -297,20 +295,28 @@ button, .btn-cta, .btn-ghost, .f-tab, .nav-btn { -webkit-user-select: none; user
 .calc-page .renvoi a { display: inline-block; padding: 10px 0; }
 .renvoi-guide a::first-letter { text-transform: uppercase; }
 
-/* ── Déposer des euros : un seul cadre ── */
-.gratuit { text-align: center; border-top: 3px solid var(--teal); padding-top: 18px; padding-bottom: 18px; }
+/* ── Le cadre « 0 € » : dépôt, et plateformes gratuites au retrait ── */
+.gratuit { text-align: center; border-top: 3px solid var(--teal); padding-top: 14px; padding-bottom: 14px; }
 .calc-page .d-prix { font-size: clamp(4.2rem, 19vw, 6rem); line-height: .95; color: var(--teal); }
 .d-titre { margin-top: 6px; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
-.d-logos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 6px; max-width: 340px; margin: 18px auto 0; }
-.d-logos li { display: grid; place-items: center; flex: 0 0 60px; height: 32px; }
-.d-logos .logo-nom { width: 58px; height: 30px; margin: 0; }
-.d-virement { margin-top: 18px; font-size: 1rem; line-height: 1.4; color: var(--muted); }
+.d-logos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px 8px; max-width: 360px; margin: 14px auto 0; }
+.d-logos li { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 0 calc((100% - 16px) / 3); min-width: 5.4rem; }
+.d-logos .logo-nom { flex: none; width: 58px; height: 26px; margin: 0; }
+.d-nom { font-size: 1rem; font-weight: 500; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.d-virement { margin-top: 12px; font-size: 1rem; line-height: 1.4; color: var(--muted); }
 .d-autres { margin-top: 24px; font-size: 1rem; line-height: 1.5; color: var(--muted); text-align: center; }
+#depot:not([hidden]) + #classement { margin-top: 24px; }
+
+/* Menu du haut : « Calculateur de frais crypto » est calé à gauche ; le fondu de gauche ne couvre que la marge, jamais un mot */
+@media (max-width: 1180px) {
+  html body #entete .entete-barre::before { width: 16px; }
+  html body #entete .entete-defile { scroll-padding-left: 5px; }   /* au toucher, le navigateur ne recule pas la rangée */
+}
 
 /* Infobulles : texte de 16 px, zone tactile de 44 px autour du mot sans déplacer le texte ; les boutons restent prioritaires */
 body .infobulle-bulle { font-size: 16px; }
 @media (pointer: coarse) {
-  html.ib-actif .calc-page .infobulle { position: relative; }
+  html.ib-actif .calc-page .infobulle { position: relative; z-index: 2; }   /* sa zone passe devant la ligne du dessous */
   html.ib-actif .calc-page .infobulle::after { content: ''; position: absolute; left: 50%; top: 50%; width: 100%; min-width: 44px; height: 44px; transform: translate(-50%, -50%); }
 }
 .calc-page button, .calc-page summary, .calc-page a { position: relative; z-index: 1; }
@@ -333,7 +339,6 @@ body.montants-dessous #stb { opacity: 0; pointer-events: none; visibility: hidde
   .choix button { gap: 6px; padding: 4px 7px; }
   .choix svg { width: 17px; height: 17px; }
   .puces { gap: 6px; }
-  .calc-page { padding-top: calc(var(--entete-h) + 2px); }
   .carte { padding: 12px 10px; }
 }
 /* Sur téléphone, le pied de page de cette page tient sur deux colonnes (mêmes textes, mêmes liens, cibles de 44 px) */
@@ -353,7 +358,6 @@ footer .disclaimer-box p, footer .footer-brand p, footer .footer-col a, footer .
   .impossible li { grid-template-columns: 180px minmax(0, 1fr); gap: 16px; align-items: center; }
 }
 @media (min-width: 940px) {
-  .calc-page { padding-top: calc(var(--entete-h) + 26px); }
   .choix { grid-template-columns: 1fr 1fr; }
   .choix button { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px; min-height: 76px; padding: 12px; font-size: 1rem; }
   .choix svg { width: 24px; height: 24px; }
@@ -622,7 +626,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   function enVue(el) {
     if (!defile || defile.scrollWidth <= defile.clientWidth + 1) return;
     var r = defile.getBoundingClientRect(), e = el.getBoundingClientRect(), marge = 40;
-    if (e.left < r.left + marge) defile.scrollLeft -= r.left + marge - e.left;
+    if (e.left < r.left + 5) defile.scrollLeft -= r.left + 5 - e.left;
     else if (e.right > r.right - marge) defile.scrollLeft += e.right - (r.right - marge);
   }
 
@@ -685,10 +689,13 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   var d = document.querySelector('#entete .entete-defile'), l = d && d.querySelector('a[href="calculateur-frais-crypto.html"]');
   var s = l && l.closest('details') && l.closest('details').querySelector('summary');
   if (!s) return;
+  var touche = false;
+  d.addEventListener('pointerdown', function () { touche = true; }, { passive: true });
+  d.addEventListener('wheel', function () { touche = true; }, { passive: true });
+  // Son texte commence comme celui de la page (16 px) : la rubrique d'avant est entièrement sortie
   function vue() {
-    if (d.scrollWidth <= d.clientWidth + 1) return;
-    var r = d.getBoundingClientRect(), e = s.getBoundingClientRect(), m = 40;
-    if (e.right > r.right - m) d.scrollLeft += Math.min(e.right - (r.right - m), e.left - r.left - m);
+    if (touche || d.scrollWidth <= d.clientWidth + 1) return;
+    d.scrollLeft += s.getBoundingClientRect().left + parseFloat(getComputedStyle(s).paddingLeft) - d.getBoundingClientRect().left - 16;
   }
   vue();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(vue);
@@ -729,25 +736,12 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <button type="button" data-mode="now" aria-pressed="true">Tout de suite</button>
           <button type="button" data-mode="mine" aria-pressed="false">À mon prix</button>
         </div>
+        <p class="mode-phrase" id="mode-phrase">Tu paies le tarif immédiat.</p>
       </div>
     </section>
 
     <section class="reponse" aria-label="Ta réponse">
       <p class="sr-seul" id="annonce" aria-live="polite" aria-atomic="true">Ta réponse pour acheter par carte, 100&nbsp;€&nbsp;: Le moins cher, Bitpanda (Bitcoin), 0,99&nbsp;€ de frais.</p>
-
-      <div id="classement">
-        <p class="releve">Relevés en <span id="date-releve">décembre 2026</span>.<span id="releve-cache"> Coût caché (<span class="infobulle" data-terme="spread">spread</span>) non compris.</span><span id="releve-avance" hidden=""> Mode avancé parfois nécessaire.</span></p>
-        <ul class="lignes" id="lignes"><!--lignes--><li class="ligne attente" data-id="bitpanda"><span class="l-nom"><svg class="logo-nom logo-bitpanda" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"></use></svg><span>Bitpanda (Bitcoin)</span></span><span class="l-prix num" data-v="0.99">0,99&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.4975; background-color: rgb(0, 229, 196);"><b></b></i></span></li><li class="ligne attente" data-id="bybit"><span class="l-nom"><svg class="logo-nom logo-bybit" aria-hidden="true" focusable="false"><use href="#logo-bybit"></use></svg><span>Bybit</span></span><span class="l-prix num" data-v="1.1">1,10&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.5528; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="bitvavo"><span class="l-nom"><svg class="logo-nom logo-bitvavo" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"></use></svg><span>Bitvavo</span></span><span class="l-prix num" data-v="1.25">1,25&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.6281; background-color: rgb(255, 179, 0);"><b></b></i></span></li><li class="ligne attente" data-id="coinhouse"><span class="l-nom"><svg class="logo-nom logo-coinhouse" aria-hidden="true" focusable="false"><use href="#logo-coinhouse"></use></svg><span>Coinhouse</span></span><span class="l-prix num" data-v="1.99">1,99&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 1.0000; background-color: rgb(251, 17, 16);"><b></b></i></span></li></ul>
-        <div class="explications" id="explications" hidden="">
-          <p class="aide">Acheter après un virement (<span class="infobulle" data-terme="spot">spot</span>)&nbsp;: d'abord tu déposes des euros, puis tu achètes ta crypto avec cet argent.</p>
-          <p class="aide" id="aide-now">Au prix du moment&nbsp;: tu paies le tarif immédiat (taker).</p>
-          <p class="aide" id="aide-mine" hidden="">Tu fixes ton prix et tu attends&nbsp;: tu paies le tarif à ton prix (maker).</p>
-        </div>
-        <details class="impossible" id="impossible">
-          <summary id="impossible-titre">6 plateformes sans chiffre&nbsp;: voir pourquoi</summary>
-          <ul id="impossible-liste"><li><span class="i-nom"><svg class="logo-nom logo-traderepublic" aria-hidden="true" focusable="false"><use href="#logo-traderepublic"></use></svg>Trade Republic</span><span class="i-raison">1&nbsp;€ par achat, plus un coût caché (spread) dont je n’ai pas le montant.</span></li><li><span class="i-nom"><svg class="logo-nom logo-coinbase" aria-hidden="true" focusable="false"><use href="#logo-coinbase"></use></svg>Coinbase</span><span class="i-raison">Le tarif s’affiche seulement au moment de payer.</span></li><li><span class="i-nom"><svg class="logo-nom logo-kraken" aria-hidden="true" focusable="false"><use href="#logo-kraken"></use></svg>Kraken</span><span class="i-raison">Je n’ai qu’une simulation du 29/09, sans achat réel.</span></li><li><span class="i-nom"><svg class="logo-nom logo-okx" aria-hidden="true" focusable="false"><use href="#logo-okx"></use></svg>OKX</span><span class="i-raison">Le tarif s’affiche seulement au moment de payer.</span></li><li><span class="i-nom"><svg class="logo-nom logo-crypto" aria-hidden="true" focusable="false"><use href="#logo-crypto"></use></svg>Crypto.com</span><span class="i-raison">Seul le maximum est annoncé&nbsp;: jusqu’à 4&nbsp;%.</span></li><li><span class="i-nom"><svg class="logo-nom logo-swissborg" aria-hidden="true" focusable="false"><use href="#logo-swissborg"></use></svg>SwissBorg</span><span class="i-raison">Dépôt par carte 2,25&nbsp;% (au moins 5&nbsp;€), puis échange&nbsp;: total non vérifié.</span></li></ul>
-        </details>
-      </div>
 
       <div class="depot" id="depot" hidden="">
         <div class="carte gratuit">
@@ -758,6 +752,16 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         </div>
         <p class="d-autres" id="d-autres" hidden=""></p>
       </div>
+
+      <div id="classement">
+        <p class="releve" id="releve"><span id="releve-ordre">Du moins cher au plus cher.</span> Relevés en <span id="date-releve">décembre 2026</span>.<span id="releve-cache"> Coût caché (<span class="infobulle" data-terme="spread">spread</span>) non compris.</span><span id="releve-avance" hidden=""> Mode avancé parfois nécessaire.</span></p>
+        <ul class="lignes" id="lignes"><!--lignes--><li class="ligne attente" data-id="bitpanda"><span class="l-nom"><svg class="logo-nom logo-bitpanda" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"></use></svg><span>Bitpanda (Bitcoin)</span></span><span class="l-prix num" data-v="0.99">0,99&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.4975; background-color: rgb(0, 229, 196);"><b></b></i></span></li><li class="ligne attente" data-id="bybit"><span class="l-nom"><svg class="logo-nom logo-bybit" aria-hidden="true" focusable="false"><use href="#logo-bybit"></use></svg><span>Bybit</span></span><span class="l-prix num" data-v="1.1">1,10&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.5528; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="bitvavo"><span class="l-nom"><svg class="logo-nom logo-bitvavo" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"></use></svg><span>Bitvavo</span></span><span class="l-prix num" data-v="1.25">1,25&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 0.6281; background-color: rgb(255, 179, 0);"><b></b></i></span></li><li class="ligne attente" data-id="coinhouse"><span class="l-nom"><svg class="logo-nom logo-coinhouse" aria-hidden="true" focusable="false"><use href="#logo-coinhouse"></use></svg><span>Coinhouse</span></span><span class="l-prix num" data-v="1.99">1,99&nbsp;€</span><span class="l-barre" aria-hidden="true"><i style="--r: 1.0000; background-color: rgb(251, 17, 16);"><b></b></i></span></li></ul>
+        <details class="impossible" id="impossible">
+          <summary id="impossible-titre">6 plateformes sans chiffre&nbsp;: voir pourquoi</summary>
+          <ul id="impossible-liste"><li><span class="i-nom"><svg class="logo-nom logo-traderepublic" aria-hidden="true" focusable="false"><use href="#logo-traderepublic"></use></svg>Trade Republic</span><span class="i-raison">1&nbsp;€ par achat, plus un coût caché (spread) dont je n’ai pas le montant.</span></li><li><span class="i-nom"><svg class="logo-nom logo-coinbase" aria-hidden="true" focusable="false"><use href="#logo-coinbase"></use></svg>Coinbase</span><span class="i-raison">Le tarif s’affiche seulement au moment de payer.</span></li><li><span class="i-nom"><svg class="logo-nom logo-kraken" aria-hidden="true" focusable="false"><use href="#logo-kraken"></use></svg>Kraken</span><span class="i-raison">Je n’ai qu’une simulation du 29/09, sans achat réel.</span></li><li><span class="i-nom"><svg class="logo-nom logo-okx" aria-hidden="true" focusable="false"><use href="#logo-okx"></use></svg>OKX</span><span class="i-raison">Le tarif s’affiche seulement au moment de payer.</span></li><li><span class="i-nom"><svg class="logo-nom logo-crypto" aria-hidden="true" focusable="false"><use href="#logo-crypto"></use></svg>Crypto.com</span><span class="i-raison">Seul le maximum est annoncé&nbsp;: jusqu’à 4&nbsp;%.</span></li><li><span class="i-nom"><svg class="logo-nom logo-swissborg" aria-hidden="true" focusable="false"><use href="#logo-swissborg"></use></svg>SwissBorg</span><span class="i-raison">Dépôt par carte 2,25&nbsp;% (au moins 5&nbsp;€), puis échange&nbsp;: total non vérifié.</span></li></ul>
+        </details>
+      </div>
+
     </section>
   </div>
 
@@ -821,7 +825,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 COMPAREA (comparea.eu) — Tous droits réservés</span>
+      <span>© 2027 COMPAREA (comparea.eu) — Tous droits réservés</span>
     </div>
   </div>
 </footer>
@@ -1010,9 +1014,10 @@ const EX = DONNEES.plateformes;
       if (Math.abs(dy) > 1) li.animate([{ transform: 'translateY(' + dy + 'px)', zIndex: dy > 0 ? 2 : 1 }, { transform: 'translateY(0)', zIndex: dy > 0 ? 2 : 1 }], { duration: 350, easing: 'cubic-bezier(0.77,0,0.175,1)' });
     });
   }
-  function rendreLignes(res, apparait) {
+  // « connus » : les lignes affichées (au retrait, seulement les payantes) ; les couleurs comptent aussi les gratuites (res.min)
+  function rendreLignes(res, apparait, connus) {
     var attendent = [];
-    res.connus.forEach(function (l) {
+    connus.forEach(function (l) {
       var li = lignesDom[l.p.id] || (lignesDom[l.p.id] = nouvelleLigne(l.p)), i = li.querySelector('.l-barre i');
       ecrire(li.querySelector('.l-nom > span'), nomDe(l.p));
       rouler(li.querySelector('.l-prix'), l.eur);
@@ -1021,21 +1026,23 @@ const EX = DONNEES.plateformes;
       if (observateur && bouge() && li.getAttribute('data-joue') !== String(generation)) { li.classList.add('attente'); attendent.push(li); }
       else li.classList.remove('attente');
     });
-    reordonner(res.connus.map(function (l) { return l.p.id; }), apparait);
+    reordonner(connus.map(function (l) { return l.p.id; }), apparait);
     // Réobservée après la mise à sa place : une ligne déjà à l'écran se remplit tout de suite
     attendent.forEach(function (li) { observateur.unobserve(li); observateur.observe(li); });
   }
 
+  // Le cadre « 0 € » : les plateformes gratuites, chacune avec son nom sous son logo
+  function rendreCadre(gratuites) {
+    ecrire($('d-prix'), euros(0));
+    ecrire($('d-titre'), 'Gratuit sur ' + gratuites.length + (gratuites.length > 1 ? ' plateformes' : ' plateforme'));
+    mettre($('d-logos'), gratuites.map(function (l) { return '<li>' + logo(l.p.id) + '<span class="d-nom">' + l.p.name + '</span></li>'; }).join(''));
+  }
+
   // Déposer des euros : un seul cadre tant que tous les dépôts connus sont gratuits (le montant n'y change rien)
   var DEPOT_GRATUIT = calculer('in', 1).connus.every(function (l) { return l.eur === 0; });
-  function rendreDepot(res) {
-    var g = res.gagnants;
-    ecrire($('d-prix'), euros(res.min));
-    ecrire($('d-titre'), 'Gratuit sur ' + g.length + ' plateformes');
-    mettre($('d-logos'), g.map(function (l) { return '<li>' + logo(l.p.id, l.p.name) + '</li>'; }).join(''));
-    var autres = res.inconnus.map(function (l) { return l.p.name + '\u00a0: ' + l.raison.charAt(0).toLowerCase() + l.raison.slice(1); }).join(' ');
-    ecrire($('d-autres'), autres);
-    $('d-autres').hidden = !autres;
+  // Au dépôt, les plateformes sans tarif connu sont dites sous le cadre (au retrait, elles restent dans le bloc « sans chiffre »)
+  function phraseAutres(res) {
+    return res.inconnus.map(function (l) { return l.p.name + '\u00a0: ' + l.raison.charAt(0).toLowerCase() + l.raison.slice(1); }).join(' ');
   }
 
   // Lecteurs d'écran : la réponse est annoncée (une fois la saisie terminée)
@@ -1072,18 +1079,25 @@ const EX = DONNEES.plateformes;
     [].forEach.call(calc.querySelectorAll('button[data-op]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-op') === etat.op)); });
     [].forEach.call(calc.querySelectorAll('button[data-mode]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === etat.mode)); });
     [].forEach.call(calc.querySelectorAll('button[data-v]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-v') === etat.montant)); });
-    $('modes').hidden = $('explications').hidden = etat.op !== 'spot';
-    $('aide-now').hidden = etat.mode !== 'now';
-    $('aide-mine').hidden = etat.mode !== 'mine';
+    $('modes').hidden = etat.op !== 'spot';
+    ecrire($('mode-phrase'), etat.mode === 'mine' ? 'Tu fixes ton prix, puis tu attends qu\u2019il soit atteint.' : 'Tu paies le tarif immédiat.');
     $('releve-cache').hidden = etat.op !== 'card' && etat.op !== 'spot';
     $('releve-avance').hidden = etat.op !== 'spot';
 
+    var res = calculer(etat.op, ok ? etat.montant : dernierMontant);
+    // Au retrait, même principe qu'au dépôt : les gratuites dans le cadre, le classement pour les seules payantes
+    var gratuites = depot ? res.gagnants : etat.op === 'out' && res.min === 0 ? res.gagnants : [];
+    var connus = !depot && gratuites.length ? res.connus.filter(function (l) { return l.eur > 0; }) : res.connus;
+    ecrire($('releve-ordre'), etat.op === 'out' && gratuites.length ? 'Les autres, du moins cher au plus cher.' : 'Du moins cher au plus cher.');
+    var autres = depot ? phraseAutres(res) : '';
+    ecrire($('d-autres'), autres);
+    $('d-autres').hidden = !autres;
+    if (gratuites.length) rendreCadre(gratuites);
+    $('depot').hidden = !gratuites.length;
     var apparait = $('classement').hidden;
     $('classement').hidden = depot;
-    $('depot').hidden = !depot;
-    var res = calculer(etat.op, ok ? etat.montant : dernierMontant);
-    if (depot) rendreDepot(res);
-    else { rendreLignes(res, apparait); rendreImpossible(res); }
+    $('releve').hidden = !connus.length;
+    if (!depot) { rendreLignes(res, apparait, connus); rendreImpossible(res); }
     if (ok || depot) annoncer(res, depot, differe);
     else { clearTimeout(attente); ecrire($('annonce'), ''); }
     plusTard();
