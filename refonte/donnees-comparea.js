@@ -73,11 +73,10 @@ var plateformes = [
     color:'#0052FF', bg:'rgba(0,82,255,0.12)',
     score:7.42, tags:['debutant','france'],
     notes:{ regulation:9, securite:9, frais:1, facilite:10, supportFR:8, offre:8, depotRetrait:8 },
-    fees:{ spot:0.50, buy:3.99, buySurNet:true, buySpread:1, withdraw:0, deposit:0, maker:0.25, taker:0.50 },
+    fees:{ spot:0.50, buy:3.99, buySurNet:true, withdraw:0, deposit:0, maker:0.25, taker:0.50 },
     // Par carte, relevé dans l'application le 02/01/2027, sans abonnement : 3,99 % de la somme investie, donc
-    // montant payé × 3,99 / 103,99 (100 € → 3,84 € ; 1 000 € → 38,37 €). Spread de 1 % en plus, non compris.
+    // montant payé × 3,99 / 103,99 (100 € → 3,84 € ; 1 000 € → 38,37 €).
     buyNote:'3,84€ pour 100€',
-    buyPartiel:'spread 1\u00a0% en plus',
     best:'Débuter, puis passer à la version avancée (Coinbase Advanced)',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[

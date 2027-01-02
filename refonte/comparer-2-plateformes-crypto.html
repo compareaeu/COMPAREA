@@ -2693,9 +2693,7 @@ function h2hArgent(p, op, montant) {
   const approx = op === 'out' && /^≈/.test(p.table.withdraw || '');
   const somme = euros(t.eur);
   let html = `<span class="h2h-eur">${t.max ? '<span class="h2h-pref">jusqu’à </span>' : ''}${approx ? H2H_ENVIRON : ''}${somme}</span>`;
-  // Coinbase : son spread est connu et dit ; ailleurs, coût caché
-  const spread = op === 'card' && p.fees.buySpread;
-  if (cache) html += `<span class="h2h-note">+ ${spread ? 'spread ' + String(spread).replace('.', ',') + '\u00a0%' : 'coût caché (spread)'}</span>`;
+  if (cache) html += '<span class="h2h-note">+ coût caché (spread)</span>';
   if (op === 'card' && p.buyPrecision) html += `<span class="h2h-note">(${p.buyPrecision})</span>`;
   return { html, eur: t.max || cache ? null : t.eur, long: somme.length >= 10 };   // eur à null : la ligne reste sans couleur
 }

@@ -2,6 +2,8 @@
 
 Branche refonte-motion. Rien en ligne.
 
+**Mis à jour en v30** : Coinbase par carte s'affiche avec son montant seul, sans mention du spread.
+
 ## 1. Liens Kraken remplacés par https://www.kraken.com/ (sans « sponsored »)
 
 Ancien lien partout : `https://invite.kraken.com/JDNW/y2v1ml9c`. Il n'apparaît plus nulle part dans `refonte/`.
@@ -40,19 +42,21 @@ Urgent : sans lien de parrainage, l'offre « 15€ offerts » n'est plus garanti
 
 | Page | Avant | Après |
 |---|---|---|
-| Calculateur, Coinbase | sans chiffre | classée : 3,84 € « + spread 1 % » (100 €) |
+| Calculateur, Coinbase | sans chiffre | classée : 3,84 € (100 €) |
 | Calculateur, Trade Republic | sans chiffre | classée : 2 € (100 €) |
 | Calculateur, liste repliée | « 3 plateformes sans chiffre » | « 1 plateforme sans chiffre » (Kraken) |
-| Comparer, Coinbase | « Affiché avant de valider » | 3,84 € « + spread 1 % », sans couleur |
+| Comparer, Coinbase | « Affiché avant de valider » | 3,84 €, en turquoise ou rouge comme les autres montants |
 | Comparer, Trade Republic | « Non vérifié » | 2 € « + coût caché (spread) », sans couleur |
-| Classement et fiche accueil, Coinbase | affiché avant de valider | 3,84 € pour 100 €, spread 1 % en plus |
+| Classement et fiche accueil, Coinbase | affiché avant de valider | 3,84 € pour 100 € |
 | Classement et fiche accueil, Trade Republic | 1 € par ordre + coût caché (spread), frais de recharge par carte non vérifié | 1 % de recharge + 1 € par ordre, coût caché (spread) en plus |
-| Comment acheter | « chez Coinbase, ils sont affichés avant de valider » | « chez Coinbase, 3,84 € pour 100 €, plus un spread de 1 % » |
-| Méthodologie, tableau, Coinbase | affiché avant de valider, non calculé | 3,84 € pour 100 €, spread de 1 % non compris, **230 €** (entre Binance et Crypto.com) |
+| Comment acheter | « chez Coinbase, ils sont affichés avant de valider » | « chez Coinbase, 3,84 € pour 100 € » |
+| Méthodologie, tableau, Coinbase | affiché avant de valider, non calculé | 3,84 € pour 100 €, **230 €** (entre Binance et Crypto.com) |
 | Méthodologie, tableau, Kraken | 6,68 % (simulation d'achat), 401 € | en bas : affiché avant de valider, **non calculé** |
 | Méthodologie, tableau, SwissBorg | 356 € en blanc | 356 € en rouge (la plus chère du tableau) |
 
 « Je n'ai pas pu vérifier son frais de recharge par carte » et « non vérifié » sont retirés pour Trade Republic. Kraken par carte ne change pas.
+
+La fiche Coinbase garde son inconvénient d'avant : « Un coût caché (spread) s'ajoute aux frais ».
 
 ## 4. Méthodologie : phrases avant → après (NON APPLIQUÉES)
 
@@ -64,14 +68,14 @@ Urgent : sans lien de parrainage, l'offre « 15€ offerts » n'est plus garanti
    - Après : « …(consultées en décembre 2026 pour Bitvavo, Bitpanda et SwissBorg). Pour Coinbase, relevé dans mon application le 2 janvier 2027, sans abonnement : 3,84 € pour 100 €. Pour SwissBorg… »
 3. Hypothèse Coinbase
    - Avant : « Coinbase : le tarif s'affiche avant de valider, son coût sur 5 ans n'est pas calculé. »
-   - Après : « Kraken : le tarif s'affiche avant de valider, son coût sur 5 ans n'est pas calculé. Coinbase : spread de 1 % non compris. »
+   - Après : « Kraken : le tarif s'affiche avant de valider, son coût sur 5 ans n'est pas calculé. »
 4. Phrase d'écart
    - Avant : « …et Kraken (401 €, …) : 342 € de différence sur 6 000 € investis. Soit l'équivalent d'environ 3,4 mois d'investissement (342 € pour 100 € investis par mois). Hors Kraken […], l'écart avec SwissBorg (356 €) reste de 297 €. »
    - Après : « Écart entre la plateforme la moins chère (Bitpanda, 59 €, achat de Bitcoin) et la plus chère du tableau (SwissBorg, 356 €) : 297 € de différence sur 6 000 € investis. Soit l'équivalent d'environ 3 mois d'investissement (297 € pour 100 € investis par mois). »
 5. Les 3 encadrés « écart maximum » (50, 100, 200 € par mois)
    - Avant : ≈ 165 € ; ≈ 325 € ; ≈ 650 €
    - Après : ≈ 295 € ; ≈ 295 € ; ≈ 340 €
-   - À 200 € par mois, la plus chère devient Coinbase (460 €, spread non compris). Le plafond « jusqu'à » de Crypto.com n'est pas compté.
+   - À 200 € par mois, la plus chère devient Coinbase (460 €). Le plafond « jusqu'à » de Crypto.com n'est pas compté.
 6. « Sur 5 000 € investis… »
    - Avant : « …peut te coûter jusqu'à 334 € de frais, contre 49,50 € sur la moins chère […] : environ 285 € d'écart. […] un calcul à partir de chiffres publics, de simulations et de mes propres tests… »
    - Après : « Sur 5 000 € investis par achats de 100 €, le mauvais choix (achat carte sur la plateforme la plus chère de ce tableau, SwissBorg) peut te coûter 297 € de frais, contre 49,50 € sur la moins chère […] : environ 250 € d'écart. […] un calcul à partir de chiffres publics, d'un relevé dans mon application et de mes propres tests… »
@@ -91,7 +95,7 @@ Les deux pages donnent les mêmes montants (110 paires, à 10, 100, 1 000 et 10 
 | Coinhouse | 1,99 € | 19,90 € |
 | OKX | 1,99 € | 19,90 € |
 | Trade Republic (+ coût caché) | 2 € | 11 € |
-| Coinbase (+ spread 1 %) | 3,84 € | 38,37 € |
+| Coinbase | 3,84 € | 38,37 € |
 | Crypto.com | jusqu'à 4 € | jusqu'à 40 € |
 | SwissBorg | 5,94 € | 32,18 € |
 | Kraken | Affiché avant de valider | Affiché avant de valider |
@@ -99,7 +103,7 @@ Les deux pages donnent les mêmes montants (110 paires, à 10, 100, 1 000 et 10 
 
 ## 6. Guide gelé : ce qu'il contredit
 
-- `frais-crypto-guide-2026.html`, l. 473 : Coinbase, dépôt carte « 3,99% » (aussi « 0,99% à 3,99% » l. 448 et 531). Le reste du site dit 3,84 € pour 100 € + spread 1 %.
+- `frais-crypto-guide-2026.html`, l. 473 : Coinbase, dépôt carte « 3,99% » (aussi « 0,99% à 3,99% » l. 448 et 531). Le reste du site dit 3,84 € pour 100 €.
 - Trade Republic n'y apparaît que pour le virement (l. 566) : rien de contredit. Aucun lien Kraken de parrainage dans le guide.
 
 ## 7. Notes et classement
