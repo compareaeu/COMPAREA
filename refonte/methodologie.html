@@ -755,6 +755,26 @@ footer a { color: var(--muted); }
 <style id="tableaux-css">
 /* Téléphone : le tableau des pondérations défile dans son cadre */
 @media (max-width: 768px) { .weight-table { display: block; overflow-x: auto; } }
+/* Téléphone : les montants des tableaux de frais se lisent sans faire glisser */
+@media (max-width: 700px) {
+  .simul-table { min-width: 0; }
+  .simul-table th, .simul-table td { padding: 0.75rem 0.5rem; }
+  .simul-table th:first-child, .simul-table td:first-child { padding-left: 0.9rem; }
+  .simul-table th:last-child, .simul-table td:last-child { padding-right: 0.9rem; }
+  .simul-table th { letter-spacing: 0.02em; vertical-align: bottom; }
+  .simul-table td:nth-child(n+2) { white-space: nowrap; }
+
+  /* tableau sur 5 ans : une ligne par plateforme, montant à droite, frais dessous */
+  .simul-table.cout-5ans, .simul-table.cout-5ans thead, .simul-table.cout-5ans tbody { display: block; }
+  .simul-table.cout-5ans tr { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; row-gap: 0.35rem; padding: 0.85rem 14px; border-bottom: 1px solid rgba(30,58,95,0.4); }
+  .simul-table.cout-5ans tbody tr:last-child { border-bottom: none; }
+  .simul-table.cout-5ans thead tr { background: var(--panel2); border-bottom-color: var(--border); }
+  .simul-table.cout-5ans th, .simul-table.cout-5ans td { padding: 0; border: 0; background: none; text-align: left; }
+  .simul-table.cout-5ans th:nth-child(1), .simul-table.cout-5ans td:nth-child(1) { flex: 1 1 0%; }
+  .simul-table.cout-5ans th:nth-child(2), .simul-table.cout-5ans td:nth-child(2) { order: 3; flex: 0 0 100%; white-space: normal; }
+  .simul-table.cout-5ans th:nth-child(3), .simul-table.cout-5ans td:nth-child(3) { order: 2; margin-left: auto; text-align: right; }
+  .simul-table.cout-5ans td:nth-child(3) { font-size: 1.05rem; }
+}
 </style>
 <style id="entete-css">
 /* Polices de secours calibrées (fix-layout-shift) */
@@ -1487,49 +1507,49 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <h3>Coût des frais cumulés sur 5 ans, par plateforme</h3>
 
     <div class="simul-table-wrap">
-      <table class="simul-table">
-        <thead>
-          <tr>
-            <th>Plateforme</th>
-            <th>Frais d'achat (carte)</th>
-            <th>Coût total sur 5 ans</th>
+      <table class="simul-table cout-5ans" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader">Plateforme</th>
+            <th role="columnheader">Frais d'achat (carte)</th>
+            <th role="columnheader">Coût total sur 5 ans</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td class="plat-name"><svg class="logo-nom logo-bitpanda" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"/></svg>Bitpanda<a href="https://cdn.bitpanda.com/terms-and-conditions/cost-transparency-crypto-bitpanda-fr-latest.pdf" target="_blank" rel="noopener">grille officielle ↗&#xFE0E;</a></td>
-            <td>0,99 % (Bitcoin)</td>
-            <td class="frais-bas">59 €</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell" class="plat-name"><svg class="logo-nom logo-bitpanda" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"/></svg>Bitpanda<a href="https://cdn.bitpanda.com/terms-and-conditions/cost-transparency-crypto-bitpanda-fr-latest.pdf" target="_blank" rel="noopener">grille officielle ↗&#xFE0E;</a></td>
+            <td role="cell">0,99 % (Bitcoin)</td>
+            <td role="cell" class="frais-bas">59 €</td>
           </tr>
-          <tr>
-            <td class="plat-name"><svg class="logo-nom logo-bitvavo logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"/></svg>Bitvavo<a href="https://bitvavo.com/fr/fees" target="_blank" rel="noopener">grille officielle ↗&#xFE0E;</a></td>
-            <td>1,25 %</td>
-            <td>75 €</td>
+          <tr role="row">
+            <td role="cell" class="plat-name"><svg class="logo-nom logo-bitvavo logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"/></svg>Bitvavo<a href="https://bitvavo.com/fr/fees" target="_blank" rel="noopener">grille officielle ↗&#xFE0E;</a></td>
+            <td role="cell">1,25 %</td>
+            <td role="cell">75 €</td>
           </tr>
-          <tr>
-            <td class="plat-name"><svg class="logo-nom logo-binance" aria-hidden="true" focusable="false"><use href="#logo-binance"/></svg>Binance<a href="https://www.binance.com/fr/fee/schedule" target="_blank" rel="noopener">grille officielle ↗&#xFE0E;</a></td>
-            <td>1,80 %</td>
-            <td>108 €</td>
+          <tr role="row">
+            <td role="cell" class="plat-name"><svg class="logo-nom logo-binance" aria-hidden="true" focusable="false"><use href="#logo-binance"/></svg>Binance<a href="https://www.binance.com/fr/fee/schedule" target="_blank" rel="noopener">grille officielle ↗&#xFE0E;</a></td>
+            <td role="cell">1,80 %</td>
+            <td role="cell">108 €</td>
           </tr>
-          <tr>
-            <td class="plat-name"><svg class="logo-nom logo-crypto" aria-hidden="true" focusable="false"><use href="#logo-crypto"/></svg>Crypto.com<a href="https://crypto.com/fr/fees" target="_blank" rel="noopener">grille officielle ↗&#xFE0E;</a></td>
-            <td>jusqu'à 4 %</td>
-            <td>jusqu'à 240 €</td>
+          <tr role="row">
+            <td role="cell" class="plat-name"><svg class="logo-nom logo-crypto" aria-hidden="true" focusable="false"><use href="#logo-crypto"/></svg>Crypto.com<a href="https://crypto.com/fr/fees" target="_blank" rel="noopener">grille officielle ↗&#xFE0E;</a></td>
+            <td role="cell">jusqu'à 4 %</td>
+            <td role="cell">jusqu'à 240 €</td>
           </tr>
-          <tr style="background:rgba(255,78,106,0.06);">
-            <td class="plat-name"><svg class="logo-nom logo-kraken logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-kraken"/></svg>Kraken<a href="https://www.kraken.com/fr-fr/features/fee-schedule" target="_blank" rel="noopener">grille officielle ↗&#xFE0E;</a> <span style="font-size:0.68rem;color:var(--gold);">(simulation d'achat)</span></td>
-            <td>6,68 %</td>
-            <td class="frais-haut">401 €</td>
+          <tr role="row" style="background:rgba(255,78,106,0.06);">
+            <td role="cell" class="plat-name"><svg class="logo-nom logo-kraken logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-kraken"/></svg>Kraken<a href="https://www.kraken.com/fr-fr/features/fee-schedule" target="_blank" rel="noopener">grille officielle ↗&#xFE0E;</a> <span style="font-size:0.68rem;color:var(--gold);">(simulation d'achat)</span></td>
+            <td role="cell">6,68 %</td>
+            <td role="cell" class="frais-haut">401 €</td>
           </tr>
-          <tr>
-            <td class="plat-name"><svg class="logo-nom logo-swissborg" aria-hidden="true" focusable="false"><use href="#logo-swissborg"/></svg>SwissBorg (standard)<a href="https://swissborg.com/legal/pricing-policy" target="_blank" rel="noopener">Pricing Policy, 8 oct. 2026 ↗&#xFE0E;</a></td>
-            <td>Dépôt par carte 2,25 % (au moins 5 €), puis échange 0,99 % du reste</td>
-            <td>356 €</td>
+          <tr role="row">
+            <td role="cell" class="plat-name"><svg class="logo-nom logo-swissborg" aria-hidden="true" focusable="false"><use href="#logo-swissborg"/></svg>SwissBorg (standard)<a href="https://swissborg.com/legal/pricing-policy" target="_blank" rel="noopener">Pricing Policy, 8 oct. 2026 ↗&#xFE0E;</a></td>
+            <td role="cell">Dépôt par carte 2,25 % (au moins 5 €), puis échange 0,99 % du reste</td>
+            <td role="cell">356 €</td>
           </tr>
-          <tr>
-            <td class="plat-name"><svg class="logo-nom logo-coinbase logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-coinbase"/></svg>Coinbase (achat simple)</td>
-            <td>affiché avant de valider</td>
-            <td>non calculé</td>
+          <tr role="row">
+            <td role="cell" class="plat-name"><svg class="logo-nom logo-coinbase logo-blanc" aria-hidden="true" focusable="false"><use href="#logo-coinbase"/></svg>Coinbase (achat simple)</td>
+            <td role="cell">affiché avant de valider</td>
+            <td role="cell">non calculé</td>
           </tr>
         </tbody>
       </table>
