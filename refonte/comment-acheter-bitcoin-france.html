@@ -405,6 +405,11 @@
   .encadres-partenaires a { touch-action:manipulation; }
   /* colonne de 760 px : le texte se replie avant le bouton, qui reste à droite tant qu'il y a la place */
   .encadres-partenaires > a > div:first-child { flex:1 1 18rem; min-width:0; }
+/* Montant d'une simulation : « à vérifier » sous le montant, qui reste sur la ligne de texte (commande du 02/01/2027) */
+.sim-montant { display: inline-block; position: relative; padding-bottom: 1rem; white-space: nowrap; }
+.sim-montant > .sim-note { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; }
+.sim-colle { white-space: nowrap; }
+.sim-note { display: block; font: 400 .75rem/1.25 'Outfit', sans-serif; color: #a8bdd4; letter-spacing: 0; text-transform: none; }
 </style>
 <style id="logos-pf-css">
 /* Logos des plateformes : couleurs d'origine, sans pastille ; la boîte garde sa taille (pas de décalage) */
@@ -850,7 +855,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
     <div class="infobox warning">
       <div class="infobox-body">
-        <strong>Frais carte bancaire ≠ frais spot.</strong> L'achat rapide par carte bancaire a ses propres frais&nbsp;: chez Coinbase, 3,84&nbsp;€ pour 100&nbsp;€. Pour Kraken, ma simulation du 29/09&nbsp;: <strong>6,68&nbsp;€ pour 100&nbsp;€</strong>. Privilégie toujours le virement (gratuit) pour déposer tes fonds avant d'acheter.
+        <strong>Frais carte bancaire ≠ frais spot.</strong> L'achat rapide par carte bancaire a ses propres frais&nbsp;: chez Coinbase, 3,84&nbsp;€ pour 100&nbsp;€. Pour Kraken, ma simulation du 29/09&nbsp;: <span class="sim-colle"><span class="sim-montant"><strong>6,68&nbsp;€ pour 100&nbsp;€</strong><span class="sim-note">à vérifier</span></span>.</span> Privilégie toujours le virement (gratuit) pour déposer tes fonds avant d'acheter.
       </div>
     </div>
 
@@ -906,7 +911,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="step-content">
           <div class="step-label">Étape 1</div>
           <div class="step-title">Choisir une plateforme agréée MiCA</div>
-          <div class="step-text">Sélectionne une plateforme agréée MiCA (vérifie-la sur le registre de l'AMF / ESMA). Pour les débutants, <strong>Coinbase ou Bitpanda</strong> sont les choix les plus simples. Pour minimiser les frais en <strong>virement</strong>, Kraken reste une option sérieuse (frais Pro&nbsp;: 0,40% maker / 0,80% taker de base, plus élevés que Bitpanda), mais évites-y l'achat par carte. Ma simulation du 29/09&nbsp;: 6,68&nbsp;€ pour 100&nbsp;€. Binance, malgré ses frais bas, n'est plus accessible légalement en France depuis juillet 2026 (enregistrement PSAN radié).</div>
+          <div class="step-text">Sélectionne une plateforme agréée MiCA (vérifie-la sur le registre de l'AMF / ESMA). Pour les débutants, <strong>Coinbase ou Bitpanda</strong> sont les choix les plus simples. Pour minimiser les frais en <strong>virement</strong>, Kraken reste une option sérieuse (frais Pro&nbsp;: 0,40% maker / 0,80% taker de base, plus élevés que Bitpanda), mais évites-y l'achat par carte. Ma simulation du 29/09&nbsp;: <span class="sim-colle"><span class="sim-montant">6,68&nbsp;€ pour 100&nbsp;€<span class="sim-note">à vérifier</span></span>.</span> Binance, malgré ses frais bas, n'est plus accessible légalement en France depuis juillet 2026 (enregistrement PSAN radié).</div>
         </div>
       </div>
 
@@ -924,7 +929,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="step-content">
           <div class="step-label">Étape 3</div>
           <div class="step-title">Déposer des euros par virement</div>
-          <div class="step-text">Privilégie le <strong>virement</strong> — c'est gratuit sur quasiment toutes les plateformes et la méthode la plus économique. Évite la carte bancaire pour les gros montants&nbsp;: pour 100&nbsp;€ par carte, les frais annoncés, sans le coût caché, vont de 0,99&nbsp;€ à 5,94&nbsp;€ parmi les plateformes que je peux comparer. Pour Kraken, ma simulation du 29/09&nbsp;: 6,68&nbsp;€ pour 100&nbsp;€. Les virements arrivent généralement en 1 à 3 jours ouvrés.</div>
+          <div class="step-text">Privilégie le <strong>virement</strong> — c'est gratuit sur quasiment toutes les plateformes et la méthode la plus économique. Évite la carte bancaire pour les gros montants&nbsp;: pour 100&nbsp;€ par carte, les frais annoncés, sans le coût caché, vont de 0,99&nbsp;€ à 5,94&nbsp;€ parmi les plateformes que je peux comparer. Pour Kraken, ma simulation du 29/09&nbsp;: <span class="sim-colle"><span class="sim-montant">6,68&nbsp;€ pour 100&nbsp;€<span class="sim-note">à vérifier</span></span>.</span> Les virements arrivent généralement en 1 à 3 jours ouvrés.</div>
         </div>
       </div>
 
@@ -1020,7 +1025,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <div class="faq">
       <div class="faq-item">
         <div class="faq-q">Peut-on acheter du Bitcoin avec une carte bancaire&nbsp;?</div>
-        <div class="faq-a">Oui, mais les frais sont élevés&nbsp;: pour 100&nbsp;€ par carte, les frais annoncés, sans le coût caché, vont de 0,99&nbsp;€ à 5,94&nbsp;€ parmi les plateformes que je peux comparer. Pour Kraken, ma simulation du 29/09&nbsp;: 6,68&nbsp;€ pour 100&nbsp;€. Privilégie le virement (gratuit) pour les montants importants. La carte bancaire est pratique pour des achats rapides de petits montants uniquement.</div>
+        <div class="faq-a">Oui, mais les frais sont élevés&nbsp;: pour 100&nbsp;€ par carte, les frais annoncés, sans le coût caché, vont de 0,99&nbsp;€ à 5,94&nbsp;€ parmi les plateformes que je peux comparer. Pour Kraken, ma simulation du 29/09&nbsp;: <span class="sim-colle"><span class="sim-montant">6,68&nbsp;€ pour 100&nbsp;€<span class="sim-note">à vérifier</span></span>.</span> Privilégie le virement (gratuit) pour les montants importants. La carte bancaire est pratique pour des achats rapides de petits montants uniquement.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Doit-on acheter un Bitcoin entier&nbsp;?</div>

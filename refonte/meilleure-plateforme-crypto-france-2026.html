@@ -436,7 +436,12 @@
       /* couleur écrite dans la balise elle-même : !important est nécessaire pour la remplacer au survol */
       .alert-text a:hover, .page > p > a:hover { color: #ffffff !important; }
     }
-  </style>
+  /* Montant d'une simulation : « à vérifier » sous le montant, qui reste sur la ligne de texte (commande du 02/01/2027) */
+.sim-montant { display: inline-block; position: relative; padding-bottom: 1rem; white-space: nowrap; }
+.sim-montant > .sim-note { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; }
+.sim-colle { white-space: nowrap; }
+.sim-note { display: block; font: 400 .75rem/1.25 'Outfit', sans-serif; color: #a8bdd4; letter-spacing: 0; text-transform: none; }
+</style>
 <style id="logos-pf-css">
 /* Logos des plateformes : couleurs d'origine, sans pastille ; la boîte garde sa taille (pas de décalage) */
 .logo-pf-boite { background: none !important; border: 0 !important; box-shadow: none !important; }
@@ -899,7 +904,14 @@ const EX = DONNEES.plateformes;
   if (!liste) return;
   if (!DONNEES.classement) { liste.classList.add('est-pret'); return; }   // données absentes : la place gardée est rendue
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${esc(a.texte)}<span class="cl-profil">Profil\u00a0: ${esc(a.profil)}</span></span></li>`;
+  // Montant d'une simulation (a.aVerifier) : « à vérifier » dessous, la phrase donne déjà la date (commande du 02/01/2027)
+  const texteArg = a => {
+    const t = esc(a.texte), v = a.aVerifier ? esc(a.aVerifier) : '', i = v ? t.indexOf(v) : -1;
+    if (i < 0) return t;
+    const fin = i + v.length, p = /[.,;:)]/.test(t.charAt(fin)) ? t.charAt(fin) : '';   // la ponctuation reste avec le montant
+    return `${t.slice(0, i)}<span class="sim-colle"><span class="sim-montant">${v}<span class="sim-note">à vérifier</span></span>${p}</span>${t.slice(fin + p.length)}`;
+  };
+  const li = a => `<li><span class="cl-signe" aria-hidden="true">${a.signe}</span><span class="cl-texte">${texteArg(a)}<span class="cl-profil">Profil\u00a0: ${esc(a.profil)}</span></span></li>`;
   const colonnes = (plus, moins) => `<div class="cl-cols">
       ${plus.length ? `<ul class="cl-args cl-plus" aria-label="Avantages">${plus.map(li).join('')}</ul>` : '<span></span>'}
       ${moins.length ? `<ul class="cl-args cl-moins" aria-label="Inconvénients">${moins.map(li).join('')}</ul>` : ''}

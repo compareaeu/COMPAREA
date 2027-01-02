@@ -108,7 +108,7 @@ var plateformes = [
       { signe:'+', profil:'Tous profils', texte:'Agréé MiCA en Irlande (25/06/2025)' },
       { signe:'+', profil:'Tous profils', texte:'Dépôt par virement gratuit' },
       { signe:'+', profil:'Trader', texte:'Produits avancés et risqués\u00a0: futures (MiFID II), levier jusqu\'à 10x' },
-      { signe:'−', profil:'Débutant', texte:'Achat par carte, ma simulation du 29/09\u00a0: 6,68\u00a0€ pour 100\u00a0€. Mieux vaut déposer par virement.' },
+      { signe:'−', profil:'Débutant', texte:'Achat par carte, ma simulation du 29/09\u00a0: 6,68\u00a0€ pour 100\u00a0€. Mieux vaut déposer par virement.', aVerifier:'6,68\u00a0€ pour 100\u00a0€' },
       { signe:'−', profil:'Trader', texte:'Frais de trading de base élevés\u00a0: 0,40\u00a0% (maker) à 0,80\u00a0% (taker)' },
       { signe:'−', profil:'Tous profils', texte:'Juin 2024\u00a0: une faille a permis de retirer environ 3 M$ de la réserve de Kraken (corrigée\u00a0; aucun argent client touché selon Kraken)' },
       { signe:'−', profil:'Tous profils', texte:'Retrait par virement\u00a0: 1\u00a0€' }

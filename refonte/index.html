@@ -1899,6 +1899,11 @@ html.fp-gouttiere { scrollbar-gutter: stable; }   /* seulement quand la barre de
   .fp-nom { font-size: 30px; }
   .fp-chiffres { gap: 8px 22px; }
 }
+/* Montant d'une simulation : « à vérifier » sous le montant, qui reste sur la ligne de texte (commande du 02/01/2027) */
+.sim-montant { display: inline-block; position: relative; padding-bottom: 1rem; white-space: nowrap; }
+.sim-montant > .sim-note { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; }
+.sim-colle { white-space: nowrap; }
+.sim-note { display: block; font: 400 .75rem/1.25 'Outfit', sans-serif; color: #a8bdd4; letter-spacing: 0; text-transform: none; }
 </style>
 <style id="logos-pf-css">
 /* Logos des plateformes : couleurs d'origine, sans pastille ; la boîte garde sa taille (pas de décalage) */
@@ -3084,10 +3089,17 @@ async function submitBrevo(e) {
     var apres = !mention ? '' : suite ? ', <small class="fp-partiel">' + esc(mention) + '</small>' : ' <small class="fp-partiel">(' + esc(mention) + ')</small>';
     return '<div><dt>' + lib + '</dt><dd' + valeur(t) + '>' + esc(t) + apres + '</dd></div>';
   }
+  // Montant d'une simulation (a.aVerifier) : « à vérifier » dessous, la phrase donne déjà la date (commande du 02/01/2027)
+  function texteArg(a) {
+    var t = esc(a.texte), v = a.aVerifier ? esc(a.aVerifier) : '', i = v ? t.indexOf(v) : -1;
+    if (i < 0) return t;
+    var fin = i + v.length, p = /[.,;:)]/.test(t.charAt(fin)) ? t.charAt(fin) : '';   // la ponctuation reste avec le montant
+    return t.slice(0, i) + '<span class="sim-colle"><span class="sim-montant">' + v + '<span class="sim-note">à vérifier</span></span>' + p + '</span>' + t.slice(fin + p.length);
+  }
   function args(liste, plus) {
     if (!liste.length) return '';
     return '<div><h3>' + (plus ? 'Avantages' : 'Inconvénients') + '</h3><ul class="fp-args ' + (plus ? 'fp-plus' : 'fp-moins') + '">' +
-      liste.map(function (a) { return '<li>' + (plus ? ICO_PLUS : ICO_MOINS) + '<span>' + esc(a.texte) + '</span></li>'; }).join('') + '</ul></div>';
+      liste.map(function (a) { return '<li>' + (plus ? ICO_PLUS : ICO_MOINS) + '<span>' + texteArg(a) + '</span></li>'; }).join('') + '</ul></div>';
   }
   function rendu(p, rang) {
     var plus = p.arguments.filter(function (a) { return a.signe === '+'; });
@@ -3111,7 +3123,8 @@ async function submitBrevo(e) {
     if (autresPlus.length || moins.length) h += '<section class="fp-rub fp-cols">' + args(autresPlus, true) + args(moins.slice(0, 3), false) + '</section>';
     if (p.best) h += '<section class="fp-rub"><p class="fp-ideal">Idéal pour' + nb + ': <strong>' + esc(p.best) + '</strong></p></section>';
     if (lien) h += '<section class="fp-rub"><a class="fp-partenaire" href="' + esc(lien) + '" target="_blank" rel="' + (parrain ? 'noopener sponsored' : 'noopener') + '">Ouvrir un compte →</a>' +
-      '<p class="fp-parrainage">Certains liens sur ce site sont des liens de parrainage.</p></section>';
+      // Pas de mention de parrainage sous un bouton sans parrainage (Kraken : commande du 02/01/2027)
+      (parrain ? '<p class="fp-parrainage">Certains liens sur ce site sont des liens de parrainage.</p>' : '') + '</section>';
     h += '<section class="fp-rub fp-liens"><a href="meilleure-plateforme-crypto-france-2026.html#' + esc(p.ancre) + '">Voir la fiche complète</a>' +
       (p.id === 'kraken' ? '<a href="kraken-avis-2026.html">Lire mon avis complet</a>' : '') + '</section>';
     return h;

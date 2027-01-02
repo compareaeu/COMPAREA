@@ -406,6 +406,7 @@ table.data-table .bad { color: var(--red); }
   font-size: 0.9rem; color: var(--muted);
 }
 .faq-a.open { max-height: 300px; padding: 1rem 1.2rem; }
+.faq-a.open:has(.sim-montant) { max-height: 30em; }  /* la note « à vérifier » ajoute une ligne : rien de coupé */
 
 /* SIDEBAR STICKY */
 .article-layout {
@@ -476,6 +477,11 @@ footer a { color: var(--teal); text-decoration: none; }
 }
   /* Notes en étoiles : typographiques, sans émoji, en or comme .note-stars */
   .etoiles{color:var(--gold);letter-spacing:0.05em;white-space:nowrap;}
+/* Montant d'une simulation : « à vérifier » sous le montant, qui reste sur la ligne de texte (commande du 02/01/2027) */
+.sim-montant { display: inline-block; position: relative; padding-bottom: 1rem; white-space: nowrap; }
+.sim-montant > .sim-note { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; }
+.sim-colle { white-space: nowrap; }
+.sim-note { display: block; font: 400 .75rem/1.25 'Outfit', sans-serif; color: #a8bdd4; letter-spacing: 0; text-transform: none; }
 </style>
 <style id="tableaux-css">
 /* Téléphone : la colonne de l'article ne s'élargit plus, chaque tableau défile dans son cadre */
@@ -826,7 +832,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <a href="https://www.kraken.com/" target="_blank" rel="noopener" class="btn-cta">
           Ouvrir un compte →
         </a>
-        <div style="font-size:0.72rem;color:var(--dim);text-align:center;margin-top:4px">15€ offerts après 1er trade de 100€</div>
       </div>
     </div>
   </div>
@@ -916,7 +921,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <ul>
             <li>Carte Krak non disponible en France</li>
             <li>Frais d'achat instantané élevés (1% + spread)</li>
-            <li>Par carte bancaire, ma simulation du 29/09&nbsp;: 6,68&nbsp;€ pour 100&nbsp;€</li>
+            <li><span>Par carte bancaire, ma simulation du 29/09&nbsp;: <span class="sim-montant">6,68&nbsp;€ pour 100&nbsp;€<span class="sim-note">à vérifier</span></span></span></li>
             <li>Déclaration 3916-bis obligatoire (FR)</li>
             <li>Pas de compte démo</li>
             <li>Vérifications KYC parfois longues (conformité réglementaire obligatoire)</li>
@@ -1150,7 +1155,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             </tr>
             <tr>
               <td>Achat par carte bancaire</td>
-              <td class="bad">6,68&nbsp;€ pour 100&nbsp;€</td>
+              <td class="bad"><span class="sim-montant">6,68&nbsp;€ pour 100&nbsp;€<span class="sim-note">à vérifier</span></span></td>
               <td>Ma simulation du 29/09, à éviter pour grands montants</td>
             </tr>
           </tbody>
@@ -1172,7 +1177,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             </tr>
             <tr>
               <td class="highlight">Carte bancaire</td>
-              <td class="warn">Ma simulation du 29/09&nbsp;: 6,68&nbsp;€ pour 100&nbsp;€</td>
+              <td class="warn">Ma simulation du 29/09&nbsp;: <span class="sim-montant">6,68&nbsp;€ pour 100&nbsp;€<span class="sim-note">à vérifier</span></span></td>
               <td>N/A</td>
               <td>Instantané</td>
             </tr>
@@ -1434,7 +1439,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
             <tr>
               <td class="highlight">Carte Visa/Mastercard</td>
               <td class="good">✓</td>
-              <td class="bad">Ma simulation du 29/09&nbsp;: 6,68&nbsp;€ pour 100&nbsp;€</td>
+              <td class="bad">Ma simulation du 29/09&nbsp;: <span class="sim-montant">6,68&nbsp;€ pour 100&nbsp;€<span class="sim-note">à vérifier</span></span></td>
               <td>Instantané</td>
               <td>10€</td>
             </tr>
@@ -1522,7 +1527,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <a href="https://www.kraken.com/" target="_blank" rel="noopener" class="btn-cta">
         Ouvrir mon compte Kraken →
       </a>
-      <div style="font-size:0.75rem;color:var(--dim);margin-top:4px">Trade 100€ et reçois 15€ offerts · Lien partenaire COMPAREA</div>
 
       <!-- ═══ FISCALITÉ ═══ -->
       <h2 class="section-title" id="fiscalite">Fiscalité France — Ce Que Tu Dois Savoir</h2>
@@ -1703,7 +1707,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="faq-q" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('span').textContent=this.nextElementSibling.classList.contains('open')?'−':'+'" >
           Quels sont les frais réels sur Kraken pour acheter du Bitcoin&nbsp;? <span>+</span>
         </div>
-        <div class="faq-a">Achat instantané (interface standard)&nbsp;: 1% de frais + spread. Achat via Kraken Pro (ordre limit)&nbsp;: 0,40% maker ou 0,80% taker (de base). Par carte bancaire, ma simulation du 29/09&nbsp;: <strong>6,68&nbsp;€ pour 100&nbsp;€</strong>. Ma recommandation&nbsp;: utilise le virement + Kraken Pro pour minimiser tes coûts.</div>
+        <div class="faq-a">Achat instantané (interface standard)&nbsp;: 1% de frais + spread. Achat via Kraken Pro (ordre limit)&nbsp;: 0,40% maker ou 0,80% taker (de base). Par carte bancaire, ma simulation du 29/09&nbsp;: <span class="sim-colle"><span class="sim-montant"><strong>6,68&nbsp;€ pour 100&nbsp;€</strong><span class="sim-note">à vérifier</span></span>.</span> Ma recommandation&nbsp;: utilise le virement + Kraken Pro pour minimiser tes coûts.</div>
       </div>
 
       <div class="faq-item">
@@ -1752,7 +1756,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <div class="faq-q" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('span').textContent=this.nextElementSibling.classList.contains('open')?'−':'+'" >
           Kraken propose-t-elle un programme de parrainage&nbsp;? <span>+</span>
         </div>
-        <div class="faq-a">Oui. Kraken propose actuellement une offre de bienvenue&nbsp;: trade 100€ et reçois 15€ en crypto (conditions susceptibles de changer, voir le lien partenaire). Tu peux également parrainer des proches via un lien dédié. Les récompenses de parrainage sont considérées comme un revenu en France (à déclarer).</div>
+        <div class="faq-a">Oui. Tu peux parrainer des proches via un lien dédié. Les récompenses de parrainage sont considérées comme un revenu en France (à déclarer).</div>
       </div>
 
 
@@ -1800,16 +1804,16 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           <strong style="color:var(--white)">Kraken est une excellente option pour les investisseurs français qui placent la sécurité au premier plan.</strong> Avec 15 ans d'existence, un agrément MiCA, un support 24/7 en français et une gamme Pro complète (API, margin, futures), elle offre un très bon rapport sécurité/fonctionnalités. Au classement général, elle est n°6 (7,37/10), derrière Bitvavo, Bitpanda, Trade Republic, Coinhouse et Coinbase.
         </p>
         <p style="color:var(--muted);">
-          Son seul point faible notable&nbsp;: les frais d'achat instantané (1% + spread) et par carte (ma simulation du 29/09&nbsp;: 6,68&nbsp;€ pour 100&nbsp;€) sont élevés. La solution&nbsp;: utiliser exclusivement le virement + Kraken Pro pour trader. L'absence de la Krak Card en France est également un manque temporaire.
+          Son seul point faible notable&nbsp;: les frais d'achat instantané (1% + spread) et par carte (ma simulation du 29/09&nbsp;: <span class="sim-colle"><span class="sim-montant">6,68&nbsp;€ pour 100&nbsp;€<span class="sim-note">à vérifier</span></span>)</span> sont élevés. La solution&nbsp;: utiliser exclusivement le virement + Kraken Pro pour trader. L'absence de la Krak Card en France est également un manque temporaire.
         </p>
         <p style="color:var(--muted);">
           <strong style="color:var(--white)">Si ta priorité est la sécurité et la conformité réglementaire</strong>, Kraken est l'une des meilleures options disponibles en France en 2026. Si tu es un trader très actif cherchant les frais les plus bas, Bitvavo mérite d'être comparée — Binance n'est plus une option légale en France depuis juillet 2026.
         </p>
         <div style="margin-top:1.5rem;text-align:center;">
           <a href="https://www.kraken.com/" target="_blank" rel="noopener" class="btn-cta" style="font-size:1rem;padding:14px 36px;">
-            Ouvrir un compte Kraken → 15€ offerts
+            Ouvrir un compte Kraken →
           </a>
-          <div style="font-size:0.75rem;color:var(--dim);margin-top:8px">Après ton premier trade de 100€ · Lien partenaire COMPAREA · Investir comporte des risques</div>
+          <div style="font-size:0.75rem;color:var(--dim);margin-top:8px">Investir comporte des risques</div>
         </div>
       </div>
 
@@ -1832,7 +1836,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
         <a href="https://www.kraken.com/" target="_blank" rel="noopener" class="btn-cta" style="width:100%;text-align:center;justify-content:center;">
           Ouvrir un compte →
         </a>
-        <div style="font-size:0.72rem;color:var(--dim);text-align:center;margin-top:6px">15€ offerts après 1er trade de 100€</div>
       </div>
 
       <div class="sidebar-card">
@@ -1856,7 +1859,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
           </div>
           <div class="sidebar-fee-row">
             <span>Par carte, ma simulation du 29/09</span>
-            <strong style="color:var(--red)">6,68&nbsp;€ pour 100&nbsp;€</strong>
+            <strong style="color:var(--red)"><span class="sim-montant">6,68&nbsp;€ pour 100&nbsp;€<span class="sim-note">à vérifier</span></span></strong>
           </div>
         </div>
       </div>
