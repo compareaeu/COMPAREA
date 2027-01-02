@@ -28,7 +28,7 @@
 /* Polices de secours calibrées (fix-layout-shift) : pendant le chargement de Bebas Neue et d'Outfit,
    Arial est mis à leurs dimensions, pour que rien ne saute quand les vraies polices arrivent. */
 @font-face { font-family: 'Bebas Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica');
-  size-adjust: 59.8%; ascent-override: 90%; descent-override: 30%; line-gap-override: 0%; }
+  size-adjust: 59.8%; ascent-override: 150.5%; descent-override: 50.2%; line-gap-override: 0%; }   /* = Bebas Neue, après size-adjust */
 @font-face { font-family: 'Outfit Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica');
   size-adjust: 98.3%; ascent-override: 100%; descent-override: 26%; line-gap-override: 0%; }
 
@@ -775,6 +775,10 @@ tbody td {
 .h2h-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 10px; background: none; border: 0; transition: none; }
 @media (hover: hover) and (pointer: fine) { .h2h-table tbody tr:hover { background: none; } }
 .h2h-table thead { position: sticky; top: var(--entete-h); z-index: 2; background: var(--navy); }
+/* Téléphone, en descendant dans le tableau : l'en-tête du site se retire, les deux noms restent seuls en haut
+   (classe posée par le script en fin de page) */
+html.entete-replie #entete { transform: translateY(-100%); }
+html.entete-replie .h2h-table thead { top: 0; }
 .h2h-table thead th {
   display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 56px; padding: 6px;
   background: var(--navy); border: 0; border-bottom: 1px solid rgba(255,255,255,.12);
@@ -2749,11 +2753,14 @@ function h2hTete(th, p, anime) {
   th.innerHTML = html;
   if (anime) h2hFondu(th.firstChild);
 }
-// « Voir la plateforme » : mêmes liens et même condition que la page Meilleure plateforme
+// « Voir la plateforme » : mêmes liens et même condition que la page Meilleure plateforme ; pour OKX et Bybit,
+// le site officiel, sans parrainage (commande du 02/01/2027). Binance : aucun bouton.
 const H2H_LIENS = DONNEES.liensPartenaires || {};
+const H2H_SITES = { okx: 'https://www.okx.com/', bybit: 'https://www.bybit.eu/' };
 function h2hBouton(td, p) {
-  const lien = p.availableFR && H2H_LIENS[p.id];
-  const html = lien ? `<a class="h2h-voir" href="${h2hEchappe(lien)}" target="_blank" rel="noopener sponsored" aria-label="Voir la plateforme ${p.name}">Voir la plateforme</a>` : '';
+  const parrain = p.availableFR && H2H_LIENS[p.id];
+  const lien = parrain || (p.availableFR && H2H_SITES[p.id]);
+  const html = lien ? `<a class="h2h-voir" href="${h2hEchappe(lien)}" target="_blank" rel="${parrain ? 'noopener sponsored' : 'noopener'}" aria-label="Voir la plateforme ${p.name}">Voir la plateforme</a>` : '';
   if (td._h2h === html) return;
   td._h2h = html;
   td.innerHTML = html;
@@ -2818,12 +2825,12 @@ function initH2H() {
   const opts = EX.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
   h2h.gauche.innerHTML = opts;
   h2h.droite.innerHTML = opts;
-  // Paires reçues de l'accueil (?a=…&b=…) ; sinon, la paire par défaut Kraken / Coinbase
+  // Paires reçues de l'accueil (?a=…&b=…) ; sinon, la paire par défaut Bitvavo / Coinhouse
   const ids = EX.map(e => e.id);
   let pa = null, pb = null;
   try { const q = new URLSearchParams(location.search); pa = q.get('a'); pb = q.get('b'); } catch (err) {}
-  h2h.gauche.value = ids.indexOf(pa) > -1 ? pa : 'kraken';
-  h2h.droite.value = ids.indexOf(pb) > -1 && pb !== h2h.gauche.value ? pb : (h2h.gauche.value === 'coinbase' ? 'kraken' : 'coinbase');
+  h2h.gauche.value = ids.indexOf(pa) > -1 ? pa : 'bitvavo';
+  h2h.droite.value = ids.indexOf(pb) > -1 && pb !== h2h.gauche.value ? pb : (h2h.gauche.value === 'coinhouse' ? 'bitvavo' : 'coinhouse');
   h2h.gauche.addEventListener('change', () => h2hChoix('gauche'));
   h2h.droite.addEventListener('change', () => h2hChoix('droite'));
   document.getElementById('h2hInverser').addEventListener('click', () => {
@@ -2901,6 +2908,61 @@ document.addEventListener('DOMContentLoaded', function() {
   addEventListener('scroll', function () { if (cur && Date.now() - t0 < 150) off(true); }, { passive: true });
 })();
 
+</script>
+<script>
+// Téléphone : l'en-tête se retire quand on descend dans le tableau et revient dès qu'on remonte ; les deux noms
+// restent seuls en haut. Il reste affiché pour qui navigue au clavier et tant qu'un menu est ouvert.
+(function () {
+  var entete = document.getElementById('entete');
+  var table = document.querySelector('#h2h .h2h-table');
+  var noms = table && table.tHead;
+  if (!entete || !noms || !window.matchMedia) return;
+  var telephone = matchMedia('(max-width: 600px), (max-height: 500px) and (pointer: coarse)');
+  var calme = matchMedia('(prefers-reduced-motion: reduce)');
+  var racine = document.documentElement;
+  var replie = false, clavier = false, yAvant = window.scrollY, course = 0, mouvements = [];
+
+  function replier(oui) {
+    if (oui === replie) return;
+    replie = oui;
+    // Positions à l'écran avant le changement : un mouvement en cours est repris d'où il en est
+    var e0 = entete.getBoundingClientRect().top, n0 = noms.getBoundingClientRect().top;
+    mouvements.forEach(function (a) { a.cancel(); });
+    mouvements = [];
+    racine.classList.toggle('entete-replie', oui);
+    if (calme.matches || !entete.animate) return;   // animations réduites : le changement est immédiat
+    var reglage = { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' };
+    mouvements.push(entete.animate([{ transform: 'translateY(' + e0 + 'px)' }, { transform: oui ? 'translateY(-100%)' : 'none' }], reglage));
+    var ecart = n0 - noms.getBoundingClientRect().top;
+    if (ecart) mouvements.push(noms.animate([{ transform: 'translateY(' + ecart + 'px)' }, { transform: 'none' }], reglage));
+  }
+
+  function suivre() {
+    var y = Math.max(0, Math.min(window.scrollY, racine.scrollHeight - window.innerHeight));   // rebond en bout de page ignoré
+    var pas = y - yAvant;
+    if (!pas) return;
+    yAvant = y;
+    course = (pas > 0) === (course > 0) ? course + pas : pas;   // distance parcourue dans le même sens
+    if (course < -4) replier(false);
+    else if (course > 8 && telephone.matches && !clavier && !entete.classList.contains('est-ouvert')) {
+      var r = table.getBoundingClientRect();
+      if (r.top <= 0 && r.bottom > 0) replier(true);   // seulement une fois dans le tableau
+    }
+  }
+  addEventListener('scroll', suivre, { passive: true });
+  addEventListener('pageshow', function () { yAvant = window.scrollY; course = 0; });
+
+  addEventListener('keydown', function (e) {
+    var champ = e.target.closest && e.target.closest('input, textarea, select');
+    if (e.key === 'Tab' || (!champ && /^(Arrow|Page|Home$|End$| $)/.test(e.key))) { clavier = true; replier(false); }
+  }, true);
+  addEventListener('pointerdown', function () { clavier = false; }, true);
+  addEventListener('wheel', function () { clavier = false; }, { passive: true });
+  entete.addEventListener('focusin', function () { replier(false); });
+
+  var revoir = function () { if (!telephone.matches) replier(false); };   // écran élargi ou tourné
+  if (telephone.addEventListener) telephone.addEventListener('change', revoir); else telephone.addListener(revoir);
+})();
 </script>
 </body>
 </html>

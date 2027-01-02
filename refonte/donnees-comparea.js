@@ -7,7 +7,7 @@
 (function () {
 
 // Date de la dernière vérification des frais (affichée en bas des pages)
-var maj = 'Décembre 2026 et janvier 2027';
+var maj = 'décembre 2026 et janvier 2027';
 
 // Liens partenaires (parrainage)
 var liensPartenaires = {
