@@ -99,9 +99,13 @@ Les deux pages donnent les mêmes montants (110 paires, à 10, 100, 1 000 et 10 
 
 ## 6. Guide gelé : ce qu'il contredit
 
-- `frais-crypto-guide-2026.html`, l. 473 : Coinbase, dépôt carte « 3,99% ». Le reste du site dit 3,84 € pour 100 € + spread 1 %.
-- Aucune mention de Trade Republic dans le guide. Aucun lien Kraken de parrainage dans le guide.
+- `frais-crypto-guide-2026.html`, l. 473 : Coinbase, dépôt carte « 3,99% » (aussi « 0,99% à 3,99% » l. 448 et 531). Le reste du site dit 3,84 € pour 100 € + spread 1 %.
+- Trade Republic n'y apparaît que pour le virement (l. 566) : rien de contredit. Aucun lien Kraken de parrainage dans le guide.
 
 ## 7. Notes et classement
 
 Inchangés. Les notes « frais » de Coinbase et Trade Republic viennent de mes tests en argent réel, pas de ces montants.
+
+## 8. Kraken : la simulation du 29/09 reste citée (non modifié)
+
+Le calculateur, Comparer et le classement disent « Affiché avant de valider ». La phrase « ma simulation du 29/09 : 6,68 € pour 100 € » reste dans Comment acheter, l'avis Kraken, la fiche Kraken, la méthodologie et le guide.
