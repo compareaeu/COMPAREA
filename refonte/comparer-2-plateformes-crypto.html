@@ -2665,6 +2665,8 @@ function tarif(p, op, montant) {
   if (op === 'card') {
     if (f.buyEchange) { var depose = Math.max(montant * f.buy / 100, f.buyMin || 0); return connu(depose + Math.max(0, montant - depose) * f.buyEchange / 100); }
     if (f.buyMax) return connu(montant * f.buy / 100, true);
+    if (f.buySurNet) return connu(montant * f.buy / (100 + f.buy));   // Coinbase : 3,99 % de la somme investie
+    if (f.buyOrdre) return connu(montant * f.buy / 100 + f.buyOrdre);   // Trade Republic : 1 % de recharge + 1 € par ordre
     if (carte == null || p.buySimulation) return inconnu;
     return connu(Math.max(montant * carte / 100, f.buyMin || 0));
   }
@@ -2691,7 +2693,9 @@ function h2hArgent(p, op, montant) {
   const approx = op === 'out' && /^≈/.test(p.table.withdraw || '');
   const somme = euros(t.eur);
   let html = `<span class="h2h-eur">${t.max ? '<span class="h2h-pref">jusqu’à </span>' : ''}${approx ? H2H_ENVIRON : ''}${somme}</span>`;
-  if (cache) html += '<span class="h2h-note">+ coût caché (spread)</span>';
+  // Coinbase : son spread est connu et dit ; ailleurs, coût caché
+  const spread = op === 'card' && p.fees.buySpread;
+  if (cache) html += `<span class="h2h-note">+ ${spread ? 'spread ' + String(spread).replace('.', ',') + '\u00a0%' : 'coût caché (spread)'}</span>`;
   if (op === 'card' && p.buyPrecision) html += `<span class="h2h-note">(${p.buyPrecision})</span>`;
   return { html, eur: t.max || cache ? null : t.eur, long: somme.length >= 10 };   // eur à null : la ligne reste sans couleur
 }
@@ -2753,10 +2757,10 @@ function h2hTete(th, p, anime) {
   th.innerHTML = html;
   if (anime) h2hFondu(th.firstChild);
 }
-// « Voir la plateforme » : mêmes liens et même condition que la page Meilleure plateforme ; pour OKX et Bybit,
-// le site officiel, sans parrainage (commande du 02/01/2027). Binance : aucun bouton.
+// « Voir la plateforme » : mêmes liens et même condition que la page Meilleure plateforme ; pour OKX, Bybit et
+// Kraken, le site officiel, sans parrainage (commandes du 02/01/2027). Binance : aucun bouton.
 const H2H_LIENS = DONNEES.liensPartenaires || {};
-const H2H_SITES = { okx: 'https://www.okx.com/', bybit: 'https://www.bybit.eu/' };
+const H2H_SITES = Object.assign({ okx: 'https://www.okx.com/', bybit: 'https://www.bybit.eu/' }, DONNEES.liensOfficiels);
 function h2hBouton(td, p) {
   const parrain = p.availableFR && H2H_LIENS[p.id];
   const lien = parrain || (p.availableFR && H2H_SITES[p.id]);

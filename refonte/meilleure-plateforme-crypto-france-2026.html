@@ -905,7 +905,8 @@ const EX = DONNEES.plateformes;
       ${moins.length ? `<ul class="cl-args cl-moins" aria-label="Inconvénients">${moins.map(li).join('')}</ul>` : ''}
     </div>`;
   // Bouton partenaire : liens de parrainage du fichier de données (commande du 27/12/2026). Aucun pour OKX, Bybit et Binance.
-  const LP = DONNEES.liensPartenaires || {};
+  // Kraken : site officiel, sans parrainage (commande du 02/01/2027).
+  const LP = DONNEES.liensPartenaires || {}, LO = DONNEES.liensOfficiels || {};
   const LIEN_PARTENAIRE = { bitvavo: LP.bitvavo, swissborg: LP.swissborg, coinbase: LP.coinbase, bitpanda: LP.bitpanda,
     kraken: LP.kraken, coinhouse: LP.coinhouse, crypto: LP.crypto, traderepublic: LP.traderepublic };
   // Chiffres : mêmes valeurs et mêmes intitulés que le comparatif de la page Comparer (sauf les frais spot, déjà dans la fiche)
@@ -930,8 +931,9 @@ const EX = DONNEES.plateformes;
     const noteHtml = p.availableFR
       ? `<span class="cl-note"><span class="cl-chiffre">${note}<span class="cl-sur">/10</span></span><span class="cl-jauge" role="img" aria-label="Note ${note} sur 10"><span class="cl-jauge-rempli" style="--n:${(p.score / 10).toFixed(4)}"></span></span></span>`
       : `<span class="cl-note"><span class="cl-indispo">Non disponible en France</span></span>`;
-    const lien = p.availableFR && LIEN_PARTENAIRE[p.id];
-    const partenaire = lien ? `<a class="cl-partenaire" href="${esc(lien)}" target="_blank" rel="noopener sponsored">Ouvrir un compte →</a>` : '';
+    const parrain = p.availableFR && LIEN_PARTENAIRE[p.id];
+    const lien = parrain || (p.availableFR && LO[p.id]);
+    const partenaire = lien ? `<a class="cl-partenaire" href="${esc(lien)}" target="_blank" rel="${parrain ? 'noopener sponsored' : 'noopener'}">Ouvrir un compte →</a>` : '';
     const f = p.fees || {};
     return `<li class="cl-ligne" id="${p.ancre}">
       <div class="cl-tete">

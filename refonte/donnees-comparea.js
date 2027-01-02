@@ -16,10 +16,12 @@ var liensPartenaires = {
   crypto: 'https://crypto.com/app/nbz62e7ctg',
   bitvavo: 'https://bitvavo.com/invite?a=2EB3642D10',
   swissborg: 'https://swissborg.com/fr/r/ederliDL3PJGAZ',
-  kraken: 'https://invite.kraken.com/JDNW/y2v1ml9c',
   coinhouse: 'https://coinhouse.onelink.me/bCWk/tpvzeow2?deep_link_sub5=TRM84A',
   traderepublic: 'https://refnocode.trade.re/p1rwrs0z'
 };
+
+// Site officiel, sans parrainage (commande du 02/01/2027)
+var liensOfficiels = { kraken: 'https://www.kraken.com/' };
 
 // Grilles de frais officielles (vérification manuelle)
 var grillesFrais = {
@@ -46,7 +48,8 @@ var criteresNotes = [
 ];
 
 // Les plateformes
-// Calculateur, achat par carte : il lit table.buy (le frais annoncé, sans le coût caché). fees.buy n'y est pas lu.
+// Calculateur, achat par carte : il lit table.buy (le frais annoncé, sans le coût caché). fees.buy n'y est lu que pour
+// buyEchange (SwissBorg), buyMax (Crypto.com), buySurNet (Coinbase) et buyOrdre (Trade Republic).
 var plateformes = [
   {
     id:'binance', ancre:'classement-binance', availableFR:false, name:'Binance', letter:'B', tagline:'Non agréée MiCA — PSAN radié (07/2026)',
@@ -70,9 +73,11 @@ var plateformes = [
     color:'#0052FF', bg:'rgba(0,82,255,0.12)',
     score:7.42, tags:['debutant','france'],
     notes:{ regulation:9, securite:9, frais:1, facilite:10, supportFR:8, offre:8, depotRetrait:8 },
-    fees:{ spot:0.50, buy:null, withdraw:0, deposit:0, maker:0.25, taker:0.50 },
-    buyNote:'affiché avant de valider',
-    raisons:{ buy:'Le tarif s\u2019affiche seulement au moment de payer.' },
+    fees:{ spot:0.50, buy:3.99, buySurNet:true, buySpread:1, withdraw:0, deposit:0, maker:0.25, taker:0.50 },
+    // Par carte, relevé dans l'application le 02/01/2027, sans abonnement : 3,99 % de la somme investie, donc
+    // montant payé × 3,99 / 103,99 (100 € → 3,84 € ; 1 000 € → 38,37 €). Spread de 1 % en plus, non compris.
+    buyNote:'3,84€ pour 100€',
+    buyPartiel:'spread 1\u00a0% en plus',
     best:'Débuter, puis passer à la version avancée (Coinbase Advanced)',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -87,7 +92,7 @@ var plateformes = [
       { signe:'−', profil:'Débutant', texte:'Un coût caché (spread) s\'ajoute aux frais' },
       { signe:'−', profil:'Tous profils', texte:'Mai 2025\u00a0: fuite de données de clients, sans accès à leurs fonds' }
     ],
-    table:{ spot:'0,50%', buy:'affiché avant de valider', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.42 }
+    table:{ spot:'0,50%', buy:'3,84€ pour 100€', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:7.42 }
   },
   {
     id:'kraken', ancre:'classement-kraken', availableFR:true, name:'Kraken', letter:'K', tagline:'Agréé MiCA en Irlande, autorisé en France',
@@ -219,10 +224,12 @@ var plateformes = [
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:8.39, tags:['debutant','france'],
     notes:{ regulation:10, securite:9, frais:7, facilite:10, supportFR:7, offre:5, depotRetrait:9 },
-    fees:{ spot:null, buy:null, withdraw:0, deposit:0, maker:null, taker:null },
-    buyNote:'1€ par ordre + coût caché (spread)',
-    raisons:{ buy:'Je n\u2019ai pas pu vérifier son frais de recharge par carte.',
-      spot:'1\u00a0€ par achat, plus un coût caché (spread) dont je n\u2019ai pas le montant.' },
+    fees:{ spot:null, buy:1, buyOrdre:1, withdraw:0, deposit:0, maker:null, taker:null },
+    // Par carte, relevé dans l'application le 02/01/2027 : 1 % de recharge + 1 € par ordre (100 € → 2 € ; 1 000 € → 11 €),
+    // coût caché (spread) en plus
+    buyNote:'1% de recharge + 1€ par ordre',
+    buyPartiel:'coût caché (spread) en plus',
+    raisons:{ spot:'1\u00a0€ par achat, plus un coût caché (spread) dont je n\u2019ai pas le montant.' },
     best:'Acheter les grandes cryptos auprès d\'une banque',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre
     arguments:[
@@ -236,7 +243,7 @@ var plateformes = [
       { signe:'−', profil:'Débutant', texte:'2,77\u00a0€ perdus sur un aller-retour de 100\u00a0€ par virement (test du 02/11/2026\u00a0: 1\u00a0€ à l\'achat, 1\u00a0€ à la vente)' }
     ],
     refLink:'https://refnocode.trade.re/p1rwrs0z',
-    table:{ spot:'1€ fixe', buy:'1\u00a0€ par ordre + coût caché (spread), frais de recharge par carte non vérifié', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.39 }
+    table:{ spot:'1€ fixe', buy:'1% de recharge + 1€ par ordre', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.39 }
   },
   {
     id:'swissborg', ancre:'classement-swissborg', availableFR:true, name:'SwissBorg', letter:'SB', tagline:'Agréé MiCA par l\'AMF\u00a0; achats récurrents automatiques (Auto-Invest)',
@@ -308,6 +315,6 @@ function classement() {
 // Libellé « Frais de trading (spot) » : le texte de table.spot (Trade Republic : « 1€ fixe »)
 function fraisSpot(p) { return p.table.spot; }
 
-window.COMPAREA_DONNEES = { maj: maj, NOTES_MAJ_LE: NOTES_MAJ_LE, liensPartenaires: liensPartenaires, grillesFrais: grillesFrais, plateformes: plateformes, criteresNotes: criteresNotes,
+window.COMPAREA_DONNEES = { maj: maj, NOTES_MAJ_LE: NOTES_MAJ_LE, liensPartenaires: liensPartenaires, liensOfficiels: liensOfficiels, grillesFrais: grillesFrais, plateformes: plateformes, criteresNotes: criteresNotes,
   noteTexte: noteTexte, classement: classement, fraisSpot: fraisSpot };
 })();

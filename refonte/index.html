@@ -3052,7 +3052,7 @@ async function submitBrevo(e) {
   if (!D || !D.classement || !document.querySelector) return;
   var hero = document.getElementById('hero');
   var LISTE = D.classement().filter(function (p) { return p.availableFR; });
-  var LP = D.liensPartenaires || {};
+  var LP = D.liensPartenaires || {}, LO = D.liensOfficiels || {};   // LO : site officiel, sans parrainage (Kraken)
   // Boutons partenaires : les liens du fichier de données (aucun pour OKX, Bybit et Binance)
   var PARTENAIRE = { bitvavo: LP.bitvavo, swissborg: LP.swissborg, coinbase: LP.coinbase, bitpanda: LP.bitpanda,
     kraken: LP.kraken, coinhouse: LP.coinhouse, crypto: LP.crypto, traderepublic: LP.traderepublic };
@@ -3095,7 +3095,7 @@ async function submitBrevo(e) {
     var mica = plus.filter(function (a) { return a.texte.indexOf('MiCA') !== -1; })[0];
     var autresPlus = plus.filter(function (a) { return a !== mica; }).slice(0, 3);
     var note = D.noteTexte(p.score), t = p.table || {};
-    var lien = PARTENAIRE[p.id];
+    var parrain = PARTENAIRE[p.id], lien = parrain || LO[p.id];
     var h = '<div class="fp-tete"><span class="fp-logo-boite"><svg class="fp-logo logo-' + p.id + '" viewBox="' + vb(p.id) + '" role="img" aria-label="' + esc(p.name) +
       '" focusable="false"><use href="#logo-' + p.id + '"/></svg></span><h2 class="fp-nom" id="fp-nom">' + esc(p.name) + '</h2></div>' +
       '<div class="fp-chiffres"><div><span class="fp-chiffre">' + note + '<small>/10</small></span><span class="fp-lib">Note</span></div>' +
@@ -3110,7 +3110,7 @@ async function submitBrevo(e) {
     if (frais) h += '<section class="fp-rub"><h3>' + esc(p.name) + nb + ': quels frais' + nb + '?</h3><dl class="fp-frais">' + frais + '</dl></section>';
     if (autresPlus.length || moins.length) h += '<section class="fp-rub fp-cols">' + args(autresPlus, true) + args(moins.slice(0, 3), false) + '</section>';
     if (p.best) h += '<section class="fp-rub"><p class="fp-ideal">Idéal pour' + nb + ': <strong>' + esc(p.best) + '</strong></p></section>';
-    if (lien) h += '<section class="fp-rub"><a class="fp-partenaire" href="' + esc(lien) + '" target="_blank" rel="noopener sponsored">Ouvrir un compte →</a>' +
+    if (lien) h += '<section class="fp-rub"><a class="fp-partenaire" href="' + esc(lien) + '" target="_blank" rel="' + (parrain ? 'noopener sponsored' : 'noopener') + '">Ouvrir un compte →</a>' +
       '<p class="fp-parrainage">Certains liens sur ce site sont des liens de parrainage.</p></section>';
     h += '<section class="fp-rub fp-liens"><a href="meilleure-plateforme-crypto-france-2026.html#' + esc(p.ancre) + '">Voir la fiche complète</a>' +
       (p.id === 'kraken' ? '<a href="kraken-avis-2026.html">Lire mon avis complet</a>' : '') + '</section>';
