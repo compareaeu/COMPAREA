@@ -468,6 +468,7 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   overflow-wrap: anywhere; }
 /* Sous-rubrique dans un panneau : sa propre ligne, sous un filet */
 #entete .entete-panneau a.entete-sous { display: block; margin-top: 6px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
+#entete .entete-panneau .entete-sous-nom { display: block; font-weight: 700; }
 #entete .entete-rubrique.sans-anim > .entete-panneau { animation: none; }
 #entete .entete-rubrique.sans-anim .entete-chevron { transition: none; }
 
@@ -569,7 +570,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <li>
         <details class="entete-rubrique">
           <summary><span class="entete-libelle">Meilleure plateforme crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="entete-panneau"><a href="meilleure-plateforme-crypto-france-2026.html">Classement des meilleures plateformes crypto en France, noté sur 7&nbsp;critères</a><a href="comparer-2-plateformes-crypto.html" class="entete-sous">Compare deux plateformes crypto critère par critère</a></div>
+          <div class="entete-panneau"><a href="meilleure-plateforme-crypto-france-2026.html">Classement des meilleures plateformes crypto en France, noté sur 7&nbsp;critères</a><a href="comparer-2-plateformes-crypto.html" class="entete-sous"><span class="entete-sous-nom">Comparer 2&nbsp;plateformes</span> Compare deux plateformes crypto critère par critère</a></div>
         </details>
       </li>
       <li>
@@ -749,7 +750,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       </div>
 
       <div id="classement">
-        <p class="releve" id="releve"><span id="releve-ordre">Du moins cher au plus cher.</span><span id="releve-cache"> Coût caché (<span class="infobulle" data-terme="spread">spread</span>) non compris.</span><span id="releve-avance" hidden=""> Mode avancé parfois nécessaire.</span></p>
+        <p class="releve" id="releve"><span id="releve-ordre">Frais d'achat crypto par carte, du moins cher au plus cher.</span><span id="releve-cache"> Coût caché (<span class="infobulle" data-terme="spread">spread</span>) non compris.</span><span id="releve-avance" hidden=""> Mode avancé parfois nécessaire.</span></p>
         <ul class="lignes" id="lignes"><!--lignes--><li class="ligne attente" data-id="bitpanda"><span class="l-nom"><svg class="logo-nom logo-bitpanda" aria-hidden="true" focusable="false"><use href="#logo-bitpanda"></use></svg><span>Bitpanda (Bitcoin)</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="0.99">0,99&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.1667; background-color: rgb(0, 229, 196);"><b></b></i></span></li><li class="ligne attente" data-id="bybit"><span class="l-nom"><svg class="logo-nom logo-bybit" aria-hidden="true" focusable="false"><use href="#logo-bybit"></use></svg><span>Bybit</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="1.1">1,10&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.1852; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="bitvavo"><span class="l-nom"><svg class="logo-nom logo-bitvavo" aria-hidden="true" focusable="false"><use href="#logo-bitvavo"></use></svg><span>Bitvavo</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="1.25">1,25&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.2104; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="coinhouse"><span class="l-nom"><svg class="logo-nom logo-coinhouse" aria-hidden="true" focusable="false"><use href="#logo-coinhouse"></use></svg><span>Coinhouse</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="1.99">1,99&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.3350; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="okx"><span class="l-nom"><svg class="logo-nom logo-okx" aria-hidden="true" focusable="false"><use href="#logo-okx"></use></svg><span>OKX</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="1.99">1,99&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.3350; background-color: rgb(255, 243, 107);"><b></b></i></span></li><li class="ligne attente" data-id="crypto"><span class="l-nom"><svg class="logo-nom logo-crypto" aria-hidden="true" focusable="false"><use href="#logo-crypto"></use></svg><span>Crypto.com</span></span><span class="l-montant"><span class="l-max">jusqu’à</span><span class="l-prix num" data-v="4">4&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 0.6734; background-color: rgb(255, 109, 0);"><b></b></i></span></li><li class="ligne attente" data-id="swissborg"><span class="l-nom"><svg class="logo-nom logo-swissborg" aria-hidden="true" focusable="false"><use href="#logo-swissborg"></use></svg><span>SwissBorg</span></span><span class="l-montant"><span class="l-max" hidden="">jusqu’à</span><span class="l-prix num" data-v="5.94">5,94&nbsp;€</span></span><span class="l-barre" aria-hidden="true"><i style="--r: 1.0000; background-color: rgb(251, 17, 16);"><b></b></i></span></li></ul>
         <p class="releve releve-date" id="releve-date">Relevés en <span id="date-releve">décembre 2026 et janvier 2027</span>.</p>
         <details class="impossible" id="impossible">
@@ -763,7 +764,6 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 
   <p class="note-releve">Je ne compare pas Binance&nbsp;: elle n'est pas autorisée en France.</p>
   <p class="renvoi renvoi-guide"><a href="frais-crypto-guide-2026.html">guide complet des frais crypto en France</a></p>
-  <p class="renvoi lien-croise"><a href="calculateur-frais-crypto.html">Combien coûte un achat de 100&nbsp;€ par carte</a></p>
 </main>
 
 <!-- ═══ FOOTER ═══ -->
@@ -1085,7 +1085,7 @@ const EX = DONNEES.plateformes;
     // Au retrait, même principe qu'au dépôt : les gratuites dans le cadre, le classement pour les seules payantes
     var gratuites = depot ? res.gagnants : etat.op === 'out' && res.min === 0 ? res.gagnants : [];
     var connus = !depot && gratuites.length ? res.connus.filter(function (l) { return l.eur > 0; }) : res.connus;
-    ecrire($('releve-ordre'), etat.op === 'out' && gratuites.length ? 'Les autres, du moins cher au plus cher.' : 'Du moins cher au plus cher.');
+    ecrire($('releve-ordre'), etat.op === 'card' ? "Frais d'achat crypto par carte, du moins cher au plus cher." : etat.op === 'out' && gratuites.length ? 'Les autres, du moins cher au plus cher.' : 'Du moins cher au plus cher.');
     var autres = depot ? phraseAutres(res) : '';
     ecrire($('d-autres'), autres);
     $('d-autres').hidden = !autres;

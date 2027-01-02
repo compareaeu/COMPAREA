@@ -236,7 +236,7 @@ var plateformes = [
       { signe:'−', profil:'Débutant', texte:'2,77\u00a0€ perdus sur un aller-retour de 100\u00a0€ par virement (test du 02/11/2026\u00a0: 1\u00a0€ à l\'achat, 1\u00a0€ à la vente)' }
     ],
     refLink:'https://refnocode.trade.re/p1rwrs0z',
-    table:{ spot:'1€ fixe', buy:'1€ par ordre + coût caché (spread)', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.39 }
+    table:{ spot:'1€ fixe', buy:'1\u00a0€ par ordre + coût caché (spread), frais de recharge par carte non vérifié', withdraw:'0€', kyc:true, france:true, supportFR:true, staking:true, futures:false, beginner:true, note:8.39 }
   },
   {
     id:'swissborg', ancre:'classement-swissborg', availableFR:true, name:'SwissBorg', letter:'SB', tagline:'Agréé MiCA par l\'AMF\u00a0; achats récurrents automatiques (Auto-Invest)',
