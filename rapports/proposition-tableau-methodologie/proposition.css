@@ -1,0 +1,22 @@
+/* Méthodologie : montants visibles au téléphone, sans faire glisser.
+   À coller après les styles .simul-table. Le premier tableau reçoit aussi la classe « cout-5ans »
+   et les rôles table / rowgroup / row / columnheader / cell (lecteurs d'écran). */
+@media (max-width: 700px) {
+  .simul-table { min-width: 0; }
+  .simul-table th, .simul-table td { padding: 0.75rem 0.5rem; }
+  .simul-table th:first-child, .simul-table td:first-child { padding-left: 0.9rem; }
+  .simul-table th:last-child, .simul-table td:last-child { padding-right: 0.9rem; }
+  .simul-table th { letter-spacing: 0.02em; vertical-align: bottom; }
+  .simul-table td:nth-child(n+2) { white-space: nowrap; }
+
+  /* tableau sur 5 ans : une ligne par plateforme, montant à droite, frais dessous */
+  .simul-table.cout-5ans, .simul-table.cout-5ans thead, .simul-table.cout-5ans tbody { display: block; }
+  .simul-table.cout-5ans tr { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; row-gap: 0.35rem; padding: 0.85rem 14px; border-bottom: 1px solid rgba(30,58,95,0.4); }
+  .simul-table.cout-5ans tbody tr:last-child { border-bottom: none; }
+  .simul-table.cout-5ans thead tr { background: var(--panel2); border-bottom-color: var(--border); }
+  .simul-table.cout-5ans th, .simul-table.cout-5ans td { padding: 0; border: 0; background: none; text-align: left; }
+  .simul-table.cout-5ans th:nth-child(1), .simul-table.cout-5ans td:nth-child(1) { flex: 1 1 0%; }
+  .simul-table.cout-5ans th:nth-child(2), .simul-table.cout-5ans td:nth-child(2) { order: 3; flex: 0 0 100%; white-space: normal; }
+  .simul-table.cout-5ans th:nth-child(3), .simul-table.cout-5ans td:nth-child(3) { order: 2; margin-left: auto; text-align: right; }
+  .simul-table.cout-5ans td:nth-child(3) { font-size: 1.05rem; }
+}
