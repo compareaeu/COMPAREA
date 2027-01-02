@@ -266,10 +266,10 @@ var plateformes = [
     color:'#FFFFFF', bg:'rgba(255,255,255,0.08)',
     score:6.22, tags:['france','lowfee'],
     notes:{ regulation:7, securite:6, frais:7, facilite:5, supportFR:4, offre:7, depotRetrait:7 },
-    fees:{ spot:0.25, buy:1.1, withdraw:null, deposit:null, maker:0.25, taker:0.25 },
+    fees:{ spot:0.25, buy:1.1, withdraw:null, deposit:0, maker:0.25, taker:0.25 },   // dépôt par virement : 0 € (validé le 02/01/2027)
     buyPartiel:'coût caché (spread) en plus',   // 1,10\u00a0%, coût caché (spread) en plus : jamais comparé aux coûts complets
     raisons:{ buy:'{tarif}, sans compter le coût caché (spread)\u00a0: le total est inconnu.',
-      deposit:'Le tarif s\u2019affiche seulement au moment de valider.', withdraw:'Le tarif s\u2019affiche seulement au moment de valider.' },
+      withdraw:'Le tarif s\u2019affiche seulement au moment de valider.' },
     inconnu:{ supportFR:true },        // support en français non confirmé : affiché « — »
     best:'Acheter par carte Visa ou Mastercard à 1,10\u00a0%, coût caché (spread) en plus',
     // Avantages (+) et inconvénients (−) : commande du 27/12/2026, dans cet ordre (grille : grillesFrais.bybit ; pas de lien de parrainage)

@@ -255,6 +255,19 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   #entete { margin: 0; padding: 0 16px; max-width: 100vw; }
   #entete .entete-barre { margin: 0 -16px; }
 }
+/* Téléphone (02/01/2027) : les 3 rubriques tiennent entières à l'écran, sur 2 lignes, sans changer leurs noms ;
+   les pages et « Calculer → » suivent en glissant la rangée, signalées par un chevron au bord */
+@media (min-width: 601px) { #entete .entete-coupe { display: none; } }
+@media (max-width: 600px) {
+  #entete .entete-defile { padding: 0 16px 0 4px; scroll-padding-inline: 4px 16px; }
+  #entete .entete-rubriques { flex: 0 0 100%; }
+  #entete .entete-rubriques > ul { justify-content: space-between; }
+  #entete .entete-rubrique > summary { gap: 4px; padding: 0 4px; font-size: clamp(13px, 3.7vw, 14px); line-height: 1.2; text-align: center; }
+  #entete .entete-barre::before { width: 20px; }
+  #entete .entete-barre::after { top: 11px; bottom: 11px; width: 15px; border-left: 1px solid rgba(255,255,255,.16); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12'%3E%3Cpath d='M1.5 1.5 6 6l-4.5 4.5' fill='none' stroke='%23a8bdd4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center right 3px, #0b1426; }
+  #entete:not(.est-ouvert) .entete-barre::after { border-radius: 0; }
+}
+@media (max-width: 340px) { #entete .entete-rubrique > summary { gap: 2px; padding: 0 2px; font-size: 12px; } }
 @media (pointer: coarse) {
   #entete a.entete-cta { min-height: 44px; }
 }
@@ -309,19 +322,19 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <ul>
       <li>
         <details class="entete-rubrique">
-          <summary><span class="entete-libelle">Meilleure plateforme crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><span class="entete-libelle">Meilleure<br class="entete-coupe"> plateforme crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="entete-panneau"><a href="meilleure-plateforme-crypto-france-2026.html">Classement des meilleures plateformes crypto en France, noté sur 7&nbsp;critères</a><a href="comparer-2-plateformes-crypto.html" class="entete-sous"><span class="entete-sous-nom">Comparer 2&nbsp;plateformes</span> Compare deux plateformes crypto critère par critère</a></div>
         </details>
       </li>
       <li>
         <details class="entete-rubrique">
-          <summary><span class="entete-libelle">Comparatif des frais crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><span class="entete-libelle">Comparatif des<br class="entete-coupe"> frais crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="entete-panneau"><a href="calculateur-frais-crypto.html">Compare les frais des plateformes crypto selon ton montant</a></div>
         </details>
       </li>
       <li>
         <details class="entete-rubrique">
-          <summary><span class="entete-libelle">Débuter en crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><span class="entete-libelle">Débuter<br class="entete-coupe"> en crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="entete-panneau"><a href="comment-acheter-bitcoin-france.html">Choisir sa plateforme, ouvrir un compte et acheter sa première crypto en 5&nbsp;étapes</a></div>
         </details>
       </li>
@@ -360,7 +373,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   // Téléphone et tablette : un titre à moitié caché sous le fondu est ramené en entier dans la rangée (sans animation)
   function enVue(el) {
     if (!defile || defile.scrollWidth <= defile.clientWidth + 1) return;
-    var r = defile.getBoundingClientRect(), e = el.getBoundingClientRect(), marge = 40;
+    var r = defile.getBoundingClientRect(), e = el.getBoundingClientRect(), marge = matchMedia('(max-width: 600px)').matches ? 0 : 40;
     if (e.left < r.left + marge) defile.scrollLeft -= r.left + marge - e.left;
     else if (e.right > r.right - marge) defile.scrollLeft += e.right - (r.right - marge);
   }

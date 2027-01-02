@@ -679,180 +679,179 @@ tbody td {
 }
 .pc-best { margin-left: auto; font-size: 0.75rem; color: var(--muted); font-style: italic; }
 
-/* ═══ COMPARATIF DE 2 PLATEFORMES (refonte du 26/12/2026) ═══
-   À plat comme l'accueil : fond navy uni, une carte à bordure turquoise 20 %, coins de 12 px, ni dégradé, ni halo, ni verre.
-   Chiffres en Bebas Neue, textes en Outfit. Vraie table sur ordinateur (th scope) ; au téléphone (600 px et moins),
-   chaque ligne devient un bloc : libellé au-dessus, valeurs A et B côte à côte, rôles ARIA de table conservés.
-   L'en-tête des deux plateformes reste collé juste sous l'en-tête fixe du site (--entete-h : 107 px, 103 px sous 1180 px,
-   hauteurs mesurées). Hauteurs de lignes fixes, réservées dès le HTML : rien ne saute quand le script remplit la table.
-   Seuls opacity et transform sont animés ; rien ne bouge si « réduire les animations » est activé.
+/* ═══ COMPARATIF DE 2 PLATEFORMES — version premium (02/01/2027) ═══
+   À plat, charte verrouillée : fond navy, cartes navy2, chiffres en Bebas Neue, textes en Outfit, ni dégradé ni halo.
+   Une seule forme de case pour toutes les valeurs ; même valeur des deux côtés = une seule case, plus discrète.
+   Les noms des deux plateformes restent collés sous l'en-tête du site pendant la lecture. Hauteurs réservées : rien ne saute.
+   Seule l'opacité est animée, quand une valeur change ; rien ne bouge si « réduire les animations » est activé.
    Skills : emil-design-eng, fix-layout-shift, break-ui, mobile-native, ui-ux-pro-max. */
 #h2h { background: var(--navy); }
-.h2h-box {
-  max-width: 900px; margin: 0 auto;
-  background: var(--navy);
-  border: 1px solid rgba(0,229,196,0.2); border-radius: 12px;
-  overflow: clip;   /* coins arrondis sans créer de zone de défilement : l'en-tête collant reste collant */
+.page-outil > #h2h:first-child { padding-top: calc(var(--entete-h) + 2.5rem); }
+#h2h .section-header { margin-bottom: 20px; }
+@media (max-width: 600px) {
+  #h2h { padding-left: 16px; padding-right: 16px; padding-bottom: 3rem; }
+  .page-outil > #h2h:first-child { padding-top: calc(var(--entete-h) + 14px); }
+  #h2h .section-header { margin-bottom: 14px; }
+  #h2h .sec-sub { line-height: 1.45; }
 }
+.h2h-bloc { max-width: 620px; margin: 0 auto; font-family: 'Outfit', 'Outfit Fallback', sans-serif; }
+.h2h-carte { background: var(--navy2); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; padding: 12px; }
 
-/* Les deux menus et le VS */
-.h2h-controls {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center; gap: 1rem;
-  padding: 1.5rem 1.5rem 1rem;
-}
-.h2h-choix { position: relative; min-width: 0; }
+/* Les deux plateformes, « VS » entre elles, Inverser à droite */
+.h2h-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 48px 48px; gap: 10px; }
+.h2h-choix { position: relative; min-width: 0; grid-column: 1; }
+.h2h-choix-a { grid-row: 1; }
+.h2h-choix-b { grid-row: 2; }
 .h2h-choix::after {   /* chevron du menu, dessiné en CSS */
-  content: ''; position: absolute; right: 19px; top: 50%;
+  content: ''; position: absolute; right: 16px; top: 50%;
   width: 8px; height: 8px; margin-top: -6px;
   border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal);
   transform: rotate(45deg); pointer-events: none;
 }
 .h2h-sel {
   -webkit-appearance: none; appearance: none;
-  display: block; width: 100%; height: 48px; padding: 0 46px 0 16px;
-  background: var(--navy2); color: var(--white);
-  border: 1px solid rgba(0,229,196,0.2); border-radius: 12px;
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 1rem; font-weight: 600;
+  display: block; width: 100%; height: 48px; padding: 0 40px 0 14px;
+  background: var(--navy); color: var(--white);
+  border: 1px solid var(--border); border-radius: 12px;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 1.05rem; font-weight: 600;
   cursor: pointer; outline: none; text-overflow: ellipsis;
 }
 .h2h-sel:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .h2h-sel option { background: var(--navy2); color: var(--white); }
 .vs-badge {
-  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
-  font-size: 1.4rem; line-height: 1; color: var(--muted);
-  letter-spacing: 0.1em; text-align: center;
+  grid-column: 1; grid-row: 1 / 3; align-self: center; justify-self: center; z-index: 1;
+  padding: 1px 9px; border-radius: 999px; background: var(--navy2); border: 1px solid var(--border);
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: .85rem; line-height: 1.25; letter-spacing: .1em; color: var(--muted);
+  pointer-events: none;
 }
-
-/* Inverser */
-.h2h-outils { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; padding: 0 1.5rem 1.5rem; }
 .h2h-btn {
-  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 44px; padding: 0 18px;
-  background: transparent; color: var(--white);
-  border: 1px solid rgba(0,229,196,0.35); border-radius: 12px;
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 0.95rem; font-weight: 600; line-height: 1.2;
+  grid-column: 2; grid-row: 1 / 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-width: 82px; padding: 0 12px;
+  background: var(--navy); color: var(--white);
+  border: 1px solid var(--border); border-radius: 12px;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: .85rem; font-weight: 600; line-height: 1.2;
   cursor: pointer; touch-action: manipulation;
   -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
-  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), border-color .15s ease;
 }
-.h2h-btn::before {   /* survol : voile turquoise en fondu */
-  content: ''; position: absolute; inset: 0; border-radius: inherit;
-  background: rgba(0,229,196,0.08); opacity: 0; transition: opacity 150ms ease; pointer-events: none;
-}
-@media (hover: hover) and (pointer: fine) { .h2h-btn:hover::before { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) { .h2h-btn:hover { border-color: var(--teal); } }
 .h2h-btn:active { transform: scale(0.97); }
 .h2h-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-.h2h-btn-ico { width: 18px; height: 18px; flex: none; color: var(--teal); }
-/* Largeur fixe (en rem) un peu plus grande que le texte en Outfit : quand la police arrive, le bouton ne bouge pas */
-@media (min-width: 601px) {
-  .h2h-outils .h2h-btn { justify-content: flex-start; min-width: max-content; }
-  #h2hInverser { width: 8rem; }
-}
+.h2h-btn-ico { width: 20px; height: 20px; flex: none; color: var(--teal); transform: rotate(90deg); }
+.h2h-btn.tap-fx { box-shadow: none !important; }
 
-/* La table */
-.h2h-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: none; }
-.h2h-table tbody { background: none; }
+/* Le montant : le même sélecteur que le calculateur */
+.h2h-montant { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.09); }
+.h2h-montant .q-titre { flex: 0 1 auto; margin: 0; font-size: 1.06rem; font-weight: 700; line-height: 1.3; color: var(--white); }
+.montant { flex: 1 1 8.5rem; display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 50px; padding: 0 14px; border-radius: 12px; background: var(--navy); border: 1px solid var(--border);
+  transition: border-color .15s ease, box-shadow .15s ease; }
+.montant:focus-within { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+/* Le champ reprend son aspect malgré la remise à zéro des champs de la page (en !important) */
+.h2h-montant .montant input { flex: 1; min-width: 0; width: 100%; min-height: 48px; padding: 0; border: 0 !important; border-radius: 0 !important; outline: 0; background: transparent !important; color: #fff; caret-color: var(--teal); text-align: right;
+  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif !important; font-size: 1.85rem; letter-spacing: .02em; line-height: 1.2; }
+.montant > span { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.7rem; color: var(--teal); }
+.message-montant { flex-basis: 100%; margin-top: 4px; font-size: 1rem; font-weight: 700; color: var(--gold); }
+.puces { flex-basis: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(3.7rem, 1fr)); gap: 8px; margin-top: 8px; }
+.puces button { min-height: 44px; border-radius: 12px; border: 1px solid var(--border); background: transparent; color: #fff; cursor: pointer;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 1rem; font-weight: 600; white-space: nowrap;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform .12s cubic-bezier(0.23, 1, 0.32, 1), background-color .15s ease, border-color .15s ease, color .15s ease; }
+.puces button[aria-pressed="true"] { border-color: var(--teal); background: rgba(0,229,196,.14); color: var(--teal); }
+.puces button:active { transform: scale(.97); }
+.puces button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .puces button[aria-pressed="false"]:hover { border-color: var(--teal); } }
+@media (max-width: 374px) { .puces { gap: 6px; } }
+
+/* « Frais crypto pour X € » */
+/* Petits téléphones : le grand titre tient sur 2 lignes avant et après le chargement de sa police (rien ne saute) */
+@media (max-width: 374px) { #h2h .sec-title { font-size: 8.2vw; } }
+.h2h-frais-titre { margin: 24px 0 6px; font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.9rem; font-weight: 400;
+  letter-spacing: .03em; line-height: 1.15; text-align: center; color: var(--white); }
+
+/* La table : chaque ligne = son libellé, puis les deux cases côte à côte (rôles ARIA de table conservés) */
+.h2h-table, .h2h-table thead, .h2h-table tbody, .h2h-table tfoot { display: block; width: 100%; background: none; }
+.h2h-table { border-collapse: separate; border-spacing: 0; }
+.h2h-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 10px; background: none; border: 0; transition: none; }
+@media (hover: hover) and (pointer: fine) { .h2h-table tbody tr:hover { background: none; } }
+.h2h-table thead { position: sticky; top: var(--entete-h); z-index: 2; background: var(--navy); }
 .h2h-table thead th {
-  position: sticky; top: var(--entete-h); z-index: 2;
-  height: 64px; padding: 0 1rem; vertical-align: middle; text-align: center;
-  background: var(--navy);
-  border-top: 1px solid rgba(0,229,196,0.2); border-bottom: 1px solid rgba(0,229,196,0.2);
+  display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 56px; padding: 6px;
+  background: var(--navy); border: 0; border-bottom: 1px solid rgba(255,255,255,.12);
   text-transform: none; letter-spacing: 0; white-space: normal;
 }
-.h2h-table .h2h-tete { width: 36%; }
-/* Largeurs déclarées dès l'ouverture de la table : en 4G lente, si la page arrive coupée au milieu de l'en-tête, les colonnes ne changent pas de largeur */
-.h2h-col-pf { width: 36%; }
-.h2h-col-critere { width: 28%; }
-.h2h-table .h2h-tete-critere {
-  width: 28%; font-family: 'Outfit', 'Outfit Fallback', sans-serif;
-  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted);
-}
-.h2h-tete-nom {
-  display: inline-flex; align-items: center; justify-content: center; max-width: 100%;
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.2;
-}
+.h2h-table .h2h-tete-nom { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; font-size: 18px; font-weight: 600; line-height: 1.2; text-align: left; }
 .h2h-tete-nom .logo-nom { width: 24px; height: 24px; }
-.h2h-table tbody tr { background: none; transition: none; border: 0; }
-.h2h-table tbody th, .h2h-table tbody td {
-  position: relative; z-index: 0;
-  height: 60px; vertical-align: middle; text-align: center;
-  border-bottom: 1px solid rgba(42,74,122,0.55);
+.h2h-tete-nom .logo-bybit { width: 36px; }   /* logo en mot, plus large que haut */
+@media (max-width: 600px) { .h2h-table .h2h-tete-nom { font-size: 16px; } }
+.h2h-table tbody tr { row-gap: 8px; padding-top: 18px; }
+.h2h-table tbody th {
+  grid-column: 1 / -1; display: block; padding: 0; border: 0; background: none;
+  font-size: 15px; font-weight: 500; line-height: 1.35; letter-spacing: 0; text-transform: none; white-space: normal;
+  color: var(--muted); text-align: center;
 }
-.h2h-table tbody tr:last-child > * { border-bottom: 0; }
-/* Surlignage de la ligne au survol de la souris et au focus clavier : un voile turquoise 6 % qui apparaît en fondu */
-.h2h-table tbody th::before, .h2h-table tbody td::before {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: rgba(0,229,196,0.06); opacity: 0; transition: opacity 150ms ease; pointer-events: none;
+.h2h-table tbody td {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-width: 0; min-height: 52px; padding: 8px 6px; border: 0; border-radius: 14px; background: var(--navy2);
+  color: var(--white); font-size: 16px; line-height: 1.25; text-align: center;
 }
-@media (hover: hover) and (pointer: fine) {
-  .h2h-table tbody tr:hover { background: none; }
-  .h2h-table tbody tr:hover > *::before { opacity: 1; }
+/* Montants alignés : posés à la même hauteur des deux côtés, la précision (« + coût caché ») se place dessous */
+.h2h-table .h2h-argent td { min-height: 82px; justify-content: flex-start; padding-top: 18px; }
+.h2h-table .h2h-argent td.h2h-deux { justify-content: center; padding-top: 8px; }
+.h2h-table .h2h-argent td:has(> .h2h-inconnu:only-child) { justify-content: center; padding-top: 8px; }   /* texte seul : centré dans la case */
+.h2h-table tbody tr[data-ligne="in"] td { min-height: 56px; }
+.h2h-table tbody td[hidden] { display: none; }
+.h2h-table tbody td.h2h-deux {
+  grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: baseline; align-content: center; justify-content: center;
+  column-gap: 8px; background: rgba(15,29,53,.55);
 }
-.h2h-table tbody tr:focus-within > *::before { opacity: 1; }
-.h2h-label {
-  padding: 0 0.75rem;
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 15px; font-weight: 500; line-height: 1.35;
-  color: var(--muted);
-}
-.h2h-table .h2h-val { padding: 0 1rem; font-size: 1rem; color: var(--white); }
-.h2h-v {
-  display: inline-flex; align-items: center; gap: 8px; vertical-align: middle;
-  font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 26px; line-height: 1;
-  letter-spacing: 0.03em; white-space: nowrap;
-}
-.h2h-v.h2h-texte {   /* oui / non, et les remarques des données (« Coût caché non publié ») : du texte, donc en Outfit */
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.3;
-  letter-spacing: 0; white-space: normal;
-}
-.h2h-v.h2h-remarque { font-size: 15px; font-weight: 500; color: var(--muted); }
-.h2h-partiel { display: block; font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0; line-height: 1.35; color: var(--muted); }
-.h2h-val.est-mieux { color: var(--teal); }   /* code couleur, sans flèche ni badge : turquoise = gagne, rouge = perd, blanc = égalité */
-.h2h-val.est-moins { color: var(--red); }
-.h2h-attente { display: inline-block; height: 0.75em; vertical-align: middle; border-radius: 4px; background: rgba(255,255,255,0.08); }
-@media (max-width: 820px) {
-  .h2h-table .h2h-val { padding: 0 0.6rem; }
-}
+.h2h-eur { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 40px; line-height: 1; letter-spacing: .02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.h2h-deux .h2h-eur { font-size: 28px; }
+/* Très grandes sommes : les deux montants de la ligne rétrécissent ensemble ; « jusqu’à » se pose au-dessus, les chiffres restent alignés */
+.h2h-table tr.h2h-long td:not(.h2h-deux) .h2h-eur { font-size: clamp(28px, 8.6vw, 32px); line-height: 40px; }
+.h2h-table .h2h-argent td:not(.h2h-deux) .h2h-pref { position: absolute; left: 0; right: 0; top: 5px; font-size: 13px; }
+.h2h-pref { font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.h2h-note { display: block; font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--muted); }
+.h2h-chez { font-size: 14px; font-weight: 400; color: var(--muted); }
+.h2h-inconnu { font-size: 15px; font-weight: 500; line-height: 1.3; color: rgba(255,255,255,.80); text-wrap: balance; }
+.h2h-oui { font-size: 19px; font-weight: 700; }   /* grand et gras : le « Non » rouge reste lisible (contraste) */
+.h2h-table tbody tr[data-ligne="note"] .h2h-eur { font-size: 34px; }
+.h2h-table .h2h-val.est-mieux { color: var(--teal); }   /* turquoise = le moins cher (ou la meilleure note) */
+.h2h-table .h2h-val.est-moins { color: var(--red); }    /* rouge = le plus cher ; jamais sur la note */
+/* Les autres critères, séparés des frais par de l'air et un seul filet */
+.h2h-table tbody tr[data-ligne="france"] { margin-top: 24px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); }
+/* Montant vide ou illisible : la dernière réponse reste en place, en retrait */
+.montant-manquant .h2h-argent td, .montant-manquant .h2h-frais-titre { opacity: .35; }
 
-/* Téléphone : chaque ligne devient un bloc, l'en-tête des deux plateformes reste collé */
-@media (max-width: 600px) {
-  .h2h-controls { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 1.25rem 1rem 0.75rem; }
-  .h2h-outils { padding: 0 1rem 1.25rem; gap: 0.5rem; }
-  .h2h-outils .h2h-btn { flex: 1 1 auto; }
-  .h2h-table, .h2h-table thead, .h2h-table tbody { display: block; }
-  .h2h-table colgroup { display: none; }
-  .h2h-table thead { position: sticky; top: var(--entete-h); z-index: 2; background: var(--navy); }
-  .h2h-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .h2h-table thead th {
-    position: static; display: flex; align-items: center; justify-content: center;
-    height: auto; min-height: 72px; padding: 8px 10px;
-  }
-  .h2h-table .h2h-tete { width: auto; }
-  .h2h-table thead th + th { border-left: 1px solid rgba(42,74,122,0.55); }
-  .h2h-table .h2h-tete-critere { display: none; }
-  .h2h-tete-nom { flex-wrap: nowrap; text-align: left; }
-  .h2h-table tbody tr { border-bottom: 1px solid rgba(42,74,122,0.55); }
-  .h2h-table tbody tr:last-child { border-bottom: 0; }
-  .h2h-table tbody th, .h2h-table tbody td { height: auto; border-bottom: 0; }
-  .h2h-table tbody th { grid-column: 1 / -1; grid-row: 1; padding: 14px 1rem 2px; }
-  .h2h-table .h2h-val {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    min-height: 54px; padding: 6px 8px 14px;
-  }
-  .h2h-label + .h2h-val { border-left: 1px solid rgba(42,74,122,0.55); }
+/* « Voir la plateforme », sous chaque colonne */
+.h2h-table tfoot tr { padding-top: 24px; }
+.h2h-table tfoot tr[hidden] { display: none; }
+.h2h-table tfoot td { display: flex; min-width: 0; min-height: 48px; padding: 0; border: 0; background: none; }
+.h2h-voir {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 10px; border-radius: 12px;
+  background: var(--teal); color: var(--navy); font-size: .95rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color .15s ease;
 }
-/* Très petits écrans : la carte gagne 16 px de chaque côté, pour que le nom le plus long (Crypto.com, logo compris) tienne dans sa case */
-@media (max-width: 360px) {
-  .h2h-box { margin-left: -16px; margin-right: -16px; }
-  .h2h-table thead th { padding: 8px 6px; }
-}
+.h2h-voir:active { transform: scale(.97); }
+.h2h-voir:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .h2h-voir:hover { background: var(--teal2); color: var(--navy); } }
+.h2h-voir.tap-fx { box-shadow: none !important; }
 .vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .h2h-btn, .h2h-btn::before,
-  .h2h-table tbody th::before, .h2h-table tbody td::before { transition: none; }
+.h2h-table thead th.vh { min-height: 0; padding: 0; border: 0; }
+
+/* Infobulles dans le comparatif : blanches et soulignées (le turquoise y veut dire « le moins cher »), zone tactile de 44 px */
+html.ib-actif .h2h-table .infobulle { color: inherit; font-weight: inherit; text-decoration: underline dotted rgba(255,255,255,.55); text-underline-offset: 3px; }
+body .infobulle-bulle { font-size: 16px; }
+@media (pointer: coarse) {
+  html.ib-actif .h2h-table .infobulle { position: relative; z-index: 2; }
+  html.ib-actif .h2h-table .infobulle::after { content: ''; position: absolute; left: 50%; top: 50%; width: 100%; min-width: 44px; height: 44px; transform: translate(-50%, -50%); }
 }
-/* Au doigt, l'effet commun du site (léger zoom) reste, mais sans halo : le comparatif n'a ni halo ni ombre forte */
-.h2h-btn.tap-fx { box-shadow: none !important; }
+/* Le bouton « remonter » ne couvre jamais un montant ni un bouton du comparatif */
+body.montants-dessous #stb { opacity: 0; pointer-events: none; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .h2h-btn, .h2h-voir, .puces button, .montant { transition: none; }
+}
 
 /* ═══ TUTORIAL ═══ */
 .tut-grid {
@@ -2298,6 +2297,19 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   #entete { margin: 0; padding: 0 16px; max-width: 100vw; }
   #entete .entete-barre { margin: 0 -16px; }
 }
+/* Téléphone (02/01/2027) : les 3 rubriques tiennent entières à l'écran, sur 2 lignes, sans changer leurs noms ;
+   les pages et « Calculer → » suivent en glissant la rangée, signalées par un chevron au bord */
+@media (min-width: 601px) { #entete .entete-coupe { display: none; } }
+@media (max-width: 600px) {
+  #entete .entete-defile { padding: 0 16px 0 4px; scroll-padding-inline: 4px 16px; }
+  #entete .entete-rubriques { flex: 0 0 100%; }
+  #entete .entete-rubriques > ul { justify-content: space-between; }
+  #entete .entete-rubrique > summary { gap: 4px; padding: 0 4px; font-size: clamp(13px, 3.7vw, 14px); line-height: 1.2; text-align: center; }
+  #entete .entete-barre::before { width: 20px; }
+  #entete .entete-barre::after { top: 11px; bottom: 11px; width: 15px; border-left: 1px solid rgba(255,255,255,.16); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12'%3E%3Cpath d='M1.5 1.5 6 6l-4.5 4.5' fill='none' stroke='%23a8bdd4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center right 3px, #0b1426; }
+  #entete:not(.est-ouvert) .entete-barre::after { border-radius: 0; }
+}
+@media (max-width: 340px) { #entete .entete-rubrique > summary { gap: 2px; padding: 0 2px; font-size: 12px; } }
 @media (pointer: coarse) {
   #entete a.entete-cta { min-height: 44px; }
 }
@@ -2367,19 +2379,19 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
     <ul>
       <li>
         <details class="entete-rubrique">
-          <summary><span class="entete-libelle">Meilleure plateforme crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><span class="entete-libelle">Meilleure<br class="entete-coupe"> plateforme crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="entete-panneau"><a href="meilleure-plateforme-crypto-france-2026.html">Classement des meilleures plateformes crypto en France, noté sur 7&nbsp;critères</a><a href="comparer-2-plateformes-crypto.html" class="entete-sous"><span class="entete-sous-nom">Comparer 2&nbsp;plateformes</span> Compare deux plateformes crypto critère par critère</a></div>
         </details>
       </li>
       <li>
         <details class="entete-rubrique">
-          <summary><span class="entete-libelle">Comparatif des frais crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><span class="entete-libelle">Comparatif des<br class="entete-coupe"> frais crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="entete-panneau"><a href="calculateur-frais-crypto.html">Compare les frais des plateformes crypto selon ton montant</a></div>
         </details>
       </li>
       <li>
         <details class="entete-rubrique">
-          <summary><span class="entete-libelle">Débuter en crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><span class="entete-libelle">Débuter<br class="entete-coupe"> en crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="entete-panneau"><a href="comment-acheter-bitcoin-france.html">Choisir sa plateforme, ouvrir un compte et acheter sa première crypto en 5&nbsp;étapes</a></div>
         </details>
       </li>
@@ -2418,7 +2430,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   // Téléphone et tablette : un titre à moitié caché sous le fondu est ramené en entier dans la rangée (sans animation)
   function enVue(el) {
     if (!defile || defile.scrollWidth <= defile.clientWidth + 1) return;
-    var r = defile.getBoundingClientRect(), e = el.getBoundingClientRect(), marge = 40;
+    var r = defile.getBoundingClientRect(), e = el.getBoundingClientRect(), marge = matchMedia('(max-width: 600px)').matches ? 0 : 40;
     if (e.left < r.left + marge) defile.scrollLeft -= r.left + marge - e.left;
     else if (e.right > r.right - marge) defile.scrollLeft += e.right - (r.right - marge);
   }
@@ -2482,36 +2494,52 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
 <section class="section section-alt" id="h2h">
   <div class="container">
     <div class="section-header center">
-      <div class="sec-label">Comparaison directe</div>
       <h1 class="sec-title" id="h2hTitre">Comparatif de 2 plateformes crypto, critère par critère</h1>
-      <p class="sec-sub">Sélectionne deux exchanges (plateformes) pour voir qui gagne critère par critère.</p>
+      <p class="sec-sub">Choisis deux plateformes et un montant&nbsp;: le frais le plus bas s'affiche en turquoise.</p>
     </div>
-    <div class="h2h-box">
-      <div class="h2h-controls">
-        <div class="h2h-choix"><select class="h2h-sel" id="h2hLeft"></select></div>
-        <div class="vs-badge">VS</div>
-        <div class="h2h-choix"><select class="h2h-sel" id="h2hRight"></select></div>
+    <div class="h2h-bloc">
+      <div class="h2h-carte">
+        <div class="h2h-controls">
+          <div class="h2h-choix h2h-choix-a"><select class="h2h-sel" id="h2hLeft" aria-label="Plateforme de gauche"></select></div>
+          <div class="vs-badge" aria-hidden="true">VS</div>
+          <div class="h2h-choix h2h-choix-b"><select class="h2h-sel" id="h2hRight" aria-label="Plateforme de droite"></select></div>
+          <button type="button" class="h2h-btn" id="h2hInverser"><svg class="h2h-btn-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4-4m-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Inverser</button>
+        </div>
+        <div class="h2h-montant" id="q-montant">
+          <label class="q-titre" for="montant">Quel montant&nbsp;?</label>
+          <div class="montant">
+            <input id="montant" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="9" value="100" aria-describedby="message-montant" aria-invalid="false">
+            <span aria-hidden="true">€</span>
+          </div>
+          <p class="message-montant" id="message-montant" hidden></p>
+          <div class="puces" role="group" aria-label="Montants rapides">
+            <button type="button" data-v="50" aria-pressed="false">50&nbsp;€</button>
+            <button type="button" data-v="100" aria-pressed="true">100&nbsp;€</button>
+            <button type="button" data-v="500" aria-pressed="false">500&nbsp;€</button>
+            <button type="button" data-v="1000" aria-pressed="false">1&nbsp;000&nbsp;€</button>
+          </div>
+        </div>
       </div>
-      <div class="h2h-outils">
-        <button type="button" class="h2h-btn" id="h2hInverser"><svg class="h2h-btn-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4-4m-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Inverser</button>
-      </div>
+      <h2 class="h2h-frais-titre" id="h2hFraisTitre">Frais crypto pour <span class="h2h-x">100&nbsp;€</span></h2>
       <table class="h2h-table" role="table" aria-labelledby="h2hTitre">
-        <colgroup><col class="h2h-col-pf"><col class="h2h-col-critere"><col class="h2h-col-pf"></colgroup>
         <!-- Place réservée : la table a déjà ses lignes, ses libellés et ses hauteurs ; le script ne remplit que les noms et les valeurs -->
         <thead role="rowgroup">
-          <tr role="row"><th scope="col" role="columnheader" class="h2h-tete" id="h2hTeteA"><span class="h2h-tete-nom"><span class="h2h-attente" style="width:5em"></span></span></th><th scope="col" role="columnheader" class="h2h-tete-critere">CRITÈRE</th><th scope="col" role="columnheader" class="h2h-tete" id="h2hTeteB"><span class="h2h-tete-nom"><span class="h2h-attente" style="width:5.6em"></span></span></th></tr>
+          <tr role="row"><th scope="col" role="columnheader" class="vh">CRITÈRE</th><th scope="col" role="columnheader" class="h2h-tete" id="h2hTeteA"></th><th scope="col" role="columnheader" class="h2h-tete" id="h2hTeteB"></th></tr>
         </thead>
         <tbody role="rowgroup" id="h2hCorps">
-          <tr role="row" class="h2h-chiffre" data-ligne="spot"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.6em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Frais après virement (<span class="infobulle" data-terme="spot">spot</span>)</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.6em"></span></span></td></tr>
-          <tr role="row" class="h2h-chiffre" data-ligne="buy"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.9em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Frais Achat Carte</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1.9em"></span></span></td></tr>
-          <tr role="row" data-ligne="withdraw"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:2em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Retrait vers Banque</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:2em"></span></span></td></tr>
-          <tr role="row" class="h2h-chiffre" data-ligne="deposit"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Dépôt Virement</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:1em"></span></span></td></tr>
-          <tr role="row" data-ligne="france"><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Régulé France (MiCA)</th><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td></tr>
-          <tr role="row" data-ligne="supportFR"><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Support en Français</th><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td></tr>
-          <tr role="row" data-ligne="staking"><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Staking disponible</th><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td></tr>
-          <tr role="row" data-ligne="beginner"><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">Adapté Débutants</th><td role="cell" class="h2h-val"><span class="h2h-v h2h-texte"><span class="h2h-attente" style="width:2.4em"></span></span></td></tr>
-          <tr role="row" class="h2h-chiffre" data-ligne="note"><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:2.4em"></span></span></td><th scope="row" role="rowheader" class="h2h-label">NOTE COMPAREA</th><td role="cell" class="h2h-val"><span class="h2h-v"><span class="h2h-attente" style="width:2.4em"></span></span></td></tr>
+          <tr role="row" class="h2h-argent" data-ligne="card"><th scope="row" role="rowheader">Acheter <span class="h2h-x">100&nbsp;€</span> par carte</th><td role="cell" class="h2h-val"></td><td role="cell" class="h2h-val"></td></tr>
+          <tr role="row" class="h2h-argent" data-ligne="spot"><th scope="row" role="rowheader">Acheter <span class="h2h-x">100&nbsp;€</span> après un virement</th><td role="cell" class="h2h-val"></td><td role="cell" class="h2h-val"></td></tr>
+          <tr role="row" class="h2h-argent" data-ligne="out"><th scope="row" role="rowheader">Retirer <span class="h2h-x">100&nbsp;€</span> vers ta banque</th><td role="cell" class="h2h-val"></td><td role="cell" class="h2h-val"></td></tr>
+          <tr role="row" class="h2h-argent" data-ligne="in"><th scope="row" role="rowheader">Dépôt par virement</th><td role="cell" class="h2h-val"></td><td role="cell" class="h2h-val"></td></tr>
+          <tr role="row" data-ligne="france"><th scope="row" role="rowheader">Régulé France (MiCA)</th><td role="cell" class="h2h-val"></td><td role="cell" class="h2h-val"></td></tr>
+          <tr role="row" data-ligne="supportFR"><th scope="row" role="rowheader">Support en Français</th><td role="cell" class="h2h-val"></td><td role="cell" class="h2h-val"></td></tr>
+          <tr role="row" data-ligne="staking"><th scope="row" role="rowheader">Staking disponible</th><td role="cell" class="h2h-val"></td><td role="cell" class="h2h-val"></td></tr>
+          <tr role="row" data-ligne="beginner"><th scope="row" role="rowheader">Adapté Débutants</th><td role="cell" class="h2h-val"></td><td role="cell" class="h2h-val"></td></tr>
+          <tr role="row" data-ligne="note"><th scope="row" role="rowheader">NOTE COMPAREA</th><td role="cell" class="h2h-val"></td><td role="cell" class="h2h-val"></td></tr>
         </tbody>
+        <tfoot role="rowgroup">
+          <tr role="row" id="h2hBoutons"><td role="cell" class="vh"></td><td role="cell"></td><td role="cell"></td></tr>
+        </tfoot>
       </table>
       <p class="vh" id="h2hAnnonce" aria-live="polite"></p>
     </div>
@@ -2547,7 +2575,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <div class="footer-col">
         <h4>Frais crypto</h4>
         <ul>
-          <li><a href="calculateur-frais-crypto.html">Calculateur et comparatif des frais crypto</a></li>
+          <li><a href="calculateur-frais-crypto.html">Comparatif des frais crypto</a></li>
           <li><a href="frais-crypto-guide-2026.html">Frais crypto&nbsp;: le guide complet</a></li>
         </ul>
       </div>
@@ -2596,21 +2624,79 @@ const COULEUR_PAGE = { bitpanda: { color: '#27D17F', bg: 'rgba(39,209,127,0.12)'
 const couleurPf = p => COULEUR_PAGE[p.id] || p;
 
 // ══════════════════════════════
-//  COMPARATIF DE 2 PLATEFORMES (refonte du 26/12/2026)
+//  COMPARATIF DE 2 PLATEFORMES — version premium (02/01/2027)
 // ══════════════════════════════
-// Les lignes et leurs libellés sont dans le HTML (avec l'infobulle « spot ») : le script ne remplit que les deux
-// en-têtes et les valeurs, lues dans donnees-comparea.js. Changer de plateforme ne refait pas la table : seules les valeurs
-// changent, en fondu. Repères : seulement sur les lignes chiffrées comparables (frais : le plus bas ; note : la plus haute),
-// et lignes oui / non. Turquoise : gagne ; rouge : perd ; blanc : égalité, valeur manquante ou écart qui n'est pas certain.
-// Achat par carte (décision du 26/12/2026) : la valeur affichée est celle de la grille, table.buy, écrite telle quelle
-// (fees.buy n'est plus lu ici) ; le repère se calcule sur sa lecture stricte (h2hTauxGrille), et disparaît si elle échoue.
-const H2H_CRITERIA = [
-  { key:'spot', unit:'%', low:true },
-  { key:'buy', unit:'%', low:true, grille:true },
-  { key:'withdraw', texte:true },   // euros, ou % avec minimum (SwissBorg) : le texte du fichier de données, comparé par h2hCoutRetrait
-  { key:'deposit', unit:'€', low:true },
-];
-const H2H_BOOL = ['france', 'supportFR', 'staking', 'beginner'];
+// Les lignes et leurs libellés sont dans le HTML ; le script remplit les noms, les montants, les oui / non, la note et les boutons.
+// Frais en euros : même fichier de données (donnees-comparea.js) et même calcul que le calculateur (tarif immédiat).
+// Turquoise = le moins cher, rouge = le plus cher ; aucune couleur si un des deux frais est inconnu, plafonné (« jusqu'à »)
+// ou avec un coût caché. Même valeur des deux côtés : une seule case, « … chez les deux ».
+const H2H_ARGENT = ['card', 'spot', 'out', 'in'];
+
+// ── Calcul repris de calculateur-frais-crypto.html : à changer aux deux endroits ──
+function centimes(x) { return Math.round(x * 100 + 1e-7) / 100; }
+function nombre(x) {
+  var s = Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : x.toFixed(2), m = s.split('.');
+  return m[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (m[1] ? ',' + m[1] : '');
+}
+function euros(x) { return nombre(x) + '\u00a0€'; }
+// « 100 », « 2,5 », « 1 000 », « 1.000,50 » ; entre 1 € et 1 000 000 €
+function lire(texte) {
+  var t = String(texte).replace(/[\s\u00a0\u202f€]/g, '');
+  if (t.indexOf(',') > -1 && t.indexOf('.') > -1) t = t.replace(/\./g, '').replace(',', '.');
+  else if (t.indexOf(',') > -1) t = t.replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  if (!/^(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(t)) return null;
+  var n = parseFloat(t);
+  return n >= 1 && n <= 1e6 ? n : null;
+}
+// Taux lu strictement dans la grille des frais (table.buy) : « 1,99% » oui ; « jusqu'à 4% » ou « ≈ 1% » non
+function tauxGrille(t) {
+  var m = typeof t === 'string' ? /^(\d+)(?:[.,](\d+))?%$/.exec(t) : null;
+  return m ? Number(m[1] + '.' + (m[2] || '0')) : null;
+}
+const GRILLE = { traderepublic: { virement: { fixe: 1 } } };   // Trade Republic : 1 € par achat après un virement
+function tarif(p, op, montant) {
+  var f = p.fees, g = GRILLE[p.id] || {}, carte = tauxGrille(p.table && p.table.buy), inconnu = { connu: false };
+  function connu(eur, max) { return { connu: true, eur: centimes(eur) || (eur > 0 ? 0.01 : 0), max: !!max }; }
+  if (op === 'card') {
+    if (f.buyEchange) { var depose = Math.max(montant * f.buy / 100, f.buyMin || 0); return connu(depose + Math.max(0, montant - depose) * f.buyEchange / 100); }
+    if (f.buyMax) return connu(montant * f.buy / 100, true);
+    if (carte == null || p.buySimulation) return inconnu;
+    return connu(Math.max(montant * carte / 100, f.buyMin || 0));
+  }
+  if (op === 'spot') { if (g.virement) return connu(g.virement.fixe); return f.taker == null ? inconnu : connu(montant * f.taker / 100); }
+  if (op === 'in') return f.deposit == null ? inconnu : connu(f.deposit);
+  if (f.withdraw == null) return inconnu;
+  if (f.withdrawPct) return connu(Math.max(montant * f.withdraw / 100, f.withdrawMin || 0));
+  return connu(f.withdraw);
+}
+
+// ── Les cases ──
+const H2H_ENVIRON = '<span class="approx">≈</span>\u00a0';
+const H2H_CHEZ = ' <span class="h2h-chez">chez les deux</span>';
+// Frais inconnu : « Affiché avant de valider » si la grille le dit, sinon « Non vérifié » ; jamais 0 €
+function h2hTexteInconnu(p, op) {
+  const t = op === 'card' ? p.table.buy : op === 'out' ? p.table.withdraw : '';
+  return t === 'affiché avant de valider' ? 'Affiché avant de valider' : 'Non vérifié';
+}
+function h2hArgent(p, op, montant) {
+  const t = tarif(p, op, montant);
+  if (!t.connu) return { html: `<span class="h2h-inconnu">${h2hTexteInconnu(p, op)}</span>`, eur: null };
+  const raison = (p.raisons || {})[op === 'card' ? 'buy' : op === 'spot' ? 'spot' : ''] || '';
+  const cache = (op === 'card' && !!p.buyPartiel) || /coût caché/.test(raison);
+  const approx = op === 'out' && /^≈/.test(p.table.withdraw || '');
+  const somme = euros(t.eur);
+  let html = `<span class="h2h-eur">${t.max ? '<span class="h2h-pref">jusqu’à </span>' : ''}${approx ? H2H_ENVIRON : ''}${somme}</span>`;
+  if (cache) html += '<span class="h2h-note">+ coût caché (spread)</span>';
+  if (op === 'card' && p.buyPrecision) html += `<span class="h2h-note">(${p.buyPrecision})</span>`;
+  return { html, eur: t.max || cache ? null : t.eur, long: somme.length >= 10 };   // eur à null : la ligne reste sans couleur
+}
+function h2hOuiNon(p, k) {
+  if (p.inconnu && p.inconnu[k]) return { html: '<span class="h2h-inconnu">Non vérifié</span>', val: null };
+  const oui = p.table[k] === true, mot = oui ? 'Oui' : 'Non';
+  return { html: `<span class="h2h-oui"><span aria-hidden="true">${oui ? '✓' : '✗'} </span>${mot}</span>`, court: `<span class="h2h-oui">${mot}</span>`, val: oui };
+}
+
 // Logo de l'en-tête : en blanc quand sa couleur fait moins de 3:1 sur le navy de l'en-tête (Kraken, 2,8:1)
 const H2H_LOGO_BLANC = { kraken:1 };
 const h2hLogo = id => `<svg class="logo-nom logo-${id}${H2H_LOGO_BLANC[id] ? ' logo-blanc' : ''}" aria-hidden="true" focusable="false"><use href="#logo-${id}"/></svg>`;
@@ -2630,93 +2716,31 @@ function h2hCouleurNom(hex) {
 const h2h = {
   gauche: document.getElementById('h2hLeft'), droite: document.getElementById('h2hRight'),
   corps: document.getElementById('h2hCorps'), teteA: document.getElementById('h2hTeteA'), teteB: document.getElementById('h2hTeteB'),
-  annonce: document.getElementById('h2hAnnonce'),
-  avant: { a: null, b: null }
+  boutons: document.getElementById('h2hBoutons'), annonce: document.getElementById('h2hAnnonce'),
+  champ: document.getElementById('montant'), message: document.getElementById('message-montant'),
+  montant: 100, avant: { a: null, b: null }
 };
 const h2hReduit = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function h2hFondu(el) {
-  if (el && el.animate && !h2hReduit()) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+  if (el && el.animate && !h2hReduit()) el.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
 }
-function h2hCellule(contenu, etat, texte) {
-  // Ni flèche ni badge « Meilleur » (retirés le 26/12/2026) : seule la couleur signale le duel (classes est-mieux et est-moins)
-  return { html: `<span class="h2h-v${texte ? ' ' + texte : ''}"><span>${contenu}</span></span>`, cls: 'h2h-val' + (etat ? ' est-' + etat : '') };
-}
-// Lecture stricte d'une valeur de la grille : des chiffres, au plus un séparateur décimal « . » ou « , » suivi de chiffres,
-// puis « % », et rien d'autre (ni espace, ni signe, ni ≈, ni texte). « 1.8% » → 1.8 ; « 2,25% » → 2.25 ; sinon null.
-function h2hTauxGrille(t) {
-  const m = typeof t === 'string' ? /^(\d+)(?:[.,](\d+))?%$/.exec(t) : null;
-  return m ? Number(m[1] + '.' + (m[2] || '0')) : null;
-}
-// Écriture à la française : « 0,25 % », « 0 € » (mêmes chiffres, seul l'affichage change)
-const frNombre = t => String(t).replace(/(\d)\.(\d)/g, '$1,$2').replace(/(\d)\s?(?=[%€])/g, '$1\u00a0');
 const h2hEchappe = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// Un coût est une fourchette [mini, maxi] : une plateforme ne gagne que si son maximum reste sous le minimum de l'autre
-const h2hDuel = (a, b) => !a || !b ? ['', ''] : a[1] < b[0] ? ['mieux', 'moins'] : b[1] < a[0] ? ['moins', 'mieux'] : ['', ''];
-// Retrait, lecture stricte : « 0€ » ; « ≈ 1€ » (marge de 20 %) ; « 0,10% (min 1,50€) », au moins le minimum ; sinon non comparable
-function h2hCoutRetrait(t) {
-  let m = /^(≈\s?)?(\d+)(?:[.,](\d+))?\s?€$/.exec(t || '');
-  if (m) { const v = Number(m[2] + '.' + (m[3] || '0')); return m[1] ? [v * 0.8, v * 1.2] : [v, v]; }
-  m = /^\d+(?:[.,]\d+)?\s?%\s?\(min\s?(\d+)(?:[.,](\d+))?\s?€\)$/.exec(t || '');
-  return m ? [Number(m[1] + '.' + (m[2] || '0')), Infinity] : null;
-}
-function h2hLignes(L, R) {
-  const lignes = {};
-  H2H_CRITERIA.forEach(c => {
-    if (c.texte) {
-      const [ea, eb] = h2hDuel(h2hCoutRetrait(L.table[c.key]), h2hCoutRetrait(R.table[c.key]));
-      const cel = (p, e) => p.table[c.key] ? h2hCellule(h2hEchappe(frNombre(p.table[c.key])), e, 'h2h-texte') : h2hCellule('—', '', 'h2h-texte h2h-remarque');
-      lignes[c.key] = { a: cel(L, ea), b: cel(R, eb) };
-      return;
-    }
-    // Frais sans l'écart de prix (Bybit) : « 1,10 %, écart de prix en plus » est un minimum : il perd face à un coût complet plus bas, jamais plus
-    const partiel = p => c.key === 'buy' && p.buyPartiel ? `,<span class="h2h-partiel">${p.buyPartiel}</span>` : '';
-    // Grille en deux temps (SwissBorg) : par carte, dépôt puis échange : leur total minimal perd face à un taux seul plus bas.
-    // Tarif d'une seule crypto (Bitpanda) : précisé entre parenthèses.
-    const etapes = p => c.key === 'buy' && p.fees.buyMin;
-    const texte = p => etapes(p) ? 'Dépôt par carte ' + frNombre(p.fees.buy + '%') + ' (au moins ' + p.fees.buyMin + '\u00a0€), puis échange ' + frNombre(p.fees.buyEchange + '%') + ' du reste' : p.table[c.key];
-    const precision = p => c.key === 'buy' && p.buyPrecision ? ` <span class="h2h-partiel">(${p.buyPrecision})</span>` : '';
-    const grille = p => etapes(p) ? null : h2hTauxGrille(p.table[c.key]);
-    // Ligne de la grille : valeurs comparées = lecture stricte de table[clé] ; autres lignes : fees[clé]
-    const lv = c.grille ? grille(L) : L.fees[c.key];
-    const rv = c.grille ? grille(R) : R.fees[c.key];
-    // Deux temps (SwissBorg) : au moins le taux du dépôt plus celui de l'échange du reste, quel que soit le montant
-    const cout = (p, v) => etapes(p) ? [p.fees.buy + p.fees.buyEchange * (1 - p.fees.buy / 100), Infinity]
-      : v == null ? null : [v, partiel(p) ? Infinity : v];
-    const [ea, eb] = h2hDuel(cout(L, lv), cout(R, rv));
-    const cel = (p, v, e) => {
-      if (c.grille) {
-        // Le texte de la grille, tel qu'il est écrit ; s'il ne se lit pas comme un taux, il s'affiche en texte, sans repère
-        const t = texte(p);
-        if (t == null || String(t).trim() === '') return h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque');
-        return v == null ? h2hCellule(h2hEchappe(frNombre(t)), e, 'h2h-texte') : h2hCellule(h2hEchappe(frNombre(t)) + partiel(p) + precision(p), e);
-      }
-      return v == null ? h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque')
-                       : h2hCellule(frNombre(v + c.unit), e);
-    };
-    lignes[c.key] = { a: cel(L, lv, ea), b: cel(R, rv, eb) };
-  });
-  H2H_BOOL.forEach(k => {
-    const inconnu = p => p.inconnu && p.inconnu[k], oui = p => p.table[k] === true;
-    const duel = !inconnu(L) && !inconnu(R) && oui(L) !== oui(R);
-    const cel = p => inconnu(p) ? h2hCellule('—', '', 'h2h-texte h2h-remarque')
-                                : h2hCellule(oui(p) ? '✓ Oui' : '✗ Non', duel ? (oui(p) ? 'mieux' : 'moins') : '', 'h2h-texte');
-    lignes[k] = { a: cel(L), b: cel(R) };
-  });
-  const ls = L.score, rs = R.score, egal = ls === rs;
-  lignes.note = {
-    a: h2hCellule(`${DONNEES.noteTexte(ls)}/10`, egal ? '' : ls > rs ? 'mieux' : 'moins'),
-    b: h2hCellule(`${DONNEES.noteTexte(rs)}/10`, egal ? '' : rs > ls ? 'mieux' : 'moins')
-  };
-  return lignes;
-}
-// Une cellule n'est réécrite (et ne passe en fondu) que si sa valeur change vraiment
-function h2hMaj(td, cellule, anime) {
-  const cle = cellule.cls + '|' + cellule.html;
+// Une case n'est réécrite (et ne passe en fondu) que si sa valeur change vraiment
+function h2hMaj(td, cls, html, anime) {
+  const cle = cls + '|' + html;
   if (td._h2h === cle) return;
   td._h2h = cle;
-  td.className = cellule.cls;
-  td.innerHTML = cellule.html;
+  td.className = cls;
+  td.innerHTML = html;
   if (anime) h2hFondu(td);
+}
+// Même contenu des deux côtés : la case de gauche prend toute la largeur
+function h2hLigne(tr, a, b, ea, eb, anime) {
+  const ca = tr.cells[1], cb = tr.cells[2], deux = a.html === b.html;
+  cb.hidden = deux;
+  if (deux) ca.setAttribute('aria-colspan', '2'); else ca.removeAttribute('aria-colspan');
+  h2hMaj(ca, 'h2h-val' + (deux ? ' h2h-deux' : ea ? ' est-' + ea : ''), deux ? (a.court || a.html) + H2H_CHEZ : a.html, anime);
+  h2hMaj(cb, 'h2h-val' + (eb ? ' est-' + eb : ''), b.html, anime);
 }
 function h2hTete(th, p, anime) {
   const html = `<span class="h2h-tete-nom" style="color:${h2hCouleurNom(couleurPf(p).color)}">${h2hLogo(p.id)}${p.name}</span>`;
@@ -2725,20 +2749,42 @@ function h2hTete(th, p, anime) {
   th.innerHTML = html;
   if (anime) h2hFondu(th.firstChild);
 }
+// « Voir la plateforme » : mêmes liens et même condition que la page Meilleure plateforme
+const H2H_LIENS = DONNEES.liensPartenaires || {};
+function h2hBouton(td, p) {
+  const lien = p.availableFR && H2H_LIENS[p.id];
+  const html = lien ? `<a class="h2h-voir" href="${h2hEchappe(lien)}" target="_blank" rel="noopener sponsored" aria-label="Voir la plateforme ${p.name}">Voir la plateforme</a>` : '';
+  if (td._h2h === html) return;
+  td._h2h = html;
+  td.innerHTML = html;
+}
 function renderH2H(anime) {
   const L = EX.find(e => e.id === h2h.gauche.value);
   const R = EX.find(e => e.id === h2h.droite.value);
   if (!L || !R) return;
   h2hTete(h2h.teteA, L, anime);
   h2hTete(h2h.teteB, R, anime);
-  const lignes = h2hLignes(L, R);
+  const x = euros(h2h.montant);
+  document.querySelectorAll('#h2h .h2h-x').forEach(s => { if (s.textContent !== x) s.textContent = x; });
   Array.prototype.forEach.call(h2h.corps.rows, tr => {
-    const l = lignes[tr.dataset.ligne];
-    if (!l) return;
-    h2hMaj(tr.cells[0], l.a, anime);
-    h2hMaj(tr.cells[2], l.b, anime);
+    const k = tr.dataset.ligne;
+    if (H2H_ARGENT.indexOf(k) > -1) {
+      const a = h2hArgent(L, k, h2h.montant), b = h2hArgent(R, k, h2h.montant);
+      const d = a.eur != null && b.eur != null && a.eur !== b.eur;
+      tr.classList.toggle('h2h-long', !!(a.long || b.long));
+      h2hLigne(tr, a, b, d ? (a.eur < b.eur ? 'mieux' : 'moins') : '', d ? (b.eur < a.eur ? 'mieux' : 'moins') : '', anime);
+    } else if (k === 'note') {   // la meilleure note en turquoise, l'autre en blanc : jamais de rouge
+      const n = p => ({ html: `<span class="h2h-eur">${DONNEES.noteTexte(p.score)}/10</span>` });
+      h2hLigne(tr, n(L), n(R), L.score > R.score ? 'mieux' : '', R.score > L.score ? 'mieux' : '', anime);
+    } else {
+      const a = h2hOuiNon(L, k), b = h2hOuiNon(R, k);
+      const d = a.val != null && b.val != null && a.val !== b.val;
+      h2hLigne(tr, a, b, d ? (a.val ? 'mieux' : 'moins') : '', d ? (b.val ? 'mieux' : 'moins') : '', anime);
+    }
   });
-  if (anime) h2h.annonce.textContent = `${L.name} VS ${R.name}`;
+  h2hBouton(h2h.boutons.cells[1], L);
+  h2hBouton(h2h.boutons.cells[2], R);
+  h2h.boutons.hidden = !h2h.boutons.querySelector('a');   // aucun lien des deux côtés : pas de rangée vide
   h2h.avant = { a: L.id, b: R.id };
 }
 // Choisir d'un côté la plateforme affichée de l'autre côté : les deux échangent leur place
@@ -2746,7 +2792,26 @@ function h2hChoix(cote) {
   if (h2h.gauche.value === h2h.droite.value) {
     if (cote === 'gauche') h2h.droite.value = h2h.avant.a; else h2h.gauche.value = h2h.avant.b;
   }
+  h2hPaire();
+}
+function h2hPaire() {
   renderH2H(true);
+  h2h.annonce.textContent = h2h.gauche.options[h2h.gauche.selectedIndex].text + ' VS ' + h2h.droite.options[h2h.droite.selectedIndex].text;
+}
+// Montant tapé ou touché : la réponse suit ; vide ou illisible, la dernière réponse reste en place, en retrait
+let h2hAttente = 0;
+function h2hSaisie(differe) {
+  const v = lire(h2h.champ.value);
+  h2h.champ.setAttribute('aria-invalid', String(v == null));
+  h2h.message.hidden = v != null;
+  if (v == null) h2h.message.textContent = h2h.champ.value.trim() ? 'Entre un montant entre 1\u00a0€ et 1\u00a0000\u00a0000\u00a0€.' : 'Entre un montant pour voir la réponse.';
+  document.querySelector('.h2h-bloc').classList.toggle('montant-manquant', v == null);
+  document.querySelectorAll('#q-montant button[data-v]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === v)));
+  clearTimeout(h2hAttente);
+  if (v == null || v === h2h.montant) return;
+  h2h.montant = v;
+  renderH2H(true);
+  h2hAttente = setTimeout(() => { h2h.annonce.textContent = 'Frais crypto pour ' + euros(v); }, differe ? 700 : 0);
 }
 function initH2H() {
   if (!h2h.corps) return;
@@ -2765,9 +2830,26 @@ function initH2H() {
     const a = h2h.gauche.value;
     h2h.gauche.value = h2h.droite.value;
     h2h.droite.value = a;
-    renderH2H(true);
+    h2hPaire();
+  });
+  h2h.champ.addEventListener('input', () => h2hSaisie(true));
+  h2h.champ.addEventListener('keydown', e => { if (e.key === 'Enter') h2h.champ.blur(); });
+  h2h.champ.addEventListener('focus', () => setTimeout(() => { try { h2h.champ.select(); } catch (e) {} }, 0));
+  document.getElementById('q-montant').addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]');
+    if (!b) return;
+    h2h.champ.value = b.dataset.v;
+    h2hSaisie(false);
   });
   renderH2H(false);
+  // Le bouton « remonter » s'efface tant qu'un montant ou un bouton du comparatif est dans le coin qu'il occupe
+  const table = document.querySelector('.h2h-table');
+  let image = 0;
+  const basculer = () => { image = 0; const r = table.getBoundingClientRect(); document.body.classList.toggle('montants-dessous', r.top < innerHeight && r.bottom > innerHeight - 90); };
+  const plusTard = () => { if (!image) image = requestAnimationFrame(basculer); };
+  addEventListener('scroll', plusTard, { passive: true });
+  addEventListener('resize', plusTard);
+  plusTard();
 }
 initH2H();
 
