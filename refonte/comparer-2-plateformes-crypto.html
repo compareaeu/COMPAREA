@@ -807,7 +807,8 @@ tbody td {
 }
 .h2h-v.h2h-remarque { font-size: 15px; font-weight: 500; color: var(--muted); }
 .h2h-partiel { display: block; font-family: 'Outfit', 'Outfit Fallback', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0; line-height: 1.35; color: var(--muted); }
-.h2h-val.est-mieux { color: var(--teal); }   /* flèches et badge « Meilleur » retirés le 26/12/2026 ; la couleur de la meilleure valeur reste */
+.h2h-val.est-mieux { color: var(--teal); }   /* code couleur, sans flèche ni badge : turquoise = gagne, rouge = perd, blanc = égalité */
+.h2h-val.est-moins { color: var(--red); }
 .h2h-attente { display: inline-block; height: 0.75em; vertical-align: middle; border-radius: 4px; background: rgba(255,255,255,0.08); }
 @media (max-width: 820px) {
   .h2h-table .h2h-val { padding: 0 0.6rem; }
@@ -2600,13 +2601,13 @@ const couleurPf = p => COULEUR_PAGE[p.id] || p;
 // Les lignes et leurs libellés sont dans le HTML (avec l'infobulle « spot ») : le script ne remplit que les deux
 // en-têtes et les valeurs, lues dans donnees-comparea.js. Changer de plateforme ne refait pas la table : seules les valeurs
 // changent, en fondu. Repères : seulement sur les lignes chiffrées comparables (frais : le plus bas ; note : la plus haute),
-// jamais en cas d'égalité, de valeur manquante ou de valeur approximative (≈), jamais sur les lignes oui / non.
+// et lignes oui / non. Turquoise : gagne ; rouge : perd ; blanc : égalité, valeur manquante ou écart qui n'est pas certain.
 // Achat par carte (décision du 26/12/2026) : la valeur affichée est celle de la grille, table.buy, écrite telle quelle
 // (fees.buy n'est plus lu ici) ; le repère se calcule sur sa lecture stricte (h2hTauxGrille), et disparaît si elle échoue.
 const H2H_CRITERIA = [
   { key:'spot', unit:'%', low:true },
   { key:'buy', unit:'%', low:true, grille:true },
-  { key:'withdraw', texte:true },   // euros, ou % avec minimum (SwissBorg) : le texte du fichier de données, sans repère
+  { key:'withdraw', texte:true },   // euros, ou % avec minimum (SwissBorg) : le texte du fichier de données, comparé par h2hCoutRetrait
   { key:'deposit', unit:'€', low:true },
 ];
 const H2H_BOOL = ['france', 'supportFR', 'staking', 'beginner'];
@@ -2637,7 +2638,7 @@ function h2hFondu(el) {
   if (el && el.animate && !h2hReduit()) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
 }
 function h2hCellule(contenu, etat, texte) {
-  // Ni flèche ni badge « Meilleur » (retirés le 26/12/2026) : la meilleure valeur garde seulement sa couleur (classe est-mieux)
+  // Ni flèche ni badge « Meilleur » (retirés le 26/12/2026) : seule la couleur signale le duel (classes est-mieux et est-moins)
   return { html: `<span class="h2h-v${texte ? ' ' + texte : ''}"><span>${contenu}</span></span>`, cls: 'h2h-val' + (etat ? ' est-' + etat : '') };
 }
 // Lecture stricte d'une valeur de la grille : des chiffres, au plus un séparateur décimal « . » ou « , » suivi de chiffres,
@@ -2649,17 +2650,27 @@ function h2hTauxGrille(t) {
 // Écriture à la française : « 0,25 % », « 0 € » (mêmes chiffres, seul l'affichage change)
 const frNombre = t => String(t).replace(/(\d)\.(\d)/g, '$1,$2').replace(/(\d)\s?(?=[%€])/g, '$1\u00a0');
 const h2hEchappe = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Un coût est une fourchette [mini, maxi] : une plateforme ne gagne que si son maximum reste sous le minimum de l'autre
+const h2hDuel = (a, b) => !a || !b ? ['', ''] : a[1] < b[0] ? ['mieux', 'moins'] : b[1] < a[0] ? ['moins', 'mieux'] : ['', ''];
+// Retrait, lecture stricte : « 0€ » ; « ≈ 1€ » (marge de 20 %) ; « 0,10% (min 1,50€) », au moins le minimum ; sinon non comparable
+function h2hCoutRetrait(t) {
+  let m = /^(≈\s?)?(\d+)(?:[.,](\d+))?\s?€$/.exec(t || '');
+  if (m) { const v = Number(m[2] + '.' + (m[3] || '0')); return m[1] ? [v * 0.8, v * 1.2] : [v, v]; }
+  m = /^\d+(?:[.,]\d+)?\s?%\s?\(min\s?(\d+)(?:[.,](\d+))?\s?€\)$/.exec(t || '');
+  return m ? [Number(m[1] + '.' + (m[2] || '0')), Infinity] : null;
+}
 function h2hLignes(L, R) {
   const lignes = {};
   H2H_CRITERIA.forEach(c => {
     if (c.texte) {
-      const cel = p => p.table[c.key] ? h2hCellule(h2hEchappe(frNombre(p.table[c.key])), '', 'h2h-texte') : h2hCellule('—', '', 'h2h-texte h2h-remarque');
-      lignes[c.key] = { a: cel(L), b: cel(R) };
+      const [ea, eb] = h2hDuel(h2hCoutRetrait(L.table[c.key]), h2hCoutRetrait(R.table[c.key]));
+      const cel = (p, e) => p.table[c.key] ? h2hCellule(h2hEchappe(frNombre(p.table[c.key])), e, 'h2h-texte') : h2hCellule('—', '', 'h2h-texte h2h-remarque');
+      lignes[c.key] = { a: cel(L, ea), b: cel(R, eb) };
       return;
     }
-    // Frais sans l'écart de prix (Bybit) : « 1,10 %, écart de prix en plus », jamais comparé aux coûts complets
+    // Frais sans l'écart de prix (Bybit) : « 1,10 %, écart de prix en plus » est un minimum : il perd face à un coût complet plus bas, jamais plus
     const partiel = p => c.key === 'buy' && p.buyPartiel ? `,<span class="h2h-partiel">${p.buyPartiel}</span>` : '';
-    // Grille en deux temps (SwissBorg) : par carte, dépôt puis échange : deux frais, jamais comparés à un taux seul.
+    // Grille en deux temps (SwissBorg) : par carte, dépôt puis échange : leur total minimal perd face à un taux seul plus bas.
     // Tarif d'une seule crypto (Bitpanda) : précisé entre parenthèses.
     const etapes = p => c.key === 'buy' && p.fees.buyMin;
     const texte = p => etapes(p) ? 'Dépôt par carte ' + frNombre(p.fees.buy + '%') + ' (au moins ' + p.fees.buyMin + '\u00a0€), puis échange ' + frNombre(p.fees.buyEchange + '%') + ' du reste' : p.table[c.key];
@@ -2668,18 +2679,16 @@ function h2hLignes(L, R) {
     // Ligne de la grille : valeurs comparées = lecture stricte de table[clé] ; autres lignes : fees[clé]
     const lv = c.grille ? grille(L) : L.fees[c.key];
     const rv = c.grille ? grille(R) : R.fees[c.key];
-    let ea = '', eb = '';
-    if (lv != null && rv != null && !partiel(L) && !partiel(R) && lv !== rv) {
-      const gaucheMieux = c.low ? lv < rv : lv > rv;
-      ea = gaucheMieux ? 'mieux' : 'moins';
-      eb = gaucheMieux ? 'moins' : 'mieux';
-    }
+    // Deux temps (SwissBorg) : au moins le taux du dépôt plus celui de l'échange du reste, quel que soit le montant
+    const cout = (p, v) => etapes(p) ? [p.fees.buy + p.fees.buyEchange * (1 - p.fees.buy / 100), Infinity]
+      : v == null ? null : [v, partiel(p) ? Infinity : v];
+    const [ea, eb] = h2hDuel(cout(L, lv), cout(R, rv));
     const cel = (p, v, e) => {
       if (c.grille) {
         // Le texte de la grille, tel qu'il est écrit ; s'il ne se lit pas comme un taux, il s'affiche en texte, sans repère
         const t = texte(p);
         if (t == null || String(t).trim() === '') return h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque');
-        return v == null ? h2hCellule(h2hEchappe(frNombre(t)), '', 'h2h-texte') : h2hCellule(h2hEchappe(frNombre(t)) + partiel(p) + precision(p), e);
+        return v == null ? h2hCellule(h2hEchappe(frNombre(t)), e, 'h2h-texte') : h2hCellule(h2hEchappe(frNombre(t)) + partiel(p) + precision(p), e);
       }
       return v == null ? h2hCellule(p.buyNote || '—', '', 'h2h-texte h2h-remarque')
                        : h2hCellule(frNombre(v + c.unit), e);
@@ -2687,8 +2696,10 @@ function h2hLignes(L, R) {
     lignes[c.key] = { a: cel(L, lv, ea), b: cel(R, rv, eb) };
   });
   H2H_BOOL.forEach(k => {
-    const cel = p => p.inconnu && p.inconnu[k] ? h2hCellule('—', '', 'h2h-texte h2h-remarque')
-                                                : h2hCellule(p.table[k] === true ? '✓ Oui' : '✗ Non', '', 'h2h-texte');
+    const inconnu = p => p.inconnu && p.inconnu[k], oui = p => p.table[k] === true;
+    const duel = !inconnu(L) && !inconnu(R) && oui(L) !== oui(R);
+    const cel = p => inconnu(p) ? h2hCellule('—', '', 'h2h-texte h2h-remarque')
+                                : h2hCellule(oui(p) ? '✓ Oui' : '✗ Non', duel ? (oui(p) ? 'mieux' : 'moins') : '', 'h2h-texte');
     lignes[k] = { a: cel(L), b: cel(R) };
   });
   const ls = L.score, rs = R.score, egal = ls === rs;
