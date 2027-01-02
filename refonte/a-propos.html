@@ -501,7 +501,7 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   background: #00e5c4; color: #0b1426; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap;
   transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease; }
 
-/* Rangée du bas : les 5 entrées */
+/* Rangée du bas : les 3 entrées */
 #entete .entete-rubriques { grid-row: 2; grid-column: 1 / -1; align-self: stretch; margin: 0 -20px; padding: 0 8px;
   border-top: 1px solid rgba(255,255,255,0.08); }
 #entete .entete-rubriques > ul { height: 100%; align-items: center; justify-content: space-between; }
@@ -518,6 +518,8 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
 #entete .entete-panneau a { display: inline-block; padding: 8px 0; font-size: 16px; font-weight: 500; line-height: 1.5; color: #ffffff;
   text-decoration: none;
   overflow-wrap: anywhere; }
+/* Sous-rubrique dans un panneau : sa propre ligne, sous un filet */
+#entete .entete-panneau a.entete-sous { display: block; margin-top: 6px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
 #entete .entete-rubrique.sans-anim > .entete-panneau { animation: none; }
 #entete .entete-rubrique.sans-anim .entete-chevron { transition: none; }
 
@@ -538,7 +540,7 @@ html { scroll-padding-top: calc(var(--entete-h) + 16px); }
   #entete .entete-defile::-webkit-scrollbar { display: none; }
   #entete .entete-rubriques, #entete .entete-pages { display: block; flex: 0 0 auto; grid-row: auto; grid-column: auto;
     justify-self: auto; align-self: center; margin: 0; padding: 0; border: 0; }
-  /* Les 5 entrées d'abord, puis les pages et « Calculer → », comme la rangée en ligne (ordre du code) */
+  /* Les 3 entrées d'abord, puis les pages et « Calculer → », comme la rangée en ligne (ordre du code) */
   #entete .entete-rubriques > ul { height: auto; justify-content: flex-start; gap: 2px; }
   #entete .entete-rubrique > summary { padding: 0 11px; }
   #entete a.entete-cta { margin: 0 10px 0 8px; }
@@ -611,25 +613,13 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
       <li>
         <details class="entete-rubrique">
           <summary><span class="entete-libelle">Meilleure plateforme crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="entete-panneau"><a href="meilleure-plateforme-crypto-france-2026.html">Classement des meilleures plateformes crypto en France, noté sur 7&nbsp;critères</a></div>
+          <div class="entete-panneau"><a href="meilleure-plateforme-crypto-france-2026.html">Classement des meilleures plateformes crypto en France, noté sur 7&nbsp;critères</a><a href="comparer-2-plateformes-crypto.html" class="entete-sous">Compare deux plateformes crypto critère par critère</a></div>
         </details>
       </li>
       <li>
         <details class="entete-rubrique">
-          <summary><span class="entete-libelle">Calculateur de frais crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><span class="entete-libelle">Comparatif des frais crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="entete-panneau"><a href="calculateur-frais-crypto.html">Compare les frais des plateformes crypto selon ton montant</a></div>
-        </details>
-      </li>
-      <li>
-        <details class="entete-rubrique">
-          <summary><span class="entete-libelle">Frais d'achat crypto</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="entete-panneau"><a href="frais-achat-crypto.html">Combien coûte un achat de 100&nbsp;€ par carte&nbsp;: les frais relevés, plateforme par plateforme</a></div>
-        </details>
-      </li>
-      <li>
-        <details class="entete-rubrique">
-          <summary><span class="entete-libelle">Comparer 2&nbsp;plateformes</span><svg class="entete-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="entete-panneau"><a href="comparer-2-plateformes-crypto.html">Compare deux plateformes crypto critère par critère</a></div>
         </details>
       </li>
       <li>
@@ -652,7 +642,7 @@ html.nav-clavier #entete a.entete-cta:focus-visible { text-decoration: underline
   </div></div>
 </header>
 <script>
-// En-tête : panneaux des 5 entrées (au clic, au toucher, Entrée ou Espace) ; sur téléphone et tablette, rangée qui défile.
+// En-tête : panneaux des 3 entrées (au clic, au toucher, Entrée ou Espace) ; sur téléphone et tablette, rangée qui défile.
 // Échap et un clic ailleurs referment ; un seul panneau ouvert à la fois ; pas d'animation au clavier.
 (function () {
   var entete = document.getElementById('entete');
